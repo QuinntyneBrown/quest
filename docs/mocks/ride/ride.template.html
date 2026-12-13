@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11191b">
+  <meta name="mock:kind" content="page">
+  <meta name="mock:id" content="ride">
+  <meta name="mock:state" content="default">
+  <!--PORTABLE-->
+  <title>Quest · Jack Darling Park</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23cbff51'/%3E%3Cpath d='M26 8 9 23h10l-4 10 16-16H21z'/%3E%3C/svg%3E">
+  <!--STYLE-->
+</head>
+<body>
+<main class="ride" aria-label="Simulated ride">
+  <canvas id="world" role="img" aria-label="Cyclist on the Lake Ontario waterfront in Mississauga"></canvas>
+  <div class="shade"></div>
+  <h1 class="wordmark" aria-label="Quest by Telo">
+    <svg viewBox="0 0 51 40" aria-hidden="true"><path d="M4 20C8 8 17 2 30 2h16l-3.1 8H28c-8.5 0-13.5 3.6-16 10-2.2 6 .8 9.7 8.5 9.7h4l-5-7.4h10.8L43 40H32.6l-2.2-3H18C5.5 37 .4 30.5 4 20ZM37 14h8.7l-1.2 3.8a23.8 23.8 0 0 1-5.9 9.6l-4.9-6.7A22 22 0 0 0 37 14Z"/></svg>
+    <b>QUEST</b><span class="sim">SIM</span>
+  </h1>
+  <section class="panel metrics" aria-label="Ride statistics">
+    <div><span class="label"><i data-i="Gauge"></i>Speed</span><strong id="speed">29.4</strong> <small>km/h</small></div>
+    <div><span class="label"><i data-i="Route"></i>Distance</span><strong id="distance">0.00</strong> <small>km</small></div>
+    <div><span class="label"><i data-i="Mountain"></i>Climb</span><strong id="climb">0</strong> <small>m</small></div>
+    <div><span class="label"><i data-i="Timer"></i>Time</span><strong id="time">00:00</strong></div>
+  </section>
+  <section class="panel effort" aria-label="Simulated effort">
+    <div class="power">
+      <span class="label"><i data-i="Zap"></i>Power</span>
+      <div class="watts"><strong id="watts">184</strong><small>W</small></div>
+      <div class="zone" id="zone">Z2</div>
+      <button id="sprint" aria-label="Sprint for six seconds" title="Sprint for six seconds" aria-pressed="false"></button>
+      <div id="zones" class="zones" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="sensors">
+      <div><span class="label"><i data-i="Heart"></i>Heart rate</span><strong id="bpm">138</strong> <small>bpm</small></div>
+      <div><span class="label"><i data-i="RefreshCw"></i>Cadence</span><strong id="rpm">86</strong> <small>rpm</small></div>
+    </div>
+  </section>
+  <button class="map panel" id="map" aria-label="View route and elevation">
+    <canvas id="mini" aria-hidden="true"></canvas>
+    <span class="grade"><i data-i="TrendingUp"></i><b id="grade">1.2%</b></span>
+    <span class="expand"><i data-i="Maximize2"></i></span>
+    <span class="place"><i data-i="MapPin"></i><span id="place">Jack Darling Park</span></span>
+  </button>
+  <div class="panel resistance" role="group" aria-label="Resistance">
+    <button id="down" title="Decrease resistance (↓)" aria-label="Decrease resistance"><i data-i="Minus"></i></button>
+    <div><span class="label">Resistance</span><strong id="level">12</strong></div>
+    <button id="up" title="Increase resistance (↑)" aria-label="Increase resistance"><i data-i="Plus"></i></button>
+  </div>
+  <nav class="panel controls" aria-label="Ride controls">
+    <button id="camera" title="Change camera (C)" aria-label="Change camera"><i data-i="Camera"></i></button>
+    <button id="audio" title="Sound (M)" aria-label="Sound" aria-pressed="false"><i data-i="VolumeX"></i></button>
+    <button id="play" class="primary" disabled aria-label="Start ride" title="Start ride (Space)"><i data-i="Play"></i><span>Start ride</span></button>
+    <button id="full" title="Full screen (F)" aria-label="Full screen"><i data-i="Maximize"></i></button>
+    <button id="menu" title="Ride menu (Esc)" aria-label="Ride menu"><i data-i="Ellipsis"></i></button>
+  </nav>
+  <button class="panel goal" id="goal" aria-label="Edit goals and view your week">
+    <span class="ring"><i data-i="Target"></i></span>
+    <span><span class="label" id="goalLabel">Ride goal</span><b id="progress">0.00</b> <small id="goalText">/ 5 km</small></span>
+    <i data-i="ChevronRight"></i>
+  </button>
+  <div class="coach panel" id="coach" hidden><b></b><span></span></div>
+  <div id="toast" role="status"></div>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="sheet__head"><span class="label"><span class="signal"></span>Quest &nbsp; / &nbsp; Simulation</span><button id="close" aria-label="Close"><i data-i="X"></i></button></div>
+    <h2 id="heading"></h2>
+    <div id="content"></div>
+  </dialog>
+  <div id="loading" class="loading" role="status"><img src="./photos/willow.jpg" alt="">
+    <b>Jack Darling Park</b><span>Mississauga, Ontario</span><progress aria-label="Preparing the ride"></progress>
+  </div>
+</main>
+<!--GAME-->
+</body>
+</html>

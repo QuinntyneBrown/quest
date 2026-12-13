@@ -1,0 +1,40 @@
+@font-face {
+  font-family: Inter;
+  src: url(node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2)
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2)
+    format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --font: Inter, Arial, sans-serif;
+  --digits: Barlow, 'Arial Narrow', sans-serif;
+  --lime: #c1fa54;
+  --ink: #111718;
+  --text: #fff;
+  --label: #d0d7d8;
+  --muted: #bcc5c6;
+  --panel: rgba(13, 20, 23, 0.84);
+  --sheet: #172023;
+  --veil: rgb(5 9 14 / 0.4);
+  --line: rgb(255 255 255 / 0.16);
+  --control: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.18);
+  --pulse: #ff706e;
+  --spin: #66ccff;
+  --shadow: 0 4px 16px rgb(5 12 14 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --corner: 18px;
+  --edge: clamp(20px, 2.1vw, 40px);
+  --left: clamp(216px, 17.2vw, 264px);
+  --right: clamp(224px, 18.6vw, 292px);
+  --metric: clamp(34px, 2.78vw, 48px);
+  --cap: clamp(10px, 0.78vw, 13px);
+  --button: 48px;
+}
