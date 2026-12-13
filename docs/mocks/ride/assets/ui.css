@@ -1,0 +1,1286 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 500 16px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.ride {
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--lime);
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+button:hover:not(:disabled, .panel, .primary) {
+  background: var(--hover);
+}
+button.panel:hover {
+  border-color: var(--lime);
+}
+button.primary {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 750;
+}
+button.primary:hover {
+  background: #d5ff87;
+}
+button.primary:focus-visible {
+  outline-color: var(--text);
+}
+svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+strong {
+  font: 600 var(--metric)/1 var(--digits);
+  letter-spacing: -0.015em;
+}
+small {
+  color: var(--label);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+#world,
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shade {
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(10 22 32 / 0.2),
+    transparent 24%,
+    transparent 70%,
+    rgb(3 11 14 / 0.27)
+  );
+}
+.panel,
+dialog {
+  background: var(--panel);
+  backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  box-shadow: var(--shadow);
+}
+.panel,
+.wordmark {
+  position: absolute;
+}
+.label {
+  font-weight: 680;
+  color: var(--label);
+  text-transform: uppercase;
+  font-size: var(--cap);
+  letter-spacing: 0.105em;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.label svg {
+  width: 1.45em;
+  height: 1.45em;
+  stroke-width: 2.2;
+}
+.wordmark {
+  top: var(--edge);
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  filter: drop-shadow(0 1px 5px #0006);
+}
+.wordmark svg {
+  height: 34px;
+  width: 42px;
+  fill: var(--lime);
+}
+.wordmark b {
+  display: block;
+  font-size: 29px;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  transform: skew(-11deg);
+  font-weight: 920;
+}
+.sim {
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  background: #111c;
+  border-radius: 5px;
+  border: 1px solid #fff5;
+  padding: 3px 7px;
+  margin-left: 6px;
+}
+.metrics {
+  top: var(--edge);
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: 1.12fr 1.09fr 0.85fr 1fr;
+  padding: 17px 0 16px;
+  min-width: min(45vw, 756px);
+  white-space: nowrap;
+}
+.metrics > div {
+  padding: 0 clamp(18px, 1.95vw, 36px);
+  position: relative;
+}
+.metrics > div + div:before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  bottom: 6%;
+  left: 0;
+  width: 1px;
+  background: var(--line);
+}
+.metrics .label {
+  margin-bottom: 4px;
+}
+.metrics svg {
+  color: var(--lime);
+}
+.metrics small {
+  margin-left: 1px;
+}
+.effort {
+  top: calc(var(--edge) + 56px);
+  left: var(--edge);
+  width: var(--left);
+  padding: 18px 18px 16px;
+}
+.power {
+  position: relative;
+}
+#sprint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+}
+#sprint:hover:not(:disabled) {
+  background: transparent;
+}
+#sprint:focus-visible {
+  outline-offset: 6px;
+}
+.power:has(#sprint[aria-pressed='true']) .watts {
+  color: var(--lime);
+}
+.power .label {
+  color: var(--text);
+  font-size: calc(var(--cap) + 1px);
+}
+.power svg,
+.sensors div:first-child svg,
+#play svg {
+  fill: currentColor;
+}
+.power svg {
+  color: var(--lime);
+  width: 18px;
+  height: 18px;
+}
+.watts {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 1px 0 16px;
+}
+.watts strong {
+  font-size: clamp(68px, 5.35vw, 92px);
+  letter-spacing: -0.035em;
+}
+.watts small {
+  font-size: 22px;
+  font-weight: 640;
+  color: var(--text);
+}
+.zone {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 8px;
+  color: var(--lime);
+}
+.zones {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  position: relative;
+}
+.zones span {
+  background: var(--zone);
+  height: 5px;
+  border-radius: 4px;
+  flex: 1;
+}
+.zones span:nth-child(1) {
+  --zone: #84c5f9;
+}
+.zones span:nth-child(2) {
+  --zone: var(--lime);
+}
+.zones span:nth-child(3) {
+  --zone: #ffda58;
+}
+.zones span:nth-child(4) {
+  --zone: #ff9545;
+}
+.zones span:nth-child(5) {
+  --zone: #ff6463;
+}
+.zones span:nth-child(6) {
+  --zone: #d088f9;
+}
+.zones:after {
+  content: '';
+  position: absolute;
+  left: var(--position, 23%);
+  top: 50%;
+  translate: -50% -50%;
+  height: 15px;
+  width: 4px;
+  border-radius: 5px;
+  background: white;
+  box-shadow: 0 0 0 1.5px #152024;
+  transition: left 0.45s;
+}
+.sensors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 16px;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.sensors .label {
+  letter-spacing: 0.035em;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: clamp(9px, 0.7vw, 11px);
+}
+.sensors strong {
+  font-size: calc(var(--metric) * 0.84);
+}
+.sensors small {
+  font-size: 12px;
+}
+.sensors div:first-child svg {
+  color: var(--pulse);
+}
+.sensors div + div svg {
+  color: var(--spin);
+}
+.map {
+  display: block;
+  width: var(--right);
+  height: calc(var(--right) * 0.805);
+  top: var(--edge);
+  right: var(--edge);
+  overflow: hidden;
+  text-align: left;
+}
+.map canvas {
+  display: block;
+  width: 100%;
+  height: calc(100% - 46px);
+}
+.map .place,
+.grade,
+.expand,
+.ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.map .place {
+  gap: 8px;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  height: 46px;
+  white-space: nowrap;
+}
+.place svg {
+  width: 17px;
+  color: var(--lime);
+}
+.grade,
+.expand {
+  position: absolute;
+  top: 10px;
+  gap: 6px;
+  padding: 6px 9px;
+  font-size: 13px;
+  border-radius: 9px;
+  background: #0b1219de;
+  min-height: 30px;
+}
+.grade svg,
+.expand svg {
+  width: 16px;
+  height: 16px;
+}
+.grade {
+  left: 10px;
+}
+.expand {
+  right: 10px;
+  padding: 6px 8px;
+}
+.controls,
+.resistance,
+.goal {
+  display: flex;
+  align-items: center;
+  bottom: max(var(--edge), env(safe-area-inset-bottom));
+  height: 80px;
+  gap: 4px;
+  padding: 10px 14px;
+}
+.controls {
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 44px;
+  gap: 6px;
+  height: 74px;
+  margin-bottom: 3px;
+}
+.controls button,
+.resistance button {
+  height: var(--button);
+  width: var(--button);
+}
+.controls button[aria-pressed='true'] {
+  color: var(--lime);
+}
+#play {
+  white-space: nowrap;
+  min-width: 54px;
+  width: auto;
+  height: 54px;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: 32px;
+  margin: 0 6px;
+  font-size: 15px;
+}
+#play svg {
+  width: 20px;
+}
+.resistance {
+  left: var(--edge);
+  width: var(--left);
+  text-align: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.resistance div {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+}
+.resistance button {
+  background: var(--control);
+  border: 1px solid var(--line);
+  height: 44px;
+  width: 44px;
+}
+.resistance .label {
+  letter-spacing: 0.065em;
+}
+.resistance strong {
+  font-size: 30px;
+}
+.goal {
+  right: var(--edge);
+  width: var(--right);
+  justify-content: flex-start;
+  white-space: nowrap;
+  text-align: left;
+  gap: 14px;
+  padding: 12px 16px;
+}
+.goal b {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.goal .label {
+  margin-bottom: 5px;
+}
+.goal small {
+  font-size: 13px;
+}
+.goal > svg {
+  margin-left: auto;
+  width: 16px;
+}
+.ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background:
+    radial-gradient(closest-side, #17211f 84%, transparent 88%),
+    conic-gradient(var(--lime) var(--value, 0%), #ffffff36 0);
+}
+.ring svg {
+  color: var(--lime);
+  width: 23px;
+  height: 23px;
+}
+#toast,
+.coach {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast {
+  bottom: calc(var(--edge) + 96px);
+  font-weight: 640;
+  font-size: 14px;
+  border-radius: 24px;
+  background: var(--panel);
+  padding: 11px 18px;
+}
+#toast:empty {
+  display: none;
+}
+.coach {
+  top: calc(var(--edge) + 108px);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.coach b {
+  color: var(--lime);
+}
+.loading {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.loading img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  filter: brightness(0.44);
+}
+.loading > *:not(img) {
+  position: relative;
+}
+.loading b {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+#loading button {
+  border-radius: 24px;
+  padding: 0 24px;
+}
+#content .banner {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: 12px;
+}
+#content .best {
+  color: var(--lime);
+  font-weight: 650;
+}
+.loading span {
+  color: var(--text);
+}
+.loading progress {
+  width: 192px;
+  height: 6px;
+}
+dialog {
+  width: min(94%, 428px);
+  padding: 20px 26px 26px;
+  max-height: 92dvh;
+  background: var(--sheet);
+  overflow-y: auto;
+}
+dialog::backdrop {
+  background: var(--veil);
+  backdrop-filter: blur(5px);
+}
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px -12px 8px 0;
+}
+.signal {
+  background: var(--lime);
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+}
+h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+h3 {
+  font-size: 16px;
+}
+#content,
+form {
+  display: grid;
+  gap: 12px;
+}
+#content button {
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+#content button:not(.primary) {
+  background: var(--control);
+}
+#content button:hover:not(.primary) {
+  background: var(--hover);
+}
+#content button svg {
+  width: 19px;
+}
+#content p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--label);
+}
+#content .link {
+  justify-content: flex-start;
+  gap: 12px;
+}
+#content .link svg:last-child {
+  margin-left: auto;
+}
+#content .link svg:first-child {
+  color: var(--lime);
+}
+#content .row,
+form label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+#content hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+#content select,
+#content input {
+  color-scheme: dark;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  height: 44px;
+  max-width: 55%;
+}
+#content input {
+  width: 105px;
+}
+#content .week {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.week span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 12px;
+  width: 12%;
+  background: var(--control);
+}
+.week .done {
+  color: var(--ink);
+  background: var(--lime);
+}
+.week .today {
+  border: 1px solid var(--lime);
+}
+#content canvas {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+.distribution {
+  display: flex;
+  gap: 5px;
+  text-align: center;
+  margin: 3px 0 10px;
+}
+.distribution div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 680;
+}
+.distribution meter {
+  width: 100%;
+  height: 15px;
+}
+.distribution small {
+  font-size: 11px;
+}
+.distribution meter::-webkit-meter-bar {
+  background: var(--control);
+  border: none;
+}
+.distribution meter::-webkit-meter-optimum-value {
+  background: var(--lime);
+}
+#content .stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stats div {
+  display: grid;
+  background: var(--control);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  gap: 4px;
+}
+#content kbd {
+  font-family: inherit;
+  background: var(--control);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+@media (min-width: 1700px) {
+  .effort {
+    padding: 24px;
+  }
+  .sensors small {
+    font-size: 15px;
+  }
+  .metrics {
+    padding: 22px 0;
+  }
+}
+@media (max-width: 1040px) {
+  :root {
+    --edge: 16px;
+    --left: 204px;
+    --right: 208px;
+    --button: 44px;
+  }
+  .effort {
+    padding: 16px 14px;
+  }
+  .metrics > div {
+    padding: 0 14px;
+  }
+  .goal {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .controls {
+    padding: 8px;
+    gap: 2px;
+  }
+  .resistance {
+    padding: 10px 8px;
+  }
+  .metrics {
+    padding: 14px 0;
+  }
+  .sensors {
+    gap: 8px;
+  }
+}
+@media (max-width: 880px) {
+  :root {
+    --left: 184px;
+    --right: 184px;
+    --metric: 30px;
+    --edge: 12px;
+    --cap: 9px;
+  }
+  .wordmark {
+    gap: 4px;
+  }
+  .wordmark b {
+    font-size: 23px;
+  }
+  .wordmark svg {
+    width: 34px;
+  }
+  .metrics > div {
+    padding: 0 10px;
+  }
+  .metrics small {
+    font-size: 12px;
+  }
+  .effort {
+    padding: 13px;
+  }
+  .sensors {
+    gap: 5px;
+  }
+  .sensors .label {
+    font-size: 8px;
+  }
+  .sensors small {
+    font-size: 10px;
+  }
+  .watts strong {
+    font-size: 58px;
+  }
+  .goal {
+    gap: 8px;
+  }
+  .ring {
+    width: 38px;
+    height: 38px;
+  }
+  .goal b {
+    font-size: 18px;
+  }
+  .goal small {
+    font-size: 12px;
+  }
+  .goal > svg {
+    display: none;
+  }
+  .map .place {
+    font-size: 12px;
+    height: 38px;
+  }
+  .map canvas {
+    height: calc(100% - 38px);
+  }
+  .resistance,
+  .goal {
+    height: 70px;
+  }
+  .controls {
+    height: 66px;
+    margin-bottom: 2px;
+  }
+  #play {
+    height: 48px;
+    padding: 0 16px;
+    margin: 0 3px;
+  }
+}
+@media (max-width: 750px), (orientation: portrait) and (max-width: 1000px) {
+  :root {
+    --edge: 14px;
+    --left: clamp(146px, 43vw, 210px);
+    --right: clamp(146px, 43vw, 210px);
+    --cap: 9px;
+    --corner: 14px;
+  }
+  .wordmark {
+    height: 24px;
+  }
+  .wordmark svg {
+    width: 29px;
+    height: 24px;
+  }
+  .wordmark b {
+    font-size: 21px;
+  }
+  .sim {
+    font-size: 8px;
+  }
+  .metrics {
+    top: 49px;
+    width: calc(100% - var(--edge) * 2);
+    padding: 10px 0;
+  }
+  .metrics .label {
+    gap: 4px;
+    letter-spacing: 0.05em;
+  }
+  .metrics > div {
+    padding: 0 10px;
+  }
+  .metrics strong {
+    font-size: 27px;
+  }
+  .metrics small {
+    font-size: 11px;
+  }
+  .effort,
+  .map {
+    top: 126px;
+    height: 127px;
+  }
+  .effort {
+    padding: 10px 12px;
+  }
+  .power .label {
+    font-size: 9px;
+  }
+  .power svg {
+    width: 13px;
+    height: 13px;
+  }
+  .watts {
+    margin: 0 0 9px;
+    gap: 5px;
+  }
+  .watts strong {
+    font-size: 40px;
+  }
+  .watts small {
+    font-size: 16px;
+  }
+  .zone {
+    font-size: 10px;
+    padding: 4px;
+    top: 1px;
+  }
+  .zones {
+    gap: 3px;
+  }
+  .zones span {
+    height: 4px;
+  }
+  .zones:after {
+    height: 10px;
+    width: 3px;
+  }
+  .sensors {
+    margin-top: 10px;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sensors div {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .sensors .label {
+    font-size: 0;
+    gap: 0;
+    margin: 0;
+  }
+  .sensors svg {
+    width: 12px;
+    height: 12px;
+  }
+  .sensors strong {
+    font-size: 20px;
+  }
+  .map .place {
+    font-size: 11px;
+    gap: 4px;
+    height: 32px;
+  }
+  .place svg {
+    width: 13px;
+  }
+  .map canvas {
+    height: calc(100% - 32px);
+  }
+  .map .grade,
+  .map .expand {
+    top: 5px;
+    left: 5px;
+    min-height: 24px;
+    padding: 3px 5px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .map .expand {
+    left: auto;
+    right: 5px;
+  }
+  .grade svg,
+  .expand svg {
+    width: 13px;
+    height: 13px;
+  }
+  .controls {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    margin: 0;
+  }
+  .resistance,
+  .goal {
+    bottom: calc(78px + max(12px, env(safe-area-inset-bottom)));
+    height: 60px;
+    gap: 4px;
+  }
+  .goal {
+    gap: 8px;
+  }
+  .goal .label {
+    margin-bottom: 2px;
+  }
+  .goal b {
+    font-size: 17px;
+  }
+  .ring {
+    width: 33px;
+    height: 33px;
+  }
+  .ring svg {
+    width: 18px;
+  }
+  .resistance {
+    padding: 6px;
+  }
+  .resistance .label {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .resistance strong {
+    font-size: 24px;
+  }
+  .resistance div {
+    gap: 1px;
+  }
+  .resistance button {
+    background: none;
+    border: 0;
+  }
+  .coach {
+    top: 263px;
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  #toast {
+    bottom: 161px;
+  }
+}
+@media (max-width: 395px) {
+  :root {
+    --edge: 9px;
+    --cap: 8px;
+    --left: 46vw;
+    --right: 46vw;
+  }
+  .metrics > div {
+    padding: 0 6px;
+  }
+  .metrics strong {
+    font-size: 24px;
+  }
+  .metrics small {
+    font-size: 10px;
+  }
+  .effort {
+    padding: 10px 8px;
+  }
+  .goal {
+    padding: 8px;
+  }
+  .controls {
+    gap: 0;
+    padding: 6px;
+  }
+  #play {
+    font-size: 13px;
+    padding: 0 11px;
+    gap: 6px;
+  }
+  .resistance {
+    padding: 2px;
+  }
+  .resistance .label {
+    font-size: 7px;
+  }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  :root {
+    --edge: 10px;
+    --left: 172px;
+    --right: 172px;
+    --metric: 28px;
+    --cap: 8px;
+  }
+  .metrics {
+    top: 10px;
+    width: auto;
+    min-width: auto;
+    padding: 9px 0;
+  }
+  .metrics > div {
+    padding: 0 9px;
+  }
+  .metrics strong {
+    font-size: 24px;
+  }
+  .metrics small {
+    font-size: 11px;
+  }
+  .map {
+    top: 10px;
+    height: 122px;
+  }
+  .map .place {
+    font-size: 11px;
+    height: 32px;
+  }
+  .map canvas {
+    height: calc(100% - 32px);
+  }
+  .wordmark {
+    height: 26px;
+  }
+  .wordmark b {
+    font-size: 22px;
+  }
+  .wordmark svg {
+    width: 29px;
+  }
+  .effort {
+    top: 48px;
+    padding: 10px;
+    height: auto;
+  }
+  .watts strong {
+    font-size: 42px;
+  }
+  .watts {
+    margin-bottom: 9px;
+  }
+  .sensors {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .sensors strong {
+    font-size: 20px;
+  }
+  .controls,
+  .goal,
+  .resistance {
+    height: 58px;
+    bottom: 10px;
+    margin: 0;
+  }
+  .controls {
+    padding: 4px;
+    gap: 0;
+  }
+  #play {
+    height: 46px;
+    padding: 0 12px;
+    min-width: 46px;
+  }
+  #play span {
+    display: none;
+  }
+  .resistance {
+    padding: 2px;
+  }
+  .resistance .label {
+    font-size: 8px;
+  }
+  .resistance strong {
+    font-size: 23px;
+  }
+  .coach {
+    top: 84px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 650px) and (max-width: 670px) and (orientation: landscape) {
+  :root {
+    --left: 142px;
+    --right: 142px;
+  }
+  .metrics > div {
+    padding: 0 6px;
+  }
+  .metrics .label svg,
+  .ring {
+    display: none;
+  }
+  .wordmark .sim {
+    margin-left: 1px;
+    font-size: 7px;
+    padding: 2px 4px;
+  }
+  .sensors small {
+    font-size: 8px;
+  }
+  .metrics .label {
+    font-size: 7px;
+  }
+  .metrics small {
+    font-size: 9px;
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+  .goal {
+    justify-content: center;
+  }
+  .resistance .label {
+    font-size: 6px;
+  }
+  .sensors {
+    gap: 2px;
+  }
+  .map .place {
+    font-size: 10px;
+  }
+}
+@media (max-width: 750px) and (orientation: portrait) and (max-height: 710px) {
+  .goal,
+  .resistance {
+    bottom: 80px;
+    height: 46px;
+  }
+  .controls {
+    bottom: 8px;
+    height: 62px;
+  }
+  .map,
+  .effort {
+    top: 104px;
+    height: 114px;
+  }
+  .metrics {
+    top: 37px;
+    padding: 6px 0;
+  }
+  .power .label {
+    font-size: 8px;
+  }
+  .watts strong {
+    font-size: 32px;
+  }
+  .coach {
+    top: 224px;
+    padding: 6px 8px;
+  }
+  .resistance strong {
+    font-size: 20px;
+  }
+}
+@media (max-width: 355px) {
+  .controls {
+    gap: 0;
+    padding: 4px;
+  }
+  #play {
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .sensors small {
+    font-size: 9px;
+  }
+  .sensors .label svg {
+    height: 11px;
+    width: 11px;
+  }
+  .map .place {
+    font-size: 10px;
+  }
+  .metrics .label {
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

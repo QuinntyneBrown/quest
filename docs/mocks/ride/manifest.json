@@ -1,0 +1,31 @@
+{
+  "project": "Quest",
+  "kind": "interactive riding study",
+  "entry": ".cache/Quest.html",
+  "build": "node build.mjs",
+  "source": "ride.template.html",
+  "preview": "ride.jpg",
+  "states": [
+    "preparing",
+    "ready",
+    "riding",
+    "paused",
+    "sprint",
+    "intervals",
+    "pace challenge",
+    "goal reached",
+    "render error"
+  ],
+  "overlays": [
+    "ride menu",
+    "workout",
+    "goals and history",
+    "route and elevation",
+    "controls",
+    "ride summary",
+    "discard confirmation",
+    "saved",
+    "storage unavailable"
+  ],
+  "design": "DESIGN.md"
+}
