@@ -1,0 +1,138 @@
+# Quest's pipeline. On every push and pull request it runs lint, the production build and one critical
+# acceptance path per feature, in three parallel jobs, and fails on any of them. It runs no unit tests and
+# no visual, responsive, accessibility or heap sweep: `node tools/verify/verify.mjs` runs everything
+# locally. No job touches Bluetooth hardware or a network beyond localhost: the Playwright specs answer
+# both from fixtures (AGENTS.md). Quest is static files and has no backend to build or test.
+#
+# Kept under 5 minutes: each job checks out only the folders its steps read (docs/ is in none),
+# node_modules and the Playwright browser are cached, and nothing is retried.
+#
+# Until the Angular workspace is scaffolded there is nothing to check: the `workspace` job looks for
+# frontend/package-lock.json and the other jobs are skipped without it. The slice that scaffolds the
+# workspace turns the pipeline on by adding that file, and adds the deploy job with the host's ADR.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workspace:
+    name: Workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      exists: ${{ steps.check.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            frontend
+      - id: check
+        run: |
+          if [ -f frontend/package-lock.json ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+
+  lint:
+    name: Lint
+    needs: workspace
+    if: needs.workspace.outputs.exists == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            frontend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: frontend/node_modules
+          key: node-modules-${{ runner.os }}-node24-${{ hashFiles('frontend/package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - name: Prettier
+        run: npm run format:check
+        working-directory: frontend
+      - name: ESLint and the e2e type check
+        run: npm run lint
+        working-directory: frontend
+
+  build:
+    name: Production build
+    needs: workspace
+    if: needs.workspace.outputs.exists == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            frontend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: frontend/node_modules
+          key: node-modules-${{ runner.os }}-node24-${{ hashFiles('frontend/package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - name: The quest app, within its budgets
+        run: npm run build
+        working-directory: frontend
+
+  acceptance:
+    name: Critical acceptance paths
+    needs: workspace
+    if: needs.workspace.outputs.exists == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            frontend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: frontend/node_modules
+          key: node-modules-${{ runner.os }}-node24-${{ hashFiles('frontend/package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
+      # The runner image already carries Chromium's system libraries, so only the browser is fetched,
+      # and only when it is not cached.
+      - name: Install Chromium
+        if: steps.browsers.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+        working-directory: frontend
+      - name: Playwright specs tagged @critical (Chromium)
+        run: npx playwright test --grep @critical
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: frontend/test-results/
+          retention-days: 7
