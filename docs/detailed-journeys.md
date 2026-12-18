@@ -1,7 +1,7 @@
 # Detailed journeys
 
 Each journey in [`journeys.md`](journeys.md) is split into vertical slices of 4 days or fewer,
-in the same order. None is listed yet.
+in the same order.
 
 Estimates are working days for one intermediate developer, made from
 [`specs/L2.md`](specs/README.md), the mocks and the detailed designs. **% complete** is 100% once
@@ -10,3 +10,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 
 | #   | Slice | Description | Days | Journey | Requirements | % complete |
 | --- | ----- | ----------- | ---- | ------- | ------------ | ---------- |
+| #21 | Angular workspace | Build and check the static app in CI | 3 | Foundation | L2-028 | 100% |

@@ -1,0 +1,45 @@
+import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import ts from 'typescript-eslint';
+import angular from 'angular-eslint';
+
+function boundaries(project, allowed) {
+  const others = ['api', 'components', 'domain', 'quest'].filter((name) => name !== project);
+  const forbidden = others.filter((name) => !allowed.includes(name));
+  const patterns = [
+    {
+      regex: '^(?!@quest/)(?:.*/)?(' + others.join('|') + ')(/|$)',
+      message: 'Use the public @quest entry point.',
+    },
+    {
+      regex: '^@quest/(' + [project, ...forbidden].join('|') + ')$|^@quest/[^/]+/',
+      message: 'Import only permitted public dependencies.',
+    },
+  ];
+  if (project === 'components')
+    patterns.push({
+      regex: '^@quest/api$',
+      allowTypeImports: true,
+      message: 'Presentation may import API types only.',
+    });
+  return {
+    files: ['projects/' + project + '/**/*.ts'],
+    rules: { '@typescript-eslint/no-restricted-imports': ['error', { patterns }] },
+  };
+}
+export default defineConfig(
+  {
+    files: ['**/*.ts'],
+    extends: [js.configs.recommended, ts.configs.recommended, angular.configs.tsRecommended],
+    processor: angular.processInlineTemplates,
+  },
+  {
+    files: ['**/*.html'],
+    ignores: ['**/index.html'],
+    extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+  },
+  boundaries('api', []),
+  boundaries('domain', ['api']),
+  boundaries('components', ['api']),
+  boundaries('quest', ['api', 'components', 'domain']),
+);

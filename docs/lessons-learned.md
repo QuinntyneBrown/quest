@@ -4,7 +4,11 @@ Before a slice of [`detailed-journeys.md`](detailed-journeys.md), read this file
 lessons that fit. When the slice finishes, before it merges, add its entry: what slowed it, new
 lessons, and how each earlier lesson it applied worked (`AGENTS.md`).
 
-Quest has no entries yet. Telo Ride 1's lessons, from building the same kind of app on the same
+Telo Ride 1's lessons, from building the same kind of app on the same
 stack, are in `docs/lessons-learned.md` of
 [QuinntyneBrown/ride-one](https://github.com/QuinntyneBrown/ride-one); read them before a slice
 that solves a problem Telo Ride 1 solved.
+
+## #21
+
+Angular rejected empty library test targets. Discover suites before invoking the CLI so each library joins verification with its first test. The existing lockfile gate let us enable all three CI jobs without duplicating the workflow. There were no earlier Quest lessons.
