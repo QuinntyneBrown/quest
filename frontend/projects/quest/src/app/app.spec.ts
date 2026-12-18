@@ -8,7 +8,13 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), { provide: RIDER_STORE, useValue: { current: signal(null) } }],
+      providers: [
+        provideRouter([]),
+        {
+          provide: RIDER_STORE,
+          useValue: { current: signal(null), restore: () => Promise.resolve(null) },
+        },
+      ],
     }).compileComponents();
   });
 

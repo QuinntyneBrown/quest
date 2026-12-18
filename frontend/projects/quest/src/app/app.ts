@@ -43,6 +43,12 @@ export class App {
     this.url().split(/[?#]/)[0] === '/riders' ? null : this.riders.current(),
   );
 
+  constructor() {
+    // Pages without the rider guard, such as not-found, still show who is riding. A device
+    // that cannot be read shows nobody; the riders page says what is wrong.
+    this.riders.restore().catch(() => null);
+  }
+
   /** Moves focus to the content. A bare `#main` link would leave the page, given `<base href>`. */
   protected skipToContent(event: Event): void {
     event.preventDefault();

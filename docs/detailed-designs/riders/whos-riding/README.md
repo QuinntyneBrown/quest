@@ -48,7 +48,11 @@ the current rider's ID, which is how criterion 5 keeps riders apart.
   header shows the wordmark alone, as the mock draws it.
 - **`RiderSwitch`** (`@quest/components`, mock block `.rider-switch`) — in the header of every
   screen before a ride, showing the current rider and opening the riders page. The ride screen
-  has no header, so the rider cannot be switched during a ride.
+  has no header, so the rider cannot be switched during a ride. `App` restores the current rider
+  when Quest opens, so a page without the guard, such as not-found, shows who is riding too.
+  Choosing a rider writes the current rider's ID and nothing else, and `setLook` and
+  `setScenery` write the current rider's record only: that is what keeps riders apart here, and
+  the rides, bests and playlist slices each key their own data by the rider's ID.
 - **Text only** — names are bound with interpolation, never `innerHTML`.
 
 ### Mocks
