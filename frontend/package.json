@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve quest",
+    "prebuild": "node tools/validate-routes.mjs",
     "build": "ng build quest",
     "test": "node tools/verify/unit.mjs",
     "lint": "eslint projects e2e playwright.config.ts && tsc -p e2e",

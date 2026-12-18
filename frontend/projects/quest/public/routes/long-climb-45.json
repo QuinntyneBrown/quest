@@ -1,0 +1,38 @@
+{
+  "id": "long-climb-45",
+  "name": "Long Climb 45",
+  "description": "Four minutes of climbing, a breather, then three minutes steeper. Settle in and hold your pace to the top.",
+  "laps": 3,
+  "segments": [
+    {
+      "kind": "warm-up",
+      "seconds": 360,
+      "targetResistance": 10
+    },
+    {
+      "kind": "work",
+      "seconds": 240,
+      "targetResistance": 20
+    },
+    {
+      "kind": "recovery",
+      "seconds": 120,
+      "targetResistance": 12
+    },
+    {
+      "kind": "work",
+      "seconds": 180,
+      "targetResistance": 23
+    },
+    {
+      "kind": "recovery",
+      "seconds": 120,
+      "targetResistance": 12
+    },
+    {
+      "kind": "cool-down",
+      "seconds": 360,
+      "targetResistance": 8
+    }
+  ]
+}

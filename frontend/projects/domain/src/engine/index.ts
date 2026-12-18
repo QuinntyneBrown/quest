@@ -1,1 +1,3 @@
+export { RouteTimeline, type TimelineEntry } from './route-timeline';
 export { RIDER_NAME_MAX, type RiderNameRefusal, validateRiderName } from './validate-rider-name';
+export { type RouteRefusal, validateRoute } from './validate-route';

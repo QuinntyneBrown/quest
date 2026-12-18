@@ -1,0 +1,58 @@
+{
+  "id": "tabata-ladder-20",
+  "name": "Tabata Ladder 20",
+  "description": "Forty seconds on, twenty off, each effort a rung higher than the last. Three trips up the ladder.",
+  "laps": 3,
+  "segments": [
+    {
+      "kind": "warm-up",
+      "seconds": 240,
+      "targetResistance": 10
+    },
+    {
+      "kind": "work",
+      "seconds": 40,
+      "targetResistance": 26
+    },
+    {
+      "kind": "recovery",
+      "seconds": 20,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 40,
+      "targetResistance": 26
+    },
+    {
+      "kind": "recovery",
+      "seconds": 20,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 40,
+      "targetResistance": 27
+    },
+    {
+      "kind": "recovery",
+      "seconds": 20,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 40,
+      "targetResistance": 28
+    },
+    {
+      "kind": "recovery",
+      "seconds": 20,
+      "targetResistance": 11
+    },
+    {
+      "kind": "cool-down",
+      "seconds": 240,
+      "targetResistance": 8
+    }
+  ]
+}
