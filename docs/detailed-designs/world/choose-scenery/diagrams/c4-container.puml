@@ -8,7 +8,7 @@ System_Boundary(questb, "Quest (static files, no backend)") {
   Container(quest, "quest", "Angular application", "Pages, dialogs, routes and the composition root")
   Container(components, "@quest/components", "Angular library", "Presentation components: inputs in, outputs out")
   Container(api, "@quest/api", "TypeScript library", "Contracts, types and injection tokens")
-  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/, playlist/")
+  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/")
   ContainerDb(idb, "IndexedDB", "Browser storage", "Riders, rides, samples, playlists and choices")
   ContainerDb(assets, "Static assets", "JSON, glTF, KTX2", "Routes and sceneries shipped with the app")
 }

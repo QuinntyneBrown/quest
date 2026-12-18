@@ -7,7 +7,7 @@ Person(rider, "Rider", "Rides a smart bike at home")
 System_Boundary(questb, "Quest (static files, no backend)") {
   Container(quest, "quest", "Angular application", "Pages, dialogs, routes and the composition root")
   Container(api, "@quest/api", "TypeScript library", "Contracts, types and injection tokens")
-  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/, playlist/")
+  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/")
 }
 System_Ext(bike, "Echelon smart bike", "Reports cadence and resistance; accepts a target resistance")
 

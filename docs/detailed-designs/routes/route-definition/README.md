@@ -30,7 +30,7 @@ and the personal best.
   segment, an unknown kind, a duration under 1 second, a target resistance outside 1 to 32, fewer
   than 1 lap, or any scenery field. Each refusal is a `RouteError` with `code`, `routeId` and
   `field`, such as `segments[3].targetResistance`.
-- **`validate-routes` build step** (`frontend/tools/validate-routes.mjs`) — runs `validateRoute`
+- **`validate-routes` build step** (`frontend/scripts/validate-routes.mjs`) — runs `validateRoute`
   on every shipped file before `ng build` and exits non-zero on the first refusal, so a bad route
   fails the build and CI.
 - **`RouteTimeline`** (`domain/engine/`) — expands a route: warm-up segments at the start, the

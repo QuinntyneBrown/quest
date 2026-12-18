@@ -26,15 +26,15 @@ interface PlaylistStore <<@quest/api>> {
   +remove(riderId: string, id: string): Promise<void>
   +move(riderId: string, id: string, to: number): Promise<void>
 }
-class YouTubeAddress <<domain/playlist>> {
+class YouTubeAddress <<domain/engine>> {
   +kind: 'video' | 'playlist'
   +id: string
 }
 class AddressError <<@quest/api>> {
   +code: 'not-youtube' | 'bad-id'
 }
-class "parseYouTubeAddress()" as parse <<domain/playlist>>
-class YouTubeMetadata <<domain/playlist>> {
+class "parseYouTubeAddress()" as parse <<domain/engine>>
+class YouTubeMetadata <<domain/engine>> {
   +video(id: string, signal: AbortSignal): Promise<PlaylistVideo>
 }
 class IndexedDbPlaylistStore <<domain/storage>>

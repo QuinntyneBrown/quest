@@ -15,12 +15,12 @@ YouTube, so adding needs a network; the list itself does not.
 
 ## Description
 
-- **`parseYouTubeAddress(text)`** (`domain/playlist/`) — pure: accepts `youtube.com/watch?v=`,
+- **`parseYouTubeAddress(text)`** (`domain/engine/`) — pure: accepts `youtube.com/watch?v=`,
   `youtu.be/`, `youtube.com/shorts/`, `youtube.com/embed/` and `youtube-nocookie.com/embed/`
   addresses and `list=` playlists. It returns `{ kind: 'video', id }` or `{ kind: 'playlist',
   listId }`, or refuses with `code: 'not-youtube'` or `'bad-id'` when the ID is not 11 characters
   of `[A-Za-z0-9_-]`.
-- **`YouTubeMetadata`** (`domain/playlist/`) — fetches a video's title from YouTube's oEmbed
+- **`YouTubeMetadata`** (`domain/engine/`) — fetches a video's title from YouTube's oEmbed
   endpoint. A playlist's videos come from `<TO SUPPLY>`: YouTube offers no keyless listing, so
   the source for expanding a playlist address is an open question for the playlist slice.
 - **`PlaylistStore`** (`@quest/api`, token `PLAYLIST_STORE`) and **`IndexedDbPlaylistStore`**

@@ -8,7 +8,7 @@ System_Boundary(questb, "Quest (static files, no backend)") {
   Container(quest, "quest", "Angular application", "Pages, dialogs, routes and the composition root")
   Container(components, "@quest/components", "Angular library", "Presentation components: inputs in, outputs out")
   Container(api, "@quest/api", "TypeScript library", "Contracts, types and injection tokens")
-  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/, playlist/")
+  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/")
   Container(world, "@quest/world", "Angular library, Three.js WebGPU and TSL", "3D scenery, rider and map; loaded lazily")
   Container(video, "@quest/video", "Angular library", "YouTube picture-in-picture player; loaded lazily")
   ContainerDb(assets, "Static assets", "JSON, glTF, KTX2", "Routes and sceneries shipped with the app")
