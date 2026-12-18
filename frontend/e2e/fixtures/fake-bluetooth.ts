@@ -1,0 +1,141 @@
+import type { Page } from '@playwright/test';
+declare global {
+  interface Window {
+    fakeBike: ReturnType<typeof installBike>;
+    reportBluetooth: (call: string) => Promise<void>;
+  }
+}
+export class FakeBluetooth {
+  constructor(private readonly page: Page) {}
+  async install(report: (call: string) => void) {
+    await this.page.exposeFunction('reportBluetooth', report);
+    await this.page.addInitScript(installBike);
+  }
+  offer() {
+    return this.page.evaluate(() => {
+      window.fakeBike.picker = 'offer';
+    });
+  }
+  cancelPicker() {
+    return this.page.evaluate(() => {
+      window.fakeBike.picker = 'cancel';
+    });
+  }
+  disconnect() {
+    return this.page.evaluate(() => window.fakeBike.drop());
+  }
+  reconnect() {
+    return this.page.evaluate(() => {
+      window.fakeBike.available = true;
+    });
+  }
+  writes() {
+    return this.page.evaluate(() => window.fakeBike.writes);
+  }
+  d2(level: number) {
+    return this.send(0xd2, [level]);
+  }
+  d1(cadence: number, seconds = 0, revolutions = 0) {
+    const payload = new DataView(new ArrayBuffer(9));
+    payload.setUint16(0, seconds);
+    payload.setUint32(2, revolutions);
+    payload.setUint16(6, cadence);
+    return this.send(0xd1, [...new Uint8Array(payload.buffer)]);
+  }
+  private send(type: number, payload: number[]) {
+    const bytes = [0xf0, type, payload.length, ...payload];
+    bytes.push(bytes.reduce((sum, n) => sum + n, 0) & 255);
+    return this.page.evaluate((data) => window.fakeBike.push(data), bytes);
+  }
+}
+function installBike() {
+  const fake = createBike();
+  function createBike() {
+    async function unexpected(call: string): Promise<never> {
+      await window.reportBluetooth(call);
+      throw new Error(call);
+    }
+    let subscribed = false;
+    const writes: number[][] = [];
+    class Characteristic extends EventTarget {
+      value = new DataView(new ArrayBuffer(0));
+      constructor(
+        readonly uuid: string,
+        readonly notify: boolean,
+      ) {
+        super();
+      }
+      async writeValueWithResponse(data: BufferSource) {
+        if (this.notify || !gatt.connected) return unexpected('writeValueWithResponse');
+        const bytes = ArrayBuffer.isView(data)
+          ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+          : new Uint8Array(data);
+        writes.push([...bytes]);
+      }
+      async startNotifications() {
+        if (!this.notify || !gatt.connected) return unexpected('startNotifications');
+        subscribed = true;
+        return this;
+      }
+      async stopNotifications() {
+        subscribed = false;
+        return this;
+      }
+    }
+    const suffix = '-45f2-11e7-9598-0800200c9a66';
+    const write = new Characteristic('0bf669f2' + suffix, false);
+    const notify = new Characteristic('0bf669f4' + suffix, true);
+    const service = {
+      uuid: '0bf669f1' + suffix,
+      async getCharacteristic(uuid: string) {
+        const found = [write, notify].find((item) => item.uuid === uuid);
+        if (!gatt.connected || !found) return unexpected('getCharacteristic ' + uuid);
+        return found;
+      },
+    };
+    const gatt = {
+      connected: false,
+      async connect() {
+        if (!bike.available) throw new DOMException('Out of range', 'NetworkError');
+        this.connected = true;
+        return this;
+      },
+      disconnect() {
+        if (!this.connected) return;
+        this.connected = subscribed = false;
+        device.dispatchEvent(new Event('gattserverdisconnected'));
+      },
+      async getPrimaryService(uuid: string) {
+        if (!this.connected || uuid !== service.uuid)
+          return unexpected('getPrimaryService ' + uuid);
+        return service;
+      },
+    };
+    const device = Object.assign(new EventTarget(), { id: 'quest-bike', name: 'Echelon', gatt });
+    const bike = {
+      picker: '',
+      available: true,
+      writes,
+      async requestDevice() {
+        const choice = this.picker;
+        this.picker = '';
+        if (choice === 'cancel') throw new DOMException('Cancelled', 'NotFoundError');
+        if (choice !== 'offer') return unexpected('navigator.bluetooth.requestDevice');
+        return device;
+      },
+      drop() {
+        this.available = false;
+        gatt.disconnect();
+      },
+      push(data: number[]) {
+        if (!subscribed || !gatt.connected) return;
+        notify.value = new DataView(Uint8Array.from(data).buffer);
+        notify.dispatchEvent(new Event('characteristicvaluechanged'));
+      },
+    };
+    return bike;
+  }
+  Object.defineProperty(navigator, 'bluetooth', { value: fake });
+  Object.assign(window, { fakeBike: fake });
+  return fake;
+}

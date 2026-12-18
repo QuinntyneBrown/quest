@@ -1,7 +1,12 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
-  use: { baseURL: 'http://localhost:4173', browserName: 'chromium', trace: 'off' },
+  use: {
+    baseURL: 'http://localhost:4173',
+    browserName: 'chromium',
+    trace: 'off',
+    serviceWorkers: 'block',
+  },
   webServer: {
     command:
       (process.env['QUEST_PREBUILT'] ? '' : 'npm run build && ') +
