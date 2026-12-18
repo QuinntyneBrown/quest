@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Start, pause and end a ride
+
+Container_Boundary(b_quest, "quest application") {
+  Component(setup, "RideSetupPage", "Angular page", "Start ride")
+  Component(ride, "RidePage", "Angular page", "Cockpit and pause")
+  Component(pause, "PauseDialog", "CDK Dialog", "Resume or End ride")
+  Component(endd, "EndRideDialog", "CDK Dialog", "Confirms ending early")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "RIDE_ENGINE", "Injection token", "RideEngine contract")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(engine, "RideEngine", "Route-scoped service", "State machine and ticks")
+  Component(ctl, "ResistanceController", "Service", "Follows segment starts")
+  Component(rec, "RideRecorder", "Service", "Writes the record")
+}
+
+
+Rel(setup, token, "start()")
+Rel(ride, token, "pause(), resume()")
+Rel(ride, pause, "Opens")
+Rel(pause, endd, "End ride")
+Rel(endd, token, "end({ early: true })")
+Rel(engine, token, "Implements")
+Rel(engine, ctl, "segmentStarted")
+Rel(engine, rec, "second, finished")
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Power model
+
+Container_Boundary(b_components, "@quest/components") {
+  Component(stats, "LiveStats", "Presentation component", "Watts on the ride screen")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "POWER_MODEL", "Injection token", "watts(r, c)")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(model, "estimatePower", "Pure function", "(22 + 13.45 r)(c / 86)^1.6")
+  Component(rec, "RideRecorder", "Service", "Watts per sample")
+  Component(meter, "WorkEnergyMeter", "Helper", "Sums work watts")
+  Component(link, "WebBluetoothBikeLink", "Service", "D1 cadence, D2 resistance")
+}
+
+
+Rel(model, token, "Bound to")
+Rel(rec, token, "watts()")
+Rel(meter, rec, "Reads sample watts")
+Rel(stats, rec, "Shows current watts via RidePage")
+Rel(rec, link, "Reads cadence and resistance")
+@enduml

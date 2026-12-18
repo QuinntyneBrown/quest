@@ -1,0 +1,45 @@
+@startuml
+title UML sequence behaviour — Count work energy and look up the best
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — quest application" #E0F2FE
+  participant "RouteDetailsPage" as page
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideRecorder" as rec
+  participant "WorkEnergyMeter" as meter
+  participant "BestService" as svc
+  participant "BestBook" as book
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+loop each second of a ride
+  rec -> meter : add(sample, entry)
+  alt entry is work
+    meter -> meter : totalKj += watts / 1000 (L2-015 AC1)
+  else warm-up, recovery or cool-down
+    meter -> meter : nothing added
+  end
+end
+rec -> idb : close ride { workKj }
+page -> svc : bestFor(currentRider.id, routeId)
+svc -> idb : rides.byRiderRoute (this rider only) (L2-015 AC6)
+idb --> svc : records
+svc -> book : bestFor(records)
+book -> book : drop endedEarly (L2-015 AC4); highest workKj (L2-015 AC2)
+book --> svc : best or null (L2-015 AC5)
+svc --> page : best
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+title UML sequence behaviour — Connect to the bike
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RideSetupPage" as page
+  participant "ConnectBikeDialog" as dialog
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "WebBluetoothBikeLink" as link
+  participant "FrameEncoder" as enc
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "navigator.bluetooth" as nb
+  participant "Echelon bike" as bike
+end box
+rider -> page : Choose Connect
+page -> dialog : Open
+dialog -> link : connect()
+link -> link : ble = connecting
+link -> nb : requestDevice({ filters: [Echelon service] })
+alt rider picks the bike
+  nb --> link : BluetoothDevice
+  link -> bike : gatt.connect(), startNotifications()
+  link -> enc : deviceInfoRequest(), rangeRequest()
+  link -> bike : A1, A3
+  bike --> link : A3 reply (resistance range)
+  link -> link : range = { min, max } (L2-001 AC1)
+  link -> bike : B0 start data stream
+  link -> link : ble = connected; bikeName = device.name
+  link --> dialog : resolved
+  dialog --> rider : Success: bike name shown as text (L2-001 AC4)
+else rider cancels the picker
+  nb --> link : NotFoundError
+  link -> link : ble = disconnected
+  link --> dialog : BikeLinkError(cancelled)
+  dialog --> rider : "No bike was connected"; Connect still offered (L2-001 AC2)
+end
+@enduml

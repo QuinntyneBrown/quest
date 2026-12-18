@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Choose a route for the next ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "HomePage" as home
+  participant "RouteDetailsPage" as details
+  participant "NextRide" as next
+end box
+box "Frontend — @quest/components library" #E0F2FE
+  participant "RouteProfile" as profile
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "HttpRouteCatalog" as catalog
+end box
+rider -> home : Open /
+home -> catalog : list()
+catalog --> home : Route[]
+home -> profile : entries per route
+profile --> rider : Cards: name, minutes, laps, hatched work bars with icons (L2-006 AC1)
+rider -> home : Choose Pyramid 30
+home -> details : navigate /routes/pyramid-30
+details -> catalog : get(id)
+catalog --> details : Route
+rider -> details : Ride this route
+details -> next : routeId = pyramid-30 (L2-006 AC2)
+details --> rider : Ride setup for Pyramid 30
+@enduml

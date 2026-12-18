@@ -1,0 +1,68 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Record a ride on the device
+
+interface RideStore <<@quest/api>> {
+  +open(meta: RideMeta): Promise<string>
+  +append(rideId: string, sample: RideSample): Promise<void>
+  +close(rideId: string, summary: RideSummary): Promise<void>
+  +list(riderId: string): Promise<RideRecord[]>
+  +get(id: string): Promise<RideRecord>
+  +samples(id: string): Promise<RideSample[]>
+  +recoverOpen(): Promise<number>
+}
+class RideSample <<@quest/api>> {
+  +t: number
+  +lap: number
+  +segmentIndex: number
+  +cadence: number
+  +resistance: number
+  +targetResistance: number
+  +watts: number
+}
+class RideRecord <<@quest/api>> {
+  +id: string
+  +riderId: string
+  +routeId: string
+  +sceneryId: string
+  +startedAt: string
+  +seconds: number
+  +lapsFinished: number
+  +avgWatts: number
+  +maxWatts: number
+  +avgCadence: number
+  +maxCadence: number
+  +outputKj: number
+  +workKj: number
+  +intensity: IntensityChange[]
+  +endedEarly: boolean
+  +status: 'open' | 'closed'
+}
+class RideRecorder <<domain/storage>> {
+  -window: RingBuffer<RideSample>
+  -totals: RunningTotals
+  +onSecond(second: RideSecond): Promise<void>
+}
+class RingBuffer<T> <<domain/engine>> {
+  +capacity: number = 60
+  +push(item: T): void
+}
+class IndexedDbRideStore <<domain/storage>>
+IndexedDbRideStore ..|> RideStore
+RideRecorder --> RideStore
+RideRecorder *-- RingBuffer
+RideStore ..> RideRecord
+RideRecord "1" o-- "*" RideSample : by rideId
+@enduml

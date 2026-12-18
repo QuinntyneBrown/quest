@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Draw the picture-in-picture map
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — @quest/world library (lazy)" #ECFDF3
+  participant "RideScene" as scene
+  participant "RideProgress" as progress
+  participant "MiniMap" as mini
+  participant "MapLayerCache" as cache
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Static assets" as assets
+end box
+scene -> assets : map.json with the scenery (no tiles) (L2-033 AC3)
+scene -> cache : build(mapData) once (L2-033 AC4)
+loop each animation frame
+  scene -> progress : distance (wraps at the loop's length)
+  mini -> progress : pose(), ridden part this lap (L2-033 AC2)
+  mini -> cache : drawImage crop, rotate by heading
+  mini -> mini : stroke loop, ridden part, marker (L2-033 AC1)
+end
+note over mini : button "Open the map"; canvas aria-hidden (L2-033 AC5)
+@enduml

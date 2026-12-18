@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Open the ride history and a route's progress
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "HistoryPage" as history
+  participant "RouteRides" as routeRides
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "IndexedDbRideStore" as store
+  participant "BestBook" as best
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+rider -> history : Open Ride history
+history -> store : list(currentRider.id)
+store -> idb : rides.byRider
+idb --> store : records
+store --> history : RideRecord[]
+history --> rider : Newest first: date, route, duration, output (L2-014 AC3)
+rider -> routeRides : Open Pyramid 30
+routeRides -> store : listOnRoute(riderId, routeId)
+store --> routeRides : records by date
+routeRides -> best : best(records)
+best --> routeRides : bestId
+routeRides --> rider : Trend and list, best marked PB (L2-017 AC1)
+@enduml

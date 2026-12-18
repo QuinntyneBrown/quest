@@ -1,0 +1,36 @@
+@startuml
+title UML sequence behaviour — Open and close the full map
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as ride
+end box
+box "Frontend — @quest/world library (lazy)" #ECFDF3
+  participant "MiniMap" as mini
+  participant "FullMapDialog" as full
+  participant "RideProgress" as progress
+end box
+rider -> mini : Tap, Enter or Space
+mini -> ride : opened
+ride -> full : Dialog.open (focus trapped) (L2-034 AC1, AC4)
+loop while open
+  full -> progress : pose, lap, place
+  full --> rider : Whole loop, ridden part, moving marker (L2-034 AC2)
+end
+rider -> full : Escape, backdrop or Close
+full --> ride : closed
+ride -> mini : focus() (L2-034 AC3)
+@enduml

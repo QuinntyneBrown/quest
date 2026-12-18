@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Ride history and progress
+
+Container_Boundary(b_quest, "quest application") {
+  Component(history, "HistoryPage", "Angular page", "/history")
+  Component(routeRides, "RouteRides", "Page section", "Rides on one route")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(row, "HistoryRow", "Presentation component", ".history-row")
+  Component(trend, "WorkTrend", "Presentation component", ".trend SVG")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "RIDE_STORE", "Injection token", "list(riderId)")
+  Component(riders, "RIDER_STORE", "Injection token", "current rider")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(store, "IndexedDbRideStore", "Service", "byRider, byRiderRoute")
+  Component(best, "BestBook", "Helper", "Marks the best")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "rides")
+
+Rel(history, row, "Renders")
+Rel(routeRides, trend, "Renders")
+Rel(history, riders, "current()")
+Rel(history, token, "list(riderId)")
+Rel(routeRides, token, "list by route")
+Rel(routeRides, best, "Which is best")
+Rel(store, token, "Implements")
+Rel(store, idb, "Index queries")
+@enduml

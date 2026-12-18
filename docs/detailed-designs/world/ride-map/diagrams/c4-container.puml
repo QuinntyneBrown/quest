@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Map of the ride
+
+Person(rider, "Rider", "Rides a smart bike at home")
+System_Boundary(questb, "Quest (static files, no backend)") {
+  Container(quest, "quest", "Angular application", "Pages, dialogs, routes and the composition root")
+  Container(components, "@quest/components", "Angular library", "Presentation components: inputs in, outputs out")
+  Container(api, "@quest/api", "TypeScript library", "Contracts, types and injection tokens")
+  Container(world, "@quest/world", "Angular library, Three.js WebGPU and TSL", "3D scenery, rider and map; loaded lazily")
+  ContainerDb(assets, "Static assets", "JSON, glTF, KTX2", "Routes and sceneries shipped with the app")
+}
+
+
+Rel(rider, quest, "Uses", "Chrome or Edge")
+Rel(quest, components, "Renders")
+Rel(quest, world, "Imports dynamically")
+Rel(quest, assets, "Fetches", "same origin")
+Rel(components, api, "Takes types from")
+Rel(world, api, "Takes types from")
+Rel(world, assets, "Loads scenery from", "same origin")
+@enduml

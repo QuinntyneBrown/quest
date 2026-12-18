@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Send the target at a segment start
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideEngine" as engine
+  participant "ResistanceController" as ctl
+  participant "IntensityScale" as scale
+  participant "WebBluetoothBikeLink" as link
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Echelon bike" as bike
+end box
+engine -> ctl : segmentStarted(segment)
+alt work segment
+  ctl -> scale : target(segment, level)
+  scale --> ctl : scaled level (L2-024)
+else warm-up, recovery or cool-down
+  ctl -> ctl : route's target resistance
+end
+ctl -> ctl : clampToRange(level, range) (L2-009 AC2)
+ctl -> link : setTargetResistance(level)
+link -> bike : B1 level, within 1 s (L2-009 AC1)
+bike --> link : D2 resistance
+note over engine : paused or ended: no segmentStarted, so no B1 (L2-010 AC1)
+engine -> ctl : release() after the last segment
+ctl -> link : setTargetResistance(range.min) (L2-010 AC2)
+link -> bike : B1 min
+@enduml

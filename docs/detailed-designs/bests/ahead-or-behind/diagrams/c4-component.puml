@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Ahead or behind, live
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Live region")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(panel, "RacePanel", "Presentation component", ".race")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(tracker, "RaceTracker", "Route-scoped service", "Compares each second")
+  Component(meter, "WorkEnergyMeter", "Helper", "Work energy so far")
+  Component(bests, "BestService", "Service", "Best ride")
+  Component(store, "IndexedDbRideStore", "Service", "Best ride's samples")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "samples")
+
+Rel(ride, panel, "Renders RaceState")
+Rel(ride, tracker, "Reads state, changed")
+Rel(tracker, meter, "cumulative[t]")
+Rel(tracker, bests, "Best ride at start")
+Rel(tracker, store, "samples(best.id) once")
+Rel(store, idb, "Reads")
+@enduml

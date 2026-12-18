@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Send the target resistance
+
+Person(rider, "Rider", "Rides a smart bike at home beside a tablet or laptop")
+System(quest, "Quest", "Static web app in Chrome or Edge; the rider's record stays on the device")
+System_Ext(bike, "Echelon smart bike", "Reports cadence and resistance; accepts a target resistance")
+
+Rel(rider, quest, "Rides with")
+Rel(quest, bike, "Sets the target resistance and reads cadence and resistance", "Bluetooth LE")
+
+@enduml

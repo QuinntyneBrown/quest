@@ -1,0 +1,51 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Map of the ride
+
+class MapData <<@quest/world>> {
+  +loop: Float32Array
+  +streets: Path2D[]
+  +bounds: DOMRect
+}
+class MapLayerCache <<@quest/world>> {
+  +layer: OffscreenCanvas
+  {static} +build(data: MapData): MapLayerCache
+  +release(): void
+}
+class RideProgress <<@quest/world>> {
+  +distance: Signal<number>
+  +lap: Signal<number>
+  +pose: Signal<Pose>
+}
+class MiniMap <<@quest/world>> {
+  +opened: OutputEmitterRef<void>
+  -draw(pose: Pose): void
+}
+class FullMapDialog <<@quest/world>> {
+  +lapLabel: Signal<string>
+  +place: Signal<string>
+}
+class Pose <<@quest/world>> {
+  +x: number
+  +y: number
+  +heading: number
+}
+MapLayerCache ..> MapData
+MiniMap --> MapLayerCache
+MiniMap --> RideProgress
+FullMapDialog --> MapLayerCache
+FullMapDialog --> RideProgress
+RideProgress --> Pose
+@enduml

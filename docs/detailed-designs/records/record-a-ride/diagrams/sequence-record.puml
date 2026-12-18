@@ -1,0 +1,44 @@
+@startuml
+title UML sequence behaviour — Record each second and close the ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideEngine" as engine
+  participant "RideRecorder" as rec
+  participant "IndexedDbRideStore" as store
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+engine -> rec : started(meta)
+rec -> store : open(meta)
+store -> idb : put ride { status: open }
+loop each second while running
+  engine -> rec : second(elapsed, entry)
+  rec -> rec : sample: t, lap, segment, cadence, resistance, target, watts (L2-013 AC1)
+  rec -> store : append(rideId, sample)
+  store -> idb : put samples [rideId, t]
+  rec -> rec : totals; ring buffer of 60 (L2-013 AC3)
+end
+alt ride ends
+  engine -> rec : finished(endedEarly)
+  rec -> store : close(rideId, summary) (L2-013 AC2)
+  store -> idb : put ride { status: closed } — no network (L2-014 AC1, L2-029 AC1)
+else page reloaded or closed
+  note over idb : ride stays open with its samples
+  store -> idb : next start-up: recoverOpen()
+  store -> idb : close from stored samples, endedEarly = true (L2-014 AC2)
+end
+@enduml

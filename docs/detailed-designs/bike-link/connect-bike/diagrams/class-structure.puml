@@ -1,0 +1,75 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Connect the bike
+
+interface BikeLink <<@quest/api>> {
+  +ble: Signal<BleState>
+  +bikeName: Signal<string | null>
+  +range: Signal<ResistanceRange | null>
+  +resistance: Signal<number | null>
+  +cadence: Signal<number>
+  +connect(): Promise<void>
+  +reconnect(): Promise<void>
+  +setTargetResistance(level: number): Promise<void>
+  +disconnect(): Promise<void>
+}
+enum BleState <<@quest/api>> {
+  disconnected
+  connecting
+  connected
+  reconnecting
+}
+class ResistanceRange <<@quest/api>> {
+  +min: number
+  +max: number
+}
+class BikeLinkError <<@quest/api>> {
+  +code: 'unsupported' | 'cancelled' | 'failed' | 'lost'
+}
+
+class WebBluetoothBikeLink <<domain/bluetooth>> {
+  -device: BluetoothDevice | null
+  -write: BluetoothRemoteGATTCharacteristic
+  -notify: BluetoothRemoteGATTCharacteristic
+  -abort: AbortController
+  +connect(): Promise<void>
+  -startUp(): Promise<void>
+  -onNotification(event: Event): void
+}
+class SimulatedBikeLink <<domain/bluetooth>>
+class BluetoothSupport <<domain/bluetooth>> {
+  +available(): boolean
+}
+class FrameEncoder <<domain/protocol>> {
+  +deviceInfoRequest(): Uint8Array
+  +rangeRequest(): Uint8Array
+  +startStream(): Uint8Array
+}
+class FrameDecoder <<domain/protocol>> {
+  +decode(view: DataView): BikeFrame | null
+}
+class ConnectBikeDialog <<quest>> {
+  +state: Signal<'default' | 'busy' | 'success' | 'cancelled' | 'failed'>
+  +connect(): Promise<void>
+}
+WebBluetoothBikeLink ..|> BikeLink
+SimulatedBikeLink ..|> BikeLink
+BikeLink --> BleState
+BikeLink --> ResistanceRange
+BikeLink ..> BikeLinkError : refuses with
+WebBluetoothBikeLink ..> FrameEncoder
+WebBluetoothBikeLink ..> FrameDecoder
+ConnectBikeDialog ..> BikeLink : BIKE_LINK
+@enduml

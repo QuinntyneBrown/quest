@@ -1,0 +1,47 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Who's riding
+
+class Rider <<@quest/api>> {
+  +id: string
+  +name: string
+  +lookId: string
+  +sceneryId: string | null
+  +createdAt: string
+}
+interface RiderStore <<@quest/api>> {
+  +current: Signal<Rider | null>
+  +list(): Promise<Rider[]>
+  +add(name: string): Promise<Rider>
+  +choose(id: string): Promise<void>
+  +setLook(lookId: string): Promise<void>
+  +setScenery(id: string): Promise<void>
+}
+class RiderNameError <<@quest/api>> {
+  +code: 'empty' | 'too-long' | 'duplicate'
+}
+class IndexedDbRiderStore <<domain/storage>>
+class "validateRiderName()" as val <<domain/engine>>
+class AddRiderDialog <<quest>> {
+  +name: WritableSignal<string>
+  +error: Signal<RiderNameError | null>
+  +save(): Promise<void>
+}
+IndexedDbRiderStore ..|> RiderStore
+IndexedDbRiderStore ..> val
+val ..> RiderNameError
+RiderStore --> Rider
+AddRiderDialog ..> RiderStore : RIDER_STORE
+@enduml

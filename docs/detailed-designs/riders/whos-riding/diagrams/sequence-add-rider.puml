@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Ask who is riding and add a rider
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "riderGuard" as guard
+  participant "RidersPage" as page
+  participant "AddRiderDialog" as dialog
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "IndexedDbRiderStore" as store
+  participant "validateRiderName" as val
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+rider -> guard : Open Quest
+guard -> store : current()
+store --> guard : null
+guard --> page : /riders (L2-030 AC1)
+rider -> page : Add a rider
+page -> dialog : Open
+rider -> dialog : "Quinn", Save
+dialog -> store : add("Quinn")
+store -> val : validate against existing names
+alt valid
+  store -> idb : put rider; meta.currentRiderId
+  store --> dialog : Rider
+  dialog --> rider : Quinn is riding; offered next time (L2-030 AC2)
+else empty, over 30 characters or duplicate
+  val --> store : RiderNameError(code)
+  store --> dialog : refused
+  dialog --> rider : inline error and summary (L2-030 AC3)
+end
+@enduml

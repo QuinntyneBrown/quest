@@ -1,0 +1,40 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Ahead or behind, live
+
+class RaceTracker <<domain/engine>> {
+  -bestCumulative: Float32Array | null
+  +state: Signal<RaceState>
+  +changed: Observable<RaceState>
+  +start(best: RideRecord | null): Promise<void>
+  +onSecond(elapsed: number, workKj: number): void
+}
+class RaceState <<@quest/api>> {
+  +state: 'ahead' | 'behind' | 'level' | 'none'
+  +gapKj: number
+  +workKj: number
+}
+class RacePanel <<@quest/components>> {
+  +race: InputSignal<RaceState>
+  +youAt: InputSignal<number>
+  +bestAt: InputSignal<number>
+}
+class WorkEnergyMeter <<domain/engine>> {
+  +cumulative: Float32Array
+}
+RaceTracker --> RaceState
+RaceTracker ..> WorkEnergyMeter
+RacePanel ..> RaceState
+@enduml

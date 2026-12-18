@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Keep the link alive
+
+Container_Boundary(b_quest, "quest application") {
+  Component(session, "BikeSession", "Route-scoped service", "Owns the link for the ride flow")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(clock, "CLOCK", "Injection token", "now(), every()")
+  Component(token, "BIKE_LINK", "Injection token", "BikeLink contract")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(timer, "KeepaliveTimer", "Helper", "One A0 a second while connected")
+  Component(link, "WebBluetoothBikeLink", "Service", "Write queue and listeners")
+  Component(enc, "FrameEncoder", "Pure helper", "keepalive()")
+}
+System_Ext(bike, "Echelon smart bike", "Drops a silent link")
+
+Rel(session, token, "Disconnects on destroy through")
+Rel(link, token, "Implements")
+Rel(link, timer, "Starts and stops")
+Rel(timer, clock, "Ticks with")
+Rel(timer, enc, "Builds A0 with")
+Rel(link, bike, "A0 each second", "Web Bluetooth")
+@enduml

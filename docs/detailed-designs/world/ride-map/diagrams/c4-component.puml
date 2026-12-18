@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Map of the ride
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Places the map; opens the dialog")
+}
+Container_Boundary(b_world, "@quest/world") {
+  Component(mini, "MiniMap", "Angular component", "Button with a canvas inset")
+  Component(full, "FullMapDialog", "CDK Dialog", "Whole loop over the ride")
+  Component(cache, "MapLayerCache", "Helper", "Street map drawn once")
+  Component(progress, "RideProgress", "Signal store", "Distance shared with the scene")
+  Component(scene, "RideScene", "Angular component", "Advances distance")
+}
+ContainerDb(data, "map.json", "JSON", "Loop and streets per scenery")
+
+Rel(ride, mini, "Renders in a free corner")
+Rel(ride, full, "Opens on activation")
+Rel(scene, progress, "Writes distance")
+Rel(mini, progress, "Reads pose")
+Rel(full, progress, "Reads pose")
+Rel(mini, cache, "Crops and rotates")
+Rel(full, cache, "Draws to fit")
+Rel(cache, data, "Built once from", "same origin")
+@enduml

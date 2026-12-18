@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Send the target resistance
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Binds the read-out")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(readout, "TargetReadout", "Presentation component", ".resistance block")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "BIKE_LINK", "Injection token", "setTargetResistance(), range, resistance")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(engine, "RideEngine", "Service", "Segment starts while running")
+  Component(scale, "IntensityScale", "Helper", "Scales work segments")
+  Component(ctl, "ResistanceController", "Service", "Clamps and sends")
+  Component(link, "WebBluetoothBikeLink", "Service", "Writes B1")
+}
+System_Ext(bike, "Echelon smart bike", "Applies B1; reports D2")
+
+Rel(ride, readout, "Renders")
+Rel(ride, engine, "Reads target and segment")
+Rel(engine, ctl, "segmentStarted, release()")
+Rel(ctl, scale, "Target for work segments")
+Rel(ctl, token, "setTargetResistance()")
+Rel(link, token, "Implements")
+Rel(link, bike, "B1 set resistance", "Web Bluetooth")
+@enduml

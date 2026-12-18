@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Choose the rider's look
+
+Container_Boundary(b_quest, "quest application") {
+  Component(page, "LookPage", "Angular page", "/ride/look")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(card, "OptionCard / RiderAvatar", "Presentation components", "Look with a text name")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "RIDER_STORE", "Injection token", "setLook()")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(store, "IndexedDbRiderStore", "Service", "Keeps lookId per rider")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "riders")
+ContainerDb(assets, "looks.json", "JSON", "Eight looks")
+
+Rel(page, card, "Renders")
+Rel(page, assets, "Fetches", "same origin")
+Rel(page, token, "setLook(id)")
+Rel(store, token, "Implements")
+Rel(store, idb, "Writes")
+@enduml

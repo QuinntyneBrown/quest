@@ -1,0 +1,63 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Route definition and laps
+
+enum SegmentKind <<@quest/api>> {
+  warm-up
+  work
+  recovery
+  cool-down
+}
+class Route <<@quest/api>> {
+  +id: string
+  +name: string
+  +description: string
+  +laps: number
+  +segments: Segment[]
+}
+class Segment <<@quest/api>> {
+  +kind: SegmentKind
+  +seconds: number
+  +targetResistance: number
+}
+class RouteError <<@quest/api>> {
+  +code: 'invalid-route'
+  +routeId: string
+  +field: string
+}
+class RouteTimeline <<domain/engine>> {
+  +entries: TimelineEntry[]
+  +length: number
+  +at(second: number): TimelineEntry
+  {static} +of(route: Route): RouteTimeline
+}
+class TimelineEntry <<domain/engine>> {
+  +start: number
+  +seconds: number
+  +kind: SegmentKind
+  +targetResistance: number
+  +lap: number
+  +index: number
+}
+class HttpRouteCatalog <<domain/storage>> {
+  +list(): Promise<Route[]>
+  +get(id: string): Promise<Route>
+}
+Route "1" *-- "1..*" Segment
+Segment --> SegmentKind
+RouteTimeline "1" *-- "1..*" TimelineEntry
+RouteTimeline ..> Route : expands
+HttpRouteCatalog ..> RouteError : refuses with
+@enduml

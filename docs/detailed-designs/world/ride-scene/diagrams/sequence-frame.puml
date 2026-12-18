@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Load the scene and draw a frame
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as ride
+end box
+box "Frontend — @quest/world library (lazy)" #ECFDF3
+  participant "RideScene" as scene
+  participant "SceneryLoader" as loader
+  participant "ScenePath" as path
+  participant "RiderFigure" as figure
+  participant "QualityGovernor" as gov
+  participant "SceneRenderer" as renderer
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Static assets" as assets
+end box
+rider -> ride : Start ride
+ride -> scene : @defer import('@quest/world') (L2-019 AC2)
+scene -> loader : load(scenery, abort.signal)
+loader -> assets : glTF, KTX2, path
+assets --> loader : files
+loader --> scene : LoadedScenery
+loop each animation frame
+  scene -> scene : distance += speedFromCadence(cadence) × dt (L2-008 AC2)
+  scene -> path : pose(distance mod length) (L2-008 AC1)
+  scene -> figure : setCrank(cadence) (L2-019 AC1)
+  scene -> renderer : render
+  scene -> gov : sample(frame ms)
+  alt median over 16.7 ms
+    gov --> scene : lower tier (L2-021 AC2)
+    scene -> renderer : applyTier
+  end
+end
+@enduml

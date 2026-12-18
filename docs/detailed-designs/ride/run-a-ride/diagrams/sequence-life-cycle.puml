@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Start, pause, resume and end a ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RideSetupPage" as setup
+  participant "RidePage" as page
+  participant "PauseDialog" as pause
+  participant "EndRideDialog" as endd
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideEngine" as engine
+  participant "RideRecorder" as rec
+  participant "Clock" as clock
+end box
+rider -> setup : Start ride (ble connected)
+setup -> engine : start(route, scenery, rider)
+engine -> rec : open record
+engine -> engine : elapsed = 0; segmentStarted(first entry) (L2-011 AC1)
+engine -> clock : every(1000, tick)
+rider -> page : Pause
+page -> engine : pause() — clock and segments stop (L2-011 AC2)
+page -> pause : Open
+alt Resume
+  rider -> pause : Resume
+  pause -> engine : resume() — continues from the same second
+else End ride
+  rider -> pause : End ride
+  pause -> endd : Open
+  rider -> endd : Confirm
+  endd -> engine : end({ early: true })
+  engine -> rec : close record, endedEarly = true (L2-011 AC3)
+  engine --> page : ride id; navigate to the summary
+end
+@enduml

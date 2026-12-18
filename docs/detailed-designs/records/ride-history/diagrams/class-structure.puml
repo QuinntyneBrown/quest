@@ -1,0 +1,44 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Ride history and progress
+
+class HistoryPage <<quest>> {
+  +rides: Resource<RideRecord[]>
+  +routeFilter: WritableSignal<string | null>
+  +shown: Signal<RideRecord[]>
+}
+class RouteRides <<quest>> {
+  +routeId: InputSignal<string>
+  +rides: Resource<RideRecord[]>
+  +bestId: Signal<string | null>
+}
+class HistoryRow <<@quest/components>> {
+  +ride: InputSignal<RideRecord>
+  +routeName: InputSignal<string>
+  +isBest: InputSignal<boolean>
+}
+class WorkTrend <<@quest/components>> {
+  +rides: InputSignal<RideRecord[]>
+  +bestId: InputSignal<string | null>
+}
+interface RideStore <<@quest/api>> {
+  +list(riderId: string): Promise<RideRecord[]>
+  +listOnRoute(riderId: string, routeId: string): Promise<RideRecord[]>
+}
+HistoryPage ..> RideStore
+RouteRides ..> RideStore
+HistoryPage --> HistoryRow
+RouteRides --> WorkTrend
+@enduml

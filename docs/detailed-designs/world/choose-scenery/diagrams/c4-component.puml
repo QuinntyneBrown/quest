@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Choose a scenery
+
+Container_Boundary(b_quest, "quest application") {
+  Component(page, "SceneryPage", "Angular page", "Scenery list")
+  Component(setup, "RideSetupPage", "Angular page", "Scenery of the next ride")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(option, "OptionCard", "Presentation component", ".option with aria-pressed")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(sc, "SCENERY_CATALOG", "Injection token", "list()")
+  Component(rs, "RIDER_STORE", "Injection token", "setScenery(id)")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(catalog, "HttpSceneryCatalog", "Service", "Shipped sceneries")
+  Component(resolve, "resolveScenery", "Pure helper", "Last choice or first")
+  Component(store, "IndexedDbRiderStore", "Service", "Keeps each rider's choice")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "riders store")
+
+Rel(page, option, "Renders")
+Rel(page, sc, "list()")
+Rel(page, rs, "setScenery(id)")
+Rel(setup, resolve, "Scenery of the next ride")
+Rel(catalog, sc, "Implements")
+Rel(store, rs, "Implements")
+Rel(store, idb, "Writes")
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — The 3D ride
+
+class RideScene <<@quest/world>> {
+  +scenery: InputSignal<Scenery>
+  +look: InputSignal<Look>
+  +cadence: InputSignal<number>
+  +paused: InputSignal<boolean>
+  -distance: number
+  -frame(time: number): void
+}
+class SceneRenderer <<@quest/world>> {
+  +renderer: WebGPURenderer
+  +applyTier(tier: QualityTier): void
+  +render(scene: Scene, camera: Camera): void
+}
+class ScenePath <<@quest/world>> {
+  +length: number
+  +pose(distance: number): Pose
+}
+class RiderFigure <<@quest/world>> {
+  +setLook(look: Look): void
+  +setCrank(angle: number): void
+}
+class QualityGovernor <<@quest/world>> {
+  +tiers: QualityTier[]
+  +sample(frameMs: number): QualityTier
+}
+class QualityTier <<@quest/world>> {
+  +pixelRatio: number
+  +shadowMapSize: number
+  +drawDistance: number
+}
+class Disposables <<@quest/world>> {
+  +add<T extends { dispose(): void }>(item: T): T
+  +disposeAll(): void
+}
+class SceneryLoader <<@quest/world>> {
+  +load(scenery: Scenery, signal: AbortSignal): Promise<LoadedScenery>
+}
+RideScene *-- SceneRenderer
+RideScene *-- ScenePath
+RideScene *-- RiderFigure
+RideScene *-- QualityGovernor
+RideScene *-- Disposables
+RideScene ..> SceneryLoader
+QualityGovernor --> "4" QualityTier
+@enduml

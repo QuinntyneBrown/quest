@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Leaderboard
+
+Container_Boundary(b_quest, "quest application") {
+  Component(route, "RouteDetailsPage", "Angular page", "Leaderboard section")
+  Component(summary, "SummaryPage", "Angular page", "New place")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(list, "LeaderboardList", "Presentation component", ".leaderboard")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "LEADERBOARD", "Injection token", "forRoute(), placeOf()")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(svc, "LeaderboardService", "Service", "Best per rider, ranked")
+  Component(rank, "rankRiders", "Pure helper", "kJ desc, then earliest")
+  Component(book, "BestBook", "Pure helper", "Best per rider")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "rides")
+
+Rel(route, list, "Renders")
+Rel(route, token, "forRoute()")
+Rel(summary, token, "placeOf()")
+Rel(svc, token, "Implements")
+Rel(svc, book, "Per rider")
+Rel(svc, rank, "Ranks")
+Rel(svc, idb, "Reads")
+@enduml

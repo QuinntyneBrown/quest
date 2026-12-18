@@ -1,0 +1,55 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Start, pause and end a ride
+
+enum RideState <<@quest/api>> {
+  ready
+  running
+  paused
+  reconnecting
+  finished
+  ended-early
+}
+interface RideEngineContract <<@quest/api>> {
+  +state: Signal<RideState>
+  +elapsed: Signal<number>
+  +entry: Signal<TimelineEntry>
+  +start(route: Route, scenery: Scenery, rider: Rider): Promise<void>
+  +pause(): void
+  +resume(): void
+  +end(options: { early: boolean }): Promise<string>
+}
+class RideEngine <<domain/engine>> {
+  -timeline: RouteTimeline
+  -cancelTick: () => void
+  -tick(): void
+  +segmentStarted: Observable<TimelineEntry>
+  +second: Observable<RideSecond>
+}
+class RideSecond <<domain/engine>> {
+  +elapsed: number
+  +entry: TimelineEntry
+}
+class PauseDialog <<quest>>
+class EndRideDialog <<quest>> {
+  +confirm(): Promise<void>
+}
+RideEngine ..|> RideEngineContract
+RideEngine --> RideState
+RideEngine --> RouteTimeline
+RideEngine ..> Clock
+RideEngine ..> RideSecond : emits
+EndRideDialog ..> RideEngineContract : RIDE_ENGINE
+@enduml

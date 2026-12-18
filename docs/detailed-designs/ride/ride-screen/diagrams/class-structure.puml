@@ -1,0 +1,58 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Ride screen and segment cue
+
+class RidePage <<quest>> {
+  +elapsed: Signal<number>
+  +entry: Signal<TimelineEntry>
+  +next: Signal<TimelineEntry | null>
+  +secondsLeft: Signal<number>
+}
+class SegmentPanel <<@quest/components>> {
+  +kind: InputSignal<SegmentKind>
+  +secondsLeft: InputSignal<number>
+  +length: InputSignal<number>
+  +next: InputSignal<TimelineEntry | null>
+}
+class SegmentCue <<@quest/components>> {
+  +kind: InputSignal<SegmentKind | null>
+  +target: InputSignal<number | null>
+  +settled: InputSignal<boolean>
+}
+class SegmentCueTimer <<domain/engine>> {
+  +state: Signal<CueState>
+  +show(entry: TimelineEntry): void
+}
+class CueState <<domain/engine>> {
+  +kind: SegmentKind | null
+  +target: number | null
+  +settled: boolean
+}
+class LapReadout <<@quest/components>> {
+  +lap: InputSignal<number>
+  +laps: InputSignal<number>
+}
+class RouteStrip <<@quest/components>> {
+  +entries: InputSignal<TimelineEntry[]>
+  +elapsed: InputSignal<number>
+}
+RidePage --> SegmentPanel
+RidePage --> SegmentCue
+RidePage --> LapReadout
+RidePage --> RouteStrip
+RidePage ..> SegmentCueTimer
+SegmentCueTimer --> CueState
+SegmentCueTimer ..> Clock
+@enduml

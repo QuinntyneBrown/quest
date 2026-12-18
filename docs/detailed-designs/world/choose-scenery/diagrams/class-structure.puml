@@ -1,0 +1,49 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Choose a scenery
+
+class Scenery <<@quest/api>> {
+  +id: string
+  +name: string
+  +place: string
+  +thumbnail: string
+  +assetsUrl: string
+}
+class Rider <<@quest/api>> {
+  +id: string
+  +name: string
+  +lookId: string
+  +sceneryId: string | null
+}
+interface SceneryCatalog <<@quest/api>> {
+  +list(): Promise<Scenery[]>
+}
+class SceneryPage <<quest>> {
+  +choose(id: string): Promise<void>
+}
+class OptionCard <<@quest/components>> {
+  +pressed: InputSignal<boolean>
+  +chosen: OutputEmitterRef<void>
+}
+class "resolveScenery()" as resolve <<domain/engine>>
+class RideEngine <<domain/engine>> {
+  +start(route: Route, scenery: Scenery): void
+}
+SceneryPage ..> SceneryCatalog
+SceneryPage --> OptionCard
+resolve ..> Rider
+resolve ..> Scenery
+RideEngine ..> Scenery : passes to the renderer only
+@enduml

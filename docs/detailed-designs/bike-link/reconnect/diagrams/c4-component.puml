@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Reconnect on its own
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Opens the reconnect dialog")
+  Component(dialog, "ReconnectDialog", "CDK Dialog", "Busy, failed: Try again or End ride")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(notice, "RideNotice", "Presentation component", "Live region notice")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "BIKE_LINK", "Injection token", "ble signal, reconnect()")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(link, "WebBluetoothBikeLink", "Service", "Retries the remembered device")
+  Component(policy, "ReconnectPolicy", "Helper", "60 s window with back-off")
+  Component(engine, "RideEngine", "Service", "Pauses and resumes the clock")
+}
+System_Ext(bike, "Echelon smart bike", "Drops and returns")
+
+Rel(ride, dialog, "Opens while reconnecting")
+Rel(ride, notice, "Renders")
+Rel(dialog, token, "reconnect()")
+Rel(link, token, "Implements")
+Rel(link, policy, "Schedules attempts with")
+Rel(engine, token, "Watches ble")
+Rel(link, bike, "gatt.connect()", "Web Bluetooth")
+@enduml

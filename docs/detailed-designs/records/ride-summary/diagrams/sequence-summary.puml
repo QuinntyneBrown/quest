@@ -1,0 +1,49 @@
+@startuml
+title UML sequence behaviour — Show the summary of a finished ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "SummaryPage" as page
+end box
+box "Frontend — @quest/components library" #E0F2FE
+  participant "SummaryHero" as hero
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "IndexedDbRideStore" as store
+  participant "BestBook" as best
+  participant "Leaderboard" as board
+  participant "summarize" as sum
+end box
+page -> store : get(rideId), samples(rideId)
+store --> page : RideRecord, RideSample[] (L2-013 AC2)
+page -> best : previous best (before this ride)
+page -> board : place before and after
+page -> sum : summarize(ride, previousBest, before, after)
+alt ended early
+  sum --> page : ended-early
+else beats the best at any intensity
+  sum --> page : new-best + margin (L2-015 AC3, L2-025 AC1)
+  opt place improved
+    sum --> page : moved-up + new place (L2-031 AC4)
+  end
+else no previous best
+  sum --> page : first-ride
+else
+  sum --> page : off-best + gap in kJ
+end
+page -> hero : outcome, work kJ
+hero --> rider : Headline, stats and power chart
+@enduml

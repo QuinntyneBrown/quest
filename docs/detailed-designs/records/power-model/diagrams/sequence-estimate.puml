@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Estimate power once and use it everywhere
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as page
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideRecorder" as rec
+  participant "estimatePower" as model
+  participant "WorkEnergyMeter" as meter
+  participant "WebBluetoothBikeLink" as link
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Echelon bike" as bike
+end box
+bike -> link : D1 cadence, D2 resistance
+rec -> link : cadence(), resistance()
+rec -> model : watts(r, c)
+alt cadence is 0
+  model --> rec : 0 W (L2-012 AC1)
+else cadence above 0
+  model --> rec : (22 + 13.45 r)(c / 86)^1.6, rising in r and c (L2-012 AC2)
+end
+rec -> rec : sample.watts
+rec -> meter : add(sample) when the entry is work
+page -> rec : current sample
+page --> page : LiveStats shows the same watts (L2-012 AC3)
+@enduml

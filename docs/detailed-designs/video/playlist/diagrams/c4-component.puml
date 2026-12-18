@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — YouTube playlist
+
+Container_Boundary(b_quest, "quest application") {
+  Component(page, "PlaylistPage", "Angular page", "/playlist")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(row, "VideoRow / PlaylistToast", "Presentation components", ".video-row, toasts")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "PLAYLIST_STORE", "Injection token", "PlaylistStore contract")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(parse, "parseYouTubeAddress", "Pure helper", "Video or playlist ID")
+  Component(meta, "YouTubeMetadata", "Service", "Titles from oEmbed")
+  Component(store, "IndexedDbPlaylistStore", "Service", "One list per rider")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "playlists")
+System_Ext(yt, "YouTube", "oEmbed")
+
+Rel(page, row, "Renders")
+Rel(page, parse, "Parses input")
+Rel(page, meta, "Titles")
+Rel(page, token, "add, remove, move")
+Rel(store, token, "Implements")
+Rel(store, idb, "Writes")
+Rel(meta, yt, "GET oEmbed", "HTTPS")
+@enduml

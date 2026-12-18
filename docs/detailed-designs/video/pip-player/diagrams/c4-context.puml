@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Picture-in-picture player
+
+Person(rider, "Rider", "Rides a smart bike at home beside a tablet or laptop")
+System(quest, "Quest", "Static web app in Chrome or Edge; the rider's record stays on the device")
+System_Ext(youtube, "YouTube", "youtube-nocookie.com embeds and video metadata")
+
+Rel(rider, quest, "Watches their playlist while riding in")
+
+Rel(quest, youtube, "Plays the rider's playlist from", "HTTPS")
+@enduml

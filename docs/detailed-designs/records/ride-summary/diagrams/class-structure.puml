@@ -1,0 +1,45 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Ride summary
+
+class SummaryPage <<quest>> {
+  +id: InputSignal<string>
+  +readOnly: InputSignal<boolean>
+  +outcome: Signal<Outcome>
+}
+class Outcome <<@quest/api>> {
+  +kind: 'new-best' | 'moved-up' | 'first-ride' | 'off-best' | 'ended-early'
+  +marginKj: number | null
+  +place: number | null
+}
+class "summarize()" as summarize <<domain/engine>>
+class SummaryHero <<@quest/components>> {
+  +outcome: InputSignal<Outcome>
+  +workKj: InputSignal<number>
+  +routeName: InputSignal<string>
+}
+class StatGrid <<@quest/components>> {
+  +ride: InputSignal<RideRecord>
+}
+class PowerChart <<@quest/components>> {
+  +samples: InputSignal<RideSample[]>
+  +entries: InputSignal<TimelineEntry[]>
+}
+SummaryPage ..> summarize
+summarize ..> Outcome
+SummaryPage --> SummaryHero
+SummaryPage --> StatGrid
+SummaryPage --> PowerChart
+@enduml

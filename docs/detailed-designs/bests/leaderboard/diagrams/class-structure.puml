@@ -1,0 +1,40 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Leaderboard
+
+interface Leaderboard <<@quest/api>> {
+  +forRoute(routeId: string): Promise<Standing[]>
+  +placeOf(riderId: string, routeId: string, options?: { excluding?: string }): Promise<number | null>
+}
+class Standing <<@quest/api>> {
+  +place: number
+  +riderId: string
+  +riderName: string
+  +lookId: string
+  +workKj: number
+  +date: string
+}
+class LeaderboardService <<domain/storage>>
+class "rankRiders()" as rank <<domain/engine>>
+class LeaderboardList <<@quest/components>> {
+  +standings: InputSignal<Standing[]>
+  +currentRiderId: InputSignal<string>
+}
+LeaderboardService ..|> Leaderboard
+LeaderboardService ..> rank
+LeaderboardService ..> BestBook
+Leaderboard ..> Standing
+LeaderboardList ..> Standing
+@enduml
