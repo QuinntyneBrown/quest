@@ -20,8 +20,8 @@ connect to
 - **`app.routes.ts`** (`quest`) — every route uses `loadComponent` or `loadChildren`. The ride
   flow (`/routes/:id/ride`, `/ride/**`) is one lazy parent that provides `BIKE_LINK`,
   `RIDE_ENGINE` and the ride's services, so their code and state stay out of the first screen.
-- **`angular.json` budgets** — an initial budget of `<TO SUPPLY>` kB (warning) and `<TO SUPPLY>`
-  kB (error), and a component style budget, set by the scaffolding slice and checked by
+- **`angular.json` budgets** — an initial budget of `250` kB (warning) and `280`
+  kB (error), and a per-component style budget of 4 kB (warning) and 6 kB (error), set by the scaffolding slice and checked by
   `ng build` in CI (L2-028). Three.js, `@quest/world` and `@quest/video` are imported dynamically
   only.
 - **`app.config.ts`** — the composition root: zoneless change detection, the router with view
