@@ -1,0 +1,424 @@
+{
+  "project": "Quest",
+  "required_states": {
+    "page": [
+      "default",
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dialog": [
+      "default",
+      "busy",
+      "invalid"
+    ],
+    "notification": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+    ]
+  },
+  "screens": [
+    {
+      "id": "riders",
+      "kind": "page",
+      "title": "Who's riding",
+      "route": "/riders",
+      "requirements": [
+        "L2-030",
+        "L2-018",
+        "L2-026",
+        "L2-027"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "long",
+        "edge"
+      ]
+    },
+    {
+      "id": "home",
+      "kind": "page",
+      "title": "Routes",
+      "route": "/",
+      "requirements": [
+        "L2-006",
+        "L2-015",
+        "L2-030",
+        "L2-031",
+        "L2-026"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "new-rider"
+      ],
+      "not_applicable": {
+        "empty": "Routes ship with the app and are validated at build (L2-004 AC3); the list is never empty."
+      }
+    },
+    {
+      "id": "route",
+      "kind": "page",
+      "title": "Route details",
+      "route": "/routes/:id",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-006",
+        "L2-015",
+        "L2-017",
+        "L2-031"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "not-ridden",
+        "first-place",
+        "long"
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "page",
+      "title": "Ride setup",
+      "route": "/routes/:id/ride",
+      "requirements": [
+        "L2-001",
+        "L2-007",
+        "L2-011",
+        "L2-018",
+        "L2-022",
+        "L2-023"
+      ],
+      "states": [
+        "default",
+        "disconnected",
+        "connecting",
+        "loading",
+        "error",
+        "offline",
+        "empty-playlist",
+        "unsupported"
+      ],
+      "not_applicable": {
+        "empty": "Setup always has a route, a scenery and a look; the empty playlist is its own state, empty-playlist."
+      }
+    },
+    {
+      "id": "scenery",
+      "kind": "page",
+      "title": "Choose a scenery",
+      "route": "/ride/scenery",
+      "requirements": [
+        "L2-007",
+        "L2-008"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {
+        "empty": "Sceneries ship with the app; there is always at least one."
+      }
+    },
+    {
+      "id": "look",
+      "kind": "page",
+      "title": "Choose your look",
+      "route": "/ride/look",
+      "requirements": [
+        "L2-018"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {
+        "empty": "Looks ship with the app; there is always a set to choose from."
+      }
+    },
+    {
+      "id": "playlist",
+      "kind": "page",
+      "title": "Playlist",
+      "route": "/playlist",
+      "requirements": [
+        "L2-022",
+        "L2-030"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "invalid",
+        "invalid-video",
+        "submitting",
+        "long",
+        "offline",
+        "reorder",
+        "edge"
+      ]
+    },
+    {
+      "id": "ride",
+      "kind": "page",
+      "title": "The ride",
+      "route": "/ride",
+      "requirements": [
+        "L2-005",
+        "L2-008",
+        "L2-009",
+        "L2-011",
+        "L2-012",
+        "L2-016",
+        "L2-019",
+        "L2-020",
+        "L2-023",
+        "L2-024",
+        "L2-026",
+        "L2-032"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "warm-up",
+        "cue-work",
+        "cue-recover",
+        "cue-warm-up",
+        "cue-cool-down",
+        "behind",
+        "recovery",
+        "cool-down",
+        "countdown",
+        "intensity-change",
+        "intensity-recovery",
+        "intensity-max",
+        "no-best",
+        "player-moved",
+        "player-large",
+        "player-hidden",
+        "playlist-end",
+        "offline",
+        "final",
+        "finishing"
+      ]
+    },
+    {
+      "id": "summary",
+      "kind": "page",
+      "title": "Ride summary",
+      "route": "/rides/:id",
+      "requirements": [
+        "L2-013",
+        "L2-014",
+        "L2-015",
+        "L2-025",
+        "L2-031"
+      ],
+      "states": [
+        "default",
+        "new-best",
+        "moved-up",
+        "first-ride",
+        "ended-early",
+        "loading",
+        "error",
+        "read-only"
+      ],
+      "not_applicable": {
+        "empty": "A summary exists only for a recorded ride; there is no empty summary."
+      }
+    },
+    {
+      "id": "history",
+      "kind": "page",
+      "title": "Ride history",
+      "route": "/history",
+      "requirements": [
+        "L2-014",
+        "L2-015",
+        "L2-030"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "no-results",
+        "long"
+      ]
+    },
+    {
+      "id": "unsupported",
+      "kind": "page",
+      "title": "Unsupported browser",
+      "route": "/",
+      "requirements": [
+        "L2-001",
+        "L2-022"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "loading": "Shown at once from a feature check; there is nothing to load.",
+        "empty": "A message, not a collection.",
+        "error": "This page is itself the error for a browser without Web Bluetooth."
+      }
+    },
+    {
+      "id": "not-found",
+      "kind": "page",
+      "title": "Not found",
+      "route": "/*",
+      "requirements": [
+        "L2-006"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "loading": "Nothing to load.",
+        "empty": "A message, not a collection.",
+        "error": "This page is itself the error."
+      }
+    },
+    {
+      "id": "add-rider",
+      "kind": "dialog",
+      "title": "Add a rider",
+      "opens_from": "riders",
+      "requirements": [
+        "L2-030"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "duplicate",
+        "too-long"
+      ]
+    },
+    {
+      "id": "connect-bike",
+      "kind": "dialog",
+      "title": "Connect your bike",
+      "opens_from": "setup",
+      "requirements": [
+        "L2-001"
+      ],
+      "states": [
+        "default",
+        "picker",
+        "busy",
+        "success",
+        "cancelled",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No field to fill: the bike is picked in the browser's own list."
+      }
+    },
+    {
+      "id": "pause",
+      "kind": "dialog",
+      "title": "Paused",
+      "opens_from": "ride",
+      "requirements": [
+        "L2-010",
+        "L2-011"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "Resume and End ride act at once; nothing waits.",
+        "invalid": "No inputs."
+      }
+    },
+    {
+      "id": "reconnect",
+      "kind": "dialog",
+      "title": "Reconnecting to the bike",
+      "opens_from": "ride",
+      "requirements": [
+        "L2-003"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "success",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No inputs."
+      }
+    },
+    {
+      "id": "end-ride",
+      "kind": "dialog",
+      "title": "End ride early",
+      "opens_from": "ride",
+      "requirements": [
+        "L2-011",
+        "L2-014",
+        "L2-015"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "failed"
+      ],
+      "not_applicable": {
+        "invalid": "No inputs."
+      }
+    },
+    {
+      "id": "playlist-toast",
+      "kind": "notification",
+      "title": "Playlist toast",
+      "opens_from": "playlist",
+      "requirements": [
+        "L2-022"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "stacked"
+      ]
+    },
+    {
+      "id": "ride-notice",
+      "kind": "notification",
+      "title": "Ride notice",
+      "opens_from": "ride",
+      "requirements": [
+        "L2-003",
+        "L2-009",
+        "L2-014",
+        "L2-023"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
+    }
+  ]
+}
