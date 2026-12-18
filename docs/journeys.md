@@ -1,13 +1,22 @@
-# User journeys
+# Journeys
 
-The journeys follow the requirements in [`specs/`](specs/README.md), ordered by value added to
-the product, scaffolding first. None is listed yet: they are written once L1 and L2 are.
-
-Estimates are working days for one intermediate developer (the `estimating-designs` skill).
-**% complete** is the days of a journey's finished slices in
-[`detailed-journeys.md`](detailed-journeys.md) over its days, updated as each slice finishes.
-
-| #   | Journey | Description | Days | % complete |
-| --- | ------- | ----------- | ---- | ---------- |
-
-**Total:** 0 days. **Complete:** 0 days.
+| Journey | Description | Effort (days) | % complete |
+| --- | --- | --- | --- |
+| Choose who's riding | Add a rider or pick one from the household before riding | 2 | 0% |
+| Open in an unsupported browser | Learn that Quest needs Chrome or Edge to ride | 1 | 0% |
+| Connect the bike | Pair the bike through the browser picker and see it connected | 4 | 0% |
+| Choose a route | Browse routes with their profiles and open a route's details | 3 | 0% |
+| Choose a scenery | Pick the scenery to ride through on the next ride | 2 | 0% |
+| Choose a look | Pick how the on-screen rider looks | 3 | 0% |
+| Ride a route | Ride a route with the bike's resistance set for each segment | 8 | 0% |
+| Pause, resume or end a ride | Pause, resume or end a ride early and keep it | 2 | 0% |
+| Recover a dropped bike | Reconnect on its own when the bike drops mid-ride | 3 | 0% |
+| Ride through 3D scenery | Watch the rider pedal through looping 3D scenery at your cadence | 15 | 0% |
+| Follow the ride map | Follow your place on the loop and open the full map | 4 | 0% |
+| Change the intensity | Raise or lower intensity to scale work-segment resistance | 2 | 0% |
+| Race your best | See live whether you are ahead of or behind your best | 4 | 0% |
+| Review a ride | See work energy, new bests, leaderboard place and the power chart | 3 | 0% |
+| Browse ride history | List past rides and see progress on each route | 3 | 0% |
+| Compare on the leaderboard | Rank the household's riders by their best on each route | 2 | 0% |
+| Manage the playlist | Add, remove and reorder YouTube videos for your rides | 4 | 0% |
+| Watch videos while riding | Play the playlist in a picture-in-picture player during the ride | 4 | 0% |
