@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Quest design tokens: the single source of truth for colour, type, space,
+   shape, elevation, motion, layout and z-order in docs/mocks.
+
+   Direction (from the Magic Patterns designs of Quest and the riding study in
+   ride/): calm stone and ink off the bike, a dark, glanceable cockpit on it.
+   Lime is the action colour; Barlow Condensed carries every number; Inter
+   carries everything else. Segment kinds have their own hues and always travel
+   with an icon and a word (Work is also hatched), never colour alone.
+
+   Tiers: primitives (--palette-*, --font-*, --size-*), semantic (--color-*,
+   --text-*, --space-*, ...), component tokens in ui.css. Themes override the
+   semantic tier only. Light is :root; dark is [data-theme="dark"].
+   ========================================================================== */
+
+@font-face { font-family: "Inter"; src: url("../../mocks/assets/fonts/inter-latin-wght.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../../mocks/assets/fonts/barlow-condensed-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../../mocks/assets/fonts/barlow-condensed-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../../mocks/assets/fonts/barlow-condensed-latin-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --color-toast-info: var(--palette-sky-300);
+  --color-toast-success: var(--palette-lime-400);
+  --color-toast-warning: var(--palette-amber-400);
+  --color-toast-danger: var(--palette-red-300);
+  --color-action-edge: var(--color-fg-accent);
+  --color-cockpit-danger-ink: #2a0b08;
+  --color-panel-bright: #343a3c;
+  --color-panel-hover: #595d5f;
+  --color-panel-strong-bright: #1f2325;
+  /* ---------- Primitives: colour --------------------------------------- */
+  --palette-white: #ffffff;
+  --palette-black: #000000;
+
+  --palette-stone-50: #f8f6f2;
+  --palette-stone-100: #f3f1ec;   /* the off-bike canvas */
+  --palette-stone-200: #ebe8e1;
+  --palette-stone-300: #dcd8cf;
+  --palette-stone-400: #b9b4a9;
+
+  --palette-ink-50: #e9eeee;
+  --palette-ink-100: #d0d7d8;
+  --palette-ink-200: #a2adb0;
+  --palette-ink-300: #7d888b;
+  --palette-ink-400: #5f686b;
+  --palette-ink-500: #545d60;
+  --palette-ink-600: #3a4346;
+  --palette-ink-700: #273337;
+  --palette-ink-800: #1d272a;
+  --palette-ink-850: #141b1e;
+  --palette-ink-900: #111618;
+  --palette-ink-950: #0b1012;
+
+  --palette-lime-50: #f3fde0;
+  --palette-lime-100: #e2f8b3;
+  --palette-lime-300: #d3ff82;
+  --palette-lime-400: #c1fa54;    /* Quest's action colour */
+  --palette-lime-500: #b2ef3f;
+  --palette-lime-600: #a3e22c;
+  --palette-lime-800: #3a6100;    /* lime as text on light surfaces */
+  --palette-lime-900: #2f5000;
+  --palette-lime-950: #1a260b;
+
+  --palette-sky-50: #e6f4fb;
+  --palette-sky-300: #6cceff;
+  --palette-sky-500: #2a97d4;
+  --palette-sky-700: #0b5a85;
+  --palette-sky-950: #0c2533;
+
+  --palette-amber-50: #fff2dc;
+  --palette-amber-300: #ffbf6e;
+  --palette-amber-400: #ffb547;
+  --palette-amber-500: #e8962c;
+  --palette-amber-700: #9a5500;
+  --palette-amber-800: #7a4300;
+  --palette-amber-950: #2e1f05;
+
+  --palette-red-50: #fdeceb;
+  --palette-red-200: #ffb3ab;
+  --palette-red-300: #ff8a80;
+  --palette-red-400: #ff5a3c;
+  --palette-red-500: #e2381f;
+  --palette-red-600: #b3261e;
+  --palette-red-700: #8c1d17;
+  --palette-red-950: #3a110d;
+
+  --palette-violet-300: #b3a6ff;
+  --palette-violet-500: #7867e0;
+
+  /* ---------- Primitives: typography ----------------------------------- */
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-family-display: "Barlow Condensed", "Arial Narrow", "Inter", sans-serif;  /* every number */
+  --font-family-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --font-size-xs: 0.75rem;    /* 12px  captions */
+  --font-size-sm: 0.875rem;   /* 14px  secondary text */
+  --font-size-md: 1rem;       /* 16px  body */
+  --font-size-lg: 1.125rem;   /* 18px  lead */
+  --font-size-xl: 1.25rem;    /* 20px  h4 */
+  --font-size-2xl: 1.5rem;    /* 24px  h3 */
+  --font-size-3xl: 2rem;      /* 32px  h2 */
+  --font-size-4xl: 2.75rem;   /* 44px  h1 */
+  --font-size-5xl: 3.5rem;    /* 56px  display */
+
+  /* Glanceable numbers on the bike, read from an arm's length or more. */
+  --font-size-metric-sm: 1.75rem;  /* 28px  live stats */
+  --font-size-metric-md: 2.5rem;   /* 40px  ahead/behind, intensity */
+  --font-size-metric-lg: 4.5rem;   /* 72px  target resistance, segment countdown */
+  --font-size-metric-xl: 8rem;     /* 128px segment change cue */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+
+  --line-height-none: 0.95;
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  --letter-spacing-tightest: -0.04em;  /* Inter headings */
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.06em;       /* all-caps labels */
+
+  /* ---------- Semantic: typography roles ------------------------------- */
+  --text-display: var(--font-weight-heavy) var(--font-size-5xl) / var(--line-height-tight) var(--font-family-sans);
+  --text-h1: var(--font-weight-heavy) var(--font-size-4xl) / var(--line-height-tight) var(--font-family-sans);
+  --text-h2: var(--font-weight-bold) var(--font-size-3xl) / var(--line-height-tight) var(--font-family-sans);
+  --text-h3: var(--font-weight-bold) var(--font-size-2xl) / var(--line-height-snug) var(--font-family-sans);
+  --text-h4: var(--font-weight-semibold) var(--font-size-xl) / var(--line-height-snug) var(--font-family-sans);
+  --text-body-lg: var(--font-weight-regular) var(--font-size-lg) / var(--line-height-normal) var(--font-family-sans);
+  --text-body: var(--font-weight-regular) var(--font-size-md) / var(--line-height-normal) var(--font-family-sans);
+  --text-body-sm: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-normal) var(--font-family-sans);
+  --text-caption: var(--font-weight-regular) var(--font-size-xs) / var(--line-height-normal) var(--font-family-sans);
+  --text-label: var(--font-weight-semibold) var(--font-size-sm) / var(--line-height-normal) var(--font-family-sans);
+  --text-overline: var(--font-weight-semibold) var(--font-size-xs) / var(--line-height-normal) var(--font-family-sans);
+  --text-code: var(--font-weight-regular) var(--font-size-sm) / var(--line-height-normal) var(--font-family-mono);
+  --text-metric-sm: var(--font-weight-semibold) var(--font-size-metric-sm) / var(--line-height-none) var(--font-family-display);
+  --text-metric-md: var(--font-weight-semibold) var(--font-size-metric-md) / var(--line-height-none) var(--font-family-display);
+  --text-metric-lg: var(--font-weight-semibold) var(--font-size-metric-lg) / var(--line-height-none) var(--font-family-display);
+  --text-metric-xl: var(--font-weight-heavy) var(--font-size-metric-xl) / var(--line-height-none) var(--font-family-display);
+
+  /* ---------- Semantic: colour (light) --------------------------------- */
+  --color-bg-canvas: var(--palette-stone-100);
+  --color-bg-surface: var(--palette-white);
+  --color-bg-surface-raised: var(--palette-white);
+  --color-bg-surface-sunken: var(--palette-stone-200);
+  --color-bg-subtle: var(--palette-stone-200);
+  --color-bg-subtle-hover: var(--palette-stone-300);
+  --color-bg-inverse: var(--palette-ink-900);
+  --color-bg-backdrop: rgb(11 16 18 / 0.55);
+
+  --color-fg-default: var(--palette-ink-900);
+  --color-fg-muted: var(--palette-ink-500);
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-fg-disabled: var(--color-fg-muted);
+  --color-fg-inverse: var(--palette-stone-100);
+  --color-fg-link: var(--palette-lime-800);
+  --color-fg-link-hover: var(--palette-lime-900);
+
+  --color-border-default: var(--palette-stone-300);
+  --color-border-strong: var(--palette-ink-300);
+  --color-border-inverse: var(--palette-ink-600);
+
+  --color-accent: var(--palette-lime-400);
+  --color-accent-hover: var(--palette-lime-500);
+  --color-accent-active: var(--palette-lime-600);
+  --color-accent-subtle: var(--palette-lime-50);
+  --color-accent-subtle-hover: var(--palette-lime-100);
+  --color-fg-on-accent: var(--palette-ink-900);
+  --color-fg-accent: var(--palette-lime-800);
+
+  --color-focus-ring: var(--palette-ink-900);
+  --color-focus-ring-offset: var(--color-bg-surface);
+
+  --color-info-bg: var(--palette-sky-50);
+  --color-info-fg: var(--palette-sky-700);
+  --color-info-border: var(--palette-sky-300);
+  --color-info-icon: var(--palette-sky-700);
+  --color-info-solid: var(--palette-sky-700);
+
+  --color-success-bg: var(--palette-lime-50);
+  --color-success-fg: var(--palette-lime-900);
+  --color-success-border: var(--palette-lime-600);
+  --color-success-icon: var(--palette-lime-800);
+  --color-success-solid: var(--palette-lime-800);
+
+  --color-warning-bg: var(--palette-amber-50);
+  --color-warning-fg: var(--palette-amber-800);
+  --color-warning-border: var(--palette-amber-400);
+  --color-warning-icon: var(--palette-amber-700);
+  --color-warning-solid: var(--palette-amber-700);
+
+  --color-danger-bg: var(--palette-red-50);
+  --color-danger-fg: var(--palette-red-700);
+  --color-danger-border: var(--palette-red-300);
+  --color-danger-icon: var(--palette-red-600);
+  --color-danger-solid: var(--palette-red-600);
+  --color-danger-solid-hover: var(--palette-red-700);
+  --color-fg-on-danger: var(--palette-white);
+
+  /* Segment kinds: a hue each, always with an icon and a word; Work is hatched too. */
+  --color-segment-warm-up: var(--palette-amber-500);
+  --color-segment-work: var(--palette-red-500);
+  --color-segment-recovery: var(--palette-sky-500);
+  --color-segment-cool-down: var(--palette-violet-500);
+  --color-fg-on-segment: var(--palette-ink-900);
+  --segment-hatch: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.42) 0 2px, transparent 2px 7px);
+
+  /* The personal-best race: always with a word and an arrow, never colour alone. */
+  --color-ahead: var(--palette-lime-800);
+  --color-behind: var(--palette-amber-700);
+
+  /* The cockpit: the ride screen is dark in both themes, over a bright 3D scene. */
+  --color-cockpit-panel: rgb(13 20 23 / 0.84);
+  --color-cockpit-panel-strong: rgb(11 16 18 / 0.92);
+  --color-cockpit-fg: var(--palette-white);
+  --color-cockpit-muted: var(--palette-ink-100);
+  --color-cockpit-line: rgb(255 255 255 / 0.16);
+  --color-cockpit-control: rgb(255 255 255 / 0.1);
+  --color-cockpit-control-hover: rgb(255 255 255 / 0.18);
+  --color-cockpit-veil: rgb(5 9 14 / 0.45);
+  --color-cockpit-accent: var(--palette-lime-400);
+  --color-cockpit-ahead: var(--palette-lime-400);
+  --color-cockpit-behind: var(--palette-amber-400);
+  --color-cockpit-warm-up: var(--palette-amber-300);
+  --color-cockpit-work: var(--palette-red-400);
+  --color-cockpit-recovery: var(--palette-sky-300);
+  --color-cockpit-cool-down: var(--palette-violet-300);
+  --color-cockpit-danger: var(--palette-red-300);
+  --color-cockpit-focus: var(--palette-lime-400);
+  --color-cockpit-grip: rgb(255 255 255 / 0.6);
+  --shadow-cockpit: 0 4px 16px rgb(5 12 14 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --gradient-ride-scrim: linear-gradient(180deg, rgb(5 9 14 / 0.35), transparent 22%, transparent 70%, rgb(5 9 14 / 0.4));
+  --blur-cockpit: 14px;
+
+  /* Intensity thermometer: cool at 1, hot at 10; the number is always shown. */
+  --color-intensity-cool: var(--palette-sky-300);
+  --color-intensity-mid: var(--palette-lime-400);
+  --color-intensity-hot: var(--palette-red-400);
+
+  /* ---------- Semantic: spacing (4px base) ----------------------------- */
+  --space-0: 0;
+  --space-0-5: 0.125rem; /* 2px  hairline gaps */
+  --space-1: 0.25rem;    /* 4px  icon-to-label */
+  --space-2: 0.5rem;     /* 8px  inside chips, between inline items */
+  --space-3: 0.75rem;    /* 12px compact padding */
+  --space-4: 1rem;       /* 16px default padding, stack gap */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px card padding, section gap (mobile) */
+  --space-8: 2rem;       /* 32px section gap */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px page section spacing */
+  --space-16: 4rem;      /* 64px hero spacing */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+
+  /* ---------- Semantic: layout ----------------------------------------- */
+  --layout-breakpoint-sm: 40rem;   /* 640px  large phones */
+  --layout-breakpoint-md: 48rem;   /* 768px  tablets */
+  --layout-breakpoint-lg: 64rem;   /* 1024px small laptops */
+  --layout-breakpoint-xl: 80rem;   /* 1280px desktops */
+  --layout-breakpoint-2xl: 96rem;  /* 1536px wide screens */
+
+  --layout-columns: 4;              /* grid columns at the current breakpoint */
+  --layout-gutter: var(--space-4);  /* gap between columns */
+  --layout-margin: var(--space-4);  /* page edge to content */
+  --layout-container-max: 80rem;    /* 1280px */
+  --layout-measure: 65ch;           /* max line length for prose */
+  --layout-sidebar-width: 16rem;    /* 256px */
+  --layout-topbar-height: 4rem;   /* 56px */
+
+  /* ---------- Semantic: shape ------------------------------------------ */
+  --radius-xs: 0.125rem;  /* 2px  checkbox */
+  --radius-sm: 0.375rem;   /* 4px  badges, inputs (compact) */
+  --radius-md: 0.75rem;    /* 8px  buttons, inputs, cards */
+  --radius-lg: 1.25rem;   /* 12px dialogs, large cards */
+  --radius-xl: 1.5rem;      /* 16px sheets */
+  --radius-full: 9999px;  /* pills, avatars */
+
+  --border-width-hairline: 1px;
+  --border-width-thick: 2px;
+
+  /* ---------- Semantic: elevation -------------------------------------- */
+  --shadow-color: 17 22 24;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.08);                                       /* cards */
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.10), 0 1px 2px rgb(var(--shadow-color) / 0.06); /* raised cards, dropdowns */
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.14), 0 2px 6px rgb(var(--shadow-color) / 0.08); /* popovers, menus */
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.22), 0 4px 12px rgb(var(--shadow-color) / 0.10); /* dialogs, sheets */
+  --shadow-focus: 0 0 0 2px var(--color-focus-ring-offset), 0 0 0 4px var(--color-focus-ring);
+
+  /* ---------- Semantic: motion ----------------------------------------- */
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;     /* hover, colour changes */
+  --duration-base: 200ms;     /* reveal, menus, tooltips */
+  --duration-slow: 320ms;     /* dialogs, sheets, page transitions */
+  --duration-deliberate: 500ms;/* progress, skeleton shimmer cycles */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-cue: 2000ms;      /* the segment change cue: 3 beats, then it settles (L2-032) */
+  --duration-celebrate: 1200ms;/* a new personal best */
+
+  /* ---------- Semantic: z-order ---------------------------------------- */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-sticky: 100;
+  --z-dropdown: 1000;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-popover: 1400;
+  --z-toast: 1500;
+  --z-tooltip: 1600;
+
+  /* ---------- Semantic: interaction ------------------------------------ */
+  --target-min: 2.75rem;     /* 44px  Quest's floor for every touch target (AGENTS.md) */
+  --target-comfortable: 2.75rem; /* 44px recommended touch target */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --control-height-sm: 2.75rem;    /* 32px */
+  --control-height-md: 2.75rem;  /* 40px */
+  --control-height-lg: 3.5rem;    /* 48px */
+
+  color-scheme: light;
+}
+
+/* Responsive layout tokens: columns, gutters and margins grow with the viewport. */
+@media (min-width: 48rem) {
+  :root {
+    --layout-columns: 8;
+    --layout-gutter: var(--space-6);
+    --layout-margin: var(--space-8);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-columns: 12;
+    --layout-gutter: var(--space-8);
+    --layout-margin: var(--space-12);
+  }
+}
+
+
+/* ---------- Dark theme ----------------------------------------------------- */
+[data-theme="dark"] {
+  --color-toast-info: var(--palette-sky-700);
+  --color-toast-success: var(--palette-lime-800);
+  --color-toast-warning: var(--palette-amber-800);
+  --color-toast-danger: var(--palette-red-600);
+  --color-bg-canvas: var(--palette-ink-950);
+  --color-bg-surface: var(--palette-ink-850);
+  --color-bg-surface-raised: var(--palette-ink-800);
+  --color-bg-surface-sunken: #0f1517;
+  --color-bg-subtle: var(--palette-ink-800);
+  --color-bg-subtle-hover: var(--palette-ink-700);
+  --color-bg-inverse: var(--palette-ink-50);
+  --color-bg-backdrop: rgb(0 0 0 / 0.65);
+
+  --color-fg-default: #f1f4f2;
+  --color-fg-muted: var(--palette-ink-200);
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-fg-disabled: var(--color-fg-muted);
+  --color-fg-inverse: var(--palette-ink-900);
+  --color-fg-link: var(--palette-lime-400);
+  --color-fg-link-hover: var(--palette-lime-300);
+
+  --color-border-default: #2a3437;
+  --color-border-strong: var(--palette-ink-300);
+  --color-border-inverse: var(--palette-ink-100);
+
+  --color-accent: var(--palette-lime-400);
+  --color-accent-hover: var(--palette-lime-300);
+  --color-accent-active: var(--palette-lime-100);
+  --color-accent-subtle: var(--palette-lime-950);
+  --color-accent-subtle-hover: #2a3a14;
+  --color-fg-on-accent: var(--palette-ink-900);
+  --color-fg-accent: var(--palette-lime-400);
+
+  --color-focus-ring: var(--palette-lime-400);
+
+  --color-info-bg: var(--palette-sky-950);
+  --color-info-fg: #9ddcff;
+  --color-info-border: #1f5878;
+  --color-info-icon: var(--palette-sky-300);
+  --color-info-solid: var(--palette-sky-300);
+
+  --color-success-bg: var(--palette-lime-950);
+  --color-success-fg: var(--palette-lime-400);
+  --color-success-border: #4a6d14;
+  --color-success-icon: var(--palette-lime-400);
+  --color-success-solid: var(--palette-lime-400);
+
+  --color-warning-bg: var(--palette-amber-950);
+  --color-warning-fg: #ffcf85;
+  --color-warning-border: #7a5212;
+  --color-warning-icon: var(--palette-amber-400);
+  --color-warning-solid: var(--palette-amber-400);
+
+  --color-danger-bg: var(--palette-red-950);
+  --color-danger-fg: var(--palette-red-200);
+  --color-danger-border: #7d2a22;
+  --color-danger-icon: var(--palette-red-300);
+  --color-danger-solid: var(--palette-red-300);
+  --color-danger-solid-hover: var(--palette-red-200);
+  --color-fg-on-danger: #2a0b08;
+
+  --color-segment-warm-up: var(--palette-amber-300);
+  --color-segment-work: var(--palette-red-400);
+  --color-segment-recovery: var(--palette-sky-300);
+  --color-segment-cool-down: var(--palette-violet-300);
+
+  --color-ahead: var(--palette-lime-400);
+  --color-behind: var(--palette-amber-400);
+
+  --shadow-color: 0 0 0;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.45), 0 1px 2px rgb(var(--shadow-color) / 0.3);
+  --shadow-3: 0 8px 24px rgb(var(--shadow-color) / 0.5), 0 2px 6px rgb(var(--shadow-color) / 0.35);
+  --shadow-4: 0 20px 48px rgb(var(--shadow-color) / 0.6), 0 4px 12px rgb(var(--shadow-color) / 0.4);
+
+  color-scheme: dark;
+}
+
+/* ---------- Preference overrides ------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-deliberate: 0.01ms;
+    --duration-cue: 0.01ms;
+    --duration-celebrate: 0.01ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border-default: var(--color-border-strong);
+    --color-fg-muted: var(--color-fg-default);
+    --color-fg-subtle: var(--color-fg-muted);
+  }
+}
+
+/* Windows High Contrast / forced colours: hand control to system colours. */
+@media (forced-colors: active) {
+  :root {
+    --color-focus-ring: Highlight;
+    --color-border-default: CanvasText;
+    --color-border-strong: CanvasText;
+  }
+}
+
+/* Contrast references for the ten filled steps, sampled in sRGB from intensity-max. */
+:root {
+  --color-step-1: rgb(108 206 255);
+  --color-step-2: rgb(129 219 223);
+  --color-step-3: rgb(150 231 187);
+  --color-step-4: rgb(171 241 145);
+  --color-step-5: rgb(193 250 84);
+  --color-step-6: rgb(216 222 79);
+  --color-step-7: rgb(232 193 75);
+  --color-step-8: rgb(243 162 70);
+  --color-step-9: rgb(250 129 65);
+  --color-step-10: rgb(255 90 60);
+  --color-panel-control-bright: #484e50;
+}

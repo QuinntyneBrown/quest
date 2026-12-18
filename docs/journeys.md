@@ -2,7 +2,7 @@
 
 | Journey | Description | Effort (days) | % complete |
 | --- | --- | --- | --- |
-| Foundation | Workspace, test harness, design system and shared services (#10) | 21 | 29% |
+| Foundation | Workspace, test harness, design system and shared services (#10) | 21 | 43% |
 | Choose who's riding | Add a rider or pick one from the household before riding | 2 | 0% |
 | Open in an unsupported browser | Learn that Quest needs Chrome or Edge to ride | 1 | 0% |
 | Connect the bike | Pair the bike through the browser picker and see it connected | 4 | 0% |
