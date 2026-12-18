@@ -23,7 +23,13 @@ personal-best, ahead-or-behind and leaderboard read.
 - **`QuestDb`** (`domain/storage/`) — IndexedDB database `quest`, version 1, with the object stores
   `riders`, `rides` (key `id`, indexes `byRider` and `byRiderRoute`), `samples` (key
   `[rideId, t]`), `playlists` and `meta`. It opens on first use and closes when the app's
-  injector is destroyed.
+  injector is destroyed. `riders` is keyed by `id`, `playlists` by `riderId` and `meta` by `key`;
+  `byRider` indexes `riderId` and `byRiderRoute` indexes `[riderId, routeId]`. The upgrade
+  applies each version's changes in order from the version the device has, starting at 0. The
+  stores in `storage/` work through `QuestDb.run(stores, mode, work)`, one transaction that
+  resolves when it completes and rejects, undone, when any part fails; nothing else touches
+  `indexedDB`. It closes on `versionchange` so a newer Quest in another tab is not blocked. Unit
+  tests run against `fake-indexeddb`, replaced before each test so each starts empty.
 - **`RideStore`** (`@quest/api`, token `RIDE_STORE`) and **`IndexedDbRideStore`**
   (`domain/storage/`) — `open(meta)`, `append(rideId, sample)`, `close(rideId, summary)`,
   `list(riderId)`, `get(id)`, `samples(id)` and `recoverOpen()`.

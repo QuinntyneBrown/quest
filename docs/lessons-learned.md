@@ -32,3 +32,7 @@ The issue asked for the `A3` reply decoded "from the captured bytes", but the ca
 ## #26
 
 A simulated bike that answers in signals would have skipped the codec, so the model had to read commands, which only `protocol/` may know. Give the bike's side its own file there (`bike-side.ts`) and let the simulated link write and decode real frames. "Bound when the app opens with `?simulate`" met the lazy-loading rule: the binding is a provider function for the ride flow's lazy route, not a root provider; only `CLOCK` is bound in the root. Keeping the frame builder in one place (#25) made the bike's frames three lines each. `FakeClock.pending` turned "everything is released" into an assertion.
+
+## #27
+
+Closing through the open promise closed the connection a tick late, so "closed when the injector is destroyed" was not yet true when the test looked. Keep the open `IDBDatabase` beside the promise and close it synchronously; handle a close that arrives while the open is still pending. Assert an IndexedDB refusal by the error's `name`, not its message, which differs between the fake and the browser. The unit-test builder takes `setupFiles`, and the setup file must also be in `tsconfig.spec.json`'s `include`. `TestBed.resetTestingModule()` stands in for closing the app, as the #26 fake clock stood in for time.
