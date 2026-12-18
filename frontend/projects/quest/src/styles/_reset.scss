@@ -98,3 +98,17 @@ hr {
 :focus:not(:focus-visible) {
   outline: none;
 }
+
+/* Moving between pages is a short cross-fade, and nothing at all under reduced motion. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

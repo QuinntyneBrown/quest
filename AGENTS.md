@@ -55,7 +55,9 @@ with `docs/mocks/manifest.json` listing them. `docs/specs/`, the ADRs, `docs/det
 and the code follow the mocks. When a mock changes, the requirement, the ADR it touches and the
 detailed design are brought in line with it in that order, before any code.
 
-- **Wordmark:** not designed yet. When it is, it is recorded here and appears on every screen.
+- **Wordmark:** a lime rounded square holding an ink slash-and-stroke mark, beside "Quest" in
+  heavy italic Inter, as the mocks draw it (`.wordmark`; `qs-wordmark` in `@quest/components`).
+  It appears in the header of every screen and links to the routes.
 - **Form factors:** an 11" tablet in landscape (1194 × 834) and desktop (1024 px wide and up)
   beside the bike, and phone and tablet in portrait. Each mock is drawn for all of them.
 

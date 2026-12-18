@@ -27,7 +27,8 @@ connect to
 - **`app.config.ts`** — the composition root: zoneless change detection, the router with view
   transitions, and every token that is not the ride flow's.
 - **View transitions** — `withViewTransitions()`; the global stylesheet keeps the transitions to a
-  cross-fade and sets them to none under `prefers-reduced-motion: reduce` (L2-020).
+  cross-fade and sets them to none under `prefers-reduced-motion: reduce` (L2-020). Under
+  reduced motion the router also skips the transition as it is created, so nothing animates.
 - **Global styles** — tokens, `@font-face` for the self-hosted Inter and Barlow Condensed, the
   reset and utilities, taken from the mocks' `tokens.css`. Components read tokens by role.
   `styles.scss` only gathers the four partials in `projects/quest/src/styles/`; the fonts and
@@ -44,7 +45,19 @@ connect to
   `frame-src https://www.youtube-nocookie.com`; `connect-src 'self' https://www.youtube.com`
   (oEmbed titles); `object-src 'none'`; `base-uri 'self'`. No other origin is allowed, so no ride
   data can leave (L2-029).
-- **Not-found page** — the wildcard route, with a way back to the routes.
+- **Not-found page** — the wildcard route, with a way back to the routes: `NotFoundPage` in
+  `quest`, drawn with `Empty` and `Btn`.
+- **Shell** — `App` (`qs-root`) holds the skip link, `AppHeader` and the outlet inside
+  `<main id="main">`. The skip link focuses `<main>` in code: with `<base href="/">` a bare
+  `#main` link would load the home page. The header's parts are presentation components in
+  `@quest/components` that inject no router: `AppHeader` (`.app-header`, slots `wordmark`, `nav`
+  and `rider`), `Wordmark`, `Icon`, and `NavLink` and `Btn`, whose selectors sit on the `<a>` or
+  `<button>` itself (`a[qs-nav-link]`, `a[qs-btn]`), so the app puts `routerLink` on the same
+  element. On a phone a `NavLink` shows its icon only; its label is hidden from sight, not from
+  assistive technology, so the link keeps its name.
+- **Pages not built yet** — a route whose slice has not been built loads `PlaceholderPage`, which
+  shows the page's one `<h1>` from the route's data. Each slice replaces its route's
+  `loadComponent`.
 
 ### Mocks
 

@@ -4,6 +4,9 @@ export class HomePage extends BasePage {
   get heading() {
     return this.page.getByRole('heading', { level: 1 });
   }
+  get url() {
+    return this.page.url();
+  }
   /** The first family of the heading's font, once every font the page asked for has settled. */
   headingFontFamily() {
     return this.heading.evaluate(async (element) => {
