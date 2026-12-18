@@ -112,9 +112,12 @@ with best practice, say so and propose the correction; do not work around it sil
 
 A multi-project workspace under `frontend/projects/`. The baseline is three libraries, `api`
 (contracts, types and injection tokens), `domain`
-(the bike and its rules: `protocol/`, `bluetooth/`, `engine/`, `storage/`) and `components`
-(presentation), and one application, `quest`. The libraries are imported as `@quest/api`,
-`@quest/domain` and `@quest/components`.
+(the bike and its rules: `protocol/`, `bluetooth/`, `engine/`, `storage/`, `clock/`) and
+`components` (presentation), and one application, `quest`. `api` is imported as `@quest/api`.
+`domain` and `components` have no root entry point: each is imported by concern, as
+`@quest/domain/<concern>` (`@quest/domain/bluetooth`) and `@quest/components/<block>`
+(`@quest/components/btn`), through the `index.ts` of that folder and no deeper (ADR 0002). One
+barrel for a whole library would pull a lazy route's code into the initial bundle.
 
 That baseline is where the organisation starts, not a limit on it. When a concern earns its own
 library (a `video` library for a player, a `world` library for 3D rendering, as Telo Ride 1

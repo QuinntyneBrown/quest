@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Btn, Empty } from '@quest/components';
+import { Btn } from '@quest/components/btn';
+import { Empty } from '@quest/components/empty';
 
 /** The page for an address that is not on this device, with the way back to the routes. */
 @Component({

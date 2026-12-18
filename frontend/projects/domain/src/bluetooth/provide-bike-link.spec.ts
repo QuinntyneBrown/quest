@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { BIKE_LINK, CLOCK } from '@quest/api';
-import { FakeClock } from '../lib/fake-clock';
+import { FakeClock } from '../clock/fake-clock';
 import { provideBikeLink } from './provide-bike-link';
 import { SimulatedBikeLink } from './simulated-bike-link';
 

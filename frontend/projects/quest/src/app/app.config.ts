@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
 import { CLOCK } from '@quest/api';
-import { SystemClock } from '@quest/domain';
+import { SystemClock } from '@quest/domain/clock';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {

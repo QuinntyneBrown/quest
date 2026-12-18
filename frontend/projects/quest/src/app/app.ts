@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, type ElementRef, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AppHeader, NavLink, Wordmark } from '@quest/components';
+import { AppHeader } from '@quest/components/app-header';
+import { NavLink } from '@quest/components/nav-link';
+import { Wordmark } from '@quest/components/wordmark';
 
 /** The shell every page stands in: the skip link, the header and the page's outlet. */
 @Component({

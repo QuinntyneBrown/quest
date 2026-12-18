@@ -5,8 +5,8 @@
   "compilerOptions": {
     "paths": {
       "@quest/api": ["./projects/api/src/public-api.ts"],
-      "@quest/components": ["./projects/components/src/public-api.ts"],
-      "@quest/domain": ["./projects/domain/src/public-api.ts"]
+      "@quest/components/*": ["./projects/components/src/lib/*/index.ts"],
+      "@quest/domain/*": ["./projects/domain/src/*/index.ts"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

@@ -1,5 +1,5 @@
 import { BikeLinkError } from '@quest/api';
-import { FakeClock } from '../lib/fake-clock';
+import { FakeClock } from '../clock/fake-clock';
 import { SimulatedBikeLink } from './simulated-bike-link';
 
 describe('SimulatedBikeLink', () => {
