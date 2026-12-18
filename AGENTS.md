@@ -234,7 +234,7 @@ tests. A test suite proves behaviour.
 ## Skills
 
 The skills in `.claude/skills/` (mirrored in `.agents/skills/` for other agents; keep the two
-identical) are the ones Telo Ride 1 is built with:
+identical) are the ones Telo Ride 1 is built with, brought up to date from Fonti and Oggio:
 
 | Skill | Use it to |
 |---|---|
@@ -248,6 +248,8 @@ identical) are the ones Telo Ride 1 is built with:
 | `angular-new-app`, `angular-developer` | Scaffold the workspace and write current Angular |
 | `implementing-incrementally` | Build a slice with ATDD |
 | `creating-videos` | Film a finished slice for `docs/videos/` |
+| `time-bound-answers` | Answer within a time limit, such as "yes or no in 10 seconds" |
+| `time-bound-requests` | Do a task within a time limit, such as "make a PR in 60 seconds" |
 
 ## Lessons learned and progress
 
