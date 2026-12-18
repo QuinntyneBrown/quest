@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.setup {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  max-width: 28rem;
+}
+.setup__text {
+  margin-top: var(--space-2);
+}
+.setup__lead {
+  font: var(--text-h4);
+  margin-block: var(--space-2) var(--space-4);
+}
+.setup__bike {
+  margin-top: var(--space-3);
+}

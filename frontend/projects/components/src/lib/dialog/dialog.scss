@@ -36,11 +36,26 @@
   gap: var(--space-4);
   padding: var(--space-6) var(--space-6) 0;
 }
+.dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  flex: none;
+  background: var(--color-info-bg);
+  color: var(--color-info-icon);
+}
+.dialog__icon--success {
+  background: var(--color-success-bg);
+  color: var(--color-success-icon);
+}
 .dialog__heading {
   flex: 1;
 }
 .dialog__title {
   font: var(--text-h3);
+  overflow-wrap: anywhere;
 }
 .dialog__description {
   color: var(--color-fg-muted);
@@ -49,6 +64,10 @@
 .dialog__body {
   padding: var(--space-4) var(--space-6);
   flex: 1;
+}
+/* A dialog with nothing to add under its heading keeps only the gap. */
+.dialog__body:empty {
+  padding-block: var(--space-2);
 }
 .dialog__footer {
   display: flex;

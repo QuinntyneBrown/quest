@@ -1,0 +1,58 @@
+<qs-dialog
+  headingId="connect-bike-title"
+  descriptionId="connect-bike-description"
+  [heading]="heading()"
+  [description]="description()"
+  [icon]="state() === 'success' ? 'check' : 'bluetooth'"
+  [iconTone]="state() === 'success' ? 'success' : 'info'"
+  [closable]="state() !== 'success'"
+  [busy]="state() === 'busy'"
+  (dismiss)="close()"
+>
+  @switch (state()) {
+    @case ('busy') {
+      @if (link.bikeName(); as name) {
+        <qs-inline-status [progress]="true">Connecting to {{ name }}…</qs-inline-status>
+      } @else {
+        <qs-inline-status>Waiting for you to pick your bike in the list…</qs-inline-status>
+      }
+    }
+    @case ('cancelled') {
+      <qs-alert heading="No bike connected">You closed the list before picking a bike.</qs-alert>
+    }
+    @case ('failed') {
+      <qs-alert tone="danger" heading="Couldn't connect to the bike.">
+        Make sure it's on and nearby, then pedal a few strokes to wake it.
+      </qs-alert>
+    }
+  }
+  @if (state() !== 'success') {
+    <button slot="footer" qs-btn type="button" [disabled]="state() === 'busy'" (click)="close()">
+      Not now
+    </button>
+  }
+  <button
+    slot="footer"
+    id="connect-bike-primary"
+    qs-btn
+    variant="primary"
+    type="button"
+    [attr.aria-busy]="state() === 'busy' ? 'true' : null"
+    (click)="primary()"
+  >
+    @switch (state()) {
+      @case ('success') {
+        Done
+      }
+      @case ('cancelled') {
+        Try again
+      }
+      @case ('failed') {
+        Try again
+      }
+      @default {
+        Connect
+      }
+    }
+  </button>
+</qs-dialog>

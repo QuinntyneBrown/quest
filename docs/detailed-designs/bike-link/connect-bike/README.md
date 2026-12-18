@@ -32,7 +32,14 @@ The shared Playwright fixture installs a fake before navigation. A spec explicit
   `navigator.bluetooth.requestDevice` filtered on the Echelon service
   `0bf669f1-45f2-11e7-9598-0800200c9a66`, connects GATT, subscribes to the notify
   characteristic and runs the start-up exchange: `A1` device info, `A3` resistance range, then
-  `B0` start data stream. `ble` becomes `connected` once the `A3` reply sets `range`.
+  `B0` start data stream, at least 300 ms apart on the `Clock`. `ble` becomes `connected` once
+  the `A3` reply sets `range`. The packet capture holds no `A3` reply, so a bike that has not
+  answered within 2 seconds is taken to have the range 1 to 32 and connects all the same: a
+  rider is never locked out by a reply whose layout is not yet confirmed on hardware.
+  `bikeName` is set as soon as the bike is picked, so the dialog can say which bike it is
+  connecting to; a bike without a name is "Bike". Every write goes through one promise queue.
+  `setTargetResistance` keeps the level within `range`. The link takes `navigator.bluetooth`
+  through a function, so its unit tests give it a bike of their own on the fake clock.
 - **`SimulatedBikeLink`** (`domain/bluetooth/`) — implementation bound when the app opens with
   `?simulate`. It answers the same exchange from a model of the bike so every feature runs end
   to end without hardware. The model, **`SimulatedBike`**, reads the written frames with
@@ -60,9 +67,17 @@ The shared Playwright fixture installs a fake before navigation. A spec explicit
   setup shows its `unsupported` state and no screen offers Connect.
 - **`RideSetupPage`** (`quest`) — shows the bike card (mock block `.bike-status`) and the Connect
   button. It opens **`ConnectBikeDialog`**, which calls `BikeLink.connect()` and shows the
-  `busy`, `success`, `cancelled` and `failed` states of the mock.
+  `picker`, `busy`, `success`, `cancelled` and `failed` states of the mock. Connect, Try again
+  and Done are one button, so focus stays put as the dialog changes; the success state closes on
+  its own after 1.5 seconds on the `Clock`. While the bike is being connected the dialog cannot
+  be dismissed. Dialogs are opened through `openDialog` (`quest`, `dialogs/`), which imports the
+  dialog and the CDK when asked and passes the page's injector, so the dialog sees the route's
+  `BIKE_LINK`. Until the route, scenery, look and playlist slices add their panels, the page
+  holds the Bike panel alone.
+- **`provideBikeLink()`** binds `SimulatedBikeLink` with `?simulate` and `WebBluetoothBikeLink`
+  otherwise; `isSimulated()` lets the page offer Connect for the simulated bike in any browser.
 - **`BikeStatus`** (`@quest/components`, selector `qs-bike-status`) — presentation of the link
-  state. The bike's name is bound with text interpolation only, never `innerHTML`, so a name such
+  state, inside a dark `Panel`; `Alert` and `InlineStatus` carry the dialog's notices. The bike's name is bound with text interpolation only, never `innerHTML`, so a name such
   as `<b>x</b>` stays literal text.
 
 The bike's name, the error codes and the `ble` values are data. A cancelled picker leaves `ble`

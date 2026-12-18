@@ -13,10 +13,8 @@ export const rideRoutes: Routes = [
     children: [
       {
         path: '',
-        title: 'Ride setup · Quest',
-        data: { heading: 'Ride setup' },
-        loadComponent: () =>
-          import('../pages/placeholder/placeholder').then((m) => m.PlaceholderPage),
+        title: 'Ready to ride · Quest',
+        loadComponent: () => import('../pages/ride-setup/ride-setup').then((m) => m.RideSetupPage),
       },
     ],
   },

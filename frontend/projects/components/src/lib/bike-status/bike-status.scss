@@ -1,0 +1,40 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.bike-status__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-cockpit-accent);
+  color: var(--color-fg-on-accent);
+  flex: none;
+}
+.bike-status__text {
+  min-width: 0;
+}
+.bike-status__name {
+  font: var(--text-h4);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+.bike-status__meta {
+  font: var(--text-body-sm);
+  color: var(--color-cockpit-muted);
+}
+.bike-status__resistance {
+  margin-left: auto;
+  text-align: right;
+}
+.num {
+  display: block;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--letter-spacing-tight);
+  font-size: var(--font-size-metric-md);
+  line-height: 1;
+}
