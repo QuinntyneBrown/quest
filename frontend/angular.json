@@ -123,7 +123,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/domain/tsconfig.spec.json"
+            "tsConfig": "projects/domain/tsconfig.spec.json",
+            "setupFiles": ["projects/domain/src/test-setup.ts"]
           }
         }
       }
