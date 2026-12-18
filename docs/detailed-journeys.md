@@ -13,3 +13,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #21 | Angular workspace | Build and check the static app in CI | 3 | Foundation | L2-028 | 100% |
 | #22 | Playwright harness | Isolate Bluetooth and browser traffic | 3 | Foundation | Enabling work | 100% |
 | #23 | Design system | Extract components and check colour pairs | 3 | Foundation | L2-026, L2-027 | 100% |
+| #24 | Global foundations | Ship tokens, self-hosted fonts, the reset and utilities | 2 | Foundation | L2-026, L2-027 | 100% |

@@ -20,3 +20,7 @@ The running app handled the exception probe before Playwright could observe a pa
 ## #23
 
 The inverse toast surface exposed seven icon contrasts missed by the starter pairs. Check icons against the actual surface and sample all ten intensity fills. Keeping mock CSS entry points preserved relative links. The #21 and #22 harness needed no changes for the documentation.
+
+## #24
+
+The mocks switch themes with `[data-theme="dark"]`, but the app follows `prefers-color-scheme`, so the token file could not be copied as it stands. Convert the dark block to a media query on `:root` and keep the rest byte for byte. Fonts go in `public/` so their licences ship with them; a root-relative `url()` is left alone by the builder. Prove a font with `document.fonts` and the resource timing entries, not the computed family alone, which names a font even when it never loaded. The #22 guard fixture gave the "nothing off localhost" half of the criterion for free.
