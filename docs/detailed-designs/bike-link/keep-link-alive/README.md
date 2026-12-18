@@ -18,7 +18,9 @@ it gives back when its owner is destroyed.
 ## Description
 
 - **`Clock`** (`@quest/api`, token `CLOCK`) — contract for time: `now()` and `every(ms, fn)`,
-  which returns a cancel function. The app binds `SystemClock`; unit tests bind a fake clock.
+  which returns a cancel function. The app binds `SystemClock` in `app.config.ts`; unit tests
+  use `FakeClock`, whose `advance(ms)` runs the timers that fall due in time order and whose
+  `pending` count proves a timer was released. Both are in `domain/lib/`.
 - **`KeepaliveTimer`** (`domain/bluetooth/`) — starts `clock.every(1000, …)` when `ble` becomes
   `connected` and writes `FrameEncoder.keepalive()` on each tick. It stops when `ble` leaves
   `connected`, so no keepalive is queued against a dead link.

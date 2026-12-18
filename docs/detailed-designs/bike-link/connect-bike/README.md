@@ -35,7 +35,13 @@ The shared Playwright fixture installs a fake before navigation. A spec explicit
   `B0` start data stream. `ble` becomes `connected` once the `A3` reply sets `range`.
 - **`SimulatedBikeLink`** (`domain/bluetooth/`) — implementation bound when the app opens with
   `?simulate`. It answers the same exchange from a model of the bike so every feature runs end
-  to end without hardware.
+  to end without hardware. The model, **`SimulatedBike`**, reads the written frames with
+  `CommandDecoder` and notifies `D1`, `D2` and the `A3` reply built by `BikeFrameEncoder` (both in
+  `protocol/bike-side.ts`), so the simulated link runs through the same bytes as the real one.
+  Its range is 1 to 32, it clamps a target resistance as a bike does, a test sets its `cadence`
+  and `drop()` and `comeBack()` take it out of range and back.
+- **`provideBikeLink()`** (`domain/bluetooth/`) — binds `BIKE_LINK` on the lazy route of the ride
+  flow, never in the root: the simulated link when Quest was opened with `?simulate`.
 - **`FrameEncoder`** and **`FrameDecoder`** (`domain/protocol/`) — build and parse frames:
   marker `F0`, frame type, payload length, payload and checksum. The decoder identifies a frame
   by marker, type and total length, as `docs/protocol/echelon-ble-frames.md` sets out, and
