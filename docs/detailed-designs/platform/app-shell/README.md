@@ -23,9 +23,9 @@ connect to
 - **Entry points** — `@quest/domain` and `@quest/components` are imported by concern
   (`@quest/domain/bluetooth`, `@quest/components/btn`), never through one barrel, so what a lazy
   route imports stays in that route's chunk ([ADR 0002](../../../adr/0002-library-entry-points-per-concern.md)).
-- **`angular.json` budgets** — an initial budget of `275` kB (warning) and `280`
-  kB (error), measured at 258 kB with the router in use and at 274 kB once the first screen
-  also holds the rider store, the database and the rider switch, and a per-component style budget of 4 kB (warning) and 6 kB (error), set by the scaffolding slice and checked by
+- **`angular.json` budgets** — an initial budget of `300` kB (warning) and `320` kB (error), raw
+  ([ADR 0003](../../../adr/0003-initial-bundle-budget.md)); about 263 kB of the measured 283 kB is
+  Angular itself. There is also a per-component style budget of 4 kB (warning) and 6 kB (error), set by the scaffolding slice and checked by
   `ng build` in CI (L2-028). Three.js, `@quest/world` and `@quest/video` are imported dynamically
   only.
 - **`app.config.ts`** — the composition root: zoneless change detection, the router with view

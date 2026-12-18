@@ -38,6 +38,19 @@ describe('IndexedDbRiderStore', () => {
     expect(store.current()).toEqual(quinn);
   });
 
+  it.each([
+    ['', 'empty'],
+    ['   ', 'empty'],
+    ['x'.repeat(31), 'too-long'],
+    [' quinn ', 'duplicate'],
+  ])('refuses to add %j, with the code %s, and adds nobody', async (name, refusal) => {
+    const store = open();
+    const quinn = await store.add('Quinn');
+    expect(await code(store.add(name))).toBe(refusal);
+    expect(await store.list()).toEqual([quinn]);
+    expect(store.current()).toEqual(quinn);
+  });
+
   it('lists riders in the order they were added', async () => {
     const store = open();
     for (const name of ['Quinn', 'Maya', 'Dev']) {

@@ -60,3 +60,39 @@
   border-color: var(--color-bg-subtle);
   color: var(--color-fg-muted);
 }
+:host(.btn--ghost) {
+  --btn-bg: transparent;
+  --btn-border: transparent;
+}
+:host(.btn--icon) {
+  padding: 0;
+  width: var(--control-height-md);
+  flex: none;
+}
+:host([aria-busy='true']) {
+  color: transparent;
+  pointer-events: none;
+}
+:host([aria-busy='true'])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.1em;
+  height: 1.1em;
+  border: var(--border-width-thick) solid var(--btn-fg);
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin calc(var(--duration-slow) * 2.5) linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Under reduced motion the ring stands still; aria-busy still says the work is under way. */
+@media (prefers-reduced-motion: reduce) {
+  :host([aria-busy='true'])::after {
+    animation: none;
+  }
+}
