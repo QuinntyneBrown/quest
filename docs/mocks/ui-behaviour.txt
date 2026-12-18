@@ -1,0 +1,408 @@
+QUEST - UI BEHAVIOUR FOR DESIGN
+================================
+
+What Quest is
+-------------
+Quest is a riding app for a smart exercise bike at home. The rider pairs the bike over
+Bluetooth, picks a hand-built interval (HIIT) route and a scenery, and rides. Quest sets the
+bike's resistance as they pedal and shows, live, whether they are beating their personal best.
+Several people can share one device, each with their own history, bests, look and playlist,
+and a leaderboard per route. A small YouTube player plays the rider's own playlist during the
+ride. Everything is kept on the device; a ride works with no network (only the YouTube player
+needs one).
+
+Quest is meant to be the most beautiful, state-of-the-art app of its family: a distinctive visual
+direction, not a template. Calm and premium off the bike, bold and glanceable on it.
+
+Who uses it and where
+---------------------
+- One rider at a time, on a bike, sweating, glancing at a screen about an arm's length or more
+  away. During a ride, everything must be readable at a glance and hittable with a quick tap.
+- Devices: an 11" tablet in landscape (1194 x 834) on the bike's tablet holder, the main target;
+  a desktop or laptop (1024 px wide and up) beside the bike; and phones and tablets in portrait.
+  Design every screen for all of these.
+- Runs in Chrome or Edge.
+- Light and dark themes. The ride screen may be dark-first.
+
+Words to use (use exactly these, no synonyms)
+---------------------------------------------
+- Rider: the person riding. "Who's riding?"
+- Route: a hand-built interval workout. It has a length in minutes, laps, and segments.
+- Segment: one part of a route. Each is one of four kinds: Warm-up, Work, Recovery, Cool-down.
+- Scenery: the place the rider rides through. Separate from the route; it only looks nice.
+- Resistance: the level the bike reports right now.
+- Target resistance: the level Quest is asking the bike for.
+- Intensity: the rider's 1 to 10 dial (drawn as a thermometer) that scales the Work segments.
+- Work energy: the energy, in kJ, the rider put out during Work segments only. This is what the
+  personal best and the leaderboard are measured in.
+- Output: the ride's total energy in kJ.
+- Personal best (PB): a rider's highest work energy on a route.
+- Look: how the on-screen rider avatar looks (build, height, helmet colour). Cosmetic only.
+- Playlist: a rider's own list of YouTube videos.
+
+Global rules for every screen
+-----------------------------
+- Touch targets at least 44 x 44 px. Everything works by touch and by keyboard.
+- Colour is never the only way a state is shown: pair it with words, icons or shape. This matters
+  most for segment kinds and for ahead/behind.
+- WCAG 2.2 AA: contrast, visible focus, names on every control.
+- Respect "reduce motion": transitions become instant or a fade; the ride camera does not sway.
+- Motion explains a change of state or place; it never delays the rider.
+- Text the rider types (names) and text from outside (bike name, video titles) is shown as plain
+  text.
+- Before a ride, the header always shows who is riding, with a way to switch rider. During a
+  ride the rider cannot be switched.
+
+SCREEN LIST
+-----------
+ 1. Who's riding
+ 2. Home (choose a route)
+ 3. Route details (with leaderboard and the rider's history on that route)
+ 4. Ride setup (scenery, look, connect the bike, start)
+ 5. Connect the bike (Bluetooth)
+ 6. Choose a scenery
+ 7. Choose your look
+ 8. Playlist
+ 9. The ride (the main screen)
+10. Paused
+11. Reconnecting to the bike
+12. End ride early (confirm)
+13. Ride summary
+14. Ride history
+15. Unsupported browser
+
+
+1. WHO'S RIDING
+---------------
+Purpose: before anything else, the person says who they are, so their rides and bests are kept
+apart from other people on the same device. No passwords, no accounts: a rider is just a name.
+
+Shown when: Quest opens and no rider has been chosen yet, or when anyone taps the rider's name in
+the header to switch.
+
+Content:
+- Heading: "Who's riding?"
+- The riders already on this device, as large tappable cards: name, their chosen look (a small
+  avatar of their rider), and a quiet line such as "Last rode Tue" or "New".
+- An "Add a rider" card.
+
+Adding a rider: opens a small dialog with one field, "Your name", and "Add". Rules:
+- Name 1 to 30 characters.
+- Cannot match an existing rider's name ignoring capitals and spaces ("Quinn" and " quinn" are
+  the same). Message: "Quinn is already riding here. Pick Quinn instead."
+- Empty: "Enter your name."
+- Too long: "Use 30 characters or fewer."
+- On Add: the new rider becomes the current rider and goes to Home.
+
+Choosing a rider: tap their card. They become the current rider; Quest remembers them, so next
+time Quest opens straight onto Home with them selected (the header still lets you switch).
+
+States: first run (no riders yet: just the welcome and "Add a rider"), several riders, many
+riders (cards wrap or scroll), adding (dialog), invalid name.
+
+
+2. HOME (CHOOSE A ROUTE)
+------------------------
+Purpose: pick what to ride.
+
+Header (every screen before a ride): wordmark, current rider's name with their avatar (tap to
+switch rider), Playlist, Ride history.
+
+Content: the list of routes (built by the developer and shipped with the app). Each route card:
+- Name, e.g. "Pyramid 30".
+- Length in minutes and laps, e.g. "30 min - 3 laps".
+- A segment profile: a small bar chart across the card's width, one bar per segment, width =
+  duration, height = target resistance. Work segments must stand out from Warm-up, Recovery and
+  Cool-down by more than colour (e.g. a pattern or a label).
+- The current rider's personal best on it, e.g. "PB 182 kJ", or "Not ridden yet".
+- The rider's leaderboard place if they have one, e.g. "2nd of 4".
+
+Tap a card: go to Route details.
+
+States: default, the rider has a PB on some routes and not others.
+
+
+3. ROUTE DETAILS
+----------------
+Purpose: see a route properly and start it.
+
+Content:
+- Name, description, length, laps.
+- Large segment profile with a timeline: warm-up at the start, then the lap's segments repeated
+  once per lap, then cool-down at the end. Labels on each segment kind. Shows the target
+  resistance of each segment.
+- Your best: the current rider's PB work energy and its date, or "Not ridden yet".
+- Your rides on this route: each ride's date and work energy, oldest to newest, shown as a small
+  trend chart, with the PB marked.
+- Leaderboard for this route: every rider who has finished it, ranked by their best work energy,
+  highest first: place, name, avatar, kJ, date. One row per rider. Ties: whoever set it first
+  ranks higher. The current rider's row is highlighted. Riders who have never finished the route
+  are not listed.
+- Primary button: "Ride this route" -> Ride setup.
+
+States: never ridden by anyone (no leaderboard yet: "No one has finished this route yet. Be the
+first."), ridden by others but not this rider, the rider holds first place, long leaderboard.
+
+
+4. RIDE SETUP
+-------------
+Purpose: the last stop before riding. One screen, three things to settle, one big Start.
+
+Content:
+- The route chosen (name, length, laps, small profile), with "Change".
+- Scenery: a preview image of the chosen scenery with "Change" -> Choose a scenery. Defaults to
+  the scenery this rider chose last time, or the first one.
+- Look: the rider's avatar with "Change" -> Choose your look.
+- Bike: connection status.
+  - Not connected: "Connect your bike" button -> Connect the bike.
+  - Connected: the bike's name, "Connected", and the resistance it reports.
+- Playlist: "Your playlist: 6 videos" with "Edit" -> Playlist. If empty: "No videos. Add some to
+  watch while you ride." If there is no network: "The player needs a network. You can still
+  ride."
+- Start ride: disabled until the bike is connected; when disabled it says why ("Connect your bike
+  to start").
+
+States: bike not connected, connecting, connected, no network, empty playlist.
+
+
+5. CONNECT THE BIKE
+-------------------
+Purpose: pair the smart bike over Bluetooth. Chrome/Edge show their own device picker; Quest
+shows what happens around it.
+
+Flow:
+- "Connect your bike" -> the browser's Bluetooth picker opens.
+- Rider picks the bike -> "Connecting..." (busy state) -> "Connected to <bike name>" -> back to
+  Ride setup, with the bike shown as connected.
+- Rider cancels the picker -> "No bike connected" message with "Try again".
+- Connection fails -> "Couldn't connect to the bike. Make sure it's on and nearby." with
+  "Try again".
+
+States: idle, picker open, connecting, connected, cancelled, failed.
+
+
+6. CHOOSE A SCENERY
+-------------------
+Purpose: pick where to ride. Scenery is only a pleasant place to ride through; it never changes
+the route's resistance, length or laps. Say this in a short line: "Scenery doesn't change your
+workout."
+
+Content: a gallery of sceneries (e.g. a lakeside park), each with a large preview image and a
+name. The current choice is marked. Tap to choose, then back to Ride setup. The choice is
+remembered for this rider.
+
+The scenery loops, so any route length fits any scenery.
+
+
+7. CHOOSE YOUR LOOK
+-------------------
+Purpose: pick how your rider looks on screen. Purely cosmetic: it never changes the ride.
+
+Content: a set of riders that differ in build (slimmer, more muscular), height (taller, shorter)
+and gear (helmet colour such as red or green, kit colour). Show each as a 3D or illustrated
+preview. Tap one to choose; it rotates or animates slightly when chosen (respect reduce motion).
+Each choice has a text name for screen readers, e.g. "Tall, muscular, red helmet". The choice is
+saved for this rider.
+
+
+8. PLAYLIST
+-----------
+Purpose: each rider manages their own YouTube playlist. This screen works with no bike connected
+and never asks to connect one. Reach it from the header or from Ride setup, before or between
+rides, not during one.
+
+Content:
+- Heading: "<Name>'s playlist".
+- Add box: one field, "Paste a YouTube video or playlist link", and "Add".
+  - A video link adds that video to the end.
+  - A playlist link adds all its videos to the end, in order.
+  - Not a YouTube link: "That isn't a YouTube link." Nothing is added.
+  - A link without a valid video: "We couldn't find a video in that link." Nothing is added.
+- The list: each video shows its thumbnail, title (plain text) and length, in play order.
+  - Reorder by dragging a handle, and also by "Move up"/"Move down" buttons for keyboard and
+    touch users.
+  - Remove with a delete button on each row; show an "Undo" toast for a few seconds.
+- Changes save automatically, on the device.
+
+States: empty ("Your playlist is empty. Paste a YouTube link to add a video."), a few videos, a
+long list, adding (busy), invalid link, no network (titles and thumbnails may not load: show the
+link and a placeholder, and say "Connect to the internet to see video titles.").
+
+
+9. THE RIDE (MAIN SCREEN)
+-------------------------
+This is the heart of Quest and must be the most beautiful screen. The rider is pedalling hard
+and glancing at it, so information is large, high-contrast and placed at the edges, leaving the
+3D scene clear in the middle.
+
+9a. The 3D scene (full screen, behind everything)
+- The rider's chosen avatar riding through the chosen scenery in 3D, seen from behind and a
+  little above (chase camera).
+- The avatar's pedals turn at the bike's real cadence. The faster the rider pedals, the faster
+  they move through the scenery; when they stop pedalling, they coast to a stop.
+- The scenery path loops; the ride never "reaches the end" of the world.
+- Must run smoothly at 60 frames per second on a low-power tablet; the scene quietly lowers its
+  own detail if the device struggles.
+
+9b. Top bar
+- Ride clock: elapsed time, e.g. 12:34, and time left in the ride.
+- Lap: "Lap 2 of 3".
+- Route name (small).
+- Bike link status: a small Bluetooth indicator, connected or reconnecting.
+- Pause button.
+
+9c. Segment panel (the most important information)
+- Current segment kind, as a big label: WARM-UP, WORK, RECOVERY or COOL-DOWN, each with its own
+  colour and icon. Work should feel intense; Recovery calm.
+- Time left in this segment, as a large countdown, plus a ring or bar draining.
+- Next: the next segment's kind, its target resistance and its length, e.g. "Next: Work - 24 -
+  1:00".
+- In the last 3 seconds of a segment, a countdown 3, 2, 1 builds anticipation for the change.
+- SEGMENT CHANGE CUE (important): most of the ride is calm and smooth - scenery, dials, metrics.
+  When a segment changes, a big label pulses over the middle of the screen so the rider can't
+  miss it, then settles back into the segment panel:
+  - Work starts: a large, bold, pulsing "WORK" label (hot colour, strong pulse, e.g. 3 beats over
+    about 2 seconds), with the new target resistance under it.
+  - Recovery starts: a large, softer pulsing "RECOVER" label (cool colour, gentler pulse).
+  - Warm-up and Cool-down get the same cue in their own calm style ("WARM-UP", "COOL-DOWN").
+  - The label never blocks the controls, is announced once to screen readers, and under reduce
+    motion fades in and out instead of pulsing.
+- A thin route progress strip along one edge showing every segment of the whole ride, with a
+  marker for where the rider is now.
+
+9d. Resistance
+- Target resistance (what Quest is asking for), large.
+- Resistance (what the bike reports), beside it, smaller. When they differ for a moment (the bike
+  is catching up), show it settling.
+
+9e. Live stats
+- Power in watts (estimated from cadence and resistance), cadence in rpm, output so far in kJ.
+
+9f. Ahead or behind your best (the personal best race)
+- Compares the rider's work energy so far with their own best ride on this route, at the same
+  point in the route. Only Work segments count; during Warm-up, Recovery and Cool-down the
+  difference holds still.
+- Ahead: "Ahead of your best +4.2 kJ", with an upward icon and a positive colour.
+- Behind: "Behind your best -3.1 kJ", with a downward icon and a warning colour (never colour
+  alone: words and icon always).
+- A small two-line race bar: you vs. your best, so the gap is visible at a glance.
+- When it flips between ahead and behind, it animates once and is announced to screen readers
+  once. It must not flash or nag.
+- No best yet on this route: show "Work energy 12.6 kJ - set your first best".
+- Optional idea: a faint "ghost" rider in the scene showing where the best ride was at this
+  point.
+
+9g. Intensity thermometer (the dial)
+- A vertical thermometer on one side of the screen with levels 1 to 10. It starts at 5 every
+  ride. 5 means "the route as written".
+- The rider drags it, taps a level, or uses + / - buttons (and arrow keys on a keyboard). Big
+  enough to hit mid-sprint. It stops at 1 and at 10.
+- It changes only the Work segments: each level above 5 adds 10% to their target resistance,
+  each level below removes 10% (level 7 turns a target of 20 into 24; level 3 turns it into 16).
+  Warm-up, Recovery and Cool-down are never changed.
+- The change applies from now on: to the current Work segment within a second, and to every
+  remaining Work segment.
+- Show the effect clearly: when the rider moves it, the target resistance number updates and
+  briefly shows the change, e.g. "Work +20%". During Recovery, moving it shows "Applies to your
+  next Work segment".
+- Fill colour warms as the level rises (blue/cool at 1 to red/hot at 10), with the number always
+  shown.
+- Screen readers: a slider named "Intensity", value "7 of 10".
+- A higher intensity can lead to a new personal best; the ride records every change.
+
+9h. Picture-in-picture YouTube player
+- A small video window floating over one corner of the ride screen, playing the rider's own
+  playlist in order, starting from the first video, moving to the next automatically.
+- It never covers the segment panel, the target resistance, the ahead/behind indicator or the
+  thermometer. The rider can drag it to another corner (it snaps to corners).
+- Controls on the player: play/pause, next video, previous video, mute, a size toggle (small /
+  larger), and hide. Hidden, it collapses to a small "Video" chip that brings it back.
+- It never affects the ride: pausing the video doesn't pause the ride, and pausing the ride
+  doesn't have to pause the video (show this behaviour in the mock as: video keeps playing,
+  muted control available).
+- No network: no player; a small dismissible note "Videos need a network" appears once.
+- Empty playlist: no player and no note.
+- Video ends and playlist ends: the player shows "End of playlist" with "Play again".
+
+9i. Ending normally
+- When the final Cool-down segment ends, the ride ends on its own: a short celebratory
+  transition, the bike is set to its lowest resistance, then Ride summary.
+
+States to draw for the ride screen: the WORK cue pulsing, the RECOVER cue pulsing, Warm-up, Work (ahead of best), Work (behind best), Recovery,
+Cool-down, last 3 seconds before a segment change, intensity being changed, intensity at 10,
+no best yet, player shown, player moved to another corner, player hidden, no network, final
+seconds of the ride.
+
+
+10. PAUSED
+----------
+- Shown over the frozen ride (scene dimmed and blurred). The clock and segments stop. Quest stops
+  sending resistance changes.
+- Big "Resume". Secondary "End ride".
+- Shows where the rider is: segment, time left in it, lap, ahead/behind so far.
+- Resume continues exactly where it stopped.
+
+
+11. RECONNECTING TO THE BIKE
+----------------------------
+- If the bike drops mid-ride, the ride pauses on its own and a banner/overlay says
+  "Bike disconnected. Reconnecting..." with a 60-second countdown.
+- Quest tries to reconnect to the same bike by itself (no picker).
+- Reconnected: "Bike reconnected", the target resistance is sent again, and the ride resumes
+  from where it paused (a short 3-2-1 before resuming is nice).
+- 60 seconds without the bike: "Couldn't reconnect to the bike." with "Try again" (opens the
+  picker) and "End ride" (keeps the ride as recorded so far).
+
+
+12. END RIDE EARLY (CONFIRM DIALOG)
+-----------------------------------
+- "End this ride?" "Your ride so far will be saved, but a ride ended early can't become your
+  personal best."
+- Buttons: "Keep riding" (default) and "End ride".
+- Ended rides are marked "Ended early" everywhere they appear.
+
+
+13. RIDE SUMMARY
+----------------
+Purpose: the payoff. Celebrate, then show the numbers.
+
+Content:
+- Headline: if a new PB: "New personal best!" with a celebratory moment (confetti-like motion,
+  reduced to a fade under reduce motion). If not: "Ride complete" and how close they got, e.g.
+  "3.1 kJ off your best".
+- If the new best moves the rider up the route's leaderboard: "You're now 1st on Pyramid 30" (or
+  their new place).
+- Work energy (big), PB comparison, output in kJ, duration, laps finished, average and max power,
+  average and max cadence.
+- A chart of power across the ride, with segment kinds shaded behind it.
+- Intensity used, e.g. "Intensity 7" or "Intensity 5 -> 7 at 12:30".
+- Route and scenery names.
+- Buttons: "Done" (to Home), "See leaderboard" (Route details), "Ride again".
+
+States: new PB, not a PB, first ride on the route (it's automatically the PB), ended early (no
+PB possible: "Ended early - not counted for your best"), moved up the leaderboard.
+
+
+14. RIDE HISTORY
+----------------
+- The current rider's rides only, newest first.
+- Each row: date and time, route name, duration, output in kJ, work energy, a PB badge if it was
+  a best, "Ended early" tag where it applies.
+- Tap a row: that ride's summary (same as screen 13, read-only).
+- Filter by route.
+
+States: empty ("No rides yet. Pick a route to start."), several rides, long list.
+
+
+15. UNSUPPORTED BROWSER
+-----------------------
+- Shown when the browser can't use Bluetooth (e.g. Safari or Firefox).
+- "Quest needs Chrome or Edge to connect to your bike." No connect button.
+- The rider can still browse routes, history and their playlist.
+
+
+EVERYTHING STAYS ON THE DEVICE
+------------------------------
+No sign-in, no cloud. Riders, rides, bests, looks, playlists and the leaderboard live on this
+device. The only thing that uses the internet is the YouTube player (and video titles on the
+Playlist screen).
