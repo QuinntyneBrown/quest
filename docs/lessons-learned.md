@@ -52,3 +52,7 @@ The build failed its error budget by 2 kB. A framework feature used only by a la
 ## #30
 
 The build failed its error budget again, and this time nothing of Quest's was to blame: the CDK Dialog, loaded only on a button press, pulled 9 kB more of Angular's core and RxJS into `main`. The framework is one unit, so a lazy page that uses more of it grows the initial bundle. Three nudges of the budget in three slices was the sign to decide it once (ADR 0003). Import a dialog and the CDK together when the button is pressed, and get the service from the `Injector`; the page's chunk fell from 62 kB to 7 kB. The design asked for an error summary the mocks do not draw; the mocks win, and the design says why. A locator on a whole error line also read its decorative mark; point it at the text. The #29 `device` fixture made "given a rider Quinn" one line.
+
+## #31
+
+Most of this slice was already built: #29 needed the rider switch to show that choosing a rider worked. Listing every screen in the test still found one gap, the not-found page, which has no guard and so never read who was riding; `App` restores the rider itself now. Loop a criterion that says "any screen" over all of them. "Quinn changes their look" cannot be driven yet, because no screen changes a look until #55; the test proves what can be reached today, that switching rider alters neither rider's record, and the store's unit test proves the look. Say in the pull request which half of a criterion is waiting on a later slice.
