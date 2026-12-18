@@ -30,6 +30,10 @@ connect to
   cross-fade and sets them to none under `prefers-reduced-motion: reduce` (L2-020).
 - **Global styles** — tokens, `@font-face` for the self-hosted Inter and Barlow Condensed, the
   reset and utilities, taken from the mocks' `tokens.css`. Components read tokens by role.
+  `styles.scss` only gathers the four partials in `projects/quest/src/styles/`; the fonts and
+  their licences ship from `projects/quest/public/fonts/` and are read from `/fonts/`. Dark
+  follows `prefers-color-scheme` and overrides the semantic tier only, so the cockpit tokens
+  stay dark in both themes.
 - **Layout** — container queries in each component and the breakpoints of the mocks (40, 48 and
   64 rem); touch targets come from `--target-min` (2.75 rem, 44 px) (L2-026).
 - **Accessibility** — skip link, one `<h1>` per screen, visible focus rings from the tokens, CDK
