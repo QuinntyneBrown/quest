@@ -1,5 +1,5 @@
 import type { Routes } from '@angular/router';
-import { provideBikeLink } from '@quest/domain';
+import { provideBikeLink } from '@quest/domain/bluetooth';
 
 /**
  * The ride flow. Its parent route provides the bike link and, as they are built, the ride's

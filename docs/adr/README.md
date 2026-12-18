@@ -6,5 +6,6 @@ Numbered `NNNN-kebab-title.md`, with the sections Context, Decision and Conseque
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
+| [0002](0002-library-entry-points-per-concern.md) | Library entry points per concern | Accepted |
 
 Telo Ride 1's ADRs do not bind Quest. A decision Quest takes over from it gets its own ADR here.

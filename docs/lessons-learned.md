@@ -40,3 +40,7 @@ Closing through the open promise closed the connection a tick late, so "closed w
 ## #28
 
 The reduced-motion criterion passed before any code existed, because nothing animated yet. Pair a "nothing happens" test with one that proves the thing happens otherwise, and watch that one fail. The static test server answered `/nowhere` with a 404, which the guard reports as a console error; give it the single-page fallback the host has. A header with `routerLink` cannot be a presentation component, so put the component's selector on the anchor (`a[qs-nav-link]`) and let the app add the router's directives. With `<base href="/">` a `#main` skip link leaves the page; focus the content in code. A screenshot taken at the load event misses a lazy route; wait before judging it. The #24 tokens made every component a matter of copying the mock's rules under `:host`.
+
+## #85
+
+A library barrel put a lazy route's code in the initial bundle: the build places whatever any chunk imports from a barrel beside the first importer. Read the lazy chunk sizes after every build; a route chunk of a few hundred bytes means its code went to `main`. Import by concern (`@quest/domain/bluetooth`, `@quest/components/btn`) and keep `index.ts` files small (ADR 0002). Prove a lint boundary by feeding it the imports it must refuse, not only by a clean run. The #28 lesson about pairing a negative check with a positive one applied to the lint rule as it did to the test.

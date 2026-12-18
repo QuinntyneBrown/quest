@@ -12,8 +12,14 @@ function boundaries(project, allowed) {
       message: 'Use the public @quest entry point.',
     },
     {
-      regex: '^@quest/(' + [project, ...forbidden].join('|') + ')$|^@quest/[^/]+/',
+      regex: '^@quest/(' + [project, ...forbidden].join('|') + ')(/|$)',
       message: 'Import only permitted public dependencies.',
+    },
+    {
+      // ADR 0002: `api` is one entry point; `domain` and `components` have one per concern and
+      // no root, so the first screen never imports a barrel that lazy code shares.
+      regex: '^@quest/api/|^@quest/(domain|components)$|^@quest/(domain|components)/[^/]+/',
+      message: 'Import @quest/api, @quest/domain/<concern> or @quest/components/<block>.',
     },
   ];
   if (project === 'components')
