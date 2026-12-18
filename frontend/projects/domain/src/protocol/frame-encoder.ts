@@ -1,9 +1,4 @@
-import { FrameType, MARKER } from './frame';
-
-function frame(type: number, payload: readonly number[]): Uint8Array<ArrayBuffer> {
-  const bytes = [MARKER, type, payload.length, ...payload];
-  return Uint8Array.from([...bytes, bytes.reduce((sum, byte) => sum + byte, 0) % 256]);
-}
+import { FrameType, frame } from './frame';
 
 /** Builds the frames Quest writes to the bike, checksum included. */
 export const FrameEncoder = {

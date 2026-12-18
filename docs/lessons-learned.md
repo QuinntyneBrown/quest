@@ -28,3 +28,7 @@ The mocks switch themes with `[data-theme="dark"]`, but the app follows `prefers
 ## #25
 
 The issue asked for the `A3` reply decoded "from the captured bytes", but the capture holds no reply to the range request, and Telo Ride 1 never decoded one. Check that a frame an issue names is in `docs/protocol/` before planning its test; when it is not, find a second source, record it in the protocol page with its status, and leave it for the hardware smoke test. `npm test` prints one summary per project, so read all of them, not the last. The #21 suite discovery picked up `domain` with its first spec, as intended.
+
+## #26
+
+A simulated bike that answers in signals would have skipped the codec, so the model had to read commands, which only `protocol/` may know. Give the bike's side its own file there (`bike-side.ts`) and let the simulated link write and decode real frames. "Bound when the app opens with `?simulate`" met the lazy-loading rule: the binding is a provider function for the ride flow's lazy route, not a root provider; only `CLOCK` is bound in the root. Keeping the frame builder in one place (#25) made the bike's frames three lines each. `FakeClock.pending` turned "everything is released" into an assertion.

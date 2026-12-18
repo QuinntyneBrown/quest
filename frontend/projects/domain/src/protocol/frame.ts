@@ -24,3 +24,9 @@ export type BikeFrame =
     }
   | { readonly kind: 'resistance'; readonly resistance: number }
   | { readonly kind: 'range'; readonly min: number; readonly max: number };
+
+/** A whole frame: marker, type, payload length, payload, checksum. */
+export function frame(type: number, payload: readonly number[]): Uint8Array<ArrayBuffer> {
+  const bytes = [MARKER, type, payload.length, ...payload];
+  return Uint8Array.from([...bytes, bytes.reduce((sum, byte) => sum + byte, 0) % 256]);
+}
