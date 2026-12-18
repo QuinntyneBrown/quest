@@ -8,6 +8,7 @@ import {
 } from '@quest/api';
 import { FrameDecoder } from '../protocol/frame-decoder';
 import { FrameEncoder } from '../protocol/frame-encoder';
+import { KeepaliveTimer } from './keepalive-timer';
 
 // The Echelon GATT service and its two characteristics (docs/protocol/echelon-ble-frames.md).
 const SERVICE = '0bf669f1-45f2-11e7-9598-0800200c9a66';
@@ -77,11 +78,18 @@ export class WebBluetoothBikeLink implements BikeLink {
   private queue: Promise<void> = Promise.resolve();
   private readonly timers = new Set<() => void>();
   private rangeArrived: (() => void) | null = null;
+  private readonly keepalive: KeepaliveTimer;
 
   constructor(
     private readonly clock: Clock,
     private readonly bluetooth: () => Bluetooth | undefined = browserBluetooth,
-  ) {}
+  ) {
+    // A keepalive joins the one write queue, so it never interleaves with another frame. One
+    // that fails is dropped: the bike's own disconnect event says when the link is gone.
+    this.keepalive = new KeepaliveTimer(clock, () => {
+      this.write(FrameEncoder.keepalive()).catch(() => undefined);
+    });
+  }
 
   async connect(): Promise<void> {
     if (this.state() === 'connected') return;
@@ -176,6 +184,7 @@ export class WebBluetoothBikeLink implements BikeLink {
     this.rangeArrived = null;
     if (!this.reportedRange()) this.reportedRange.set(ASSUMED_RANGE);
     this.state.set('connected');
+    this.keepalive.start();
   }
 
   /** Queues one frame behind those already waiting. A failed write does not block the next. */
@@ -226,6 +235,7 @@ export class WebBluetoothBikeLink implements BikeLink {
 
   /** Lets go of the open link, keeping the device so it can be reconnected. */
   private close(): void {
+    this.keepalive.stop();
     this.listeners?.abort();
     this.listeners = null;
     this.timers.forEach((cancel) => cancel());

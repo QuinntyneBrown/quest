@@ -117,9 +117,20 @@ describe('SimulatedBikeLink', () => {
     expect(link.cadence()).toBe(0);
   });
 
-  it('connecting twice keeps one stream', async () => {
+  it('connecting twice keeps one stream and one keepalive', async () => {
     await link.connect();
     await link.connect();
-    expect(clock.pending).toBe(1);
+    expect(clock.pending).toBe(2);
+  });
+
+  it('sends the bike one keepalive for each second it is connected', async () => {
+    await link.connect();
+    clock.advance(3000);
+    const keepalives = () =>
+      link.bike.received.filter((command) => command.kind === 'keepalive').length;
+    expect(keepalives()).toBe(3);
+    link.bike.drop();
+    clock.advance(3000);
+    expect(keepalives()).toBe(3);
   });
 });

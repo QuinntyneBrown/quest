@@ -30,7 +30,9 @@ test('@critical connecting the bike shows its name and asks for its resistance r
   await expect(setup.bikeName).toHaveText('ECH-SPORT-4B21');
   await expect(setup.linkState).toHaveText('Connected');
   // And the start-up exchange was written, the A3 range request among it
-  expect(await bluetooth.writes()).toEqual([A1, A3, B0]);
+  // (keepalives follow for as long as the bike is connected)
+  const startUp = (await bluetooth.writes()).filter((frame) => frame[1] !== 0xa0);
+  expect(startUp).toEqual([A1, A3, B0]);
   // And the resistance the bike reports is shown
   await bluetooth.d2(12);
   await expect(setup.resistance).toHaveText('12');

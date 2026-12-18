@@ -8,6 +8,7 @@ import {
 } from '@quest/api';
 import { FrameDecoder } from '../protocol/frame-decoder';
 import { FrameEncoder } from '../protocol/frame-encoder';
+import { KeepaliveTimer } from './keepalive-timer';
 import { SimulatedBike } from './simulated-bike';
 
 const NAME = 'Simulated bike';
@@ -32,8 +33,11 @@ export class SimulatedBikeLink implements BikeLink {
   readonly resistance = this.reportedResistance.asReadonly();
   readonly cadence = this.reportedCadence.asReadonly();
 
+  private readonly keepalive: KeepaliveTimer;
+
   constructor(clock: Clock) {
     this.bike = new SimulatedBike(clock);
+    this.keepalive = new KeepaliveTimer(clock, () => this.bike.write(FrameEncoder.keepalive()));
   }
 
   async connect(): Promise<void> {
@@ -74,6 +78,7 @@ export class SimulatedBikeLink implements BikeLink {
     if (!this.reportedRange()) return false;
     this.name.set(NAME);
     this.state.set('connected');
+    this.keepalive.start();
     return true;
   }
 
@@ -93,12 +98,14 @@ export class SimulatedBikeLink implements BikeLink {
   }
 
   private onDropped(): void {
+    this.keepalive.stop();
     if (this.state() === 'disconnected') return;
     this.reportedCadence.set(0);
     this.state.set('reconnecting');
   }
 
   private release(): void {
+    this.keepalive.stop();
     this.bike.detach();
     this.state.set('disconnected');
     this.name.set(null);

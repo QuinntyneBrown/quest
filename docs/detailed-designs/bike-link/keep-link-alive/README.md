@@ -21,15 +21,23 @@ it gives back when its owner is destroyed.
   which returns a cancel function. The app binds `SystemClock` in `app.config.ts`; unit tests
   use `FakeClock`, whose `advance(ms)` runs the timers that fall due in time order and whose
   `pending` count proves a timer was released. Both are in `domain/clock/`.
-- **`KeepaliveTimer`** (`domain/bluetooth/`) — starts `clock.every(1000, …)` when `ble` becomes
-  `connected` and writes `FrameEncoder.keepalive()` on each tick. It stops when `ble` leaves
-  `connected`, so no keepalive is queued against a dead link.
-- **`WebBluetoothBikeLink.disconnect()`** — cancels the timer, calls `stopNotifications()`,
+- **`KeepaliveTimer`** (`domain/bluetooth/`) — while started it calls its `write` once per
+  1000 ms on the `Clock`. A link starts it when `ble` becomes `connected` and stops it whenever
+  the link closes (a drop, a failed reconnect, `disconnect()`), so no keepalive is queued against
+  a dead link. A beat that fails to write is dropped, not retried. `WebBluetoothBikeLink` writes
+  `FrameEncoder.keepalive()` through its write queue; `SimulatedBikeLink` sends its bike the
+  same frame.
+- **`WebBluetoothBikeLink.disconnect()`** — stops the timer, calls `stopNotifications()`,
   removes the `characteristicvaluechanged` and `gattserverdisconnected` listeners through one
   `AbortController` signal and disconnects GATT.
-- **`BikeSession`** (`quest`) — route-scoped owner of the link for the ride flow. It is provided on
-  the lazy `/routes/:id/ride` parent route; its `DestroyRef` calls `disconnect()` when the rider
-  leaves the flow. A `pagehide` listener on the same signal does the same when Quest closes.
+- **`RideFlow`** (`quest`, `ride/`) — the component of the lazy `/routes/:id/ride` parent route,
+  holding the outlet for the flow's pages. It provides `BIKE_LINK` (`provideBikeLink()`) and
+  `BikeSession` as its own providers. A route's `providers` live as long as the app, so they
+  could not release the link; a component's are destroyed when the rider leaves the flow.
+- **`BikeSession`** (`quest`, `ride/`) — owner of the link for the ride flow. Its `DestroyRef`
+  calls `disconnect()` when the rider leaves the flow, and a `pagehide` listener, removed through
+  an `AbortController`, does the same when Quest closes. Coming back to ride setup starts a new
+  link, and the rider connects again.
 
 Writes are serialized: a keepalive never interleaves with a set-resistance write, because the
 link queues every write through one promise chain.
