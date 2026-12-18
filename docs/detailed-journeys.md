@@ -14,3 +14,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #22 | Playwright harness | Isolate Bluetooth and browser traffic | 3 | Foundation | Enabling work | 100% |
 | #23 | Design system | Extract components and check colour pairs | 3 | Foundation | L2-026, L2-027 | 100% |
 | #24 | Global foundations | Ship tokens, self-hosted fonts, the reset and utilities | 2 | Foundation | L2-026, L2-027 | 100% |
+| #25 | Protocol codec | Encode and decode the Echelon frames | 2 | Foundation | L2-001, L2-009 | 100% |

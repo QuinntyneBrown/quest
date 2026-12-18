@@ -38,7 +38,11 @@ The shared Playwright fixture installs a fake before navigation. A spec explicit
   to end without hardware.
 - **`FrameEncoder`** and **`FrameDecoder`** (`domain/protocol/`) — build and parse frames:
   marker `F0`, frame type, payload length, payload and checksum. The decoder identifies a frame
-  by marker, type and total length, as `docs/protocol/echelon-ble-frames.md` sets out.
+  by marker, type and total length, as `docs/protocol/echelon-ble-frames.md` sets out, and
+  returns a `BikeFrame` (`workout`, `resistance` or `range`) or `null`; it never throws. The
+  frame types live in `protocol/frame.ts`, so nothing outside `protocol/` knows a command byte.
+  The `A3` reply is not in the packet capture; its layout is reported, not captured, until the
+  hardware smoke test confirms it.
 - **`BluetoothSupport`** (`domain/bluetooth/`) — reports whether `navigator.bluetooth` and
   `requestDevice` exist. The app's root route guard reads it and routes to the unsupported page,
   which offers no Connect.

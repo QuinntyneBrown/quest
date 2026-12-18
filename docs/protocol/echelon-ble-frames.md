@@ -77,6 +77,7 @@ prototype. All 5,686 captured frames carry a correct checksum.
 | `D0` | from bike | Unknown | 5 | 1 | Ignored (L2-005) |
 | `D1` | from bike | Workout data | 13 | 9 | Decoded (L2-007) |
 | `D2` | from bike | Resistance | 5 | 1 | Decoded (L2-006) |
+| `A3` | from bike | Resistance range reply | 6 | 2 | Not in the capture; decoded by Quest (see [below](#a3-resistance-range-reply-48-bits)) |
 
 The capture contains no reply to the device info or resistance range requests, so their response
 frames are undocumented. Decoding rejects these frames (L2-005):
@@ -208,6 +209,25 @@ Example (L2-007): `F0 D1 09 00 05 00 00 00 00 00 50 00 1F`
 | Cadence | `00 50` | 80 rpm, so 30.0 km/h and 18.6 mph |
 | Byte 11 | `00` | |
 | Checksum | `1F` | |
+
+### `A3` Resistance range reply: 48 bits
+
+Added for Quest, which needs the bike's range (Quest's L2-001). The capture holds no reply to the
+range request, so this layout is **Reported**, not captured: it is taken from a public emulation
+of the bike ([fossum/Exercise-Bike](https://github.com/fossum/Exercise-Bike),
+`src/echelon_ble.cpp`). It has not been seen from a real bike by this project; the hardware smoke
+test confirms it or corrects this section.
+
+| Bits | Byte | Size | Field | Encoding | Status |
+|---|---|---|---|---|---|
+| 0–7 | 0 | 8 | Marker | `F0` | Reported |
+| 8–15 | 1 | 8 | Type | `A3` | Reported |
+| 16–23 | 2 | 8 | Length | `02` | Reported |
+| 24–31 | 3 | 8 | Highest resistance | uint8 level | Reported |
+| 32–39 | 4 | 8 | Lowest resistance | uint8 level | Reported |
+| 40–47 | 5 | 8 | Checksum | | Reported |
+
+The highest level comes first. Example: `F0 A3 02 20 01 B6` means a range of 1 to 32.
 
 ### `D0` Unknown: 40 bits
 
