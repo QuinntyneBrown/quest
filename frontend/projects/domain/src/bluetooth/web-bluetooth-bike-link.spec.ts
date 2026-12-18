@@ -100,6 +100,14 @@ describe('WebBluetoothBikeLink', () => {
       (error: unknown) => (error instanceof BikeLinkError ? error.code : error),
     );
 
+  const KEEPALIVE = 'F0 A0 01 01 92';
+  /** What was written, apart from keepalives, which come with the passing of time. */
+  const sent = () => fake.bike.writes.filter((frame) => frame !== KEEPALIVE);
+  const keepalives = () => fake.bike.writes.filter((frame) => frame === KEEPALIVE).length;
+  const settle = async () => {
+    for (let tick = 0; tick < 20; tick++) await Promise.resolve();
+  };
+
   beforeEach(() => {
     clock = new FakeClock();
     fake = fakeBluetooth();
@@ -209,17 +217,13 @@ describe('WebBluetoothBikeLink', () => {
     await run(link.setTargetResistance(12));
     await run(link.setTargetResistance(40));
     await run(link.setTargetResistance(0));
-    expect(fake.bike.writes.slice(3)).toEqual([
-      'F0 B1 01 0C AE',
-      'F0 B1 01 20 C2',
-      'F0 B1 01 01 A3',
-    ]);
+    expect(sent().slice(3)).toEqual(['F0 B1 01 0C AE', 'F0 B1 01 20 C2', 'F0 B1 01 01 A3']);
   });
 
   it('sends writes one at a time, in the order they were asked for', async () => {
     await run(link.connect());
     await run(Promise.all([10, 11, 12, 13].map((level) => link.setTargetResistance(level))));
-    expect(fake.bike.writes.slice(3)).toEqual([
+    expect(sent().slice(3)).toEqual([
       'F0 B1 01 0A AC',
       'F0 B1 01 0B AD',
       'F0 B1 01 0C AE',
@@ -249,7 +253,7 @@ describe('WebBluetoothBikeLink', () => {
     await run(link.reconnect());
     expect(link.ble()).toBe('connected');
     expect(fake.bike.requests).toHaveLength(1);
-    expect(fake.bike.writes.slice(3)).toEqual(['F0 A1 00 91', 'F0 A3 00 93', 'F0 B0 01 01 A2']);
+    expect(sent().slice(3)).toEqual(['F0 A1 00 91', 'F0 A3 00 93', 'F0 B0 01 01 A2']);
   });
 
   it('disconnects: listeners, timers and the link are released', async () => {
@@ -265,6 +269,54 @@ describe('WebBluetoothBikeLink', () => {
     fake.bike.drop();
     expect(link.resistance()).toBeNull();
     expect(link.ble()).toBe('disconnected');
+  });
+
+  it('writes one keepalive for each second it is connected', async () => {
+    await run(link.connect());
+    const before = keepalives();
+    clock.advance(3000);
+    await settle();
+    expect(keepalives() - before).toBe(3);
+  });
+
+  it('writes no keepalive before it is connected', async () => {
+    fake.bike.answersRange = false;
+    const connecting = link.connect();
+    await settle();
+    clock.advance(300);
+    await settle();
+    clock.advance(300);
+    await settle();
+    clock.advance(1500);
+    await settle();
+    expect(link.ble()).toBe('connecting');
+    expect(keepalives()).toBe(0);
+    await run(connecting);
+  });
+
+  it('stops the keepalive when the bike drops, and starts it again on reconnect', async () => {
+    await run(link.connect());
+    fake.bike.drop();
+    const dropped = keepalives();
+    clock.advance(5000);
+    await settle();
+    expect(keepalives()).toBe(dropped);
+    expect(clock.pending).toBe(0);
+    fake.bike.reachable = true;
+    await run(link.reconnect());
+    const reconnected = keepalives();
+    clock.advance(2000);
+    await settle();
+    expect(keepalives() - reconnected).toBe(2);
+  });
+
+  it('stops the keepalive on disconnect', async () => {
+    await run(link.connect());
+    await run(link.disconnect());
+    const stopped = keepalives();
+    clock.advance(5000);
+    await settle();
+    expect(keepalives()).toBe(stopped);
   });
 
   it('does not open a second link while connected', async () => {

@@ -1,15 +1,11 @@
 import type { Routes } from '@angular/router';
-import { provideBikeLink } from '@quest/domain/bluetooth';
+import { RideFlow } from './ride-flow';
 
-/**
- * The ride flow. Its parent route provides the bike link and, as they are built, the ride's
- * other services, so their code stays out of the first screen and their state goes when the
- * rider leaves the flow.
- */
+/** The ride flow: one parent, `RideFlow`, which owns the bike link for the pages inside it. */
 export const rideRoutes: Routes = [
   {
     path: '',
-    providers: [provideBikeLink()],
+    component: RideFlow,
     children: [
       {
         path: '',

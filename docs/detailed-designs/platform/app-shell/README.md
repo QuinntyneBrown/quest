@@ -18,8 +18,9 @@ connect to
 ## Description
 
 - **`app.routes.ts`** (`quest`) — every route uses `loadComponent` or `loadChildren`. The ride
-  flow (`/routes/:id/ride`, `/ride/**`) is one lazy parent that provides `BIKE_LINK`,
-  `RIDE_ENGINE` and the ride's services, so their code and state stay out of the first screen.
+  flow (`/routes/:id/ride`, `/ride/**`) is one lazy parent, the `RideFlow` component, which
+  provides `BIKE_LINK`, `RIDE_ENGINE` and the ride's services as component providers, so their
+  code stays out of the first screen and their state goes when the rider leaves the flow.
 - **Entry points** — `@quest/domain` and `@quest/components` are imported by concern
   (`@quest/domain/bluetooth`, `@quest/components/btn`), never through one barrel, so what a lazy
   route imports stays in that route's chunk ([ADR 0002](../../../adr/0002-library-entry-points-per-concern.md)).

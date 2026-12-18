@@ -24,3 +24,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #31 | Rider switch | Show who is riding on every screen before a ride and keep riders apart | 2 | Choose who's riding | L2-030 | 100% |
 | #32 | Unsupported browser | Say that riding needs Chrome or Edge and offer no Connect | 1 | Open in an unsupported browser | L2-001 | 100% |
 | #33 | Connect the bike | Pair over Web Bluetooth from ride setup and show the bike connected | 4 | Connect the bike | L2-001 | 100% |
+| #34 | Keep the link alive | Send a keepalive each second and release the link on leaving | 2 | Connect the bike | L2-002 | 100% |

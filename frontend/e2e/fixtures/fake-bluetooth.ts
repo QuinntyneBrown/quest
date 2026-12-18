@@ -47,6 +47,17 @@ export class FakeBluetooth {
   writes() {
     return this.page.evaluate(() => window.fakeBike.writes);
   }
+  /** How many `A0` keepalive frames have been written. */
+  async keepalives() {
+    return (await this.writes()).filter((frame) => frame[1] === 0xa0).length;
+  }
+  /**
+   * What the app still holds of the bike: its listeners for notifications and for the bike
+   * dropping, whether it is subscribed, and whether GATT is connected.
+   */
+  held() {
+    return this.page.evaluate(() => window.fakeBike.held());
+  }
   d2(level: number) {
     return this.send(0xd2, [level]);
   }
@@ -72,7 +83,29 @@ function installBike() {
     }
     let subscribed = false;
     const writes: number[][] = [];
-    class Characteristic extends EventTarget {
+    /** An event target that counts its listeners, those removed by an abort signal included. */
+    class Counted extends EventTarget {
+      listeners = 0;
+      override addEventListener(
+        type: string,
+        callback: EventListenerOrEventListenerObject | null,
+        options?: AddEventListenerOptions | boolean,
+      ) {
+        super.addEventListener(type, callback, options);
+        this.listeners++;
+        const signal = typeof options === 'object' ? options.signal : undefined;
+        signal?.addEventListener('abort', () => this.listeners--, { once: true });
+      }
+      override removeEventListener(
+        type: string,
+        callback: EventListenerOrEventListenerObject | null,
+        options?: EventListenerOptions | boolean,
+      ) {
+        super.removeEventListener(type, callback, options);
+        this.listeners--;
+      }
+    }
+    class Characteristic extends Counted {
       value = new DataView(new ArrayBuffer(0));
       constructor(
         readonly uuid: string,
@@ -128,7 +161,7 @@ function installBike() {
         return service;
       },
     };
-    const device = Object.assign(new EventTarget(), { id: 'quest-bike', name: 'Echelon', gatt });
+    const device = Object.assign(new Counted(), { id: 'quest-bike', name: 'Echelon', gatt });
     const bike = {
       picker: '',
       get name() {
@@ -145,6 +178,13 @@ function installBike() {
         if (choice === 'cancel') throw new DOMException('Cancelled', 'NotFoundError');
         if (choice !== 'offer') return unexpected('navigator.bluetooth.requestDevice');
         return device;
+      },
+      held() {
+        return {
+          listeners: notify.listeners + device.listeners,
+          subscribed,
+          connected: gatt.connected,
+        };
       },
       drop() {
         this.available = false;
