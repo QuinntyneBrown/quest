@@ -1,0 +1,98 @@
+# App shell, form factors and accessibility
+
+## Overview
+
+The app shell is what every screen stands on: the Angular application, its lazy routes, its
+global styles and its security policy. It carries the cross-cutting requirements: Quest opens
+fast, every screen fits every form factor and every route is accessible, motion respects the
+rider's setting, and nothing leaves the device but the YouTube player's traffic.
+
+**form factor** — screen class Quest is drawn for: an 11-inch tablet in landscape (1194 × 834), a
+desktop of 1024 px and wider, a phone in portrait and a tablet in portrait
+
+**initial bundle** — JavaScript and CSS loaded before the first screen renders
+
+**content security policy (CSP)** — browser rule set naming the origins a page may load from or
+connect to
+
+## Description
+
+- **`app.routes.ts`** (`quest`) — every route uses `loadComponent` or `loadChildren`. The ride
+  flow (`/routes/:id/ride`, `/ride/**`) is one lazy parent that provides `BIKE_LINK`,
+  `RIDE_ENGINE` and the ride's services, so their code and state stay out of the first screen.
+- **`angular.json` budgets** — an initial budget of `<TO SUPPLY>` kB (warning) and `<TO SUPPLY>`
+  kB (error), and a component style budget, set by the scaffolding slice and checked by
+  `ng build` in CI (L2-028). Three.js, `@quest/world` and `@quest/video` are imported dynamically
+  only.
+- **`app.config.ts`** — the composition root: zoneless change detection, the router with view
+  transitions, and every token that is not the ride flow's.
+- **View transitions** — `withViewTransitions()`; the global stylesheet keeps the transitions to a
+  cross-fade and sets them to none under `prefers-reduced-motion: reduce` (L2-020).
+- **Global styles** — tokens, `@font-face` for the self-hosted Inter and Barlow Condensed, the
+  reset and utilities, taken from the mocks' `tokens.css`. Components read tokens by role.
+- **Layout** — container queries in each component and the breakpoints of the mocks (40, 48 and
+  64 rem); touch targets come from `--target-min` (2.75 rem, 44 px) (L2-026).
+- **Accessibility** — skip link, one `<h1>` per screen, visible focus rings from the tokens, CDK
+  Dialog focus trapping and live regions for notices. WCAG 2.2 AA is checked by the axe sweep in
+  `e2e/`, which runs when a person asks (L2-027).
+- **CSP** — a `<meta http-equiv="Content-Security-Policy">` in `index.html`: `default-src 'self'`;
+  `script-src 'self'`; `style-src 'self'`; `img-src 'self' https://i.ytimg.com`;
+  `frame-src https://www.youtube-nocookie.com`; `connect-src 'self' https://www.youtube.com`
+  (oEmbed titles); `object-src 'none'`; `base-uri 'self'`. No other origin is allowed, so no ride
+  data can leave (L2-029).
+- **Not-found page** — the wildcard route, with a way back to the routes.
+
+### Mocks
+
+The mocks in `docs/mocks/` are the source of truth for this slice's screens and states. The
+BEM blocks named above are the mocks' own classes, kept by the components.
+
+- **Not found** (page, `/*`): [`default`](../../../mocks/pages/not-found/default.html).
+- **Unsupported browser** (page, `/`): [`default`](../../../mocks/pages/unsupported/default.html).
+
+Every mock in [`docs/mocks/index.html`](../../../mocks/index.html) is drawn for the four form factors and in light and dark; the shell holds the tokens, fonts and layout rules they share.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines the
+level-1 (L1) requirement cited by identifier. The text is copied from `docs/specs/L2.md`.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-020` | `L1-008` | **Respect reduced motion.**<br>1. Given `prefers-reduced-motion: reduce`, when the rider moves between screens, then the transitions are instant or a fade, and the ride camera does not sway or shake. |
+| `L2-026` | `L1-008` | **Form factors.**<br>1. Given an 11-inch tablet in landscape (1194 × 834), a desktop of 1024 px wide or more, and a phone and a tablet in portrait, when the rider opens each screen, then nothing overlaps, is cut off or scrolls sideways, and every control is reachable.<br>2. Given any screen, when the rider uses it by touch, then every target is at least 44 × 44 px. |
+| `L2-027` | `L1-008` | **Accessible.**<br>1. Given any screen, when it is checked against WCAG 2.2 AA, then it passes, including contrast, focus visible, keyboard operation and names for every control. |
+| `L2-028` | `L1-009` | **Fast to open.**<br>1. Given the built app, when its budgets are checked, then the initial bundle stays within the budget set in `angular.json`, and every route is loaded lazily. |
+| `L2-029` | `L1-005` | **No data leaves the device.**<br>1. Given any ride, when it is recorded and saved, then no ride data is sent over the network.<br>2. Given the app, when it requests anything, then the only origins outside its own are YouTube's, and only for the player of L2-023; a content security policy allows no other. |
+
+## Diagrams
+
+### System context
+
+The rider opens Quest in the browser; the only outside origin it may reach is YouTube's.
+
+![C4 system context: app shell, form factors and accessibility](diagrams/c4-context.png)
+
+### Containers
+
+The `quest` application loads every route lazily and imports `@quest/world` and `@quest/video` only from the ride page.
+
+![C4 container view: app shell, form factors and accessibility](diagrams/c4-container.png)
+
+### Components
+
+The routes, the composition root, the global styles and the CSP are the four parts every screen shares.
+
+![C4 component view: app shell, form factors and accessibility](diagrams/c4-component.png)
+
+### Class structure
+
+The ride flow is one lazy route with its own providers, so leaving it releases the link, the engine and the recorder.
+
+![Class diagram: app shell, form factors and accessibility](diagrams/class-structure.png)
+
+### Behaviour — open Quest and reach the ride
+
+The first screen loads within the budget; each later screen loads on navigation, the 3D and video libraries only on the ride page, under a CSP that allows YouTube alone (L2-028, L2-029 AC2, L2-020).
+
+![Sequence diagram: open quest and reach the ride](diagrams/sequence-open.png)

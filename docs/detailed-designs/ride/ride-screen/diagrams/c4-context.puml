@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — Ride screen and segment cue
+
+Person(rider, "Rider", "Rides a smart bike at home beside a tablet or laptop")
+System(quest, "Quest", "Static web app in Chrome or Edge; the rider's record stays on the device")
+
+
+Rel(rider, quest, "Reads the ride at a glance in")
+
+
+@enduml

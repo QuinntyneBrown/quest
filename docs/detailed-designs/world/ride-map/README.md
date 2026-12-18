@@ -1,0 +1,98 @@
+# Map of the ride
+
+## Overview
+
+During a ride a small map sits in a corner of the ride screen, as in the ride study. It shows the
+scenery's loop, the part ridden this lap and an arrow for the rider pointing the way they ride.
+Tapping it opens a larger map of the whole loop over the ride, which goes on underneath.
+
+**picture-in-picture map** — moving inset that crops a cached street map around the rider and
+turns with them
+
+**map layer** — street map of the scenery drawn once into an offscreen canvas and reused by every
+frame
+
+**full map** — dialog showing the whole loop, the part ridden this lap, the rider, the lap and the
+place name
+
+The map shows the scenery, never the route: it follows the same distance as the 3D scene
+(ride-scene), so it starts again with each loop of the scenery. Everything it draws ships with
+the scenery, so it works without a network.
+
+## Description
+
+- **`MapData`** (`@quest/world`) — the scenery's loop as a 2D polyline and its street map as
+  vector paths, shipped in the scenery's assets as `map.json`. No map tile is fetched.
+- **`MapLayerCache`** (`@quest/world`) — draws `MapData` once into an `OffscreenCanvas` at load
+  and keeps it for the ride. It is closed and dropped when the ride screen is left.
+- **`MiniMap`** (`@quest/world`, selector `qs-mini-map`) — a `<button>` named "Open the map"
+  holding an `aria-hidden` canvas. Each frame it crops and rotates the cached layer around the
+  rider's pose, then strokes the loop, the part ridden this lap and the marker: about one
+  `drawImage` and three short paths a frame, within 1 ms on the simulated low-power tablet.
+- **`RideProgress`** (`@quest/world`) — the distance the scene computes, shared as a signal so the
+  map and the scene read the same value in the same frame. The ridden part resets when the
+  distance wraps.
+- **`FullMapDialog`** (`@quest/world`, opened through CDK Dialog by `RidePage`) — draws the whole
+  layer to fit, with the ridden part, the moving marker, "Lap 2 of 3" and the place name. CDK
+  Dialog traps focus, closes on Escape, a backdrop tap or its 44 × 44 px close button, and returns
+  focus to the mini map.
+- **Placement** — `RidePage` places the mini map in a free corner of the cockpit grid, never over
+  the target resistance, the segment, ahead or behind, the intensity control or the player. On a
+  phone in portrait it shrinks with the other panels, keeping a target of at least 44 × 44 px.
+- **Reduced motion** — with `prefers-reduced-motion: reduce` the map turns without easing and the
+  dialog opens and closes without animation.
+
+### Mocks
+
+The mocks in `docs/mocks/` are the source of truth for this slice's screens and states. The
+BEM blocks named above are the mocks' own classes, kept by the components.
+
+The map is not drawn in `docs/mocks/` yet: the picture-in-picture map and the full map dialog are `<TO SUPPLY>` as ride states before this slice is built. The ride study's map (`docs/mocks/ride/src/map.js`, the `#map` button of `ride.template.html`) is the reference this design follows.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines the
+level-1 (L1) requirement cited by identifier. The text is copied from `docs/specs/L2.md`.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-033` | `L1-013` | **Picture-in-picture map.**<br>During a ride a small map sits over a corner of the ride screen. It is a moving inset: the scenery's loop is drawn as a bright line over a simple street map, the part ridden this lap is drawn in a second colour, and a marker shows where the rider is and which way they face. It follows the same position as the 3D scene (L2-008), so it starts again with each loop.<br>1. Given a ride in progress, when the rider looks at the ride screen, then a small map is shown over a corner with the scenery's loop, the part ridden this lap and a marker for the rider that points the way they are riding, and it never hides the target resistance, the segment, ahead or behind, the intensity control or the YouTube player.<br>2. Given the rider moves along the scenery, when the scene advances, then the marker and the ridden part move with it, within one frame of the 3D scene, and the ridden part starts again when the scenery loops.<br>3. Given no network, when a ride starts, then the map is shown as normal: it is drawn from assets that ship with the scenery and never fetches map tiles.<br>4. Given the map, when it is drawn, then its street map is drawn once into a cached layer and each frame only crops and rotates that layer, so it costs no more than 1 ms a frame on the simulated low-power tablet (L2-021), and the cached layer is released when the ride screen is left.<br>5. Given the map is shown as an image, when a screen reader reaches it, then it is a button named "Open the map" and the drawing itself is hidden from assistive technology.<br>6. Given a phone in portrait, when the ride screen is shown, then the map shrinks with the other panels and stays at least 44 × 44 px as a target, or is replaced by a map button. |
+| `L2-034` | `L1-013` | **Full map.**<br>1. Given the picture-in-picture map, when the rider taps it or presses Enter or Space on it, then a larger map opens over the ride showing the whole loop, the part ridden this lap, the rider's position, the lap and the place name.<br>2. Given the larger map is open, when the ride goes on, then the ride, the target resistance and the clock are not affected and the rider's position keeps moving.<br>3. Given the larger map is open, when the rider presses Escape, taps outside it or uses its close button, then it closes and focus returns to the picture-in-picture map.<br>4. Given the larger map, when it is open, then it traps focus, and its close button is at least 44 × 44 px.<br>5. Given `prefers-reduced-motion: reduce`, when the map opens, closes or turns with the rider, then it does so without animation. |
+
+## Diagrams
+
+### System context
+
+The map is drawn on the device from the scenery's own data; no map service is involved.
+
+![C4 system context: map of the ride](diagrams/c4-context.png)
+
+### Containers
+
+The map is part of the lazy `@quest/world` library and reads the scenery's `map.json` from the same origin.
+
+![C4 container view: map of the ride](diagrams/c4-container.png)
+
+### Components
+
+The scene writes the distance once; the mini map and the full map read it, so the map moves in the same frame as the 3D scene.
+
+![C4 component view: map of the ride](diagrams/c4-component.png)
+
+### Class structure
+
+Both views share one `MapLayerCache`, so the street map is drawn once per ride.
+
+![Class diagram: map of the ride](diagrams/class-structure.png)
+
+### Behaviour — draw the picture-in-picture map
+
+The street map is cached once; each frame crops and turns it around the rider and draws the ridden part, which starts again when the scenery loops (L2-033).
+
+![Sequence diagram: draw the picture-in-picture map](diagrams/sequence-inset.png)
+
+### Behaviour — open and close the full map
+
+Activating the inset opens the full map over the ride, which goes on underneath; Escape, a backdrop tap or Close returns focus to the inset (L2-034).
+
+![Sequence diagram: open and close the full map](diagrams/sequence-full-map.png)

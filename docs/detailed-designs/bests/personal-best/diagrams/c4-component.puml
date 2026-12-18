@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Personal best
+
+Container_Boundary(b_quest, "quest application") {
+  Component(route, "RouteDetailsPage", "Angular page", ""Your best"")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(pb, "PersonalBest", "Presentation component", ".pb")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "BESTS", "Injection token", "bestFor(riderId, routeId)")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(svc, "BestService", "Service", "Best from the rider's rides")
+  Component(book, "BestBook", "Pure helper", "Highest workKj, not early")
+  Component(meter, "WorkEnergyMeter", "Helper", "kJ over work seconds")
+  Component(rec, "RideRecorder", "Service", "Stores workKj")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "rides.byRiderRoute")
+
+Rel(route, pb, "Renders")
+Rel(route, token, "bestFor()")
+Rel(svc, token, "Implements")
+Rel(svc, book, "Applies")
+Rel(svc, idb, "Reads")
+Rel(rec, meter, "Feeds samples")
+Rel(rec, idb, "Writes workKj")
+@enduml

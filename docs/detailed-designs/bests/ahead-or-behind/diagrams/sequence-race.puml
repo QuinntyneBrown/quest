@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Compare with the best each second
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as page
+end box
+box "Frontend — @quest/components library" #E0F2FE
+  participant "RacePanel" as panel
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RaceTracker" as tracker
+  participant "BestService" as bests
+  participant "IndexedDbRideStore" as store
+  participant "WorkEnergyMeter" as meter
+end box
+tracker -> bests : bestFor(rider, route)
+alt route has a best
+  tracker -> store : samples(best.id)
+  store --> tracker : samples → cumulative work kJ per second
+else no best
+  tracker -> tracker : state = none (L2-016 AC5)
+end
+loop each second
+  tracker -> meter : cumulative at elapsed
+  tracker -> tracker : gap = you − best at the same second
+  note right of tracker : outside work both stay flat, so the gap holds (L2-016 AC3)
+  alt gap > 0
+    tracker -> tracker : ahead (L2-016 AC1)
+  else gap < 0
+    tracker -> tracker : behind (L2-016 AC2)
+  end
+  opt state changed between ahead and behind
+    tracker -> page : changed
+    page --> rider : live region, once (L2-016 AC4)
+  end
+  page -> panel : race
+  panel --> rider : words, icon and "+4.2 kJ"
+end
+@enduml

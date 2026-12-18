@@ -1,0 +1,46 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — App shell, form factors and accessibility
+
+class AppConfig <<quest>> {
+  +providers: (Provider | EnvironmentProviders)[]
+}
+class Routes <<quest>> {
+  +home: HomePage at /
+  +riders: RidersPage at /riders
+  +route: RouteDetailsPage at /routes/:id
+  +rideFlow: rideFlowRoutes at /routes/:id/ride
+  +playlist: PlaylistPage at /playlist
+  +history: HistoryPage at /history
+  +summary: SummaryPage at /rides/:id
+  +unsupported: UnsupportedPage at /unsupported
+  +notFound: NotFoundPage at **
+}
+class RideFlowRoutes <<quest>> {
+  +providers: BIKE_LINK, RIDE_ENGINE, RideRecorder, RaceTracker
+  +setup: RideSetupPage
+  +scenery: SceneryPage
+  +look: LookPage
+  +ride: RidePage
+}
+class ContentSecurityPolicy <<quest>> {
+  +defaultSrc: self
+  +frameSrc: www.youtube-nocookie.com
+  +imgSrc: self, i.ytimg.com
+  +connectSrc: self, www.youtube.com
+}
+AppConfig --> Routes
+Routes --> RideFlowRoutes : lazy
+@enduml

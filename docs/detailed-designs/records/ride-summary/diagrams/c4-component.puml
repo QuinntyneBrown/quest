@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Ride summary
+
+Container_Boundary(b_quest, "quest application") {
+  Component(page, "SummaryPage", "Angular page", "/rides/:id")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(hero, "SummaryHero", "Presentation component", ".summary-hero")
+  Component(stats, "StatGrid", "Presentation component", ".stat-grid")
+  Component(chart, "PowerChart", "Presentation component", ".power-chart")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "RIDE_STORE", "Injection token", "get(id), samples(id)")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(sum, "summarize", "Pure helper", "Outcome of a ride")
+  Component(best, "BestBook", "Helper", "Previous best")
+  Component(board, "Leaderboard", "Helper", "Places before and after")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "rides, samples")
+
+Rel(page, hero, "Renders")
+Rel(page, stats, "Renders")
+Rel(page, chart, "Renders")
+Rel(page, token, "get(id), samples(id)")
+Rel(page, best, "Previous best")
+Rel(page, board, "Places")
+Rel(page, sum, "Outcome")
+Rel(token, idb, "Backed by")
+@enduml

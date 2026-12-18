@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Who's riding
+
+Container_Boundary(b_quest, "quest application") {
+  Component(guard, "riderGuard", "Route guard", "Asks who is riding first")
+  Component(page, "RidersPage", "Angular page", "/riders")
+  Component(dialog, "AddRiderDialog", "CDK Dialog", "Name and refusals")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(card, "RiderCard / RiderSwitch", "Presentation components", ".rider-card, .rider-switch")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "RIDER_STORE", "Injection token", "RiderStore contract")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(store, "IndexedDbRiderStore", "Service", "Riders and current rider")
+  Component(val, "validateRiderName", "Pure helper", "empty, too-long, duplicate")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "riders, meta")
+
+Rel(guard, token, "current()")
+Rel(page, card, "Renders")
+Rel(page, dialog, "Opens")
+Rel(dialog, token, "add(name)")
+Rel(store, token, "Implements")
+Rel(store, val, "Validates with")
+Rel(store, idb, "Reads and writes")
+@enduml

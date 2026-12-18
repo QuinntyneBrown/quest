@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Route definition and laps
+
+Container_Boundary(b_components, "@quest/components") {
+  Component(lap, "LapReadout", "Presentation component", ""Lap 2 of 3"")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "ROUTE_CATALOG", "Injection token", "list(), get(id)")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(catalog, "HttpRouteCatalog", "Service", "Loads and caches routes")
+  Component(validate, "validateRoute", "Pure helper", "Refuses bad routes")
+  Component(timeline, "RouteTimeline", "Pure helper", "Expands laps")
+}
+ContainerDb(files, "Route files", "JSON", "public/routes/*.json")
+System_Ext(build, "validate-routes", "Fails the build on a bad route")
+
+Rel(catalog, token, "Implements")
+Rel(catalog, files, "Fetches", "same origin")
+Rel(catalog, validate, "Validates with")
+Rel(build, validate, "Runs on every file")
+Rel(timeline, catalog, "Expands routes from")
+Rel(lap, timeline, "Reads lap of the current entry")
+@enduml

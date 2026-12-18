@@ -1,0 +1,42 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Picture-in-picture player
+
+class PipPlayer <<@quest/video>> {
+  +videos: InputSignal<PlaylistVideo[]>
+  +corner: InputSignal<'bottom' | 'top'>
+  +size: WritableSignal<'small' | 'large'>
+  +hidden: WritableSignal<boolean>
+  +playing: Signal<boolean>
+  +muted: Signal<boolean>
+}
+class YouTubeEmbedBridge <<@quest/video>> {
+  {static} +ORIGIN: string = "https://www.youtube-nocookie.com"
+  +src(id: string): string
+  +command(name: string): void
+  +events: Observable<PlayerEvent>
+}
+class PlayerQueue <<@quest/video>> {
+  +index: Signal<number>
+  +current: Signal<PlaylistVideo | null>
+  +next(): void
+  +previous(): void
+  +atEnd: Signal<boolean>
+}
+class PlaylistVideo <<@quest/api>>
+PipPlayer *-- YouTubeEmbedBridge
+PipPlayer *-- PlayerQueue
+PlayerQueue --> "*" PlaylistVideo
+@enduml

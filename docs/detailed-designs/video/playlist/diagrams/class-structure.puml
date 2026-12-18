@@ -1,0 +1,45 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — YouTube playlist
+
+class PlaylistVideo <<@quest/api>> {
+  +id: string
+  +title: string
+  +channel: string
+  +seconds: number | null
+}
+interface PlaylistStore <<@quest/api>> {
+  +list(riderId: string): Promise<PlaylistVideo[]>
+  +add(riderId: string, videos: PlaylistVideo[]): Promise<void>
+  +remove(riderId: string, id: string): Promise<void>
+  +move(riderId: string, id: string, to: number): Promise<void>
+}
+class YouTubeAddress <<domain/playlist>> {
+  +kind: 'video' | 'playlist'
+  +id: string
+}
+class AddressError <<@quest/api>> {
+  +code: 'not-youtube' | 'bad-id'
+}
+class "parseYouTubeAddress()" as parse <<domain/playlist>>
+class YouTubeMetadata <<domain/playlist>> {
+  +video(id: string, signal: AbortSignal): Promise<PlaylistVideo>
+}
+class IndexedDbPlaylistStore <<domain/storage>>
+IndexedDbPlaylistStore ..|> PlaylistStore
+parse ..> YouTubeAddress
+parse ..> AddressError
+PlaylistStore --> "*" PlaylistVideo
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Choose the rider's look
+
+class Look <<@quest/api>> {
+  +id: string
+  +name: string
+  +build: 'slim' | 'medium' | 'broad'
+  +height: 'short' | 'medium' | 'tall'
+  +helmet: string
+  +jersey: string
+}
+class LookPage <<quest>> {
+  +looks: Resource<Look[]>
+  +choose(id: string): Promise<void>
+}
+class RiderAvatar <<@quest/components>> {
+  +look: InputSignal<Look>
+}
+class Rider <<@quest/api>> {
+  +lookId: string
+}
+LookPage --> RiderAvatar
+LookPage ..> Rider : setLook
+Rider ..> Look : lookId
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Record a ride on the device
+
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(engine, "RideEngine", "Service", "second, finished")
+  Component(rec, "RideRecorder", "Service", "Samples and running totals")
+  Component(store, "IndexedDbRideStore", "Service", "open, append, close, recoverOpen")
+  Component(db, "QuestDb", "Helper", "Schema and connection")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "RIDE_STORE", "Injection token", "RideStore contract")
+}
+ContainerDb(idb, "IndexedDB", "Browser storage", "rides, samples")
+
+Rel(engine, rec, "Each second")
+Rel(rec, token, "append(), close()")
+Rel(store, token, "Implements")
+Rel(store, db, "Transactions through")
+Rel(db, idb, "Reads and writes")
+@enduml

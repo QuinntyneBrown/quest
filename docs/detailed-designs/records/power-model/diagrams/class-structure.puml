@@ -1,0 +1,37 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Power model
+
+interface PowerModel <<@quest/api>> {
+  +watts(resistance: number, cadence: number): number
+}
+class EstimatedPower <<domain/engine>> {
+  {static} +BASE: number = 22
+  {static} +PER_LEVEL: number = 13.45
+  {static} +REFERENCE_RPM: number = 86
+  {static} +EXPONENT: number = 1.6
+  +watts(resistance: number, cadence: number): number
+}
+class RideRecorder <<domain/storage>>
+class WorkEnergyMeter <<domain/engine>>
+class LiveStats <<@quest/components>> {
+  +watts: InputSignal<number>
+  +cadence: InputSignal<number>
+  +outputKj: InputSignal<number>
+}
+EstimatedPower ..|> PowerModel
+RideRecorder ..> PowerModel : POWER_MODEL
+WorkEnergyMeter ..> RideRecorder : sample watts
+@enduml

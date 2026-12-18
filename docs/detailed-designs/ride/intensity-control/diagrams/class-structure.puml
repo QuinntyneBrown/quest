@@ -1,0 +1,45 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Intensity control
+
+class IntensityScale <<domain/engine>> {
+  {static} +factor(level: number): number
+  +target(segment: Segment, level: number): number
+}
+class IntensityState <<domain/engine>> {
+  +level: Signal<number>
+  +raise(): void
+  +lower(): void
+  +set(level: number): void
+  +log: IntensityChange[]
+}
+class IntensityChange <<@quest/api>> {
+  +second: number
+  +level: number
+}
+class Thermometer <<@quest/components>> {
+  +level: InputSignal<number>
+  +levelChange: OutputEmitterRef<number>
+  -onKey(event: KeyboardEvent): void
+  -onDrag(event: PointerEvent): void
+}
+class ResistanceController <<domain/engine>> {
+  +resend(): Promise<void>
+}
+IntensityState "1" *-- "*" IntensityChange
+IntensityState ..> ResistanceController
+ResistanceController ..> IntensityScale
+Thermometer ..> IntensityState : via RidePage
+@enduml

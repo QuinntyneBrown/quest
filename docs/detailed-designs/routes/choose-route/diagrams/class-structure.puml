@@ -1,0 +1,48 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Choose a route
+
+class HomePage <<quest>> {
+  +routes: Resource<Route[]>
+}
+class RouteDetailsPage <<quest>> {
+  +id: InputSignal<string>
+  +route: Resource<Route>
+  +rideThisRoute(): void
+}
+class NextRide <<quest>> {
+  +routeId: WritableSignal<string | null>
+}
+class RouteCard <<@quest/components>> {
+  +route: InputSignal<Route>
+  +best: InputSignal<number | null>
+  +featured: InputSignal<boolean>
+}
+class RouteProfile <<@quest/components>> {
+  +entries: InputSignal<TimelineEntry[]>
+  +large: InputSignal<boolean>
+  +label: Signal<string>
+}
+interface RouteCatalog <<@quest/api>> {
+  +list(): Promise<Route[]>
+  +get(id: string): Promise<Route>
+}
+HomePage ..> RouteCatalog : ROUTE_CATALOG
+RouteDetailsPage ..> RouteCatalog : ROUTE_CATALOG
+HomePage --> RouteCard
+RouteCard --> RouteProfile
+RouteDetailsPage --> RouteProfile
+RouteDetailsPage ..> NextRide
+@enduml

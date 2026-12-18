@@ -1,0 +1,33 @@
+@startuml
+title UML sequence behaviour — Open Quest without Web Bluetooth
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "Router" as router
+  participant "bluetoothGuard" as guard
+  participant "UnsupportedPage" as page
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "BluetoothSupport" as support
+end box
+rider -> router : Open Quest
+router -> guard : canMatch
+guard -> support : available()
+support --> guard : false
+guard --> router : UrlTree /unsupported
+router -> page : Load lazily
+page --> rider : "Quest rides in Chrome or Edge"; no Connect (L2-001 AC3)
+@enduml

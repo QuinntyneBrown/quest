@@ -1,0 +1,107 @@
+# Connect the bike
+
+## Overview
+
+Quest drives a smart bike over Bluetooth Low Energy from Chrome or Edge. Before any ride the
+rider pairs Quest with the bike through the browser's own device picker. This feature covers that
+first connection: detecting Web Bluetooth, opening the picker, opening the GATT link, running the
+bike's start-up exchange and showing the bike as connected.
+
+**`ble`** — link state between Quest and the bike: `disconnected`, `connecting`, `connected`
+or `reconnecting`
+
+**Echelon protocol** — framed byte messages the bike exchanges over one write characteristic and
+one notify characteristic, described in `docs/protocol/`
+
+**resistance range** — lowest and highest resistance level the bike reports in reply to the `A3`
+request
+
+The feature sits at the bottom of the bike-link subsystem. Keeping the link alive
+(keep-link-alive), reconnecting (reconnect) and sending the target resistance
+(send-target-resistance) build on the link it opens. Nothing outside `domain`'s `bluetooth/`
+folder touches `navigator.bluetooth`; every other part sees the `BikeLink` contract only.
+
+## Description
+
+- **`BikeLink`** (`@quest/api`) — contract for the link and its injection token `BIKE_LINK`. It
+  exposes `ble`, `bikeName`, `range`, `resistance` and `cadence` as read-only signals and
+  refuses with a `BikeLinkError` whose `code` is `unsupported`, `cancelled`, `failed` or `lost`.
+- **`WebBluetoothBikeLink`** (`domain/bluetooth/`) — the real implementation. `connect()` calls
+  `navigator.bluetooth.requestDevice` filtered on the Echelon service
+  `0bf669f1-45f2-11e7-9598-0800200c9a66`, connects GATT, subscribes to the notify
+  characteristic and runs the start-up exchange: `A1` device info, `A3` resistance range, then
+  `B0` start data stream. `ble` becomes `connected` once the `A3` reply sets `range`.
+- **`SimulatedBikeLink`** (`domain/bluetooth/`) — implementation bound when the app opens with
+  `?simulate`. It answers the same exchange from a model of the bike so every feature runs end
+  to end without hardware.
+- **`FrameEncoder`** and **`FrameDecoder`** (`domain/protocol/`) — build and parse frames:
+  marker `F0`, frame type, payload length, payload and checksum. The decoder identifies a frame
+  by marker, type and total length, as `docs/protocol/echelon-ble-frames.md` sets out.
+- **`BluetoothSupport`** (`domain/bluetooth/`) — reports whether `navigator.bluetooth` and
+  `requestDevice` exist. The app's root route guard reads it and routes to the unsupported page,
+  which offers no Connect.
+- **`RideSetupPage`** (`quest`) — shows the bike card (mock block `.bike-status`) and the Connect
+  button. It opens **`ConnectBikeDialog`**, which calls `BikeLink.connect()` and shows the
+  `busy`, `success`, `cancelled` and `failed` states of the mock.
+- **`BikeStatus`** (`@quest/components`, selector `qs-bike-status`) — presentation of the link
+  state. The bike's name is bound with text interpolation only, never `innerHTML`, so a name such
+  as `<b>x</b>` stays literal text.
+
+The bike's name, the error codes and the `ble` values are data. A cancelled picker leaves `ble`
+at `disconnected` and the page says no bike was connected, with Connect still offered.
+
+### Mocks
+
+The mocks in `docs/mocks/` are the source of truth for this slice's screens and states. The
+BEM blocks named above are the mocks' own classes, kept by the components.
+
+- **Ride setup** (page, `/routes/:id/ride`): [`default`](../../../mocks/pages/setup/default.html), [`disconnected`](../../../mocks/pages/setup/disconnected.html), [`connecting`](../../../mocks/pages/setup/connecting.html), [`loading`](../../../mocks/pages/setup/loading.html), [`error`](../../../mocks/pages/setup/error.html), [`offline`](../../../mocks/pages/setup/offline.html), [`empty-playlist`](../../../mocks/pages/setup/empty-playlist.html), [`unsupported`](../../../mocks/pages/setup/unsupported.html). Connect sits on the bike card; Start ride is disabled until `ble` is connected.
+- **Connect your bike** (dialog): [`default`](../../../mocks/dialogs/connect-bike/default.html), [`picker`](../../../mocks/dialogs/connect-bike/picker.html), [`busy`](../../../mocks/dialogs/connect-bike/busy.html), [`success`](../../../mocks/dialogs/connect-bike/success.html), [`cancelled`](../../../mocks/dialogs/connect-bike/cancelled.html), [`failed`](../../../mocks/dialogs/connect-bike/failed.html). `picker` shows the browser's own chooser, which Quest does not draw.
+- **Unsupported browser** (page, `/`): [`default`](../../../mocks/pages/unsupported/default.html).
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines the
+level-1 (L1) requirement cited by identifier. The text is copied from `docs/specs/L2.md`.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-001` | `L1-001` | **Connect to the bike.**<br>The rider connects Quest to a supported smart bike (an Echelon bike, as described in `docs/protocol/`) through the browser's Bluetooth device picker. Nothing outside the `bluetooth/` folder of `domain` touches `navigator.bluetooth`.<br>1. Given Quest is open in Chrome or Edge and no bike is connected, when the rider chooses Connect and picks a bike in the picker, then the link state `ble` becomes connected, Quest requests the bike's resistance range, and Quest shows the bike's name as text.<br>2. Given the picker is open, when the rider cancels it, then `ble` stays disconnected and Quest shows that no bike was connected, with Connect still available.<br>3. Given a browser without Web Bluetooth, when Quest opens, then it shows that the ride needs Chrome or Edge, and offers no Connect.<br>4. Given the bike's name holds markup such as `<b>x</b>`, when Quest shows it, then the name is shown as literal text and no element is created from it. |
+
+## Diagrams
+
+### System context
+
+The rider uses Quest in Chrome or Edge; Quest talks to the Echelon bike over Bluetooth LE through the browser.
+
+![C4 system context: connect the bike](diagrams/c4-context.png)
+
+### Containers
+
+The `quest` application renders the setup page and the dialog; `@quest/domain` owns the Bluetooth link behind the `@quest/api` contract.
+
+![C4 container view: connect the bike](diagrams/c4-container.png)
+
+### Components
+
+The dialog depends on the `BIKE_LINK` token only. `WebBluetoothBikeLink` and `SimulatedBikeLink` both implement it; the codec builds every frame.
+
+![C4 component view: connect the bike](diagrams/c4-component.png)
+
+### Class structure
+
+`BikeLink` is the contract; its two implementations share the codec, and every refusal carries a `BikeLinkError` code that the dialog branches on.
+
+![Class diagram: connect the bike](diagrams/class-structure.png)
+
+### Behaviour — connect to the bike
+
+The rider chooses Connect, picks the bike in the browser picker and Quest runs the start-up exchange. A cancelled picker or a failed exchange leaves `ble` at `disconnected` (L2-001 AC2).
+
+![Sequence diagram: connect to the bike](diagrams/sequence-connect.png)
+
+### Behaviour — open Quest without Web Bluetooth
+
+The root guard asks `BluetoothSupport` before any screen that offers Connect and sends a browser without Web Bluetooth to the unsupported page (L2-001 AC3).
+
+![Sequence diagram: open quest without web bluetooth](diagrams/sequence-unsupported.png)

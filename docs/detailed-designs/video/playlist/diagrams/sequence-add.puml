@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Add a video to the playlist
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "PlaylistPage" as page
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "parseYouTubeAddress" as parse
+  participant "YouTubeMetadata" as meta
+  participant "IndexedDbPlaylistStore" as store
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+box "External — YouTube" #FEF3F2
+  participant "YouTube oEmbed" as yt
+end box
+rider -> page : Paste address, Add
+page -> parse : parseYouTubeAddress(text)
+alt not YouTube or bad video ID
+  parse --> page : AddressError(code)
+  page --> rider : message; nothing added (L2-022 AC3)
+else video or playlist
+  parse --> page : YouTubeAddress
+  page -> meta : title(s)
+  meta -> yt : GET oembed?url=…
+  yt --> meta : title, channel
+  page -> store : add(riderId, videos) in order (L2-022 AC2)
+  store -> idb : put playlist
+  page --> rider : row added; title as text (L2-022 AC5)
+end
+rider -> page : Move up, or Remove
+page -> store : move() or remove() (L2-022 AC4)
+@enduml

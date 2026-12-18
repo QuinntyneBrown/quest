@@ -1,0 +1,44 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Keep the link alive
+
+interface Clock <<@quest/api>> {
+  +now(): number
+  +every(ms: number, fn: () => void): () => void
+}
+class SystemClock <<quest>>
+class FakeClock <<test>> {
+  +advance(ms: number): void
+}
+class KeepaliveTimer <<domain/bluetooth>> {
+  -cancel: (() => void) | null
+  +start(write: (frame: Uint8Array) => Promise<void>): void
+  +stop(): void
+}
+class WebBluetoothBikeLink <<domain/bluetooth>> {
+  -queue: Promise<void>
+  -abort: AbortController
+  +disconnect(): Promise<void>
+  -enqueue(frame: Uint8Array): Promise<void>
+}
+class BikeSession <<quest>> {
+  +constructor(destroyRef: DestroyRef)
+}
+SystemClock ..|> Clock
+FakeClock ..|> Clock
+KeepaliveTimer --> Clock
+WebBluetoothBikeLink *-- KeepaliveTimer
+BikeSession ..> WebBluetoothBikeLink : BIKE_LINK
+@enduml

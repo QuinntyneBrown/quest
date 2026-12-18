@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Load, validate and expand a route
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — quest application" #E0F2FE
+  participant "RouteDetailsPage" as page
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "HttpRouteCatalog" as catalog
+  participant "validateRoute" as validate
+  participant "RouteTimeline" as timeline
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Static assets" as files
+end box
+page -> catalog : get('pyramid-30')
+catalog -> files : GET /routes/pyramid-30.json
+files --> catalog : JSON
+catalog -> validate : validateRoute(json) (L2-004 AC2)
+alt valid
+  validate --> catalog : Route
+  catalog --> page : Route
+  page -> timeline : RouteTimeline.of(route)
+  timeline -> timeline : warm-up, then middle segments × laps, then cool-down (L2-005 AC1)
+  timeline --> page : entries, length = laps × lap seconds + ends (L2-004 AC1)
+else refused
+  validate --> catalog : RouteError { routeId, field }
+  catalog --> page : refused; page shows its error state
+end
+@enduml

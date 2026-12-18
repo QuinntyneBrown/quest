@@ -1,0 +1,45 @@
+@startuml
+title UML sequence behaviour — Play the playlist during a ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as ride
+end box
+box "Frontend — @quest/video library (lazy)" #ECFDF3
+  participant "PipPlayer" as pip
+  participant "PlayerQueue" as queue
+  participant "YouTubeEmbedBridge" as bridge
+end box
+box "External — YouTube" #FEF3F2
+  participant "youtube-nocookie.com" as yt
+end box
+ride -> ride : playlist and navigator.onLine
+alt online and playlist not empty
+  ride -> pip : @defer (on idle) import('@quest/video') (L2-023 AC4)
+  pip -> queue : first video
+  pip -> bridge : src(id)
+  bridge -> yt : iframe embed, CSP allows only YouTube (L2-029 AC2)
+  pip --> rider : Player in a free corner (L2-023 AC1)
+  rider -> pip : Pause, next, hide or move
+  pip -> bridge : command — the ride is not affected (L2-023 AC2)
+  yt -> bridge : ended
+  bridge -> queue : next()
+else offline or empty playlist
+  ride --> rider : ride runs without the player; note if offline (L2-023 AC3)
+end
+rider -> ride : leave the ride
+ride -> pip : destroy: remove listener, iframe src about:blank, remove (L2-023 AC4)
+@enduml

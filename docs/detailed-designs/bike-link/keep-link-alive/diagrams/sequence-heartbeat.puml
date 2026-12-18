@@ -1,0 +1,41 @@
+@startuml
+title UML sequence behaviour — Send the keepalive and release it
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+box "Frontend — quest application" #E0F2FE
+  participant "BikeSession" as session
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "WebBluetoothBikeLink" as link
+  participant "KeepaliveTimer" as timer
+  participant "Clock" as clock
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Echelon bike" as bike
+end box
+link -> timer : start(write) when ble = connected
+timer -> clock : every(1000)
+loop each second while connected
+  clock -> timer : tick
+  timer -> link : enqueue(A0)
+  link -> bike : writeValueWithResponse(A0) (L2-002 AC1)
+end
+session -> link : disconnect() on DestroyRef or pagehide
+link -> timer : stop()
+timer -> clock : cancel()
+link -> bike : stopNotifications()
+link -> link : abort.abort() removes every listener (L2-002 AC2)
+link -> bike : gatt.disconnect()
+@enduml

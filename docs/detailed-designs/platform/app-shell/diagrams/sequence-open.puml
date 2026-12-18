@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Open Quest and reach the ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "index.html" as index
+  participant "Router" as router
+  participant "RidePage" as ride
+end box
+box "Frontend — lazy libraries" #ECFDF3
+  participant "@quest/world" as world
+  participant "@quest/video" as video
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Browser" as browser
+end box
+rider -> browser : Open Quest
+browser -> index : GET / (same origin)
+index -> browser : CSP: self, YouTube only (L2-029 AC2)
+browser -> router : initial bundle within budget (L2-028)
+router -> router : loadComponent HomePage
+rider -> router : Ride this route
+router -> router : loadChildren ride flow (providers scoped)
+router -> browser : view transition, fade or none if reduced motion (L2-020)
+rider -> router : Start ride
+router -> ride : loadComponent RidePage
+ride -> world : import('@quest/world')
+ride -> video : import('@quest/video') when online
+@enduml

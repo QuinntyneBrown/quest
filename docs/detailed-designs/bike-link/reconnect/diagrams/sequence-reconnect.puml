@@ -1,0 +1,53 @@
+@startuml
+title UML sequence behaviour — Reconnect during a ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as page
+  participant "ReconnectDialog" as dialog
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideEngine" as engine
+  participant "WebBluetoothBikeLink" as link
+  participant "ReconnectPolicy" as policy
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Echelon bike" as bike
+end box
+bike -> link : gattserverdisconnected
+link -> link : ble = reconnecting (L2-003 AC1)
+engine -> engine : pause clock at elapsed second
+page -> dialog : Open (busy)
+link -> policy : run(attempt, clock)
+loop until success or 60 s
+  policy -> link : attempt()
+  link -> bike : gatt.connect() on the same device, no picker
+end
+alt bike returns within 60 s
+  link -> bike : A1, A3, B0
+  link -> link : ble = connected
+  engine -> link : setTargetResistance(current target) (L2-003 AC2)
+  engine -> engine : resume clock from the paused second
+  dialog --> rider : Close; notice "Bike back"
+else window closes
+  link -> link : ble = disconnected; BikeLinkError(lost)
+  dialog --> rider : Failed: Try again or End ride (L2-003 AC3)
+  opt rider ends the ride
+    rider -> dialog : End ride
+    dialog -> engine : end({ early: true }) keeps the ride as recorded so far
+  end
+end
+@enduml

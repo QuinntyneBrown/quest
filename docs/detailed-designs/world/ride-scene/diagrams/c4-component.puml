@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — The 3D ride
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "@defer loads the scene")
+}
+Container_Boundary(b_world, "@quest/world") {
+  Component(scene, "RideScene", "Angular component", "qs-ride-scene canvas")
+  Component(renderer, "SceneRenderer", "Three.js WebGPU + TSL", "One rAF loop")
+  Component(loader, "SceneryLoader", "Service", "glTF, KTX2, baked light")
+  Component(path, "ScenePath", "Helper", "Closed loop; pose(distance)")
+  Component(figure, "RiderFigure", "Helper", "Look and crank at cadence")
+  Component(governor, "QualityGovernor", "Helper", "Steps quality tiers")
+  Component(disp, "Disposables", "Helper", "Releases GPU resources")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(speed, "speedFromCadence", "Pure helper", "m/s from rpm")
+}
+ContainerDb(assets, "Scenery assets", "glTF, KTX2", "public/scenery/<id>/")
+
+Rel(ride, scene, "Defers and binds inputs")
+Rel(scene, renderer, "Owns")
+Rel(scene, loader, "Loads with")
+Rel(loader, assets, "Fetches", "same origin")
+Rel(scene, path, "Advances distance on")
+Rel(scene, speed, "Speed from cadence")
+Rel(scene, figure, "Poses")
+Rel(scene, governor, "Reports frame time to")
+Rel(scene, disp, "Disposes on destroy")
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Personal best
+
+class WorkEnergyMeter <<domain/engine>> {
+  +totalKj: number
+  +cumulative: Float32Array
+  +add(sample: RideSample, entry: TimelineEntry): void
+}
+class BestBook <<domain/engine>> {
+  {static} +bestFor(rides: RideRecord[]): RideRecord | null
+}
+interface Bests <<@quest/api>> {
+  +bestFor(riderId: string, routeId: string): Promise<RideRecord | null>
+}
+class BestService <<domain/storage>>
+class PersonalBest <<@quest/components>> {
+  +best: InputSignal<RideRecord | null>
+}
+BestService ..|> Bests
+BestService ..> BestBook
+BestService ..> RideStore
+WorkEnergyMeter ..> RideSample
+@enduml

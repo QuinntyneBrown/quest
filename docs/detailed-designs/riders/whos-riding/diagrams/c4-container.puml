@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Who's riding
+
+Person(rider, "Rider", "Rides a smart bike at home")
+System_Boundary(questb, "Quest (static files, no backend)") {
+  Container(quest, "quest", "Angular application", "Pages, dialogs, routes and the composition root")
+  Container(components, "@quest/components", "Angular library", "Presentation components: inputs in, outputs out")
+  Container(api, "@quest/api", "TypeScript library", "Contracts, types and injection tokens")
+  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/, playlist/")
+  ContainerDb(idb, "IndexedDB", "Browser storage", "Riders, rides, samples, playlists and choices")
+}
+
+
+Rel(rider, quest, "Uses", "Chrome or Edge")
+Rel(quest, components, "Renders")
+Rel(quest, domain, "Calls through @quest/api tokens")
+Rel(domain, api, "Implements contracts of")
+Rel(components, api, "Takes types from")
+Rel(domain, idb, "Reads and writes")
+@enduml

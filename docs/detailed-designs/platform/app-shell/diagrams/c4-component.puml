@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — App shell, form factors and accessibility
+
+Container_Boundary(b_quest, "quest application") {
+  Component(routes, "app.routes.ts", "Angular routes", "loadComponent / loadChildren")
+  Component(config, "app.config.ts", "Composition root", "Tokens, zoneless, view transitions")
+  Component(index, "index.html", "HTML", "CSP meta, fonts preload")
+  Component(styles, "styles.scss", "Global styles", "Tokens, @font-face, reset")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(cmp, "Presentation components", "Angular library", "BEM blocks of the mocks")
+}
+Container_Boundary(b_world, "@quest/world") {
+  Component(world, "@quest/world", "Lazy library", "Imported dynamically")
+}
+Container_Boundary(b_video, "@quest/video") {
+  Component(video, "@quest/video", "Lazy library", "Imported dynamically")
+}
+System_Ext(yt, "YouTube origins", "Allowed by the CSP")
+
+Rel(routes, cmp, "Pages render")
+Rel(routes, world, "import() from the ride page")
+Rel(routes, video, "import() from the ride page")
+Rel(config, routes, "Provides the router with")
+Rel(index, yt, "CSP allows only", "HTTPS")
+Rel(styles, cmp, "Tokens read by role")
+@enduml

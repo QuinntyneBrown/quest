@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Show the segment cue
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as page
+end box
+box "Frontend — @quest/components library" #E0F2FE
+  participant "SegmentCue" as cue
+  participant "SegmentPanel" as panel
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "RideEngine" as engine
+  participant "SegmentCueTimer" as timer
+  participant "Clock" as clock
+end box
+engine -> timer : segmentStarted(work, target 24)
+timer -> timer : state = { work, 24, settled: false }
+page -> cue : kind, target, settled
+cue --> rider : "Work 24" pulses; live region announces once (L2-032 AC1, AC3)
+timer -> clock : after 2000 ms
+clock -> timer : fire
+timer -> timer : settled = true
+page -> cue : settled (L2-032 AC2)
+page -> panel : kind, seconds left, next kind and target (L2-009 AC3)
+panel --> rider : Segment panel, lap "Lap 2 of 3" (L2-005 AC2)
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Intensity control
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Binds the control")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(thermo, "Thermometer", "Presentation component", "qs-intensity slider")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(state, "IntensityState", "Route-scoped service", "Level and log")
+  Component(scale, "IntensityScale", "Pure helper", "Scales work targets")
+  Component(ctl, "ResistanceController", "Service", "Resends the target")
+  Component(rec, "RideRecorder", "Service", "Stores the log")
+}
+System_Ext(bike, "Echelon smart bike", "B1")
+
+Rel(ride, thermo, "Renders")
+Rel(thermo, ride, "levelChange")
+Rel(ride, state, "raise(), lower(), set()")
+Rel(state, ctl, "resend() in a work segment")
+Rel(ctl, scale, "target(segment, level)")
+Rel(state, rec, "Appends { second, level }")
+Rel(ctl, bike, "B1", "Web Bluetooth")
+@enduml

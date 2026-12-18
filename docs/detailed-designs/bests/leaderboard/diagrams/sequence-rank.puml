@@ -1,0 +1,42 @@
+@startuml
+title UML sequence behaviour — Rank the riders on a route
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RouteDetailsPage" as page
+  participant "SummaryPage" as summary
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "LeaderboardService" as svc
+  participant "BestBook" as book
+  participant "rankRiders" as rank
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+page -> svc : forRoute(routeId)
+svc -> idb : closed rides on the route
+idb --> svc : records
+svc -> book : bestFor(group) per rider
+book --> svc : one best per rider; none if never finished (L2-031 AC2)
+svc -> rank : rankRiders(bests)
+rank --> svc : kJ desc, earlier first on a tie (L2-031 AC1, AC3)
+svc --> page : Standing[]
+page --> rider : Leaderboard with kJ and date
+summary -> svc : placeOf(rider, route, excluding: this ride)
+summary -> svc : placeOf(rider, route)
+summary --> rider : "You moved up to 2nd" when the place improved (L2-031 AC4)
+@enduml

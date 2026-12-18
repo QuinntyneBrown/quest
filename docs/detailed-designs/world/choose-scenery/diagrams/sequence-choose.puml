@@ -1,0 +1,40 @@
+@startuml
+title UML sequence behaviour — Choose a scenery for the next ride
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "SceneryPage" as page
+  participant "RideSetupPage" as setup
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "HttpSceneryCatalog" as catalog
+  participant "IndexedDbRiderStore" as store
+  participant "resolveScenery" as resolve
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  database "IndexedDB" as idb
+end box
+rider -> page : Open Choose a scenery
+page -> catalog : list()
+catalog --> page : Scenery[]
+rider -> page : Choose Alpine Pass
+page -> store : setScenery('alpine')
+store -> idb : put rider { sceneryId }
+page -> setup : navigate back
+setup -> resolve : resolveScenery(rider, list)
+resolve --> setup : last choice, or the first if none (L2-007 AC3)
+setup --> rider : Setup shows Alpine Pass (L2-007 AC1)
+@enduml

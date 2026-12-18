@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Picture-in-picture player
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Defers the player")
+}
+Container_Boundary(b_video, "@quest/video") {
+  Component(pip, "PipPlayer", "Angular component", "qs-pip-player")
+  Component(bridge, "YouTubeEmbedBridge", "Helper", "postMessage commands and events")
+  Component(queue, "PlayerQueue", "Helper", "Order and end of playlist")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "PLAYLIST_STORE", "Injection token", "Rider's playlist")
+}
+System_Ext(yt, "youtube-nocookie.com", "Embedded player")
+
+Rel(ride, token, "list(riderId)")
+Rel(ride, pip, "@defer when online and not empty")
+Rel(pip, queue, "Next video")
+Rel(pip, bridge, "Commands")
+Rel(bridge, yt, "iframe + postMessage", "HTTPS")
+@enduml

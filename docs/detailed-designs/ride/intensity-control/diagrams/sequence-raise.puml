@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Raise the intensity during a work segment
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "RidePage" as page
+end box
+box "Frontend — @quest/components library" #E0F2FE
+  participant "Thermometer" as thermo
+end box
+box "Frontend — @quest/domain library" #ECFDF3
+  participant "IntensityState" as state
+  participant "ResistanceController" as ctl
+  participant "IntensityScale" as scale
+  participant "RideRecorder" as rec
+end box
+box "Device — browser, storage and bike" #FFF4E5
+  participant "Echelon bike" as bike
+end box
+rider -> thermo : Arrow Up twice, tap level 7 or drag
+thermo -> page : levelChange(7)
+page -> state : set(7)
+alt level within 1 to 10
+  state -> rec : log { second, level: 7 } (L2-025 AC2)
+  opt current segment is work
+    state -> ctl : resend()
+    ctl -> scale : target(20, 7)
+    scale --> ctl : 24 (L2-024 AC2)
+    ctl -> bike : B1 24 within 1 s
+  end
+else already at 10 or 1
+  state -> state : no change (L2-024 AC4)
+end
+thermo --> rider : aria-valuetext "7 of 10" (L2-024 AC5)
+@enduml

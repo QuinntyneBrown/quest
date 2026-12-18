@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Connect the bike
+
+Container_Boundary(b_quest, "quest application") {
+  Component(setup, "RideSetupPage", "Angular page", "Bike card and Connect")
+  Component(dialog, "ConnectBikeDialog", "CDK Dialog", "Busy, success, cancelled and failed")
+  Component(guard, "bluetoothGuard", "Route guard", "Sends unsupported browsers to /unsupported")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(status, "BikeStatus", "Presentation component", "Shows ble and the bike name as text")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "BIKE_LINK", "Injection token", "BikeLink contract")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(link, "WebBluetoothBikeLink", "Service", "GATT link and start-up exchange")
+  Component(sim, "SimulatedBikeLink", "Service", "Bound with ?simulate")
+  Component(support, "BluetoothSupport", "Helper", "Detects Web Bluetooth")
+  Component(codec, "FrameEncoder / FrameDecoder", "Pure helpers", "Echelon frames")
+}
+System_Ext(bike, "Echelon smart bike", "GATT service 0bf669f1")
+
+Rel(guard, support, "Asks")
+Rel(setup, dialog, "Opens")
+Rel(setup, status, "Renders")
+Rel(dialog, token, "Injects")
+Rel(link, token, "Implements")
+Rel(sim, token, "Implements")
+Rel(link, codec, "Encodes and decodes with")
+Rel(link, bike, "A1, A3, B0; notifications", "Web Bluetooth")
+@enduml

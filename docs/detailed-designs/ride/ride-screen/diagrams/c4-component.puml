@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Ride screen and segment cue
+
+Container_Boundary(b_quest, "quest application") {
+  Component(ride, "RidePage", "Angular page", "Cockpit grid")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(clock, "RideClock / LapReadout", "Presentation components", "Time and lap")
+  Component(strip, "RouteStrip", "Presentation component", "Timeline with playhead")
+  Component(panel, "SegmentPanel", "Presentation component", "Kind, time left, next")
+  Component(readout, "TargetReadout", "Presentation component", "Target and bike resistance")
+  Component(cue, "SegmentCue", "Presentation component", "Pulsing label and live region")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(engine, "RideEngine", "Service", "elapsed, entry, segmentStarted")
+  Component(cuet, "SegmentCueTimer", "Helper", "Shown, then settled after 2 s")
+}
+Container_Boundary(b_world, "@quest/world") {
+  Component(scene, "RideScene", "Angular component", "Scene behind the panels")
+}
+
+
+Rel(ride, scene, "Defers behind the panels")
+Rel(ride, clock, "Renders")
+Rel(ride, strip, "Renders")
+Rel(ride, panel, "Renders")
+Rel(ride, readout, "Renders")
+Rel(ride, cue, "Renders")
+Rel(ride, engine, "Reads signals")
+Rel(engine, cuet, "Segment starts")
+Rel(ride, cuet, "Cue state")
+@enduml

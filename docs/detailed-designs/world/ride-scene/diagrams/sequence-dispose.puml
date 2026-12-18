@@ -1,0 +1,35 @@
+@startuml
+title UML sequence behaviour — Leave the ride and release the scene
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor "Rider" as rider
+box "Frontend — quest application" #E0F2FE
+  participant "Router" as router
+  participant "RidePage" as ride
+end box
+box "Frontend — @quest/world library (lazy)" #ECFDF3
+  participant "RideScene" as scene
+  participant "Disposables" as disp
+  participant "SceneRenderer" as renderer
+end box
+rider -> router : Leave the ride screen
+router -> ride : destroy
+ride -> scene : destroy (DestroyRef)
+scene -> scene : cancelAnimationFrame; abort.abort()
+scene -> disp : disposeAll()
+disp -> disp : geometries, materials, textures, render targets
+disp -> renderer : dispose()
+scene --> ride : released
+@enduml

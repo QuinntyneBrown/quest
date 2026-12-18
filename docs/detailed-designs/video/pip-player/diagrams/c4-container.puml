@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Picture-in-picture player
+
+Person(rider, "Rider", "Rides a smart bike at home")
+System_Boundary(questb, "Quest (static files, no backend)") {
+  Container(quest, "quest", "Angular application", "Pages, dialogs, routes and the composition root")
+  Container(components, "@quest/components", "Angular library", "Presentation components: inputs in, outputs out")
+  Container(api, "@quest/api", "TypeScript library", "Contracts, types and injection tokens")
+  Container(domain, "@quest/domain", "TypeScript library", "protocol/, bluetooth/, engine/, storage/, playlist/")
+  Container(video, "@quest/video", "Angular library", "YouTube picture-in-picture player; loaded lazily")
+}
+System_Ext(youtube, "YouTube", "youtube-nocookie.com embeds and video metadata")
+
+Rel(rider, quest, "Uses", "Chrome or Edge")
+Rel(quest, components, "Renders")
+Rel(quest, domain, "Calls through @quest/api tokens")
+Rel(quest, video, "Imports dynamically")
+Rel(domain, api, "Implements contracts of")
+Rel(components, api, "Takes types from")
+Rel(video, api, "Takes types from")
+Rel(video, youtube, "Embeds", "HTTPS iframe")
+@enduml

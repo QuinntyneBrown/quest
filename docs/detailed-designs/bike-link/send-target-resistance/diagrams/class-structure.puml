@@ -1,0 +1,52 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Send the target resistance
+
+class ResistanceController <<domain/engine>> {
+  +target: Signal<number>
+  +onSegmentStarted(segment: Segment): Promise<void>
+  +resend(): Promise<void>
+  +release(): Promise<void>
+}
+class IntensityScale <<domain/engine>> {
+  +target(segment: Segment, level: number): number
+}
+class Segment <<@quest/api>> {
+  +kind: SegmentKind
+  +seconds: number
+  +targetResistance: number
+}
+class ResistanceRange <<@quest/api>> {
+  +min: number
+  +max: number
+}
+class FrameEncoder <<domain/protocol>> {
+  +setResistance(level: number): Uint8Array
+}
+interface BikeLink <<@quest/api>> {
+  +range: Signal<ResistanceRange | null>
+  +resistance: Signal<number | null>
+  +setTargetResistance(level: number): Promise<void>
+}
+class TargetReadout <<@quest/components>> {
+  +target: InputSignal<number>
+  +resistance: InputSignal<number | null>
+}
+ResistanceController --> BikeLink
+ResistanceController ..> IntensityScale
+ResistanceController ..> Segment
+BikeLink --> ResistanceRange
+BikeLink ..> FrameEncoder : B1
+@enduml

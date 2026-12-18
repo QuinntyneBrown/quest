@@ -1,0 +1,108 @@
+# The 3D ride
+
+## Overview
+
+Quest shows the ride in 3D: the chosen rider (choose-look) pedalling through the chosen scenery at
+the bike's cadence. The picture is the reason Quest exists beside Telo Ride and Telo Ride 1, and
+it runs for an hour or more on a tablet beside the bike, so it is scaled to the device and stays
+as smooth at the end of a ride as at the start.
+
+**scene path** — closed curve through the scenery that the rider follows; it loops, so a ride of
+any length fits it
+
+**distance** — metres travelled along the scene path, wrapped at the path's length
+
+**quality tier** — set of rendering settings (pixel ratio, shadow map size, draw distance) that the
+renderer steps down and up to hold the frame time
+
+**simulated low-power tablet** — Chrome at 1194 × 834 with the CPU throttled 4 times
+
+This feature owns the `@quest/world` library. The library is imported dynamically by the ride
+page only, so neither Three.js nor any scenery asset is in the initial bundle.
+
+## Description
+
+- **`RideScene`** (`@quest/world`, selector `qs-ride-scene`) — the canvas behind the cockpit. It
+  takes `scenery`, `look`, `cadence` and `paused` as inputs and creates the renderer, scene and
+  loop. It is loaded with `@defer` from `RidePage`, which shows the mock's `loading` state
+  meanwhile.
+- **`SceneRenderer`** (`@quest/world`) — `WebGPURenderer` from `three/webgpu` with TSL node
+  materials, falling back to its WebGL 2 backend where WebGPU is missing. One
+  `requestAnimationFrame` loop drives it.
+- **`SceneryLoader`** (`@quest/world`) — loads the scenery's glTF with KTX2 textures from
+  `assetsUrl`, plus its baked lighting and its scene path.
+- **`ScenePath`** (`@quest/world`) — closed Catmull-Rom curve. `pose(distance)` returns the
+  position and heading at `distance mod length`, so the rider never reaches an end (L2-008 AC1).
+- **`speedFromCadence(cadence)`** (`domain/engine/`) — pure: 0 m/s at 0 rpm, rising with cadence.
+  The metres per crank revolution are `<TO SUPPLY>`, tuned to the sceneries' scale. The scene
+  integrates speed each frame into `distance` (L2-008 AC2).
+- **`RiderFigure`** (`@quest/world`) — the chosen look as a skinned model; its crank angle
+  advances at the reported cadence (L2-019 AC1).
+- **`QualityGovernor`** (`@quest/world`) — measures frame time over a 2-second window. Above
+  16.7 ms it steps down one quality tier (pixel ratio first, then shadows, then draw distance);
+  with 25% headroom for 10 seconds it steps up one tier (L2-021 AC2).
+- **`ReducedMotion`** (`@quest/world`) — reads `prefers-reduced-motion`. When it is `reduce`, the
+  camera has no sway or bob and view transitions between screens are a fade (L2-020).
+- **Disposal** — `RideScene`'s `DestroyRef` cancels the frame loop and calls `dispose()` on every
+  geometry, material, texture, render target and the renderer, through one `Disposables` list
+  that every creation registers with (L2-019 AC3).
+
+### Mocks
+
+The mocks in `docs/mocks/` are the source of truth for this slice's screens and states. The
+BEM blocks named above are the mocks' own classes, kept by the components.
+
+- **The ride** (page, `/ride`): [`default`](../../../mocks/pages/ride/default.html), [`loading`](../../../mocks/pages/ride/loading.html), [`empty`](../../../mocks/pages/ride/empty.html), [`error`](../../../mocks/pages/ride/error.html), [`warm-up`](../../../mocks/pages/ride/warm-up.html), [`cue-work`](../../../mocks/pages/ride/cue-work.html), [`cue-recover`](../../../mocks/pages/ride/cue-recover.html), [`cue-warm-up`](../../../mocks/pages/ride/cue-warm-up.html), [`cue-cool-down`](../../../mocks/pages/ride/cue-cool-down.html), [`behind`](../../../mocks/pages/ride/behind.html), [`recovery`](../../../mocks/pages/ride/recovery.html), [`cool-down`](../../../mocks/pages/ride/cool-down.html), [`countdown`](../../../mocks/pages/ride/countdown.html), [`intensity-change`](../../../mocks/pages/ride/intensity-change.html), [`intensity-recovery`](../../../mocks/pages/ride/intensity-recovery.html), [`intensity-max`](../../../mocks/pages/ride/intensity-max.html), [`no-best`](../../../mocks/pages/ride/no-best.html), [`player-moved`](../../../mocks/pages/ride/player-moved.html), [`player-large`](../../../mocks/pages/ride/player-large.html), [`player-hidden`](../../../mocks/pages/ride/player-hidden.html), [`playlist-end`](../../../mocks/pages/ride/playlist-end.html), [`offline`](../../../mocks/pages/ride/offline.html), [`final`](../../../mocks/pages/ride/final.html), [`finishing`](../../../mocks/pages/ride/finishing.html). The scene fills the screen behind the cockpit; `loading` and `error` cover the lazy load.
+- **Choose a scenery** (page, `/ride/scenery`): [`default`](../../../mocks/pages/scenery/default.html), [`loading`](../../../mocks/pages/scenery/loading.html), [`error`](../../../mocks/pages/scenery/error.html).
+
+The ride study in [`docs/mocks/ride/`](../../../mocks/ride/README.md) is the reference for the renderer: a looping path, a rider figure, cached terrain and a camera without cuts or shake.
+
+## Requirements
+
+The feature realizes the following level-2 (L2) requirements. Each L2 requirement refines the
+level-1 (L1) requirement cited by identifier. The text is copied from `docs/specs/L2.md`.
+
+| L2 ID | Refines (L1) | Requirement |
+|-------|--------------|-------------|
+| `L2-008` | `L1-003` | **Scenery loops with the ride.**<br>A scenery is a place to ride through, not a course: its path loops, so a ride of any length fits it.<br>1. Given a 60-minute route in any scenery, when the ride runs to its end, then the rider moves through the scenery for the whole ride without stopping at an end of the path.<br>2. Given a ride, when the rider pedals faster, then the rider moves through the scenery faster, and when they stop pedalling, the rider stops moving. |
+| `L2-019` | `L1-008` | **The 3D ride.**<br>1. Given a ride in progress, when the rider looks at the ride screen, then the chosen rider is shown riding through the chosen scenery in 3D, with the pedals turning at the bike's cadence.<br>2. Given the 3D library and the scenery assets, when the app first loads, then they are not in the initial bundle and are loaded only when a ride screen opens.<br>3. Given the rider leaves the ride screen, when it is destroyed, then every geometry, material, texture, render target and renderer it created is disposed, and repeated entering and leaving keeps the heap stable. |
+| `L2-020` | `L1-008` | **Respect reduced motion.**<br>1. Given `prefers-reduced-motion: reduce`, when the rider moves between screens, then the transitions are instant or a fade, and the ride camera does not sway or shake. |
+| `L2-021` | `L1-009` | **60 frames per second on a low-power tablet.**<br>A simulated low-power tablet is Chrome at 1194 × 834 with its CPU throttled 4 times. Like the heap checks, this test runs only when a person asks.<br>1. Given a simulated low-power tablet and any scenery, when a ride runs for 5 minutes, then the median frame time is at most 16.7 ms and at least 99% of frames take at most 33 ms.<br>2. Given a slower device, when the frame rate drops below 60, then Quest lowers rendering detail (resolution, shadows, distance) before it drops a frame, and restores it when there is room. |
+
+## Diagrams
+
+### System context
+
+The rider watches their figure ride through the scenery; the scene is drawn on the device.
+
+![C4 system context: the 3d ride](diagrams/c4-context.png)
+
+### Containers
+
+`@quest/world` is a lazy library: the ride page imports it dynamically and it loads the scenery assets from the same origin.
+
+![C4 container view: the 3d ride](diagrams/c4-container.png)
+
+### Components
+
+`RideScene` owns the renderer, the path, the figure, the governor and the disposables, so leaving the ride releases all of them together.
+
+![C4 component view: the 3d ride](diagrams/c4-component.png)
+
+### Class structure
+
+Every GPU resource passes through `Disposables`; the governor chooses among four quality tiers.
+
+![Class diagram: the 3d ride](diagrams/class-structure.png)
+
+### Behaviour — load the scene and draw a frame
+
+The ride page defers the scene; each frame advances the rider along the looping path at a speed from cadence and lets the governor hold 60 frames per second (L2-008, L2-019 AC1, L2-021).
+
+![Sequence diagram: load the scene and draw a frame](diagrams/sequence-frame.png)
+
+### Behaviour — leave the ride and release the scene
+
+Leaving the ride screen cancels the loop and the load and disposes every GPU resource, which keeps the heap stable across repeated visits (L2-019 AC3).
+
+![Sequence diagram: leave the ride and release the scene](diagrams/sequence-dispose.png)

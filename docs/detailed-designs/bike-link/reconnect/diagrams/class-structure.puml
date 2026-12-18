@@ -1,0 +1,48 @@
+@startuml
+' --- shared skin header ---
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+hide empty members
+' --------------------------
+title Class structure — Reconnect on its own
+
+class ReconnectPolicy <<domain/bluetooth>> {
+  +windowMs: number = 60000
+  +delays: number[] = [1000, 2000, 4000, 5000]
+  +run(attempt: () => Promise<boolean>, clock: Clock): Promise<boolean>
+}
+class WebBluetoothBikeLink <<domain/bluetooth>> {
+  -device: BluetoothDevice
+  -onDisconnected(): void
+  +reconnect(): Promise<void>
+}
+class RideEngine <<domain/engine>> {
+  +state: Signal<RideState>
+  -onBle(ble: BleState): void
+  +end(options: { early: boolean }): Promise<void>
+}
+class ReconnectDialog <<quest>> {
+  +secondsLeft: Signal<number>
+  +tryAgain(): void
+  +endRide(): void
+}
+enum BleState <<@quest/api>> {
+  disconnected
+  connecting
+  connected
+  reconnecting
+}
+WebBluetoothBikeLink *-- ReconnectPolicy
+WebBluetoothBikeLink --> BleState
+RideEngine ..> BleState : watches
+ReconnectDialog ..> WebBluetoothBikeLink : BIKE_LINK
+ReconnectDialog ..> RideEngine : RIDE_ENGINE
+@enduml

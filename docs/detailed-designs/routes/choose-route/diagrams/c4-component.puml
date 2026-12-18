@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Choose a route
+
+Container_Boundary(b_quest, "quest application") {
+  Component(home, "HomePage", "Angular page", "Route cards")
+  Component(details, "RouteDetailsPage", "Angular page", "Profile, best, rides, leaderboard")
+  Component(next, "NextRide", "Route-scoped service", "Route of the next ride")
+}
+Container_Boundary(b_components, "@quest/components") {
+  Component(card, "RouteCard", "Presentation component", ".route-card")
+  Component(profile, "RouteProfile", "Presentation component", ".profile SVG with hatch and icons")
+}
+Container_Boundary(b_api, "@quest/api") {
+  Component(token, "ROUTE_CATALOG", "Injection token", "list(), get(id)")
+}
+Container_Boundary(b_domain, "@quest/domain") {
+  Component(catalog, "HttpRouteCatalog", "Service", "Shipped routes")
+  Component(timeline, "RouteTimeline", "Pure helper", "Entries for the profile")
+}
+Person(rider, "Rider", "Chooses a route")
+
+Rel(rider, home, "Chooses a card")
+Rel(home, card, "Renders")
+Rel(card, profile, "Contains")
+Rel(details, profile, "Renders large")
+Rel(home, token, "list()")
+Rel(details, token, "get(id)")
+Rel(catalog, token, "Implements")
+Rel(details, timeline, "Expands")
+Rel(details, next, "Ride this route")
+@enduml
