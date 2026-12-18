@@ -11,8 +11,11 @@ export interface Rider {
   readonly createdAt: number;
 }
 
-/** Why the store refused. `not-found`: no such rider. `no-rider`: nobody is riding. */
-export type RiderStoreErrorCode = 'not-found' | 'no-rider';
+/**
+ * Why the store refused. `not-found`: no such rider. `no-rider`: nobody is riding. `empty`,
+ * `too-long` and `duplicate`: the name of a rider to add was refused.
+ */
+export type RiderStoreErrorCode = 'not-found' | 'no-rider' | 'empty' | 'too-long' | 'duplicate';
 
 /** A refusal by the rider store. A screen branches on `code`. */
 export class RiderStoreError extends Error {
@@ -30,7 +33,7 @@ export interface RiderStore {
   restore(): Promise<Rider | null>;
   /** Every rider on the device, in the order they were added. */
   list(): Promise<Rider[]>;
-  /** Adds a rider and makes them current. */
+  /** Adds a rider and makes them current. It refuses a name that is empty, too long or taken. */
   add(name: string): Promise<Rider>;
   /** Makes a rider current. */
   choose(id: string): Promise<Rider>;

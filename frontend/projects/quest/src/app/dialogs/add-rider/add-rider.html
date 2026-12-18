@@ -1,0 +1,38 @@
+<qs-dialog
+  heading="Add a rider"
+  headingId="add-rider-title"
+  description="Just a name: no password, no account. Your rides stay on this device."
+  descriptionId="add-rider-description"
+  [busy]="busy()"
+  (dismiss)="cancel()"
+>
+  <form id="add-rider-form" novalidate (submit)="add($event)">
+    <qs-text-field
+      label="Your name"
+      inputId="add-rider-name"
+      autocomplete="given-name"
+      help="Up to {{ max }} characters."
+      [maxlength]="max + 10"
+      [readonly]="busy()"
+      [error]="error()"
+      [(value)]="name"
+    >
+      @if (existing(); as rider) {
+        <button slot="error-action" class="add-rider__pick" type="button" (click)="pick(rider)">
+          Pick {{ rider.name }} instead.
+        </button>
+      }
+    </qs-text-field>
+  </form>
+  <button slot="footer" qs-btn type="button" [disabled]="busy()" (click)="cancel()">Cancel</button>
+  <button
+    slot="footer"
+    qs-btn
+    variant="primary"
+    type="submit"
+    form="add-rider-form"
+    [attr.aria-busy]="busy() ? 'true' : null"
+  >
+    Add rider
+  </button>
+</qs-dialog>

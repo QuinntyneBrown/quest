@@ -37,7 +37,9 @@
       </li>
     }
     <li class="riders__item">
-      <button qs-rider-card type="button" meta="Just a name" [add]="true">Add a rider</button>
+      <button qs-rider-card type="button" meta="Just a name" [add]="true" (click)="addRider()">
+        Add a rider
+      </button>
     </li>
   </ul>
 } @else {

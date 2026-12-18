@@ -27,13 +27,21 @@ the current rider's ID, which is how criterion 5 keeps riders apart.
   with it (ADR 0002).
 - **`validateRiderName(name, existing)`** (`domain/engine/`) — pure: trims the name, refuses it
   with `code: 'empty'` when empty, `'too-long'` over 30 characters and `'duplicate'` when it
-  equals an existing name after lower-casing and removing spaces.
+  equals an existing name after lower-casing and removing spaces. A refusal also carries the
+  name's length and, for a duplicate, the existing rider's name, which the messages use; `null`
+  means the name is fine. `RiderStore.add` applies the same rule and refuses with the same codes,
+  so no caller can add a name the dialog would refuse.
 - **`riderGuard`** (`quest`) — on every route except `/riders`, `/unsupported` and the not-found
   page it routes to `/riders` while no rider is current, so no ride starts without one. A device
   whose storage cannot be read goes there too, and the riders page shows the `error` state.
 - **`RidersPage`** (`quest`, route `/riders`) — the household as rider cards (mock `.rider-card`)
-  and Add a rider, which opens **`AddRiderDialog`** (CDK Dialog) with an inline error and an error
-  summary for each refusal code. The cards are `RiderCard` (`button[qs-rider-card]`, the name as
+  and Add a rider, which opens **`AddRiderDialog`** (CDK Dialog, in `quest`'s `dialogs/`) with an
+  inline error for each refusal code, as the mocks draw it; there is no separate summary, since
+  the dialog has one field and focus returns to it with the error as its description. A
+  duplicate offers "Pick Quinn instead", which makes that rider current. While the rider is
+  saved the dialog is busy and cannot be dismissed. The dialog and the CDK are imported when Add
+  a rider is pressed, not with the page. Its frame is `Dialog` (`qs-dialog`) and its field
+  `TextField` (`qs-text-field`) in `@quest/components`. The cards are `RiderCard` (`button[qs-rider-card]`, the name as
   its content) with `RiderAvatar`; `RiderCardSkeleton` stands in while the device is read.
   Choosing a card makes that rider current and goes to the routes. The page holds its state in
   plain signals: `resource()` added 8 kB of the framework to the initial bundle. On this page the

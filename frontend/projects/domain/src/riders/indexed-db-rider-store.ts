@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { CLOCK, type Rider, type RiderStore, RiderStoreError } from '@quest/api';
+import { validateRiderName } from '../engine/validate-rider-name';
 import { QuestDb } from '../storage/quest-db';
 
 const CURRENT = 'currentRiderId';
@@ -30,6 +31,9 @@ export class IndexedDbRiderStore implements RiderStore {
   }
 
   async add(name: string): Promise<Rider> {
+    const existing = (await this.list()).map((other) => other.name);
+    const refusal = validateRiderName(name, existing);
+    if (refusal) throw new RiderStoreError(refusal.code);
     const rider: Rider = {
       id: crypto.randomUUID(),
       name: name.trim(),
