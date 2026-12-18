@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist · reorder — Quest mocks</title>
+<meta name="mock:kind" content="page">
+<meta name="mock:screen" content="playlist">
+<meta name="mock:state" content="reorder">
+<meta name="mock:requirements" content="L2-022 L2-030">
+<meta name="description" content="The third video is being dragged to a new place.">
+<link rel="stylesheet" href="../../assets/tokens.css">
+<link rel="stylesheet" href="../../assets/ui.css">
+<link rel="stylesheet" href="../../assets/mock.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="app-header"><div class="container app-header__inner">
+  <a class="wordmark" href="../home/default.html" aria-label="Quest, routes">
+  <svg class="wordmark__mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8"/><path d="M8 19.5 13 8.5h4.2l-3.4 7.4h5.6L17.6 20H8z"/></svg>
+  <span class="wordmark__name" aria-hidden="true">Quest</span></a>
+  <span class="app-header__spacer"></span>
+  <nav class="app-header__nav" aria-label="Primary">
+    <a class="nav-link" href="../home/default.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg><span>Routes</span></a><a class="nav-link" href="../history/default.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"/></svg><span>Ride history</span></a><a class="nav-link" href="../playlist/default.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12H3M16 6H3M12 18H3M16 12l5 3-5 3v-6Z"/></svg><span>Playlist</span></a>
+  </nav>
+  <a class="rider-switch" href="../riders/default.html" aria-label="Riding as Quinn. Switch rider"><span class="rider-avatar rider-avatar--sm"><svg viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M3 41c1-10 7-15 17-15s16 5 17 15z" fill="#1f2a33" stroke="rgb(0 0 0 / .18)"/>
+    <rect x="17" y="21" width="6" height="7" rx="2" fill="#c48664"/><ellipse cx="20" cy="17" rx="7.2" ry="7.6" fill="#c48664"/>
+    <path d="M11.5 17.5c0-6 3.8-10 8.5-10s8.5 4 8.5 10c-2.4-1.3-5.2-2-8.5-2s-6.1.7-8.5 2z" fill="#e5322b"/>
+    <path d="M15 10.5l1.4 5M20 9.2v5.8M25 10.5l-1.4 5" stroke="rgb(0 0 0 / .28)" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="rider-switch__name">Quinn</span><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+</div></header>
+<main id="main" class="container page"><h1 class="page__title">Quinn's playlist</h1>
+  <p class="page__lede">6 videos · plays in this order during your rides. Saved on this device.</p>
+  <div class="playlist">
+    
+    <form class="add-video" novalidate>
+      <label class="field__label" for="link">Paste a YouTube video or playlist link</label>
+      <div class="add-video__row"><input class="input" id="link" type="url" inputmode="url" autocomplete="off" value="" aria-describedby="link-help"><button class="btn btn--primary" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Add</button></div>
+      <p class="field__help" id="link-help">A playlist link adds all its videos to the end, in order.</p>
+    </form>
+    <ol class="videos" aria-label="Videos in play order"><li class="video-row">
+  <button class="video-row__handle" type="button" aria-label="Drag to reorder Synthwave Sprint Mix — 60 minutes of neon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/></svg></button>
+  <span class="video-row__thumb"><img src="../../assets/img/video/v1.jpg" alt=""><span class="video-row__length">1:00:12</span></span>
+  <div><p class="video-row__title">Synthwave Sprint Mix — 60 minutes of neon</p><p class="video-row__meta">Night Drive FM</p></div>
+  <div class="video-row__actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Synthwave Sprint Mix — 60 minutes of neon up" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Synthwave Sprint Mix — 60 minutes of neon down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove Synthwave Sprint Mix — 60 minutes of neon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+</li><li class="video-row">
+  <button class="video-row__handle" type="button" aria-label="Drag to reorder Festival Main Stage Live Set"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/></svg></button>
+  <span class="video-row__thumb"><img src="../../assets/img/video/v2.jpg" alt=""><span class="video-row__length">58:40</span></span>
+  <div><p class="video-row__title">Festival Main Stage Live Set</p><p class="video-row__meta">Pulse Sessions</p></div>
+  <div class="video-row__actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Festival Main Stage Live Set up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Festival Main Stage Live Set down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove Festival Main Stage Live Set"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+</li><li class="video-row" data-state="dragging">
+  <button class="video-row__handle" type="button" aria-label="Drag to reorder Le Tour: the greatest mountain stages"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/></svg></button>
+  <span class="video-row__thumb"><img src="../../assets/img/video/v3.jpg" alt=""><span class="video-row__length">24:18</span></span>
+  <div><p class="video-row__title">Le Tour: the greatest mountain stages</p><p class="video-row__meta">Cycling Archive</p></div>
+  <div class="video-row__actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Le Tour: the greatest mountain stages up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Le Tour: the greatest mountain stages down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove Le Tour: the greatest mountain stages"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+</li><li class="video-row">
+  <button class="video-row__handle" type="button" aria-label="Drag to reorder Live at the Roundhouse (full concert)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/></svg></button>
+  <span class="video-row__thumb"><img src="../../assets/img/video/v4.jpg" alt=""><span class="video-row__length">1:12:05</span></span>
+  <div><p class="video-row__title">Live at the Roundhouse (full concert)</p><p class="video-row__meta">Static Fold</p></div>
+  <div class="video-row__actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Live at the Roundhouse (full concert) up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Live at the Roundhouse (full concert) down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove Live at the Roundhouse (full concert)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+</li><li class="video-row">
+  <button class="video-row__handle" type="button" aria-label="Drag to reorder Lo-fi beats for the cool-down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/></svg></button>
+  <span class="video-row__thumb"><img src="../../assets/img/video/v5.jpg" alt=""><span class="video-row__length">3:02:44</span></span>
+  <div><p class="video-row__title">Lo-fi beats for the cool-down</p><p class="video-row__meta">Rainroom</p></div>
+  <div class="video-row__actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Lo-fi beats for the cool-down up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Lo-fi beats for the cool-down down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove Lo-fi beats for the cool-down"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+</li><li class="video-row">
+  <button class="video-row__handle" type="button" aria-label="Drag to reorder Dolomites 4K — virtual alpine ride"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01" stroke-width="3"/></svg></button>
+  <span class="video-row__thumb"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8ZM2 6h14v12H2z"/></svg><span class="video-row__length">41:27</span></span>
+  <div><p class="video-row__title">Dolomites 4K — virtual alpine ride</p><p class="video-row__meta">Scenic Spin</p></div>
+  <div class="video-row__actions"><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Dolomites 4K — virtual alpine ride up"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Move Dolomites 4K — virtual alpine ride down" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove Dolomites 4K — virtual alpine ride"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></div>
+</li></ol>
+  </div></main>
+<div class="toast-region" role="status" aria-live="polite"></div>
+<p class="mock-note" style="top: 22rem; right: 1rem;">While dragging, the row lifts and the others make room; Escape puts it back. The keyboard and touch path is Move up / Move down.</p>
+<nav class="mock-bar" aria-label="Mock navigation">
+  <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
+  <span class="mock-bar__screen">Playlist</span>
+  <ul class="mock-bar__states"><li><a href="default.html">default</a></li><li><a href="loading.html">loading</a></li><li><a href="empty.html">empty</a></li><li><a href="error.html">error</a></li><li><a href="invalid.html">invalid</a></li><li><a href="invalid-video.html">invalid-video</a></li><li><a href="submitting.html">submitting</a></li><li><a href="long.html">long</a></li><li><a href="offline.html">offline</a></li><li><a href="reorder.html" aria-current="page">reorder</a></li><li><a href="edge.html">edge</a></li></ul>
+  <button type="button" data-theme-toggle aria-pressed="false">☾ Dark</button>
+  <button type="button" data-chrome-toggle aria-label="Hide mock chrome">×</button>
+</nav>
+<script src="../../assets/mock.js"></script>
+</body>
+</html>
