@@ -24,3 +24,7 @@ The inverse toast surface exposed seven icon contrasts missed by the starter pai
 ## #24
 
 The mocks switch themes with `[data-theme="dark"]`, but the app follows `prefers-color-scheme`, so the token file could not be copied as it stands. Convert the dark block to a media query on `:root` and keep the rest byte for byte. Fonts go in `public/` so their licences ship with them; a root-relative `url()` is left alone by the builder. Prove a font with `document.fonts` and the resource timing entries, not the computed family alone, which names a font even when it never loaded. The #22 guard fixture gave the "nothing off localhost" half of the criterion for free.
+
+## #25
+
+The issue asked for the `A3` reply decoded "from the captured bytes", but the capture holds no reply to the range request, and Telo Ride 1 never decoded one. Check that a frame an issue names is in `docs/protocol/` before planning its test; when it is not, find a second source, record it in the protocol page with its status, and leave it for the hardware smoke test. `npm test` prints one summary per project, so read all of them, not the last. The #21 suite discovery picked up `domain` with its first spec, as intended.
