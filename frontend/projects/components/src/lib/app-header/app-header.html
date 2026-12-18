@@ -1,0 +1,10 @@
+<header class="app-header">
+  <div class="app-header__inner">
+    <ng-content select="[slot=wordmark]" />
+    <span class="app-header__spacer"></span>
+    <nav class="app-header__nav" aria-label="Primary">
+      <ng-content select="[slot=nav]" />
+    </nav>
+    <ng-content select="[slot=rider]" />
+  </div>
+</header>
