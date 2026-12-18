@@ -11,17 +11,21 @@ copied from. Its code is not: Quest is built new, slice by slice.
 Quest's screens, rides and scope are **not decided yet**. Nothing below names a screen, a class
 or a course, because none has been drawn. The order of work is:
 
-1. The mission, Quest's single L0 requirement, in `docs/specs/L0.md`. When it is written this
-   section quotes it word for word, and everything then points back to it. Do not invent a
-   mission in its place.
+1. The mission, Quest's single L0 requirement, in `docs/specs/L0.md`, quoted below. Everything
+   points back to it.
 2. The requirements (`docs/specs/L1.md`, `docs/specs/L2.md`) and the journeys
    (`docs/journeys.md`).
 3. The mocks (`docs/mocks/`) and the design system extracted from them.
 4. The detailed designs, then the code.
 
+**Mission (L0-001):**
+
+> Quest lets a rider at home ride their smart bike through hand-built interval routes in beautiful
+> scenery, setting the bike's resistance as they pedal and showing live whether they are beating
+> their best, with every ride finishing on the device without a network.
+
 Before adding or changing anything, ask how it serves the mission; if it does not, do not build
-it, and if a request works against it, say so. Until the mission is written, ask the owner
-rather than guess what Quest is for.
+it, and if a request works against it, say so.
 
 ## Beautiful and state of the art
 
