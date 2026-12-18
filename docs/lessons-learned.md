@@ -60,3 +60,7 @@ Most of this slice was already built: #29 needed the rider switch to show that c
 ## #32
 
 The issue and the design described an unsupported page behind a guard; the mock draws a banner on the ordinary pages and says the rider can still look around. Open the mock before planning: the mock won, and the design was brought in line. The first screen needed one line from `bluetooth/`, whose entry point also holds the bike link, so the check got a nested entry point of its own, as ADR 0002 foresaw. Chromium has `navigator.bluetooth` on localhost, so "a browser without Web Bluetooth" must delete it in an init script. Looping the screens, as in #31, covered "no Connect anywhere".
+
+## CI: one run per commit
+
+Twice (#85, #32) the build job of the branch-push run stalled in `actions/checkout` and was cancelled at its 5-minute limit, while the pull-request run of the same commit passed. Every branch push started two runs. A flaky check is fixed, not retried: the pipeline now runs on pull requests and on pushes to `main` only.

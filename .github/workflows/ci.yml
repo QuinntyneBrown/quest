@@ -1,4 +1,4 @@
-# Quest's pipeline. On every push and pull request it runs lint, the production build and one critical
+# Quest's pipeline. On every pull request and every push to main it runs lint, the production build and one critical
 # acceptance path per feature, in three parallel jobs, and fails on any of them. It runs no unit tests and
 # no visual, responsive, accessibility or heap sweep: `node tools/verify/verify.mjs` runs everything
 # locally. No job touches Bluetooth hardware or a network beyond localhost: the Playwright specs answer
@@ -12,8 +12,11 @@
 # workspace turns the pipeline on by adding that file, and adds the deploy job with the host's ADR.
 name: CI
 
+# A branch with a pull request is checked once, by the pull request; a push is checked on main only.
+# Running both for the same commit doubled the work and the exposure to a stalled checkout.
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
