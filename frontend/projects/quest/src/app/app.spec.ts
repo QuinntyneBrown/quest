@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { RIDER_STORE } from '@quest/api';
+import { BLUETOOTH_SUPPORT, RIDER_STORE } from '@quest/api';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
@@ -10,6 +10,7 @@ describe('App', () => {
       imports: [App],
       providers: [
         provideRouter([]),
+        { provide: BLUETOOTH_SUPPORT, useValue: { available: () => true } },
         {
           provide: RIDER_STORE,
           useValue: { current: signal(null), restore: () => Promise.resolve(null) },

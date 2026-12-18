@@ -116,7 +116,8 @@ A multi-project workspace under `frontend/projects/`. The baseline is three libr
 `components` (presentation), and one application, `quest`. `api` is imported as `@quest/api`.
 `domain` and `components` have no root entry point: each is imported by concern, as
 `@quest/domain/<concern>` (`@quest/domain/bluetooth`) and `@quest/components/<block>`
-(`@quest/components/btn`), through the `index.ts` of that folder and no deeper (ADR 0002). One
+(`@quest/components/btn`), through the `index.ts` of that folder and no deeper (ADR 0002);
+`@quest/domain/bluetooth/support` is the one nested entry point. One
 barrel for a whole library would pull a lazy route's code into the initial bundle.
 
 That baseline is where the organisation starts, not a limit on it. When a concern earns its own

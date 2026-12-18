@@ -11,6 +11,13 @@ export class FakeBluetooth {
     await this.page.exposeFunction('reportBluetooth', report);
     await this.page.addInitScript(installBike);
   }
+  /** Makes the browser one without Web Bluetooth: `navigator.bluetooth` does not exist. */
+  async remove() {
+    await this.page.addInitScript(() => {
+      delete (Navigator.prototype as { bluetooth?: unknown }).bluetooth;
+      delete (navigator as { bluetooth?: unknown }).bluetooth;
+    });
+  }
   offer() {
     return this.page.evaluate(() => {
       window.fakeBike.picker = 'offer';

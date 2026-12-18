@@ -2,7 +2,14 @@ import { test as base, expect } from '@playwright/test';
 import { Device } from './device';
 import { FakeBluetooth } from './fake-bluetooth';
 export { expect };
-export const test = base.extend<{ bluetooth: FakeBluetooth; device: Device; guard: void }>({
+export const test = base.extend<{
+  bluetooth: FakeBluetooth;
+  device: Device;
+  guard: void;
+  /** `false` for a browser without Web Bluetooth: `test.use({ webBluetooth: false })`. */
+  webBluetooth: boolean;
+}>({
+  webBluetooth: [true, { option: true }],
   device: async ({ page }, use) => {
     await use(new Device(page));
   },
@@ -10,11 +17,13 @@ export const test = base.extend<{ bluetooth: FakeBluetooth; device: Device; guar
     await use(new FakeBluetooth(page));
   },
   guard: [
-    async ({ context, page, bluetooth }, use) => {
+    async ({ context, page, bluetooth, webBluetooth }, use) => {
       const violations: string[] = [];
-      await bluetooth.install((call) => {
-        violations.push('Unexpected Bluetooth call: ' + call);
-      });
+      if (webBluetooth)
+        await bluetooth.install((call) => {
+          violations.push('Unexpected Bluetooth call: ' + call);
+        });
+      else await bluetooth.remove();
       context.on('weberror', (event) => violations.push(event.error().message));
       context.on('console', (msg) => {
         if (msg.type() === 'error') violations.push(msg.text());

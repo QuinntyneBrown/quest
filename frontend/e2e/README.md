@@ -1,7 +1,8 @@
 # E2E
 
 Playwright behaviour specs, the shared fixture (a fake `navigator.bluetooth`, no network beyond
-localhost) and one page object per screen or dialog. Chromium only. See `AGENTS.md`, _E2E_. The test server answers an unknown path with
+localhost) and one page object per screen or dialog. Chromium only. See `AGENTS.md`, _E2E_. `test.use({ webBluetooth: false })` makes the browser one without
+Web Bluetooth. The test server answers an unknown path with
 `index.html`, as the static host does, so a spec can open any route directly.
 
 Import `test` and `expect` from `./fixtures/test`. Every page but the riders page waits for a rider: start a spec with `await device.quinn()`, or `await device.riders(riders, current)` to put riders on the device, each a name or a name with its own `lookId` and `sceneryId`. `await device.stored()` reads back what the device keeps. After navigation call `await bluetooth.offer()` or `await bluetooth.cancelPicker()` before each picker. Use `d1(rpm, seconds, revolutions)`, `d2(level)` and `writes()` on that fixture. After `disconnect()`, `reconnect()` makes the device reachable for the next GATT connection. Answer external resources with `page.route` and `route.fulfill`. The guard specs use Playwright expected failures to prove violations fail even when caught.

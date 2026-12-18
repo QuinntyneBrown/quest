@@ -30,7 +30,6 @@ export const routes: Routes = [
   { path: 'playlist', ...forRider, ...placeholder('Playlist') },
   { path: 'history', ...forRider, ...placeholder('Ride history') },
   { path: 'rides/:id', ...forRider, ...placeholder('Ride summary') },
-  { path: 'unsupported', ...placeholder('Quest needs Chrome or Edge') },
   {
     path: '**',
     title: 'Not found' + TITLE,

@@ -56,3 +56,7 @@ The build failed its error budget again, and this time nothing of Quest's was to
 ## #31
 
 Most of this slice was already built: #29 needed the rider switch to show that choosing a rider worked. Listing every screen in the test still found one gap, the not-found page, which has no guard and so never read who was riding; `App` restores the rider itself now. Loop a criterion that says "any screen" over all of them. "Quinn changes their look" cannot be driven yet, because no screen changes a look until #55; the test proves what can be reached today, that switching rider alters neither rider's record, and the store's unit test proves the look. Say in the pull request which half of a criterion is waiting on a later slice.
+
+## #32
+
+The issue and the design described an unsupported page behind a guard; the mock draws a banner on the ordinary pages and says the rider can still look around. Open the mock before planning: the mock won, and the design was brought in line. The first screen needed one line from `bluetooth/`, whose entry point also holds the bike link, so the check got a nested entry point of its own, as ADR 0002 foresaw. Chromium has `navigator.bluetooth` on localhost, so "a browser without Web Bluetooth" must delete it in an init script. Looping the screens, as in #31, covered "no Connect anywhere".

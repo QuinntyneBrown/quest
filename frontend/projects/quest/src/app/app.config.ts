@@ -4,7 +4,8 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
-import { CLOCK, RIDER_STORE } from '@quest/api';
+import { BLUETOOTH_SUPPORT, CLOCK, RIDER_STORE } from '@quest/api';
+import { NavigatorBluetoothSupport } from '@quest/domain/bluetooth/support';
 import { SystemClock } from '@quest/domain/clock';
 import { IndexedDbRiderStore } from '@quest/domain/riders';
 import { routes } from './app.routes';
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
         },
       }),
     ),
+    { provide: BLUETOOTH_SUPPORT, useClass: NavigatorBluetoothSupport },
     { provide: CLOCK, useClass: SystemClock },
     { provide: RIDER_STORE, useClass: IndexedDbRiderStore },
   ],
