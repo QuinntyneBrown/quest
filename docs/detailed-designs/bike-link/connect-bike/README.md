@@ -23,6 +23,8 @@ folder touches `navigator.bluetooth`; every other part sees the `BikeLink` contr
 
 ## Description
 
+The shared Playwright fixture installs a fake before navigation. A spec explicitly offers a bike or cancels the next picker. Writes are copied in order. Only subscribed, connected clients receive D1 and D2 frames. A dropped link clears subscriptions. The guard reports unexpected calls even when the application handles their rejection.
+
 - **`BikeLink`** (`@quest/api`) — contract for the link and its injection token `BIKE_LINK`. It
   exposes `ble`, `bikeName`, `range`, `resistance` and `cadence` as read-only signals and
   refuses with a `BikeLinkError` whose `code` is `unsupported`, `cancelled`, `failed` or `lost`.

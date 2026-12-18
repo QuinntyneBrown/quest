@@ -12,3 +12,7 @@ that solves a problem Telo Ride 1 solved.
 ## #21
 
 Angular rejected empty library test targets. Discover suites before invoking the CLI so each library joins verification with its first test. The existing lockfile gate let us enable all three CI jobs without duplicating the workflow. There were no earlier Quest lessons.
+
+## #22
+
+The running app handled the exception probe before Playwright could observe a page error. Use a blank document for that probe and the built app for the network and picker cases. The #21 suite discovery kept the three empty libraries out of the unit run.

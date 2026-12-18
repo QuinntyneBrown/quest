@@ -11,3 +11,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #   | Slice | Description | Days | Journey | Requirements | % complete |
 | --- | ----- | ----------- | ---- | ------- | ------------ | ---------- |
 | #21 | Angular workspace | Build and check the static app in CI | 3 | Foundation | L2-028 | 100% |
+| #22 | Playwright harness | Isolate Bluetooth and browser traffic | 3 | Foundation | Enabling work | 100% |
