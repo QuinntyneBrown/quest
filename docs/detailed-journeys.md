@@ -19,3 +19,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #27 | Device database | Open the IndexedDB schema and test it against an in-memory fake | 2 | Foundation | L2-014 | 100% |
 | #28 | App shell | Lazy routes, the header, the not-found page and view transitions | 3 | Foundation | L2-020, L2-028 | 100% |
 | #85 | Library entry points | Import the libraries by concern so lazy code stays lazy | 1 | Foundation | L2-028 | 100% |
+| #29 | Who's riding | Ask who is riding, list the riders, keep the chosen one | 3 | Choose who's riding | L2-030 | 100% |

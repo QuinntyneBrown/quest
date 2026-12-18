@@ -1,6 +1,11 @@
 import { test, expect } from './fixtures/test';
 import { HomePage } from './pages/home.page';
-test('the home heading uses a bundled font served by the app itself', async ({ page, baseURL }) => {
+test('the home heading uses a bundled font served by the app itself', async ({
+  page,
+  baseURL,
+  device,
+}) => {
+  await device.quinn();
   // Given the app in a browser that blocks every request off localhost (the guard fixture)
   const home = new HomePage(page);
   // When the home page renders

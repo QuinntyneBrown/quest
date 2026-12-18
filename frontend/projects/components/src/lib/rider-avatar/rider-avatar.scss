@@ -1,0 +1,38 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+  box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-border-default);
+  flex: none;
+}
+:host(.rider-avatar--sm) {
+  width: 2rem;
+  height: 2rem;
+}
+:host(.rider-avatar--lg) {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.rider-avatar__figure {
+  width: 100%;
+  height: 100%;
+}
+.rider-avatar__kit {
+  fill: var(--color-bg-inverse);
+}
+.rider-avatar__skin {
+  fill: var(--color-border-strong);
+}
+.rider-avatar__helmet {
+  fill: var(--color-accent);
+}
+.rider-avatar__vents {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-fg-on-accent) 35%, transparent);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}

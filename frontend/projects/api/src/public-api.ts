@@ -7,3 +7,10 @@ export {
   type ResistanceRange,
 } from './lib/bike-link';
 export { CLOCK, type Clock } from './lib/clock';
+export {
+  RIDER_STORE,
+  type Rider,
+  type RiderStore,
+  RiderStoreError,
+  type RiderStoreErrorCode,
+} from './lib/rider-store';

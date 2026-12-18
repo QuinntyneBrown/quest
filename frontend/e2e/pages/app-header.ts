@@ -14,6 +14,17 @@ export class AppHeader {
   get main() {
     return this.page.getByRole('main');
   }
+  /** The rider switch, named for who is riding. */
+  riderSwitch(name: string) {
+    return this.page.getByRole('link', { name: `Riding as ${name}. Switch rider` });
+  }
+  /** Elements made from the rider's name, which must never exist: a name is text. */
+  get markupFromRiderName() {
+    return this.page.locator('.rider-switch__name *');
+  }
+  get primaryNav() {
+    return this.nav;
+  }
   link(name: 'Routes' | 'Ride history' | 'Playlist') {
     return this.nav.getByRole('link', { name, exact: true });
   }

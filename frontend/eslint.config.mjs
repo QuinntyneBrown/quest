@@ -43,6 +43,10 @@ export default defineConfig(
     files: ['**/*.html'],
     ignores: ['**/index.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
+    rules: {
+      // The rider switch draws its own content and labels itself from its `name` input.
+      '@angular-eslint/template/elements-content': ['error', { allowList: ['qs-rider-switch'] }],
+    },
   },
   boundaries('api', []),
   boundaries('domain', ['api']),

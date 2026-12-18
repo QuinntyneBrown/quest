@@ -8,7 +8,7 @@ import type { IconName } from '../icon/icon-paths';
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'empty' },
+  host: { class: 'empty', '[class.empty--error]': "tone() === 'error'" },
   imports: [Icon],
   selector: 'qs-empty',
   styleUrl: './empty.scss',
@@ -17,4 +17,8 @@ import type { IconName } from '../icon/icon-paths';
 export class Empty {
   readonly icon = input.required<IconName>();
   readonly heading = input.required<string>();
+  /** `h1` when this is the page's heading; `p` under a page that has its own. */
+  readonly headingLevel = input<'h1' | 'p'>('h1');
+  /** `error` when something went wrong. The words say so; the colour only supports them. */
+  readonly tone = input<'default' | 'error'>('default');
 }

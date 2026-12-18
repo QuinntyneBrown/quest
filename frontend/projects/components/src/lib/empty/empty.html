@@ -1,4 +1,8 @@
 <div class="empty__icon"><qs-icon [name]="icon()" size="lg" /></div>
-<h1 class="empty__title">{{ heading() }}</h1>
+@if (headingLevel() === 'h1') {
+  <h1 class="empty__title">{{ heading() }}</h1>
+} @else {
+  <p class="empty__title">{{ heading() }}</p>
+}
 <p class="empty__text"><ng-content /></p>
 <div class="empty__actions"><ng-content select="[slot=actions]" /></div>

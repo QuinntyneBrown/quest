@@ -1,19 +1,47 @@
-import { ChangeDetectionStrategy, Component, type ElementRef, viewChild } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  type ElementRef,
+  computed,
+  inject,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { RIDER_STORE } from '@quest/api';
 import { AppHeader } from '@quest/components/app-header';
 import { NavLink } from '@quest/components/nav-link';
+import { RiderSwitch } from '@quest/components/rider-switch';
 import { Wordmark } from '@quest/components/wordmark';
 
 /** The shell every page stands in: the skip link, the header and the page's outlet. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AppHeader, NavLink, RouterLink, RouterLinkActive, RouterOutlet, Wordmark],
+  imports: [AppHeader, NavLink, RiderSwitch, RouterLink, RouterLinkActive, RouterOutlet, Wordmark],
   selector: 'qs-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly riders = inject(RIDER_STORE);
+  private readonly router = inject(Router);
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    { initialValue: '' },
+  );
+
+  /**
+   * Who is riding, for the header. The riders page shows the wordmark alone, as it does while
+   * nobody is riding: the navigation and the rider switch belong to a chosen rider.
+   */
+  protected readonly rider = computed(() =>
+    this.url().split(/[?#]/)[0] === '/riders' ? null : this.riders.current(),
+  );
 
   /** Moves focus to the content. A bare `#main` link would leave the page, given `<base href>`. */
   protected skipToContent(event: Event): void {
