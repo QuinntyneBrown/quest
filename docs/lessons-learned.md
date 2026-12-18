@@ -16,3 +16,7 @@ Angular rejected empty library test targets. Discover suites before invoking the
 ## #22
 
 The running app handled the exception probe before Playwright could observe a page error. Use a blank document for that probe and the built app for the network and picker cases. The #21 suite discovery kept the three empty libraries out of the unit run.
+
+## #23
+
+The inverse toast surface exposed seven icon contrasts missed by the starter pairs. Check icons against the actual surface and sample all ten intensity fills. Keeping mock CSS entry points preserved relative links. The #21 and #22 harness needed no changes for the documentation.
