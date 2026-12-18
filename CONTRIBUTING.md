@@ -38,8 +38,10 @@ Security vulnerabilities are never reported in a public issue; see [`SECURITY.md
 2. Read the architecture decision records in `docs/adr/` for the area you will change.
 3. For anything larger than a small fix, open an issue first so the approach can be agreed before
    you write code.
+4. Follow the [definition of done](docs/definition-of-done.md). The issue templates carry its
+   checklist.
 
-Every change serves Quest's mission (`docs/specs/L0.md`, once it is written). A change that
+Every change serves Quest's mission (`docs/specs/L0.md`). A change that
 cannot be traced back to it does not belong here.
 
 Use the words the requirements use (`docs/specs/`) in code, docs and UI; do not invent synonyms.

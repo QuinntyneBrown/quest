@@ -14,6 +14,8 @@ skill writes it.
 | 7 | [`prompts/`](prompts/README.md) | One ready-to-run prompt per slice |
 | 8 | [`lessons-learned.md`](lessons-learned.md) | What each slice taught |
 
+Every issue that changes software follows the [definition of done](definition-of-done.md).
+
 Also here: [`protocol/`](protocol/README.md) (the Echelon Bluetooth reference),
 [`plans/`](plans/README.md), [`videos/`](videos/README.md), [`screenshots/`](screenshots/README.md)
 and [`readme/`](readme/README.md).

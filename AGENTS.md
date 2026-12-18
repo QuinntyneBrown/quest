@@ -232,6 +232,9 @@ prove it fails for the expected reason, then implement only that slice, refactor
 the regression checks before the next. No bulk implementation, no tests added afterwards, no
 weakening tests to pass. Keep requirement, design, mock, tests and code aligned throughout.
 
+Every issue that changes software follows `docs/definition-of-done.md`, in its order; the issue
+templates carry its checklist.
+
 Never write architecture tests: no structure, layout, naming, banned-API or spec-traceability
 tests. A test suite proves behaviour.
 
