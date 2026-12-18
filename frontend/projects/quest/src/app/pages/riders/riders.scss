@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.page__lede {
+  color: var(--color-fg-muted);
+  font: var(--text-body-lg);
+  margin-top: var(--space-2);
+}
+.riders {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  margin: var(--space-10) 0 0;
+  padding: 0;
+  list-style: none;
+}

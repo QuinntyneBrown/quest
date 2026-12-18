@@ -16,7 +16,13 @@
   color: var(--color-fg-accent);
   margin-bottom: var(--space-2);
 }
+:host(.empty--error) .empty__icon {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-icon);
+}
 .empty__title {
+  color: var(--color-fg-default);
+  max-width: none;
   font: var(--text-h3);
 }
 .empty__text {

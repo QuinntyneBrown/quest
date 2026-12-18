@@ -7,7 +7,9 @@ import { NotFoundPage } from './pages/not-found.page';
 test('@critical an unknown address says so and offers a way back to the routes', async ({
   page,
   baseURL,
+  device,
 }) => {
+  await device.quinn();
   // Given an unknown address such as /nowhere
   const notFound = new NotFoundPage(page);
   // When the rider opens it
@@ -20,9 +22,13 @@ test('@critical an unknown address says so and offers a way back to the routes',
   expect(new HomePage(page).url).toBe(baseURL + '/');
 });
 
-test('moving between pages cross-fades', async ({ page }) => {
+test('moving between pages cross-fades', async ({ page, device }) => {
+  await device.quinn();
   const header = new AppHeader(page);
-  await new HomePage(page).open();
+  const home = new HomePage(page);
+  await home.open();
+  // The first page has settled, so only the move that follows is counted.
+  await expect(home.heading).toBeVisible();
   await header.watchViewTransitions();
   await header.link('Ride history').click();
   await expect(new HistoryPage(page).heading).toBeVisible();
@@ -31,11 +37,15 @@ test('moving between pages cross-fades', async ({ page }) => {
   expect(animations[0]).toBeGreaterThan(0);
 });
 
-test('under reduced motion no view-transition animation runs', async ({ page }) => {
+test('under reduced motion no view-transition animation runs', async ({ page, device }) => {
+  await device.quinn();
   // Given prefers-reduced-motion: reduce
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const header = new AppHeader(page);
-  await new HomePage(page).open();
+  const home = new HomePage(page);
+  await home.open();
+  // The first page has settled, so only the move that follows is counted.
+  await expect(home.heading).toBeVisible();
   await header.watchViewTransitions();
   // When the rider moves from the home page to the history
   await header.link('Ride history').click();
@@ -44,7 +54,11 @@ test('under reduced motion no view-transition animation runs', async ({ page }) 
   expect((await header.viewTransitionAnimations()).every((count) => count === 0)).toBe(true);
 });
 
-test('the header marks the current page and every page has one heading', async ({ page }) => {
+test('the header marks the current page and every page has one heading', async ({
+  page,
+  device,
+}) => {
+  await device.quinn();
   const header = new AppHeader(page);
   await new HomePage(page).open();
   await expect(header.link('Routes')).toHaveAttribute('aria-current', 'page');
@@ -56,7 +70,11 @@ test('the header marks the current page and every page has one heading', async (
   await expect(header.link('Routes')).toHaveAttribute('aria-current', 'page');
 });
 
-test('the skip link moves focus to the content without leaving the page', async ({ page }) => {
+test('the skip link moves focus to the content without leaving the page', async ({
+  page,
+  device,
+}) => {
+  await device.quinn();
   const header = new AppHeader(page);
   await new HistoryPage(page).open();
   await page.keyboard.press('Tab');

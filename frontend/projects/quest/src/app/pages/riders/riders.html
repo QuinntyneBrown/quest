@@ -1,0 +1,53 @@
+<h1 class="page__title">Who's riding?</h1>
+@if (failed()) {
+  <qs-empty
+    icon="storage"
+    tone="error"
+    headingLevel="p"
+    heading="Quest can't open this device's storage"
+  >
+    Riders, rides and bests are kept in the browser. A private window or a full disk can block it.
+    Close private browsing or free some space, then try again.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load()">
+      <qs-icon name="retry" />Try again
+    </button>
+  </qs-empty>
+} @else if (found(); as found) {
+  <p class="page__lede">
+    @if (found.riders.length) {
+      Pick your name so your rides and bests stay yours. No passwords; everything stays on this
+      device.
+    } @else {
+      Welcome to Quest. Add your name to start. Your rides, bests, look and playlist stay yours, on
+      this device, with no account and no password.
+    }
+  </p>
+  <ul class="riders" aria-label="Riders">
+    @for (rider of found.riders; track rider.id) {
+      <li class="riders__item">
+        <button
+          qs-rider-card
+          type="button"
+          meta="New"
+          [current]="rider.id === found.currentId"
+          (click)="choose(rider)"
+        >
+          {{ rider.name }}
+        </button>
+      </li>
+    }
+    <li class="riders__item">
+      <button qs-rider-card type="button" meta="Just a name" [add]="true">Add a rider</button>
+    </li>
+  </ul>
+} @else {
+  <p class="page__lede">
+    Pick your name so your rides and bests stay yours. No passwords; everything stays on this
+    device.
+  </p>
+  <div class="riders" aria-busy="true">
+    @for (card of [1, 2, 3, 4]; track card) {
+      <qs-rider-card-skeleton />
+    }
+  </div>
+}

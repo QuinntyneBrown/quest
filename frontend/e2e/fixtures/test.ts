@@ -1,7 +1,11 @@
 import { test as base, expect } from '@playwright/test';
+import { Device } from './device';
 import { FakeBluetooth } from './fake-bluetooth';
 export { expect };
-export const test = base.extend<{ bluetooth: FakeBluetooth; guard: void }>({
+export const test = base.extend<{ bluetooth: FakeBluetooth; device: Device; guard: void }>({
+  device: async ({ page }, use) => {
+    await use(new Device(page));
+  },
   bluetooth: async ({ page }, use) => {
     await use(new FakeBluetooth(page));
   },

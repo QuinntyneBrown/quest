@@ -17,16 +17,27 @@ the current rider's ID, which is how criterion 5 keeps riders apart.
 ## Description
 
 - **`RiderStore`** (`@quest/api`, token `RIDER_STORE`) and **`IndexedDbRiderStore`**
-  (`domain/storage/`) — `list()`, `current` (signal), `add(name)`, `choose(id)`,
-  `setLook(lookId)` and `setScenery(id)`. The current rider's ID is kept in the `meta` store.
+  (`domain/riders/`, imported as `@quest/domain/riders`) — `list()`, `current` (signal),
+  `restore()`, `add(name)`, `choose(id)`, `setLook(lookId)` and `setScenery(id)`. The current
+  rider's ID is kept in the `meta` store under `currentRiderId`. `restore()` reads it from the
+  device once; the guard and the riders page await it, and `current` is `null` until it has run.
+  The store refuses with a `RiderStoreError` whose `code` is `not-found` or `no-rider`. It is
+  bound in `app.config.ts`, because every page needs to know who is riding. It has its own
+  folder, not `storage/`, so that the first screen does not import the ride and playlist stores
+  with it (ADR 0002).
 - **`validateRiderName(name, existing)`** (`domain/engine/`) — pure: trims the name, refuses it
   with `code: 'empty'` when empty, `'too-long'` over 30 characters and `'duplicate'` when it
   equals an existing name after lower-casing and removing spaces.
 - **`riderGuard`** (`quest`) — on every route except `/riders`, `/unsupported` and the not-found
-  page it routes to `/riders` while no rider is current, so no ride starts without one.
+  page it routes to `/riders` while no rider is current, so no ride starts without one. A device
+  whose storage cannot be read goes there too, and the riders page shows the `error` state.
 - **`RidersPage`** (`quest`, route `/riders`) — the household as rider cards (mock `.rider-card`)
   and Add a rider, which opens **`AddRiderDialog`** (CDK Dialog) with an inline error and an error
-  summary for each refusal code.
+  summary for each refusal code. The cards are `RiderCard` (`button[qs-rider-card]`, the name as
+  its content) with `RiderAvatar`; `RiderCardSkeleton` stands in while the device is read.
+  Choosing a card makes that rider current and goes to the routes. The page holds its state in
+  plain signals: `resource()` added 8 kB of the framework to the initial bundle. On this page the
+  header shows the wordmark alone, as the mock draws it.
 - **`RiderSwitch`** (`@quest/components`, mock block `.rider-switch`) — in the header of every
   screen before a ride, showing the current rider and opening the riders page. The ride screen
   has no header, so the rider cannot be switched during a ride.

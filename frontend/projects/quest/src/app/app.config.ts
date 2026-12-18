@@ -4,8 +4,9 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
-import { CLOCK } from '@quest/api';
+import { CLOCK, RIDER_STORE } from '@quest/api';
 import { SystemClock } from '@quest/domain/clock';
+import { IndexedDbRiderStore } from '@quest/domain/riders';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -23,5 +24,6 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     { provide: CLOCK, useClass: SystemClock },
+    { provide: RIDER_STORE, useClass: IndexedDbRiderStore },
   ],
 };

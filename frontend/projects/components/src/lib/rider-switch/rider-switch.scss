@@ -1,0 +1,33 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-0-5) var(--space-3) var(--space-0-5) var(--space-0-5);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-default);
+  font: var(--text-label);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+:host(:hover) {
+  border-color: var(--color-border-strong);
+  color: var(--color-fg-default);
+}
+:host(:focus-visible) {
+  border-radius: var(--radius-full);
+}
+.rider-switch__name {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* On a narrow phone the avatar stands for the rider; the label still names the link. */
+@media (max-width: 29.99rem) {
+  .rider-switch__name {
+    display: none;
+  }
+}

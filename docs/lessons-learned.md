@@ -44,3 +44,7 @@ The reduced-motion criterion passed before any code existed, because nothing ani
 ## #85
 
 A library barrel put a lazy route's code in the initial bundle: the build places whatever any chunk imports from a barrel beside the first importer. Read the lazy chunk sizes after every build; a route chunk of a few hundred bytes means its code went to `main`. Import by concern (`@quest/domain/bluetooth`, `@quest/components/btn`) and keep `index.ts` files small (ADR 0002). Prove a lint boundary by feeding it the imports it must refuse, not only by a clean run. The #28 lesson about pairing a negative check with a positive one applied to the lint rule as it did to the test.
+
+## #29
+
+The build failed its error budget by 2 kB. A framework feature used only by a lazy page still lands in `main`, because the framework is there: `resource()` cost 8 kB, and plain signals did the same job. Break `main` down from `--stats-json` before guessing. The 265 kB warning set in #85 left no room for what the first screen must hold, so it is 275 kB now, with the error unchanged. An `@if` around several slotted nodes lost the slots (NG8011), as AGENTS.md warns: one `@if` per node. An async guard finishes the first navigation after `goto` returns, so the cross-fade test counted two transitions; wait for the page before watching. Hidden text split across elements reads with stray spaces in the accessible name; an `aria-label` from an input is exact. The journey was sized at 2 days but its slices add up to 7. The ADR 0002 entry points kept the riders page's cards out of `main`.

@@ -1,3 +1,5 @@
+import { signal } from '@angular/core';
+import { RIDER_STORE } from '@quest/api';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
@@ -6,7 +8,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), { provide: RIDER_STORE, useValue: { current: signal(null) } }],
     }).compileComponents();
   });
 
