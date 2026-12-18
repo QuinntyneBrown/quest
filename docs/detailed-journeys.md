@@ -22,3 +22,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #29 | Who's riding | Ask who is riding, list the riders, keep the chosen one | 3 | Choose who's riding | L2-030 | 100% |
 | #30 | Add a rider | Add a rider by name, refusing empty, long and duplicate names | 2 | Choose who's riding | L2-030 | 100% |
 | #31 | Rider switch | Show who is riding on every screen before a ride and keep riders apart | 2 | Choose who's riding | L2-030 | 100% |
+| #32 | Unsupported browser | Say that riding needs Chrome or Edge and offer no Connect | 1 | Open in an unsupported browser | L2-001 | 100% |

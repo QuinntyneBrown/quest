@@ -18,7 +18,10 @@ function boundaries(project, allowed) {
     {
       // ADR 0002: `api` is one entry point; `domain` and `components` have one per concern and
       // no root, so the first screen never imports a barrel that lazy code shares.
-      regex: '^@quest/api/|^@quest/(domain|components)$|^@quest/(domain|components)/[^/]+/',
+      // `bluetooth/support` is the one nested entry point: the first screen needs it without
+      // the bike link beside it.
+      regex:
+        '^@quest/api/|^@quest/(domain|components)$|^@quest/(domain|components)/(?!bluetooth/support$)[^/]+/',
       message: 'Import @quest/api, @quest/domain/<concern> or @quest/components/<block>.',
     },
   ];

@@ -49,9 +49,15 @@ The shared Playwright fixture installs a fake before navigation. A spec explicit
   frame types live in `protocol/frame.ts`, so nothing outside `protocol/` knows a command byte.
   The `A3` reply is not in the packet capture; its layout is reported, not captured, until the
   hardware smoke test confirms it.
-- **`BluetoothSupport`** (`domain/bluetooth/`) — reports whether `navigator.bluetooth` and
-  `requestDevice` exist. The app's root route guard reads it and routes to the unsupported page,
-  which offers no Connect.
+- **`BluetoothSupport`** (`@quest/api`, token `BLUETOOTH_SUPPORT`) and
+  **`NavigatorBluetoothSupport`** (`domain/bluetooth/support/`, imported as
+  `@quest/domain/bluetooth/support`) — `available()` reports whether `navigator.bluetooth` and
+  its `requestDevice` exist. It has its own entry point so that the first screen can ask without
+  loading the bike link (ADR 0002).
+- **Unsupported browser** — there is no separate page and no redirect, as the mock draws it:
+  `App` shows a `Banner` under the header on every page, "Quest needs Chrome or Edge to connect
+  to your bike", and the rider can still look at routes, ride history and the playlist. Ride
+  setup shows its `unsupported` state and no screen offers Connect.
 - **`RideSetupPage`** (`quest`) — shows the bike card (mock block `.bike-status`) and the Connect
   button. It opens **`ConnectBikeDialog`**, which calls `BikeLink.connect()` and shows the
   `busy`, `success`, `cancelled` and `failed` states of the mock.
@@ -114,6 +120,6 @@ The rider chooses Connect, picks the bike in the browser picker and Quest runs t
 
 ### Behaviour — open Quest without Web Bluetooth
 
-The root guard asks `BluetoothSupport` before any screen that offers Connect and sends a browser without Web Bluetooth to the unsupported page (L2-001 AC3).
+`App` asks `BluetoothSupport` when Quest opens and, without Web Bluetooth, shows the banner on every page; nothing is redirected and no Connect is offered. The diagram below predates the mock's banner and still draws a redirect.
 
 ![Sequence diagram: open quest without web bluetooth](diagrams/sequence-unsupported.png)

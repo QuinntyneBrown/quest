@@ -9,8 +9,9 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { RIDER_STORE } from '@quest/api';
+import { BLUETOOTH_SUPPORT, RIDER_STORE } from '@quest/api';
 import { AppHeader } from '@quest/components/app-header';
+import { Banner } from '@quest/components/banner';
 import { NavLink } from '@quest/components/nav-link';
 import { RiderSwitch } from '@quest/components/rider-switch';
 import { Wordmark } from '@quest/components/wordmark';
@@ -18,7 +19,16 @@ import { Wordmark } from '@quest/components/wordmark';
 /** The shell every page stands in: the skip link, the header and the page's outlet. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AppHeader, NavLink, RiderSwitch, RouterLink, RouterLinkActive, RouterOutlet, Wordmark],
+  imports: [
+    AppHeader,
+    Banner,
+    NavLink,
+    RiderSwitch,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    Wordmark,
+  ],
   selector: 'qs-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -26,6 +36,10 @@ import { Wordmark } from '@quest/components/wordmark';
 export class App {
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
   private readonly riders = inject(RIDER_STORE);
+
+  /** This browser cannot reach a bike: say so on every page, and offer no Connect. */
+  protected readonly unsupported = !inject(BLUETOOTH_SUPPORT).available();
+
   private readonly router = inject(Router);
   private readonly url = toSignal(
     this.router.events.pipe(

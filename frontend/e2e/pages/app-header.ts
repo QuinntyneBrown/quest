@@ -14,7 +14,17 @@ export class AppHeader {
   get main() {
     return this.page.getByRole('main');
   }
-  /** The rider switch, named for who is riding. */
+  /** The notice under the header in a browser that cannot reach a bike. */
+  get unsupportedBanner() {
+    return this.page.getByRole('status').filter({ hasText: 'Quest needs Chrome or Edge' });
+  }
+  /** Anything that offers to connect a bike. */
+  get connectControls() {
+    return this.page
+      .getByRole('button', { name: /connect/i })
+      .or(this.page.getByRole('link', { name: /connect/i }));
+  }
+
   riderSwitch(name: string) {
     return this.page.getByRole('link', { name: `Riding as ${name}. Switch rider` });
   }

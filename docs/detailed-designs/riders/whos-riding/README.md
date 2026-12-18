@@ -31,7 +31,7 @@ the current rider's ID, which is how criterion 5 keeps riders apart.
   name's length and, for a duplicate, the existing rider's name, which the messages use; `null`
   means the name is fine. `RiderStore.add` applies the same rule and refuses with the same codes,
   so no caller can add a name the dialog would refuse.
-- **`riderGuard`** (`quest`) — on every route except `/riders`, `/unsupported` and the not-found
+- **`riderGuard`** (`quest`) — on every route except `/riders` and the not-found
   page it routes to `/riders` while no rider is current, so no ride starts without one. A device
   whose storage cannot be read goes there too, and the riders page shows the `error` state.
 - **`RidersPage`** (`quest`, route `/riders`) — the household as rider cards (mock `.rider-card`)

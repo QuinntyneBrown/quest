@@ -14,3 +14,4 @@ export {
   RiderStoreError,
   type RiderStoreErrorCode,
 } from './lib/rider-store';
+export { BLUETOOTH_SUPPORT, type BluetoothSupport } from './lib/bluetooth-support';
