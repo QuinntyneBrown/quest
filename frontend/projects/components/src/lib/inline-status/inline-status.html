@@ -1,0 +1,6 @@
+<p class="inline-status__text"><span class="spinner" aria-hidden="true"></span><ng-content /></p>
+@if (progress()) {
+  <div class="progress progress--indeterminate" aria-hidden="true">
+    <div class="progress__bar"></div>
+  </div>
+}

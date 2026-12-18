@@ -229,6 +229,9 @@ test confirms it or corrects this section.
 
 The highest level comes first. Example: `F0 A3 02 20 01 B6` means a range of 1 to 32.
 
+Because this reply is unconfirmed, Quest does not depend on it: a bike that sends none within
+2 seconds of the request is taken to have the range 1 to 32, the range Telo Ride 1 used.
+
 ### `D0` Unknown: 40 bits
 
 | Bits | Byte | Size | Field | Value | Status |

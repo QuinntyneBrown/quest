@@ -1,20 +1,31 @@
 <div class="dialog__panel">
   <div class="dialog__header">
+    @if (icon(); as name) {
+      <div
+        class="dialog__icon"
+        [class.dialog__icon--success]="iconTone() === 'success'"
+        aria-hidden="true"
+      >
+        <qs-icon [name]="name" />
+      </div>
+    }
     <div class="dialog__heading">
       <h2 class="dialog__title" [id]="headingId()">{{ heading() }}</h2>
       <p class="dialog__description" [id]="descriptionId()">{{ description() }}</p>
     </div>
-    <button
-      qs-btn
-      variant="ghost"
-      type="button"
-      aria-label="Close"
-      [iconOnly]="true"
-      [disabled]="busy()"
-      (click)="dismiss.emit()"
-    >
-      <qs-icon name="close" />
-    </button>
+    @if (closable()) {
+      <button
+        qs-btn
+        variant="ghost"
+        type="button"
+        aria-label="Close"
+        [iconOnly]="true"
+        [disabled]="busy()"
+        (click)="dismiss.emit()"
+      >
+        <qs-icon name="close" />
+      </button>
+    }
   </div>
   <div class="dialog__body"><ng-content /></div>
   <div class="dialog__footer"><ng-content select="[slot=footer]" /></div>

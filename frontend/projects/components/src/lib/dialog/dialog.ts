@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Btn } from '../btn/btn';
 import { Icon } from '../icon/icon';
+import type { IconName } from '../icon/icon-paths';
 
 /**
  * The frame of a dialog: its heading, a sentence under it, a close button, the body and a
@@ -21,12 +22,18 @@ export class Dialog {
   readonly headingId = input.required<string>();
   readonly description = input('');
   readonly descriptionId = input.required<string>();
+  /** An icon beside the heading, and its tone. */
+  readonly icon = input<IconName | null>(null);
+  readonly iconTone = input<'info' | 'success'>('info');
+  /** Whether the dialog has a Close button; one that ends on a single button has none. */
+  readonly closable = input(true);
   /** While the dialog's work is under way it cannot be dismissed. */
   readonly busy = input(false);
   /** The rider pressed Close or the dimmed page behind the panel. */
   readonly dismiss = output<void>();
 
   protected onBackdrop(event: MouseEvent): void {
-    if (event.target === event.currentTarget && !this.busy()) this.dismiss.emit();
+    if (event.target === event.currentTarget && !this.busy() && this.closable())
+      this.dismiss.emit();
   }
 }

@@ -18,9 +18,17 @@ export class FakeBluetooth {
       delete (navigator as { bluetooth?: unknown }).bluetooth;
     });
   }
-  offer() {
-    return this.page.evaluate(() => {
+  /** The next picker offers the bike, under this name, and the rider picks it. */
+  offer(name = 'Echelon') {
+    return this.page.evaluate((name) => {
       window.fakeBike.picker = 'offer';
+      window.fakeBike.name = name;
+    }, name);
+  }
+  /** The bike is switched off or too far away: it can be picked but not connected. */
+  outOfRange() {
+    return this.page.evaluate(() => {
+      window.fakeBike.available = false;
     });
   }
   cancelPicker() {
@@ -78,6 +86,8 @@ function installBike() {
           ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
           : new Uint8Array(data);
         writes.push([...bytes]);
+        // A bike answers the resistance range request: highest level first, 32 then 1.
+        if (bytes[1] === 0xa3) bike.push([0xf0, 0xa3, 0x02, 0x20, 0x01, 0xb6]);
       }
       async startNotifications() {
         if (!this.notify || !gatt.connected) return unexpected('startNotifications');
@@ -121,6 +131,12 @@ function installBike() {
     const device = Object.assign(new EventTarget(), { id: 'quest-bike', name: 'Echelon', gatt });
     const bike = {
       picker: '',
+      get name() {
+        return device.name;
+      },
+      set name(value: string) {
+        device.name = value;
+      },
       available: true,
       writes,
       async requestDevice() {

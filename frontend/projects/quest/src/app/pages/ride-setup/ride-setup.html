@@ -1,0 +1,35 @@
+<h1 class="page__title">Ready to ride</h1>
+<div class="setup">
+  <qs-panel label="Bike" labelId="setup-bike" tone="dark">
+    @if (!canConnect) {
+      <p class="setup__text">
+        Quest needs Chrome or Edge to connect to your bike. Open Quest in one of them to ride.
+      </p>
+    } @else if (link.ble() === 'connected' || link.ble() === 'reconnecting') {
+      <qs-bike-status
+        class="setup__bike"
+        [name]="link.bikeName() ?? ''"
+        [state]="link.ble() === 'connected' ? 'Connected' : 'Reconnecting…'"
+        [resistance]="link.resistance()"
+      />
+    } @else {
+      <p class="setup__lead">Connect your bike to set the resistance as you ride.</p>
+      <button
+        qs-btn
+        variant="primary"
+        size="lg"
+        type="button"
+        [block]="true"
+        [attr.aria-busy]="link.ble() === 'connecting' ? 'true' : null"
+        (click)="connect()"
+      >
+        <qs-icon name="bluetooth" />
+        @if (link.ble() === 'connecting') {
+          Connecting…
+        } @else {
+          Connect your bike
+        }
+      </button>
+    }
+  </qs-panel>
+</div>

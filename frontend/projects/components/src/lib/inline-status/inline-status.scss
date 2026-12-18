@@ -1,0 +1,60 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.inline-status__text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-body-sm);
+  color: var(--color-fg-muted);
+}
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: var(--border-width-thick) solid var(--color-border-default);
+  border-top-color: var(--color-fg-accent);
+  border-radius: var(--radius-full);
+  animation: spin calc(var(--duration-slow) * 2.5) linear infinite;
+}
+.progress {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle-hover);
+  overflow: hidden;
+}
+.progress__bar {
+  height: 100%;
+  width: 40%;
+  background: var(--color-accent);
+  border-radius: inherit;
+  animation: indeterminate calc(var(--duration-deliberate) * 2.8) var(--ease-standard) infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes indeterminate {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 350% 0;
+  }
+}
+/* Under reduced motion both stand still; the words still say the work is under way. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .progress__bar {
+    animation: none;
+  }
+  .progress__bar {
+    width: 100%;
+    opacity: 0.5;
+  }
+}

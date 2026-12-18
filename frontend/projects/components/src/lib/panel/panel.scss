@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  background: var(--color-bg-surface);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-6);
+}
+.panel__label {
+  font: var(--text-label);
+  color: var(--color-fg-muted);
+}
+/* The cockpit's surfaces: dark in both themes. */
+:host(.panel--dark) {
+  background: var(--color-cockpit-panel-strong);
+  color: var(--color-cockpit-fg);
+  border-color: transparent;
+}
+:host(.panel--dark) .panel__label {
+  color: var(--color-cockpit-muted);
+}

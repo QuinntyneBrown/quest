@@ -1,0 +1,5 @@
+<qs-icon class="alert__icon" [name]="tone() === 'danger' ? 'warning' : 'info'" />
+<div class="alert__body">
+  <p class="alert__title">{{ heading() }}</p>
+  <p class="alert__text"><ng-content /></p>
+</div>

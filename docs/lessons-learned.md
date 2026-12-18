@@ -64,3 +64,7 @@ The issue and the design described an unsupported page behind a guard; the mock 
 ## CI: one run per commit
 
 Twice (#85, #32) the build job of the branch-push run stalled in `actions/checkout` and was cancelled at its 5-minute limit, while the pull-request run of the same commit passed. Every branch push started two runs. A flaky check is fixed, not retried: the pipeline now runs on pull requests and on pushes to `main` only.
+
+## #33
+
+The design connected only once the `A3` reply arrived, a reply no capture has ever shown (#25). Building on it as written would have locked every rider out if the reported layout is wrong, so the link waits 2 seconds and then assumes 1 to 32. When a design rests on an unverified fact, give it a way through. Ride setup's page belongs to #38, but this slice needed the bike card, so the page was started with that panel alone; say so where a slice builds part of a later one's screen. A dialog opened from a lazy route must be given that route's injector, or it cannot see the route's providers. Tests that pressed Done raced the dialog closing itself; assert the button, then wait for the dialog to go. A test double built with `Object.assign` froze a getter's value; define the property. Injecting `navigator.bluetooth` as a function, with the #26 fake clock, made the whole link testable without a browser. The #28 lesson held: one `@if` per slotted node.

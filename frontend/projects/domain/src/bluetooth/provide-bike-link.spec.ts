@@ -3,6 +3,7 @@ import { BIKE_LINK, CLOCK } from '@quest/api';
 import { FakeClock } from '../clock/fake-clock';
 import { provideBikeLink } from './provide-bike-link';
 import { SimulatedBikeLink } from './simulated-bike-link';
+import { WebBluetoothBikeLink } from './web-bluetooth-bike-link';
 
 describe('provideBikeLink', () => {
   const linkFor = (search: string) => {
@@ -19,7 +20,7 @@ describe('provideBikeLink', () => {
     },
   );
 
-  it('does not bind the simulated bike otherwise', () => {
-    expect(linkFor('?simulated=1')).toBeNull();
+  it.each(['', '?simulated=1'])('binds the Web Bluetooth link when it opens with %j', (search) => {
+    expect(linkFor(search)).toBeInstanceOf(WebBluetoothBikeLink);
   });
 });

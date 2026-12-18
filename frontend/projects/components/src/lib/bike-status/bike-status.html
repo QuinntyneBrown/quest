@@ -1,0 +1,11 @@
+<span class="bike-status__icon"><qs-icon name="bluetooth" /></span>
+<div class="bike-status__text">
+  <p class="bike-status__name">{{ name() }}</p>
+  <p class="bike-status__meta">{{ state() }}</p>
+</div>
+@if (resistance() !== null) {
+  <div class="bike-status__resistance">
+    <span class="num">{{ resistance() }}</span>
+    <span class="bike-status__meta">Resistance</span>
+  </div>
+}
