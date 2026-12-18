@@ -1,0 +1,58 @@
+{
+  "id": "sprint-sixes-25",
+  "name": "Sprint Sixes 25",
+  "description": "Thirty-second sprints with long, honest recoveries, finishing each lap with a full minute on the gas.",
+  "laps": 2,
+  "segments": [
+    {
+      "kind": "warm-up",
+      "seconds": 300,
+      "targetResistance": 10
+    },
+    {
+      "kind": "work",
+      "seconds": 30,
+      "targetResistance": 28
+    },
+    {
+      "kind": "recovery",
+      "seconds": 90,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 30,
+      "targetResistance": 28
+    },
+    {
+      "kind": "recovery",
+      "seconds": 90,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 30,
+      "targetResistance": 30
+    },
+    {
+      "kind": "recovery",
+      "seconds": 90,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 60,
+      "targetResistance": 24
+    },
+    {
+      "kind": "recovery",
+      "seconds": 30,
+      "targetResistance": 11
+    },
+    {
+      "kind": "cool-down",
+      "seconds": 300,
+      "targetResistance": 8
+    }
+  ]
+}

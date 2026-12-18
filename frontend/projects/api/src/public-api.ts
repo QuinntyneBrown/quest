@@ -15,3 +15,12 @@ export {
   type RiderStoreErrorCode,
 } from './lib/rider-store';
 export { BLUETOOTH_SUPPORT, type BluetoothSupport } from './lib/bluetooth-support';
+export {
+  ROUTE_CATALOG,
+  type Route,
+  type RouteCatalog,
+  RouteError,
+  type RouteErrorCode,
+  type Segment,
+  type SegmentKind,
+} from './lib/route';

@@ -1,0 +1,38 @@
+{
+  "id": "threshold-steps-40",
+  "name": "Threshold Steps 40",
+  "description": "Three minutes steady, then two minutes a step harder. Four laps that ask for patience more than speed.",
+  "laps": 4,
+  "segments": [
+    {
+      "kind": "warm-up",
+      "seconds": 300,
+      "targetResistance": 10
+    },
+    {
+      "kind": "work",
+      "seconds": 180,
+      "targetResistance": 19
+    },
+    {
+      "kind": "recovery",
+      "seconds": 60,
+      "targetResistance": 11
+    },
+    {
+      "kind": "work",
+      "seconds": 120,
+      "targetResistance": 22
+    },
+    {
+      "kind": "recovery",
+      "seconds": 90,
+      "targetResistance": 11
+    },
+    {
+      "kind": "cool-down",
+      "seconds": 300,
+      "targetResistance": 8
+    }
+  ]
+}

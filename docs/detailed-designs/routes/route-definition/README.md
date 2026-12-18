@@ -28,22 +28,38 @@ and the personal best.
   Sprint Sixes 25, Threshold Steps 40 and Long Climb 45.
 - **`validateRoute(input)`** (`domain/engine/`) — pure validator. It refuses a route with no
   segment, an unknown kind, a duration under 1 second, a target resistance outside 1 to 32, fewer
-  than 1 lap, or any scenery field. Each refusal is a `RouteError` with `code`, `routeId` and
-  `field`, such as `segments[3].targetResistance`.
-- **`validate-routes` build step** (`frontend/tools/validate-routes.mjs`) — runs `validateRoute`
-  on every shipped file before `ng build` and exits non-zero on the first refusal, so a bad route
-  fails the build and CI.
-- **`RouteTimeline`** (`domain/engine/`) — expands a route: warm-up segments at the start, the
-  remaining segments up to the first cool-down repeated `laps` times, cool-down segments at the
-  end. Each `TimelineEntry` carries `start`, `seconds`, `kind`, `targetResistance` and `lap`
-  (0 for warm-up and cool-down). `length` is the sum of the entries' seconds.
-- **`HttpRouteCatalog`** (`domain/storage/`, token `ROUTE_CATALOG`) — fetches the same-origin
-  route files, validates each again and caches the parsed routes for the session.
+  than 1 lap, or any scenery field, at the route or in a segment and under any name that holds
+  "scenery". Durations, target resistances and laps are whole numbers. It also refuses a
+  missing name or description and an ID that is not lower-case letters, digits and hyphens. It
+  returns the first problem, in the order of the file, as a `RouteRefusal` with `code`, `routeId`
+  and `field`, such as `segments[3].targetResistance`, or `null`. It has no run-time imports,
+  because the build step runs the same file.
+- **`validate-routes` build step** (`frontend/tools/validate-routes.mjs`) — the `prebuild` script
+  of `package.json`, so it runs before every `npm run build`, locally and in CI. Node reads
+  `validate-route.ts` directly and runs `validateRoute` on every shipped file; it also checks
+  that each file is named after its ID and that the files and `index.json` list the same routes.
+  It exits non-zero on the first problem, naming the file, the route and the field.
+- **`RouteTimeline`** (`domain/engine/`) — `RouteTimeline.of(route)` expands a route: the run of
+  warm-up segments at the start, the segments up to the first cool-down repeated `laps` times,
+  and everything from that cool-down on at the end. Each `TimelineEntry` carries `index`,
+  `start`, `seconds`, `kind`, `targetResistance` and `lap` (0 for warm-up and cool-down).
+  `length` is the sum of the entries' seconds, and `at(second)` finds the entry a second of the
+  ride falls in.
+- **`RouteCatalog`** (`@quest/api`, token `ROUTE_CATALOG`) and **`HttpRouteCatalog`**
+  (`domain/routes/`, imported as `@quest/domain/routes`) — `list()` and `get(id)`. It fetches
+  `routes/index.json` and each route file from Quest's own origin, validates each again, checks
+  the file's ID against the index and keeps the routes for the session; a failure is not kept,
+  so the next call reads again. It refuses with a `RouteError` whose `code` is `unavailable` or
+  the validator's, with the `routeId` and the `field`. It has its own folder, not `storage/`,
+  so a page that lists routes does not load the stores with it (ADR 0002). The page that first
+  needs routes binds the token.
 - **`LapReadout`** (`@quest/components`, mock block `.ride-lap`) — "Lap 2 of 3" from the current
   entry's `lap` and the route's `laps`.
 
-The worked example of L2-004 AC1 is a 2-lap route whose one-lap segments total 600 seconds: the
-route's length is 1200 seconds, 20 minutes.
+The worked example of L2-004 AC1 is a 2-lap route whose one-lap segments total 600 seconds, with
+no warm-up or cool-down: the route's length is 1200 seconds, 20 minutes. Pyramid 30 shows the
+whole rule: a 300-second warm-up, three laps of 400 seconds and a 300-second cool-down make 1800
+seconds, the 30 minutes of its name.
 
 ### Mocks
 
@@ -60,7 +76,7 @@ level-1 (L1) requirement cited by identifier. The text is copied from `docs/spec
 
 | L2 ID | Refines (L1) | Requirement |
 |-------|--------------|-------------|
-| `L2-004` | `L1-002` | **Route definition.**<br>A route is a file written by hand by the developer and shipped with the app. It holds an ID, a name, a description, a number of laps, and an ordered list of segments. Each segment has a kind (`warm-up`, `work`, `recovery` or `cool-down`), a duration in seconds and a target resistance. The route's length is the sum of the durations of one lap, times the laps. A route holds no scenery.<br>1. Given a route with 2 laps whose segments last 600 seconds in total, when Quest loads it, then its length is 20 minutes.<br>2. Given a route file, when it is validated, then it is refused if it has no segment, a segment kind other than the four, a duration under 1 second, a target resistance outside 1 to 32, fewer than 1 lap, or any scenery field, and the refusal names the route and the field.<br>3. Given the routes shipped with the app, when the build runs, then every route passes this validation, or the build fails. |
+| `L2-004` | `L1-002` | **Route definition.**<br>A route is a file written by hand by the developer and shipped with the app. It holds an ID, a name, a description, a number of laps, and an ordered list of segments. Each segment has a kind (`warm-up`, `work`, `recovery` or `cool-down`), a duration in seconds and a target resistance. The route's length is the warm-up, plus the durations of one lap times the laps, plus the cool-down (L2-005). A route holds no scenery.<br>1. Given a route with 2 laps whose lap segments last 600 seconds in total and no warm-up or cool-down, when Quest loads it, then its length is 20 minutes.<br>2. Given a route file, when it is validated, then it is refused if it has no segment, a segment kind other than the four, a duration under 1 second, a target resistance outside 1 to 32, fewer than 1 lap, or any scenery field, and the refusal names the route and the field.<br>3. Given the routes shipped with the app, when the build runs, then every route passes this validation, or the build fails. |
 | `L2-005` | `L1-002` | **Laps.**<br>Warm-up segments run once at the start and cool-down segments once at the end; the segments between them repeat once per lap.<br>1. Given a route of warm-up, work, recovery, cool-down and 3 laps, when it is ridden through, then the order is warm-up, then work and recovery three times, then cool-down.<br>2. Given a ride in progress, when the rider looks at the ride screen, then it shows the current lap and the number of laps, such as "Lap 2 of 3". |
 
 ## Diagrams
