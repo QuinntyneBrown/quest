@@ -1,0 +1,43 @@
+:host {
+  display: flex;
+  padding: var(--space-2);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+.live-stats__list {
+  display: flex;
+  flex: 1;
+  margin: 0;
+}
+.live-stats__list div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-inline: var(--space-3);
+  border-left: var(--border-width-hairline) solid var(--color-cockpit-line);
+}
+.live-stats__list div:first-child {
+  border-left: 0;
+}
+dt {
+  font: var(--text-caption);
+  color: var(--color-cockpit-muted);
+}
+dd {
+  margin: 0;
+  font: var(--text-metric-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+small {
+  font: var(--text-caption);
+  color: var(--color-cockpit-muted);
+}
+/* On a phone the stats take a row of their own, spread across it. */
+@media (max-width: 47.99rem) {
+  .live-stats__list {
+    justify-content: space-between;
+  }
+}

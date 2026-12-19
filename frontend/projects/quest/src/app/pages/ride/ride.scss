@@ -110,6 +110,13 @@
 .cockpit__spacer {
   flex: 1;
 }
+/* On a phone the live stats drop to a row of their own under the clock and the lap. */
+@media (max-width: 47.99rem) {
+  .cockpit__stats {
+    order: 5;
+    width: 100%;
+  }
+}
 .cockpit__segment,
 .cockpit__sheet {
   grid-area: segment;

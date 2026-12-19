@@ -17,6 +17,12 @@
       <div class="cockpit__top">
         <qs-ride-clock [elapsed]="view.clock" [left]="view.rideLeft" />
         <qs-ride-lap [lap]="view.lap" [route]="route()?.name ?? ''" />
+        <qs-live-stats
+          class="cockpit__stats"
+          [watts]="power.watts()"
+          [cadence]="link.cadence()"
+          [outputJoules]="power.outputJoules()"
+        />
         <span class="cockpit__spacer"></span>
         <qs-ble [state]="link.ble()" />
         @if (engine.state() === 'running' || engine.state() === 'paused') {

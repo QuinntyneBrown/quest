@@ -4,7 +4,12 @@ import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
 import { provideBikeLink } from '@quest/domain/bluetooth';
-import { ResistanceController, SegmentCueTimer, provideRideEngine } from '@quest/domain/engine';
+import {
+  PowerMeter,
+  ResistanceController,
+  SegmentCueTimer,
+  provideRideEngine,
+} from '@quest/domain/engine';
 import { BikeSession } from './bike-session';
 import { NextRide } from './next-ride';
 
@@ -38,6 +43,8 @@ export class RideFlow {
     inject(ResistanceController);
     // And the cue's timer, so that the first segment of a ride is cued.
     inject(SegmentCueTimer);
+    // And the power meter, so that the output counts from the ride's first second.
+    inject(PowerMeter);
     effect(() => void this.choose(this.id()));
   }
 

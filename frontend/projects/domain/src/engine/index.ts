@@ -8,6 +8,7 @@ export {
   IntensityScale,
   IntensityState,
 } from './intensity';
+export { PowerMeter, type PowerSecond, estimatePower } from './power-model';
 export { provideRideEngine } from './provide-ride-engine';
 export { ResistanceController, clampToRange, sentTarget } from './resistance-controller';
 export { RideEngine } from './ride-engine';
