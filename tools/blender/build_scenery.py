@@ -14,7 +14,7 @@ It writes, under frontend/projects/quest/public/scenery/<id>/:
 script from the scenery file's seed: a change made by hand in Blender is lost on the next build.
 
 A scenery file names its `theme`, which is the class below that lays its land and what stands on
-it: `lakeside`, `alpine` or `coast`. What they share (the looping path, the grid of land eased to
+it: `lakeside`, `alpine`, `coast`, `canyon`, `forest` or `city`. What they share (the looping path, the grid of land eased to
 the path, the groups, the baked light, the files written) is `Scenery`.
 
 The approach is Telo Ride 1's (tools/blender/build_course.py in QuinntyneBrown/ride-one): geometry
@@ -123,6 +123,8 @@ class Scenery:
         self.trees = Group("Trees", light, shade=light["shade"] * 0.65, ambient=light["ambient"] + 0.08)
         self.props = Group("Props", light)
         self.water = Group("Water", {**light, "tint": [1, 1, 1]}, shade=0.0, ambient=1.0)
+        # What gives light of its own (a lamp, a lit window) keeps its colour whatever the hour.
+        self.glow = Group("Glow", {**light, "tint": [1, 1, 1]}, shade=0.0, ambient=1.0)
         self.path = self.lay_path()
         self.path_z = self.lay_heights()
         self.taken = []
@@ -424,7 +426,8 @@ class Scenery:
         self.build_water()
         self.build_scenery()
         collection = bpy.context.scene.collection
-        built = [group.build(collection) for group in (self.land, self.trees, self.props, self.water)]
+        groups = (self.land, self.trees, self.props, self.glow, self.water)
+        built = [group.build(collection) for group in groups]
         return [obj for obj in built if obj is not None]
 
     def app_point(self, x, y, z):
@@ -800,7 +803,259 @@ class Coast(Shore, Scenery):
         )
 
 
-THEMES = {"lakeside": Lakeside, "alpine": Alpine, "coast": Coast}
+class Canyon(Scenery):
+    """A road along the floor of a red-rock canyon at dusk: stepped walls, cacti and sage."""
+
+    def base_height(self, x, y):
+        cfg = self.config["land"]
+        floor = cfg["level"] + 1.2 * np.sin(x / 43.0) * np.cos(y / 51.0)
+        if not hasattr(self, "path_z"):
+            # Laying the path itself: it runs on the canyon's floor.
+            return floor
+        away = self.to_path(x, y)
+        # The walls stand back from the road and go up in steps, as layered rock does.
+        rise = smoothstep(24.0, 95.0, away + 9 * np.sin(x / 29.0) * np.sin(y / 23.0))
+        steps = np.floor(rise * 5) / 5 + smoothstep(0.0, 0.2, (rise * 5) % 1) / 5
+        mesa = 0.82 + 0.18 * np.sin(x / 97.0 + 1.0) * np.cos(y / 83.0)
+        return floor + cfg["rim"] * np.clip(steps, 0, 1) * mesa
+
+    def land_colors(self, gx, gy, gz, slope, rng):
+        level = self.config["land"]["level"]
+        grain = rng.uniform(-0.04, 0.04, gx.shape)
+        sand = np.stack([0.80 + grain, 0.60 + grain, 0.42 + grain], axis=-1)
+        # The rock's colour goes by its height, in bands.
+        band = 0.5 + 0.5 * np.sin((gz - level) * 0.42 + 0.6 * np.sin(gx / 60.0))
+        rock = blend((0.58, 0.26, 0.18), (0.82, 0.46, 0.27), np.clip(band + grain, 0, 1))
+        on_rock = np.clip(smoothstep(level + 2.5, level + 7, gz) + smoothstep(0.5, 0.9, slope), 0, 1)[..., None]
+        color = sand * (1 - on_rock) + rock * on_rock
+        return ((np.clip(color, 0, 1) + 0.055) / 1.055) ** 2.4
+
+    def cactus(self, x, y, ground, scale):
+        green, dark = srgb(0.30, 0.46, 0.28), srgb(0.18, 0.30, 0.19)
+        self.tube(
+            self.trees,
+            [self.ring((x, y), 0.34 * scale, ground - 0.2, 6), self.ring((x, y), 0.30 * scale, ground + 4.2 * scale, 6)],
+            [dark, green],
+            cap=((x, y, ground + 4.6 * scale), green),
+        )
+        turn = self.random.uniform(0, math.pi * 2)
+        for arm, (out, low, high) in enumerate(((1.0, 1.6, 3.4), (-0.9, 2.2, 3.9))):
+            if self.random.random() < 0.25:
+                continue
+            ax = x + math.cos(turn) * out * scale
+            ay = y + math.sin(turn) * out * scale
+            self.tube(
+                self.trees,
+                [
+                    self.ring((x + math.cos(turn) * 0.2 * out * scale, y + math.sin(turn) * 0.2 * out * scale), 0.2 * scale, ground + low * scale, 5),
+                    self.ring((ax, ay), 0.2 * scale, ground + (low + 0.3) * scale, 5),
+                    self.ring((ax, ay), 0.18 * scale, ground + high * scale, 5),
+                ],
+                [dark, green, green],
+                cap=((ax, ay, ground + (high + 0.3) * scale), green),
+            )
+
+    def build_scenery(self):
+        rnd = self.random
+        level = self.config["land"]["level"]
+        floor = lambda x, y, ground: ground < level + 4
+        self.scatter(
+            self.config["cacti"], 2.0, 5.5, lambda x, y, ground: self.cactus(x, y, ground, rnd.uniform(0.8, 1.5)), floor
+        )
+        self.scatter(
+            self.config["sage"],
+            1.4,
+            4.0,
+            lambda x, y, ground: self.bush(x, y, ground, rnd.uniform(0.5, 1.1), srgb(0.36, 0.40, 0.30), srgb(0.56, 0.60, 0.44)),
+            floor,
+        )
+        self.scatter(
+            self.config["boulders"],
+            2.4,
+            5.0,
+            lambda x, y, ground: self.rock(x, y, ground, rnd.uniform(0.7, 3.0), (0.72, 0.42, 0.28)),
+            lambda x, y, ground: ground < level + 14,
+        )
+        # A white line down the middle of the road, in dashes.
+        _, left = self.path_frames()
+        line = srgb(0.90, 0.86, 0.72)
+        for index in range(0, len(self.path), 2):
+            a, b = self.path[index], self.path[(index + 1) % len(self.path)]
+            z = float(self.path_z[index]) + 0.1
+            quad = [
+                (a[0] - left[index][0] * 0.09, a[1] - left[index][1] * 0.09, z),
+                (b[0] - left[index][0] * 0.09, b[1] - left[index][1] * 0.09, z),
+                (b[0] + left[index][0] * 0.09, b[1] + left[index][1] * 0.09, z),
+                (a[0] + left[index][0] * 0.09, a[1] + left[index][1] * 0.09, z),
+            ]
+            # Faced both ways: a mark this thin is not worth a winding mistake.
+            self.props.add(
+                [tuple(float(v) for v in point) for point in quad], [(0, 1, 2, 3), (3, 2, 1, 0)], [line] * 4
+            )
+
+
+class Forest(Scenery):
+    """A trail through old pines in morning mist: tall firs close by, ferns, logs and mossy rock."""
+
+    def base_height(self, x, y):
+        cfg = self.config["land"]
+        return cfg["level"] + 2.6 * np.sin(x / 64.0) * np.cos(y / 77.0) + 1.1 * np.sin(x / 27.0 + y / 35.0)
+
+    def land_colors(self, gx, gy, gz, slope, rng):
+        patch = np.clip(0.5 + 0.5 * np.sin(gx / 23.0) * np.sin(gy / 19.0) + rng.uniform(-0.2, 0.2, gx.shape), 0, 1)
+        # Moss and fallen needles.
+        return blend(srgb(0.22, 0.33, 0.17), srgb(0.36, 0.30, 0.20), patch)
+
+    def build_scenery(self):
+        rnd = self.random
+        ahead, left = self.path_frames()
+        # The old pines stand right up to the trail: tall, and close on both sides.
+        for index in range(0, len(self.path), 2):
+            for side in (1, -1):
+                if rnd.random() < 0.3:
+                    continue
+                out = rnd.uniform(5.0, 9.5)
+                x, y = self.path[index] + left[index] * side * out + ahead[index] * rnd.uniform(-2, 2)
+                if self.free(float(x), float(y), 2.2):
+                    self.conifer(float(x), float(y), self.ground_at(x, y), rnd.uniform(1.5, 2.4))
+        self.scatter(
+            self.config["trees"], 2.6, 9.0, lambda x, y, ground: self.conifer(x, y, ground, rnd.uniform(1.2, 2.3))
+        )
+        self.scatter(
+            self.config["ferns"],
+            1.0,
+            3.0,
+            lambda x, y, ground: self.bush(x, y, ground, rnd.uniform(0.4, 0.9), srgb(0.14, 0.30, 0.14), srgb(0.30, 0.52, 0.22)),
+        )
+        self.scatter(
+            self.config["boulders"],
+            2.0,
+            4.5,
+            lambda x, y, ground: self.rock(x, y, ground, rnd.uniform(0.6, 2.0), (0.40, 0.46, 0.36)),
+        )
+        # Fallen logs beside the trail.
+        bark = srgb(0.30, 0.22, 0.16)
+        for index in self.config["logs"]:
+            base = self.path[index] + left[index] * rnd.choice((-1, 1)) * rnd.uniform(4.0, 6.0)
+            yaw = math.atan2(ahead[index][1], ahead[index][0]) + rnd.uniform(-0.7, 0.7)
+            self.props.box((base[0], base[1], self.ground_at(*base) - 0.1), (rnd.uniform(5, 9), 0.7, 0.7), bark, yaw)
+
+
+class City(Shore, Scenery):
+    """A riverside road at night: lit towers, street lamps along the quay, a skyline over the water."""
+
+    def base_height(self, x, y):
+        return self.config["land"]["level"] + np.zeros(np.shape(x))
+
+    def lay_heights(self):
+        return np.full(len(self.path), float(self.config["land"]["level"]))
+
+    def finish_height(self, x, y, height):
+        # The quay: a wall straight down to the river.
+        from_edge = x - self.shore(y)
+        return height * smoothstep(-2.5, 0.0, from_edge) - 2.0 * (from_edge < -2.5)
+
+    def land_colors(self, gx, gy, gz, slope, rng):
+        grain = rng.uniform(-0.02, 0.02, gx.shape)
+        paving = np.stack([0.20 + grain, 0.21 + grain, 0.25 + grain], axis=-1)
+        # Paler flags along the quay's edge.
+        on_quay = smoothstep(9.0, 2.0, gx - self.shore(gy))[..., None]
+        color = paving * (1 - on_quay) + np.array([0.34, 0.34, 0.37]) * on_quay
+        return ((np.clip(color, 0, 1) + 0.055) / 1.055) ** 2.4
+
+    def windows(self, x, y, ground, wide, deep, tall, yaw, count):
+        """Lit windows on a tower's faces: small panes that glow, a hand out from the wall."""
+        rnd = self.random
+        cos, sin = math.cos(yaw), math.sin(yaw)
+        for _ in range(count):
+            warm = rnd.random() < 0.7
+            color = srgb(1.0, 0.82, 0.48) if warm else srgb(0.62, 0.80, 1.0)
+            up = ground + rnd.uniform(3, max(4, tall - 3))
+            face = rnd.randrange(4)
+            half = (wide if face % 2 == 0 else deep) / 2
+            along = rnd.uniform(-half + 1.2, half - 1.2)
+            size = rnd.uniform(1.0, 2.2)
+            # The face's centre and the direction along it, in the tower's own frame.
+            if face == 0:
+                centre, run = (0, -deep / 2 - 0.06), (1, 0)
+            elif face == 1:
+                centre, run = (wide / 2 + 0.06, 0), (0, 1)
+            elif face == 2:
+                centre, run = (0, deep / 2 + 0.06), (-1, 0)
+            else:
+                centre, run = (-wide / 2 - 0.06, 0), (0, -1)
+            corners = []
+            for a, h in ((-size / 2, 0), (size / 2, 0), (size / 2, 1.4), (-size / 2, 1.4)):
+                lx = centre[0] + run[0] * (along + a)
+                ly = centre[1] + run[1] * (along + a)
+                corners.append((x + lx * cos - ly * sin, y + lx * sin + ly * cos, up + h))
+            self.glow.add(corners, [(0, 1, 2, 3), (3, 2, 1, 0)], [color] * 4)
+
+    def build_scenery(self):
+        rnd = self.random
+        ahead, left = self.path_frames()
+        cfg = self.config
+        level = cfg["land"]["level"]
+
+        # Street lamps along the road, on both sides: the pole dark, the head alight.
+        iron, lamp = srgb(0.10, 0.11, 0.13), srgb(1.0, 0.86, 0.55)
+        for number, index in enumerate(range(0, len(self.path), 4)):
+            side = 1 if number % 2 == 0 else -1
+            base = self.path[index] + left[index] * side * 3.3
+            self.props.box((base[0], base[1], level), (0.16, 0.16, 5.0), iron)
+            head = base - left[index] * side * 0.7
+            self.glow.box((head[0], head[1], level + 4.9), (0.9, 0.5, 0.22), lamp, math.atan2(left[index][1], left[index][0]))
+            # The pool of light it throws on the road.
+            pool = srgb(0.36, 0.32, 0.26)
+            ring = self.ring((float(head[0]), float(head[1])), 2.6, level + 0.09, 8)
+            self.props.add(ring + [(float(head[0]), float(head[1]), level + 0.09)], [(i, (i + 1) % 8, 8) for i in range(8)], [srgb(0.22, 0.22, 0.25)] * 8 + [pool])
+
+        # A railing along the quay.
+        for y in np.arange(cfg["land"]["south"] + 8, cfg["land"]["north"] - 8, 6.0):
+            x = float(self.shore(y)) + 0.8
+            self.props.box((x, float(y), level), (0.1, 0.1, 1.05), iron)
+            nxt = float(self.shore(y + 6.0)) + 0.8
+            span = math.hypot(nxt - x, 6.0)
+            self.props.box(((x + nxt) / 2, float(y) + 3.0, level + 0.95), (span, 0.07, 0.07), iron, math.atan2(6.0, nxt - x))
+
+        # Towers: inside the loop and behind it, their windows lit.
+        def tower(x, y, ground):
+            wide, deep = rnd.uniform(14, 30), rnd.uniform(14, 30)
+            tall = rnd.uniform(18, 70) * (1.7 if rnd.random() < 0.15 else 1.0)
+            yaw = rnd.choice((0.0, 0.3, -0.25, math.pi / 2))
+            tint = rnd.uniform(-0.03, 0.03)
+            self.props.box((x, y, ground - 0.5), (wide, deep, tall), srgb(0.22 + tint, 0.25 + tint, 0.34 + tint), yaw)
+            self.windows(x, y, ground, wide, deep, tall, yaw, int(tall / 1.3))
+
+        self.scatter(cfg["towers"], 21, 26, tower, lambda x, y, ground: x - float(self.shore(y)) > 45)
+
+        # Trees along the quay, dark against the water.
+        self.scatter(
+            cfg["trees"],
+            3.0,
+            6.0,
+            lambda x, y, ground: self.round_tree(x, y, ground, rnd.uniform(0.7, 1.0)),
+            lambda x, y, ground: 4 < x - float(self.shore(y)) < 40,
+        )
+
+        # Across the river: the far bank's skyline, lit.
+        far = cfg["skyline"]
+        for _ in range(far["towers"]):
+            x = rnd.uniform(far["west"], far["east"])
+            y = rnd.uniform(far["south"], far["north"])
+            wide, deep, tall = rnd.uniform(24, 46), rnd.uniform(24, 46), rnd.uniform(30, 150)
+            self.props.box((x, y, 0.0), (wide, deep, tall), srgb(0.20, 0.23, 0.33))
+            self.windows(x, y, 0.0, wide, deep, tall, 0.0, int(tall / 2.2))
+
+
+THEMES = {
+    "lakeside": Lakeside,
+    "alpine": Alpine,
+    "coast": Coast,
+    "canyon": Canyon,
+    "forest": Forest,
+    "city": City,
+}
 
 
 def main(argv):
