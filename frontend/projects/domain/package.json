@@ -4,7 +4,8 @@
   "type": "module",
   "peerDependencies": {
     "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+    "rxjs": "~7.8.0"
   },
   "sideEffects": false,
   "exports": {

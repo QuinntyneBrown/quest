@@ -4,19 +4,20 @@ import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
 import { provideBikeLink } from '@quest/domain/bluetooth';
+import { provideRideEngine } from '@quest/domain/engine';
 import { BikeSession } from './bike-session';
 import { NextRide } from './next-ride';
 
 /**
  * The ride flow: ride setup and, as they are built, the ride and its summary. It provides the
- * bike link, the session that owns it and the next ride. They are the component's own
+ * bike link, the session that owns it, the ride engine and the next ride. They are the component's own
  * providers, not the route's: a route's providers live as long as the app, a component's go
  * when the rider leaves, and so the link is released then.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Btn, Empty, Icon, RouterOutlet],
-  providers: [provideBikeLink(), BikeSession, NextRide],
+  providers: [provideBikeLink(), provideRideEngine(), BikeSession, NextRide],
   selector: 'qs-ride-flow',
   styleUrl: './ride-flow.scss',
   templateUrl: './ride-flow.html',

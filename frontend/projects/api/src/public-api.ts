@@ -23,4 +23,13 @@ export {
   type RouteErrorCode,
   type Segment,
   type SegmentKind,
+  type TimelineEntry,
 } from './lib/route';
+export {
+  RIDE_ENGINE,
+  type RideEngineContract,
+  RideEngineError,
+  type RideEngineErrorCode,
+  type RideSecond,
+  type RideState,
+} from './lib/ride-engine';
