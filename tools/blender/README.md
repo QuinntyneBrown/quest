@@ -22,6 +22,22 @@ To make the app use a built scenery, give its entry in
 `frontend/projects/quest/public/scenery/index.json` an `assets` folder
 (`"assets": "scenery/lakeside"`). A scenery with no `assets` is ridden through the stand-in.
 
+## The sceneries
+
+| Scenery file | Theme | What it is |
+| --- | --- | --- |
+| `sceneries/lakeside.json` | `lakeside` | A park beside a lake: willows, rocks on the shore, benches and lamps, a skyline across the water. Level. |
+| `sceneries/alpine.json` | `alpine` | A high meadow ringed by granite and snow: firs, boulders, marker posts and two huts. Climbs and falls, 4.9% at its steepest. |
+| `sceneries/coast.json` | `coast` | A cliff-top above the sea at golden hour: gorse, a fence, sea stacks, a lighthouse and its cottage. 6.1% at its steepest. |
+
+Each is about 35,000 triangles and under 700 kB. A scenery file names its `theme`, the class in
+the script that lays its land and what stands on it; what the themes share is `Scenery`. A new
+scenery of an existing theme is a new file; a new kind of place is a new theme.
+
+Every loop is ridden anticlockwise seen from above, starting on its west side heading south, so
+water to the west is on the rider's right, clear of the cockpit's panels on the left of the
+screen. The path takes the land's own height, smoothed, and the land eases to the path.
+
 ## How a scenery is put together
 
 - **The path** is a closed loop laid from the scenery file (`path`): its centre, its size, how
@@ -35,7 +51,8 @@ To make the app use a built scenery, give its entry in
 - **Groups.** Every part hands its faces to one of four groups (`Land`, `Trees`, `Props`, `Water`),
   each joined into one mesh, so the app draws the whole scenery in four draw calls.
 - **Baked light.** Each group's colours are multiplied by how far each vertex faces the sun, over
-  an even sky light. The app draws the scenery unlit, which is the cheapest thing a low-power
+  an even sky light, and by the colour of the hour (`light` in the scenery file: Coastal Cliffs
+  has a low, warm sun). The app draws the scenery unlit, which is the cheapest thing a low-power
   tablet can draw. Colours are written in the linear values glTF holds.
 
 ## Kept from Telo Ride 1, and left behind

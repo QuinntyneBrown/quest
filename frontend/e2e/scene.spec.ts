@@ -130,15 +130,53 @@ test('a ride in Lakeside Park draws its scenery from the app’s own files', asy
   await expect.poll(() => ride.distance(), { timeout: 15_000 }).toBeGreaterThan(10);
 });
 
+for (const scenery of [
+  { id: 'alpine', name: 'Alpine Pass' },
+  { id: 'coast', name: 'Coastal Cliffs' },
+]) {
+  test(`a ride in ${scenery.name} draws its scenery from the app’s own files`, async ({
+    page,
+    device,
+    bluetooth,
+  }) => {
+    const fetched: string[] = [];
+    page.on('response', (response) => {
+      if (response.status() === 200 && response.url().includes(`/scenery/${scenery.id}/`))
+        fetched.push(new URL(response.url()).pathname);
+    });
+    // Given the scenery chosen
+    await device.riders([{ name: 'Quinn', sceneryId: scenery.id }], 'Quinn');
+    const setup = new RideSetupPage(page);
+    await setup.openFor('pyramid-30');
+    await expect(setup.sceneryName).toHaveText(scenery.name);
+    // When a ride starts, then the scene renders it, with no page error
+    await startRide(bluetooth, setup);
+    const ride = new RidePage(page);
+    await expect(ride.sceneDrawn).toHaveAttribute('data-scenery', scenery.id, {
+      timeout: 20_000,
+    });
+    await expect(ride.sceneCanvas).toBeVisible();
+    expect(fetched).toEqual(
+      expect.arrayContaining([
+        `/scenery/${scenery.id}/${scenery.id}.glb`,
+        `/scenery/${scenery.id}/path.json`,
+      ]),
+    );
+    // And the rider rides its path, which climbs and falls
+    await bluetooth.d1(110);
+    await expect.poll(() => ride.distance(), { timeout: 15_000 }).toBeGreaterThan(10);
+  });
+}
+
 test('a scenery with no 3D files yet is ridden through the stand-in scenery', async ({
   page,
   device,
   bluetooth,
 }) => {
-  await device.riders([{ name: 'Quinn', sceneryId: 'alpine' }], 'Quinn');
+  await device.riders([{ name: 'Quinn', sceneryId: 'canyon' }], 'Quinn');
   const setup = new RideSetupPage(page);
   await setup.openFor('pyramid-30');
-  await expect(setup.sceneryName).toHaveText('Alpine Pass');
+  await expect(setup.sceneryName).toHaveText('Desert Canyon');
   await startRide(bluetooth, setup);
   const ride = new RidePage(page);
   await expect(ride.sceneDrawn).toHaveAttribute('data-scenery', 'test', { timeout: 20_000 });

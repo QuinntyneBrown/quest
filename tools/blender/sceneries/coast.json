@@ -1,0 +1,20 @@
+{
+  "id": "coast",
+  "name": "Coastal Cliffs",
+  "theme": "coast",
+  "seed": 20261220,
+  "light": { "sun": [-0.78, -0.22, 0.42], "tint": [1.1, 0.95, 0.78], "shade": 0.5, "ambient": 0.66 },
+  "path": {
+    "centre": [152, 0], "radius": [105, 185], "squareness": 2.6, "points": 240, "width": 3.6,
+    "wander": [5, 2.5], "smooth": 5, "edge": [0.60, 0.52, 0.40], "middle": [0.74, 0.66, 0.52]
+  },
+  "shore": { "x": 16, "sway": [7, 3] },
+  "land": { "west": -40, "east": 470, "south": -360, "north": 360, "cell": 6, "level": 34, "rim": 22 },
+  "water": { "west": -2600, "east": 40, "south": -2200, "north": 2200, "color": [0.20, 0.42, 0.52] },
+  "sky": { "color": [0.98, 0.80, 0.62], "hazeFrom": 180, "hazeTo": 2200, "far": 2800 },
+  "lighthouse": [24, -196],
+  "stacks": [[-38, 60, 26, 7], [-70, -90, 20, 9], [-52, -210, 30, 6], [-95, 250, 18, 8]],
+  "gorse": 280,
+  "boulders": 50,
+  "trees": 40
+}

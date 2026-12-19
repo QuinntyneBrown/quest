@@ -1,0 +1,16 @@
+{
+  "id": "alpine",
+  "name": "Alpine Pass",
+  "theme": "alpine",
+  "seed": 20261219,
+  "light": { "sun": [-0.3, -0.45, 0.84], "tint": [1, 1, 1.02], "shade": 0.42, "ambient": 0.68 },
+  "path": {
+    "centre": [140, 0], "radius": [105, 185], "squareness": 2.4, "points": 240, "width": 4.0,
+    "wander": [6, 3], "smooth": 6, "edge": [0.46, 0.45, 0.44], "middle": [0.58, 0.57, 0.56]
+  },
+  "land": { "west": -330, "east": 610, "south": -570, "north": 570, "cell": 10, "level": 24, "rim": 250 },
+  "sky": { "color": [0.56, 0.76, 0.96], "hazeFrom": 320, "hazeTo": 2600, "far": 3000 },
+  "trees": 240,
+  "boulders": 110,
+  "huts": [62, 171]
+}
