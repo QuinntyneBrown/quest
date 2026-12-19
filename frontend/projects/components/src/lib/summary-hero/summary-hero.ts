@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Icon } from '../icon/icon';
 import { Tag } from '../tag/tag';
 
 /** One piece of confetti: where it starts, its colour, its turn, its delay and where it lands. */
@@ -42,7 +43,7 @@ const PIECES: readonly Piece[] = Array.from({ length: 24 }, (_, index) => ({
     'aria-labelledby': 'summary-heading',
     '[class.summary-hero--best]': 'best()',
   },
-  imports: [Tag],
+  imports: [Icon, Tag],
   selector: 'qs-summary-hero',
   styleUrl: './summary-hero.scss',
   templateUrl: './summary-hero.html',
@@ -58,6 +59,8 @@ export class SummaryHero {
   /** Whether to play the confetti: for a best just set, not one looked back on. */
   readonly celebrate = input(false);
   readonly endedEarly = input(false);
+  /** The rider's new place on the leaderboard, in words, when the ride moved them up. */
+  readonly place = input('');
 
   protected readonly work = computed(() => this.workKj().toFixed(1));
   protected readonly pieces = PIECES;

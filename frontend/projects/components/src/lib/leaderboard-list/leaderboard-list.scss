@@ -1,0 +1,77 @@
+:host {
+  display: block;
+}
+.leaderboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  overflow: hidden;
+}
+.leaderboard__row {
+  display: grid;
+  grid-template-columns: 3rem auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.75rem;
+  padding: var(--space-3) var(--space-4);
+}
+.leaderboard__row + .leaderboard__row {
+  border-top: var(--border-width-hairline) solid var(--color-border-default);
+}
+.leaderboard__row[aria-current='true'] {
+  background: var(--color-accent-subtle);
+  box-shadow: inset var(--space-1) 0 0 var(--color-accent);
+}
+.leaderboard__place {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+  color: var(--color-fg-default);
+}
+.leaderboard__place qs-icon {
+  color: var(--color-fg-accent);
+}
+.leaderboard__name {
+  font: var(--text-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaderboard__you {
+  margin-left: var(--space-1);
+  font: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-accent);
+}
+.leaderboard__day {
+  display: block;
+  font: var(--text-caption);
+  color: var(--color-fg-muted);
+}
+.leaderboard__kj {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.leaderboard__unit {
+  font: var(--text-label);
+  font-size: var(--font-size-xs);
+  color: var(--color-fg-muted);
+}
+/* The same as the app's own utility: text for a screen reader alone. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

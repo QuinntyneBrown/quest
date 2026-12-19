@@ -47,3 +47,4 @@ export {
 } from './lib/ride-store';
 export { BESTS, type Bests } from './lib/bests';
 export type { RaceStanding, RaceState } from './lib/race';
+export { LEADERBOARD, type Leaderboard, type LeaderboardEntry } from './lib/leaderboard';

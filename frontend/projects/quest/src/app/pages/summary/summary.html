@@ -20,6 +20,7 @@
     [best]="view.hero.best"
     [celebrate]="view.hero.best"
     [endedEarly]="view.ride.summary.endedEarly"
+    [place]="view.hero.place ?? ''"
   />
   <qs-stat-grid class="summary__stats" [stats]="view.stats" />
   <qs-panel class="summary__power" label="Power across the ride" labelId="summary-power">
@@ -36,10 +37,20 @@
     @if (justRidden) {
       <a qs-btn variant="primary" size="lg" routerLink="/">Done</a>
       @if (view.routeId) {
+        <a qs-btn size="lg" [routerLink]="['/routes', view.routeId]"
+          ><qs-icon name="trophy" />See leaderboard</a
+        >
+      }
+      @if (view.routeId) {
         <a qs-btn size="lg" [routerLink]="['/routes', view.routeId, 'ride']">Ride again</a>
       }
     } @else {
       <a qs-btn variant="primary" size="lg" routerLink="/history">Back to ride history</a>
+      @if (view.routeId) {
+        <a qs-btn size="lg" [routerLink]="['/routes', view.routeId]"
+          ><qs-icon name="trophy" />See leaderboard</a
+        >
+      }
     }
   </div>
 } @else {

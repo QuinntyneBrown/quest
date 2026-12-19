@@ -51,9 +51,30 @@
 .best__none {
   color: var(--color-fg-muted);
 }
-/* One column for now: the best and the rider's rides keep a readable width. */
-.route-details__best {
-  max-width: 36rem;
+/* Beside the bike the best and the leaderboard stand side by side; on a phone, one above the other. */
+@media (min-width: 64rem) {
+  .route-columns {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+.route-details__board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.route-details__board-note {
+  font: var(--text-caption);
+  color: var(--color-fg-muted);
+}
+.route-details__leaders {
+  margin-top: var(--space-4);
+}
+.route-details__board-empty {
+  margin-top: var(--space-4);
+  color: var(--color-fg-muted);
 }
 .section-label {
   font: var(--text-label);

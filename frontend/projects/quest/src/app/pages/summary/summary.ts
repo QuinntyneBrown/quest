@@ -11,6 +11,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import {
   type ClosedRide,
+  LEADERBOARD,
+  type LeaderboardEntry,
   RIDER_STORE,
   RIDE_STORE,
   ROUTE_CATALOG,
@@ -33,6 +35,7 @@ import {
   formatIntensity,
   formatRideDate,
   formatRideDay,
+  ordinal,
   powerChart,
   summarize,
 } from '@quest/domain/rides';
@@ -44,6 +47,12 @@ interface Loaded {
   readonly route: Route | null;
   readonly samples: readonly RideSample[];
   readonly standing: RideStanding;
+  /** The rider's place on the route's leaderboard now; `null` when they are not on it. */
+  readonly place: number | null;
+  /** Their place before this ride; `null` when they were not on it. */
+  readonly placeBefore: number | null;
+  /** How many riders are on the leaderboard now. */
+  readonly ranked: number;
 }
 
 /** "3 May": a day without its year, for a sentence. */
@@ -74,6 +83,7 @@ const shortDay = (startedAt: number) => formatRideDay(startedAt).split(' ').slic
 })
 export class SummaryPage {
   private readonly rides = inject(RIDE_STORE);
+  private readonly board = inject(LEADERBOARD);
   private readonly catalog = inject(ROUTE_CATALOG);
   private readonly rider = inject(RIDER_STORE).current;
   private readonly router = inject(Router);
@@ -145,20 +155,36 @@ export class SummaryPage {
         await this.router.navigateByUrl('/not-found', { skipLocationChange: true });
         return;
       }
-      const [route, samples, onRoute] = await Promise.all([
+      // A leaderboard that cannot be read names no place; the ride is still shown.
+      const noBoard = (): LeaderboardEntry[] => [];
+      const [route, samples, onRoute, board, before] = await Promise.all([
         this.catalog.get(ride.routeId),
         this.rides.samples(id),
         this.rides.listOnRoute(ride.riderId, ride.routeId),
+        this.board.forRoute(ride.routeId).catch(noBoard),
+        this.board.forRoute(ride.routeId, { excludingRideId: id }).catch(noBoard),
       ]);
       if (id !== this.id()) return;
-      this.loaded.set({ ride, route, samples, standing: summarize(ride, onRoute) });
+      const placeIn = (entries: LeaderboardEntry[]) =>
+        entries.find((entry) => entry.rider.id === ride.riderId)?.place ?? null;
+      this.loaded.set({
+        ride,
+        route,
+        samples,
+        standing: summarize(ride, onRoute),
+        place: placeIn(board),
+        placeBefore: placeIn(before),
+        ranked: board.length,
+      });
     } catch {
       this.failed.set(true);
     }
   }
 
   /** The words of the hero: straight after the ride its outcome, later where the ride stands. */
-  private hero({ ride, standing }: Loaded, name: string) {
+  private hero({ ride, standing, place, placeBefore, ranked }: Loaded, name: string) {
+    // A place among riders is worth saying only when there is more than one of them.
+    const among = place && ranked > 1 ? `${ordinal(place)} of ${ranked}` : null;
     const { summary } = ride;
     const kicker = !this.justRidden
       ? `${name} · ${formatRideDay(ride.startedAt).split(' ').slice(0, 3).join(' ')}`
@@ -179,7 +205,14 @@ export class SummaryPage {
     if (!this.justRidden) {
       // Looked back on, a ride is told against the best as it stands today.
       if (standing.isBest || !standing.best)
-        return { kicker, heading: 'Personal best', line: `Your best on ${name}.`, best: false };
+        return {
+          kicker,
+          heading: 'Personal best',
+          line: among
+            ? `Your best on ${name}, and ${among} on this device.`
+            : `Your best on ${name}.`,
+          best: false,
+        };
       const gap = standing.best.summary.workEnergyKj - summary.workEnergyKj;
       return { kicker, heading: 'Ride complete', line: offBest(gap, standing.best), best: false };
     }
@@ -187,7 +220,9 @@ export class SummaryPage {
       return {
         kicker,
         heading: 'New personal best!',
-        line: `Your first ride on ${name} sets the mark to beat.`,
+        line:
+          `Your first ride on ${name} sets the mark to beat.` +
+          (among ? ` You are ${among} on this route.` : ''),
         best: true,
       };
     if (standing.outcome === 'new-best')
@@ -196,6 +231,11 @@ export class SummaryPage {
         heading: 'New personal best!',
         line: `${standing.marginKj.toFixed(1)} kJ more than your best of ${shortDay(standing.previous.startedAt)}.`,
         best: true,
+        // The new best moved the rider up the leaderboard: say where to.
+        place:
+          place && placeBefore && place < placeBefore
+            ? `You’re now ${ordinal(place)} on ${name}`
+            : '',
       };
     return {
       kicker,

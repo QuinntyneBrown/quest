@@ -11,3 +11,5 @@ export { formatIntensity } from './format-intensity';
 export { CHART_HEIGHT, CHART_WIDTH, type PowerBand, chartAxis, powerChart } from './power-chart';
 export { type RideStanding, summarize } from './summarize';
 export { TREND_HEIGHT, TREND_WIDTH, type TrendDot, type TrendRide, workTrend } from './work-trend';
+export { LeaderboardService } from './leaderboard-service';
+export { ordinal, rankRiders } from './rank-riders';

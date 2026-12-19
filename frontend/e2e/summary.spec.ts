@@ -64,6 +64,8 @@ test('@critical a finished ride that beats the best says it is a new personal be
   await expect(summary.heading).toHaveText('New personal best!');
   await expect(summary.kicker).toHaveText('Pyramid 30 · finished');
   await expect(summary.line).toHaveText('24.0 kJ more than your best of 3 May.');
+  // He was first before, alone on the leaderboard, so no new place is named
+  await expect(summary.place).toHaveCount(0);
   await expect(summary.workEnergy).toHaveText('132.0');
   expect(await summary.heroIsBest).toBe(true);
   await expect(summary.confetti).toBeVisible();
@@ -89,6 +91,7 @@ test('@critical a finished ride that beats the best says it is a new personal be
   // And the ways on are there
   await expect(summary.rideAgain).toHaveAttribute('href', '/routes/pyramid-30/ride');
   await expect(summary.done).toHaveAttribute('href', '/');
+  await expect(summary.seeLeaderboard).toHaveAttribute('href', '/routes/pyramid-30');
 });
 
 test('the first finished ride on a route is a new personal best', async ({
@@ -101,7 +104,9 @@ test('the first finished ride on a route is a new personal best', async ({
   await device.addSteadyRide({ rider: 2, routeId: 'pyramid-30', watts: 250, startedAt: MAY_3 });
   const summary = await finish(page, await startRide(page, bluetooth));
   await expect(summary.heading).toHaveText('New personal best!');
-  await expect(summary.line).toHaveText('Your first ride on Pyramid 30 sets the mark to beat.');
+  await expect(summary.line).toHaveText(
+    'Your first ride on Pyramid 30 sets the mark to beat. You are 2nd of 2 on this route.',
+  );
   await expect(summary.confetti).toBeVisible();
   await expect(summary.meta).toHaveText('Pyramid 30 · Intensity 5 · Wed 14 May 2025, 07:10');
 });

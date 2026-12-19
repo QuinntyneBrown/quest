@@ -1,0 +1,21 @@
+<ol class="leaderboard">
+  @for (row of rows(); track $index) {
+    <li class="leaderboard__row" [attr.aria-current]="row.you ? 'true' : null">
+      <span class="leaderboard__place">
+        @if ($first) {
+          <qs-icon name="trophy" /><span class="visually-hidden">{{ row.place }}</span>
+        } @else {
+          {{ row.place }}
+        }</span
+      >&ngsp;<qs-rider-avatar size="sm" />&ngsp;<span class="leaderboard__name"
+        >{{ row.name }}
+        @if (row.you) {
+          <span class="leaderboard__you">You</span>&ngsp;
+        }
+        <small class="leaderboard__day">{{ row.day }}</small></span
+      >&ngsp;<span class="leaderboard__kj"
+        >{{ row.kj }} <span class="leaderboard__unit">kJ</span></span
+      >
+    </li>
+  }
+</ol>
