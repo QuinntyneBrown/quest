@@ -139,6 +139,47 @@ export class RidePage {
     return this.page.locator('.resistance__change');
   }
   /** The large label shown over the scene when a segment starts. */
+  /** The race with the rider's personal best. */
+  get race() {
+    return this.page.getByRole('region', { name: 'Personal best' });
+  }
+  /** "Ahead of your best", "Behind your best", "Level with your best" or "Work energy". */
+  get raceWords() {
+    return this.race.locator('.race__words');
+  }
+  /** The gap to the best, such as "+2.0 kJ"; with no best, the work energy so far. */
+  get raceDelta() {
+    return this.race.locator('.race__delta');
+  }
+  /** The icon that says ahead or behind without colour: `trending-up`, `trending-down`... */
+  get raceIcon() {
+    return this.race.locator('.race__icon svg');
+  }
+  /** The line under the race: that the gap is held, or how to set a first best. */
+  get raceHold() {
+    return this.race.locator('.race__hold');
+  }
+  /** What a screen reader is told when the rider goes ahead or falls behind. */
+  get raceAnnouncement() {
+    return this.page.locator('.ride__race-announcer');
+  }
+  /** Every change of the race announcement since `watchRaceAnnouncements()`. */
+  raceAnnouncements() {
+    return this.page.evaluate(
+      () => (window as unknown as { raceAnnouncements: string[] }).raceAnnouncements,
+    );
+  }
+  /** Starts counting what the race announcer says, as a screen reader would hear it. */
+  watchRaceAnnouncements() {
+    return this.raceAnnouncement.evaluate((announcer) => {
+      const heard: string[] = [];
+      (window as unknown as { raceAnnouncements: string[] }).raceAnnouncements = heard;
+      new MutationObserver(() => {
+        const words = (announcer.textContent ?? '').trim();
+        if (words && heard[heard.length - 1] !== words) heard.push(words);
+      }).observe(announcer, { childList: true, characterData: true, subtree: true });
+    });
+  }
   get cue() {
     return this.page.locator('.cue__label');
   }

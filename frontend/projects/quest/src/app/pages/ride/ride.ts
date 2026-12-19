@@ -1,4 +1,7 @@
 import type { DialogRef } from '@angular/cdk/dialog';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { RaceTracker } from '@quest/domain/rides';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,6 +21,7 @@ import { BtnRound } from '@quest/components/btn-round';
 import { Icon } from '@quest/components/icon';
 import { Intensity } from '@quest/components/intensity';
 import { LiveStats } from '@quest/components/live-stats';
+import { RacePanel } from '@quest/components/race-panel';
 import { Resistance } from '@quest/components/resistance';
 import { RideClock } from '@quest/components/ride-clock';
 import { RideLap } from '@quest/components/ride-lap';
@@ -53,6 +57,7 @@ const TIP_MS = 3000;
   imports: [
     Ble,
     Btn,
+    RacePanel,
     BtnRound,
     Icon,
     Intensity,
@@ -80,6 +85,15 @@ export class RidePage {
   private readonly clock = inject(CLOCK);
   protected readonly intensity = inject(IntensityState);
   protected readonly power = inject(PowerMeter);
+  /** The race with the rider's personal best; `null` until the best has been looked for. */
+  protected readonly race = inject(RaceTracker).state;
+  /** What a screen reader is told when the rider goes ahead of the best or falls behind. */
+  protected readonly raceWords = toSignal(
+    inject(RaceTracker).changed.pipe(
+      map((side): string => (side === 'ahead' ? 'Ahead of your best' : 'Behind your best')),
+    ),
+    { initialValue: '' },
+  );
 
   /** What a change of intensity just made will do, for a moment; `null` otherwise. */
   protected readonly tip = signal<string | null>(null);

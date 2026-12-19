@@ -122,6 +122,9 @@
   grid-area: segment;
   align-self: start;
 }
+.cockpit__race {
+  grid-area: race;
+}
 .cockpit__intensity {
   grid-area: intensity;
   align-self: stretch;

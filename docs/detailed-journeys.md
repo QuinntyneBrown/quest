@@ -40,3 +40,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #47 | Keep rides | Keep a ride cut short by a reload as ended early, and save with no network | 2 | Record rides on the device | L2-014, L2-029 | 100% |
 | #48 | Ride history page | List the current rider's rides, newest first, with a filter by route | 2 | Browse ride history | L2-014, L2-030 | 100% |
 | #49 | Work energy and the personal best | Pick the rider's own best finished ride on a route and show it | 3 | Race your best and the household | L2-015 | 100% |
+| #50 | Ahead or behind, live | Say during the ride whether the rider is ahead of or behind their best, and by how many kJ | 3 | Race your best and the household | L2-016 | 100% |

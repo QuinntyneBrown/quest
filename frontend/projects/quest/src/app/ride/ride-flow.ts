@@ -10,7 +10,12 @@ import {
   SegmentCueTimer,
   provideRideEngine,
 } from '@quest/domain/engine';
-import { RideRecorder, provideRideRecorder } from '@quest/domain/rides';
+import {
+  RaceTracker,
+  RideRecorder,
+  provideRaceTracker,
+  provideRideRecorder,
+} from '@quest/domain/rides';
 import { BikeSession } from './bike-session';
 import { NextRide } from './next-ride';
 
@@ -23,7 +28,14 @@ import { NextRide } from './next-ride';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Btn, Empty, Icon, RouterOutlet],
-  providers: [provideBikeLink(), provideRideEngine(), provideRideRecorder(), BikeSession, NextRide],
+  providers: [
+    provideBikeLink(),
+    provideRideEngine(),
+    provideRideRecorder(),
+    provideRaceTracker(),
+    BikeSession,
+    NextRide,
+  ],
   selector: 'qs-ride-flow',
   styleUrl: './ride-flow.scss',
   templateUrl: './ride-flow.html',
@@ -48,6 +60,8 @@ export class RideFlow {
     inject(PowerMeter);
     // And the recorder, so that the ride is kept from its first second.
     inject(RideRecorder);
+    // And the race with the rider's best, which starts with the ride.
+    inject(RaceTracker);
     effect(() => void this.choose(this.id()));
   }
 

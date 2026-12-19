@@ -16,20 +16,31 @@ On a route with no best there is nothing to race, and the panel shows the work e
 
 ## Description
 
-- **`RaceTracker`** (`domain/engine/`) — created at ride start. It loads the best ride's samples
-  once and turns them into a `Float32Array` of cumulative work energy per second, about 14 KB for
-  an hour, so the ride holds a fixed amount. Each second it compares the meter's cumulative work
-  energy with the best's at the same elapsed second.
+- **`RaceTracker`** (`domain/rides/`, provided by `provideRaceTracker()` from the `RideFlow`
+  component) — when a ride starts it asks `BESTS` for the rider's best on the route, reads that
+  ride's samples once and turns them into a `Float32Array` of cumulative work energy after each
+  second (`cumulativeWorkEnergy`), about 14 kB for an hour, so the ride holds a fixed amount.
+  Each second it adds the second's power to its own `WorkEnergyMeter` and, on work seconds,
+  compares it with the best's at the same elapsed second. `state` is `null` until the best has
+  been looked for; work done before then is counted. A best that cannot be read is no best.
 - **`RaceState`** (`@quest/api`) — `{ state: 'ahead' | 'behind' | 'level' | 'none', gapKj,
-  workKj }`. `none` means no best.
+  workKj, bestKj, bestTotalKj }`. `none` means no best. The state follows the gap as the screen
+  shows it, to a tenth of a kJ, so "Ahead" never stands beside "0.0 kJ"; a gap that shows as
+  0.0 is `level`.
 - **Same point** — both rides run the same timeline, so the same elapsed second is the same point
   of the route. A pause stops the elapsed second, so it does not move the race.
-- **Announcements** — `RaceTracker` exposes `changed`, emitted only when `state` changes between
-  ahead and behind. The ride page writes it into a polite live region once.
-- **`RacePanel`** (`@quest/components`, mock block `.race`) — the words "Ahead of your best" or
-  "Behind your best", an icon for each (`trending-up`, `trending-down`) and the gap such as
-  "+4.2 kJ". Colour is a third carrier, never the only one. Two lanes show the rider's position
-  and the best's. With no best it shows "Work energy so far" and the running kJ.
+- **Held outside work** — the race is worked out on work seconds alone, so through a warm-up, a
+  recovery and a cool-down the gap is the same object, unchanged (L2-016 AC3).
+- **Announcements** — `RaceTracker` exposes `changed`, emitted only when the side changes
+  between ahead and behind; passing through level says nothing. The ride page writes it into a
+  polite live region of its own, once.
+- **`RacePanel`** (`@quest/components`, mock block `.race`) — the words "Ahead of your best",
+  "Behind your best" or "Level with your best", an icon for each (`trending-up`,
+  `trending-down`, `minus`) and the gap such as "+4.2 kJ" or "−3.1 kJ". Colour is a third
+  carrier, never the only one. Two lanes show the rider's work energy and the best's at this
+  point, each as a share of the best's whole. Outside a work segment it says "Held still until
+  the next Work segment." With no best it shows "Work energy", the running kJ and "Set your
+  first best on <route>: finish the route." It is not shown once the ride is over.
 
 ### Mocks
 

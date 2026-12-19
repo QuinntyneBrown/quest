@@ -120,6 +120,77 @@ export class Device {
       db.close();
     }, rides);
   }
+  /**
+   * Puts a finished ride on the device with a sample for each second, ridden at a steady power
+   * from the first second to the last, so that a later ride on the route has a best to race.
+   * The route is read from the app's own files. It resolves with the ride's work energy in kJ.
+   */
+  async addSteadyRide(ride: { rider: number; routeId: string; watts: number; id?: string }) {
+    return this.page.evaluate(async (ride) => {
+      const route = (await (await fetch(`/routes/${ride.routeId}.json`)).json()) as {
+        laps: number;
+        segments: { kind: string; seconds: number }[];
+      };
+      const first = route.segments[0];
+      const last = route.segments[route.segments.length - 1];
+      const lap = route.segments.slice(1, -1);
+      const timeline = [first, ...Array.from({ length: route.laps }, () => lap).flat(), last];
+      const id = ride.id ?? 'steady-ride';
+      const samples: object[] = [];
+      let t = 0;
+      let workSeconds = 0;
+      timeline.forEach((segment, index) => {
+        for (let second = 0; second < segment.seconds; second++) {
+          if (segment.kind === 'work') workSeconds++;
+          samples.push({
+            rideId: id,
+            t: ++t,
+            lap: 0,
+            segment: index,
+            kind: segment.kind,
+            cadence: 80,
+            resistance: 12,
+            targetResistance: 12,
+            watts: ride.watts,
+          });
+        }
+      });
+      const workEnergyKj = (workSeconds * ride.watts) / 1000;
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open('quest');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(['rides', 'samples'], 'readwrite');
+        tx.objectStore('rides').put({
+          id,
+          riderId: 'rider-' + ride.rider,
+          routeId: ride.routeId,
+          sceneryId: null,
+          startedAt: 1_700_000_000_000,
+          status: 'closed',
+          summary: {
+            duration: t,
+            lapsFinished: route.laps,
+            averagePower: ride.watts,
+            maxPower: ride.watts,
+            averageCadence: 80,
+            maxCadence: 80,
+            outputKj: (t * ride.watts) / 1000,
+            workEnergyKj,
+            endedEarly: false,
+            intensity: [],
+          },
+        });
+        samples.forEach((sample) => tx.objectStore('samples').put(sample));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+      return workEnergyKj;
+    }, ride);
+  }
   /** What the device keeps now: every rider, in the order added, and the ID of the one riding. */
   stored() {
     return this.page.evaluate(async () => {
