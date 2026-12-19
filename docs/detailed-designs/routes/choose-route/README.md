@@ -29,9 +29,11 @@ and every kind carries its icon, as in the mocks' legend.
   parent that runs `riderGuard` and binds `ROUTE_CATALOG` to `HttpRouteCatalog`, so the home page,
   route details and the ride flow share one catalog and the routes are read once. An address none
   of them has falls through to not-found.
-- **`RouteDetailsPage`** (`quest`, route `/routes/:id`) — the profile at full size with its lap
-  ruler, the rider's best, their rides on the route (ride-history) and the leaderboard
-  (leaderboard). An unknown ID routes to the not-found page.
+- **`RouteDetailsPage`** (`quest`, route `/routes/:id`) — the route's name, "30 min · 3 laps · 9
+  Work segments", its description and Ride this route, then the profile at full size with its
+  lap ruler. The rider's best, their rides on the route (ride-history) and the leaderboard
+  (leaderboard) join it with those slices. An unknown ID shows the not-found page at the address
+  that was asked for.
 - **`RouteCard`** (`@quest/components`, `a[qs-route-card]`, mock block `.route-card`) — name,
   "30 min · 3 laps" and a small profile; its content is the card's foot. `feature` gives the
   larger card with the description.
@@ -45,8 +47,20 @@ and every kind carries its icon, as in the mocks' legend.
   then cool-down".
 - **`SegmentLegend`** (`@quest/components`, mock block `.segment-tag`) — icon and word per kind;
   the Work chip is hatched as the bars are.
-- **`NextRide`** (`quest`, provided on the lazy ride-flow parent route) — holds the next ride's
-  route ID as a signal. Ride this route navigates to `/routes/:id/ride`, whose resolver sets it.
+- **Large profile** — `RouteProfile` with `size="lg"` prints each bar's target resistance over it
+  and the kind's icon inside it; a container query drops both where the bars are too narrow to
+  hold them. Its name adds "Target resistance from 8 to 24." **`ProfileAxis`**
+  (`@quest/components`, mock block `.profile-axis`) is the lap ruler under it: the warm-up, each
+  lap and the cool-down, each marked at its start with its clock time, from
+  `RouteTimeline.parts` and `formatClock`.
+- **`NextRide`** (`quest`, provided by the `RideFlow` component) — holds the next ride's route as
+  a signal. `RideFlow` takes the route ID from the address of `/routes/:id/ride` and chooses it;
+  a route that is not shipped shows the not-found page.
+- **`RideSetupPage`** — its Route panel shows the next ride's route with its profile and Change,
+  which leads back to the routes. Start ride is disabled, with its reason beside it, until `ble`
+  is connected: "Connect your bike to start", or "Riding needs Chrome or Edge" where no bike can
+  be reached. Once connected it reads the route and its minutes. The scenery, look and playlist
+  panels join the page with their slices.
 
 The route ID in the URL is the only state the choice needs, so a reload or a shared link lands on
 the same choice.

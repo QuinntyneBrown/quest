@@ -27,3 +27,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #34 | Keep the link alive | Send a keepalive each second and release the link on leaving | 2 | Connect the bike | L2-002 | 100% |
 | #36 | Route definition | Ship the five routes, validate them at build time and expand them into laps | 3 | Choose a route | L2-004, L2-005 | 100% |
 | #37 | Route list | List the routes on the home page with their length, laps and profile | 3 | Choose a route | L2-006 | 100% |
+| #38 | Route details | Show a route's profile and laps, and take it to ride setup | 3 | Choose a route | L2-006 | 100% |

@@ -1,0 +1,12 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  color: var(--color-fg-muted);
+  text-decoration: none;
+  font: var(--text-label);
+}
+:host(:hover) {
+  color: var(--color-fg-default);
+}

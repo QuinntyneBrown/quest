@@ -1,35 +1,76 @@
 <h1 class="page__title">Ready to ride</h1>
 <div class="setup">
-  <qs-panel label="Bike" labelId="setup-bike" tone="dark">
-    @if (!canConnect) {
-      <p class="setup__text">
-        Quest needs Chrome or Edge to connect to your bike. Open Quest in one of them to ride.
-      </p>
-    } @else if (link.ble() === 'connected' || link.ble() === 'reconnecting') {
-      <qs-bike-status
-        class="setup__bike"
-        [name]="link.bikeName() ?? ''"
-        [state]="link.ble() === 'connected' ? 'Connected' : 'Reconnecting…'"
-        [resistance]="link.resistance()"
-      />
-    } @else {
-      <p class="setup__lead">Connect your bike to set the resistance as you ride.</p>
+  <div class="setup__main">
+    <qs-panel label="Route" labelId="setup-route">
+      <a slot="action" qs-link-action routerLink="/"
+        >Change<span class="visually-hidden"> route</span></a
+      >
+      @if (route(); as next) {
+        <p class="route-card__name">{{ next.route.name }}</p>
+        <p class="route-card__meta">
+          {{ next.summary.minutes }} min · {{ next.summary.laps }}
+          {{ next.summary.laps === 1 ? 'lap' : 'laps' }}
+        </p>
+        <qs-route-profile
+          class="setup__profile"
+          [bars]="next.bars"
+          [label]="next.summary.profile"
+        />
+      }
+    </qs-panel>
+  </div>
+  <div class="setup__side">
+    <qs-panel label="Bike" labelId="setup-bike" tone="dark">
+      @if (!canConnect) {
+        <p class="setup__text">
+          Quest needs Chrome or Edge to connect to your bike. Open Quest in one of them to ride.
+        </p>
+      } @else if (link.ble() === 'connected' || link.ble() === 'reconnecting') {
+        <qs-bike-status
+          class="setup__bike"
+          [name]="link.bikeName() ?? ''"
+          [state]="link.ble() === 'connected' ? 'Connected' : 'Reconnecting…'"
+          [resistance]="link.resistance()"
+        />
+      } @else {
+        <p class="setup__lead">Connect your bike to set the resistance as you ride.</p>
+        <button
+          qs-btn
+          variant="primary"
+          size="lg"
+          type="button"
+          [block]="true"
+          [attr.aria-busy]="link.ble() === 'connecting' ? 'true' : null"
+          (click)="connect()"
+        >
+          <qs-icon name="bluetooth" />
+          @if (link.ble() === 'connecting') {
+            Connecting…
+          } @else {
+            Connect your bike
+          }
+        </button>
+      }
+    </qs-panel>
+    <div class="start">
       <button
         qs-btn
         variant="primary"
-        size="lg"
+        size="xl"
         type="button"
+        aria-describedby="setup-start-note"
         [block]="true"
-        [attr.aria-busy]="link.ble() === 'connecting' ? 'true' : null"
-        (click)="connect()"
+        [disabled]="waitingFor() !== null"
       >
-        <qs-icon name="bluetooth" />
-        @if (link.ble() === 'connecting') {
-          Connecting…
-        } @else {
-          Connect your bike
-        }
+        <qs-icon name="play" />Start ride
       </button>
-    }
-  </qs-panel>
+      <p class="start__why" id="setup-start-note">
+        @if (waitingFor(); as reason) {
+          {{ reason }}
+        } @else if (route(); as next) {
+          {{ next.route.name }} · {{ next.summary.minutes }} min
+        }
+      </p>
+    </div>
+  </div>
 </div>

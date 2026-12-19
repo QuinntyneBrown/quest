@@ -1,1 +1,11 @@
-<router-outlet />
+@if (failed()) {
+  <qs-empty icon="warning" tone="error" heading="Quest couldn't load this route">
+    The routes ship with Quest, so this should not happen. Check that Quest finished installing,
+    then try again.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="choose(id())">
+      <qs-icon name="retry" />Try again
+    </button>
+  </qs-empty>
+} @else {
+  <router-outlet />
+}

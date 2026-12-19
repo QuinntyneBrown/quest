@@ -32,7 +32,12 @@ export const riderRoutes: Routes = [
         path: 'routes/:id/ride',
         loadChildren: () => import('./ride/ride.routes').then((m) => m.rideRoutes),
       },
-      { path: 'routes/:id', ...placeholder('Route') },
+      {
+        path: 'routes/:id',
+        title: 'Route' + TITLE,
+        loadComponent: () =>
+          import('./pages/route-details/route-details').then((m) => m.RouteDetailsPage),
+      },
       { path: 'playlist', ...placeholder('Playlist') },
       { path: 'history', ...placeholder('Ride history') },
       { path: 'rides/:id', ...placeholder('Ride summary') },

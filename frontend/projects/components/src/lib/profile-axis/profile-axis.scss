@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--border-width-hairline) solid var(--color-border-default);
+}
+.profile-axis__ruler {
+  display: block;
+  width: 100%;
+  height: 2.125rem;
+}
+.profile-axis__tick {
+  stroke: var(--color-border-default);
+  stroke-width: 1;
+}
+.profile-axis__label,
+.profile-axis__time {
+  font: var(--text-caption);
+  fill: var(--color-fg-muted);
+}
+.profile-axis__label {
+  fill: var(--color-fg-default);
+  font-weight: var(--font-weight-semibold);
+}
+.profile-axis__part--last {
+  text-anchor: end;
+}
+/* On a narrow ruler the words are set smaller, so a short warm-up does not run into lap 1. */
+@container (max-width: 30rem) {
+  .profile-axis__label,
+  .profile-axis__time {
+    font-size: 0.6875rem;
+  }
+}

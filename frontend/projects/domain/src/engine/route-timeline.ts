@@ -13,6 +13,13 @@ export interface TimelineEntry {
   readonly lap: number;
 }
 
+/** A stretch of the ride for the lap ruler: the warm-up, one lap, or the cool-down. */
+export interface TimelinePart {
+  readonly label: string;
+  readonly start: number;
+  readonly seconds: number;
+}
+
 /**
  * A route as it is ridden: the warm-up once, the segments between it and the cool-down once
  * per lap, the cool-down once. The engine, the profile, the route strip, the lap read-out and
@@ -48,6 +55,21 @@ export class RouteTimeline {
       segments.slice(lapStart, lapEnd).forEach((segment) => add(segment, lap));
     segments.slice(lapEnd).forEach((segment) => add(segment, 0));
     return new RouteTimeline(entries, start, laps);
+  }
+
+  /** The ride divided into its warm-up, each lap and its cool-down, in order. */
+  get parts(): TimelinePart[] {
+    const parts: TimelinePart[] = [];
+    let seenLap = false;
+    for (const entry of this.entries) {
+      const label = entry.lap ? `Lap ${entry.lap}` : seenLap ? 'Cool-down' : 'Warm-up';
+      seenLap ||= entry.lap > 0;
+      const last = parts[parts.length - 1];
+      if (last?.label === label)
+        parts[parts.length - 1] = { ...last, seconds: last.seconds + entry.seconds };
+      else parts.push({ label, start: entry.start, seconds: entry.seconds });
+    }
+    return parts;
   }
 
   /** The entry a second of the ride falls in, or `null` before the start and after the end. */

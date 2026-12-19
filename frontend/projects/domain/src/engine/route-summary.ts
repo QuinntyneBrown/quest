@@ -8,6 +8,9 @@ export interface RouteSummary {
   readonly laps: number;
   /** How many work segments the whole ride has. */
   readonly workSegments: number;
+  /** The lowest and the highest target resistance of the route. */
+  readonly lowest: number;
+  readonly highest: number;
   /** The profile in words, for those who cannot see it. */
   readonly profile: string;
 }
@@ -29,6 +32,8 @@ export function routeSummary(route: Route): RouteSummary {
     minutes: Math.round(timeline.length / 60),
     laps: route.laps,
     workSegments: timeline.entries.filter((entry) => entry.kind === 'work').length,
+    lowest: Math.min(...route.segments.map((segment) => segment.targetResistance)),
+    highest: Math.max(...route.segments.map((segment) => segment.targetResistance)),
     profile: `${route.name}: ${parts.join(', then ')}`,
   };
 }

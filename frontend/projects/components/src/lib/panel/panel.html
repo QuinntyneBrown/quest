@@ -1,2 +1,5 @@
-<h2 class="panel__label" [id]="labelId()">{{ label() }}</h2>
+<div class="panel__head">
+  <h2 class="panel__label" [id]="labelId()">{{ label() }}</h2>
+  <ng-content select="[slot=action]" />
+</div>
 <ng-content />

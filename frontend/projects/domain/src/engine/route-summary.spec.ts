@@ -53,4 +53,13 @@ describe('routeSummary', () => {
     expect(routeSummary(route(1, [segment('work', 89)])).minutes).toBe(1);
     expect(routeSummary(route(1, [segment('work', 90)])).minutes).toBe(2);
   });
+
+  it('gives the lowest and the highest target resistance of the route', () => {
+    const climbing = route(1, [
+      { kind: 'warm-up', seconds: 60, targetResistance: 8 },
+      { kind: 'work', seconds: 60, targetResistance: 24 },
+      { kind: 'recovery', seconds: 60, targetResistance: 12 },
+    ]);
+    expect(routeSummary(climbing)).toMatchObject({ lowest: 8, highest: 24 });
+  });
 });

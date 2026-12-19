@@ -1,0 +1,13 @@
+<svg class="profile-axis__ruler">
+  @for (part of drawn(); track part.start) {
+    <g class="profile-axis__part" [class.profile-axis__part--last]="part.last">
+      <line class="profile-axis__tick" y1="0" y2="100%" [attr.x1]="part.x" [attr.x2]="part.x" />
+      <text class="profile-axis__label" y="13" [attr.dx]="part.last ? -1 : 5" [attr.x]="part.textX">
+        {{ part.label }}
+      </text>
+      <text class="profile-axis__time" y="29" [attr.dx]="part.last ? -1 : 5" [attr.x]="part.textX">
+        {{ part.time }}
+      </text>
+    </g>
+  }
+</svg>
