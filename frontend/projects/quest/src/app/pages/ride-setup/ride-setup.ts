@@ -6,8 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { BIKE_LINK, BLUETOOTH_SUPPORT } from '@quest/api';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { BIKE_LINK, BLUETOOTH_SUPPORT, RIDE_ENGINE } from '@quest/api';
 import { BikeStatus } from '@quest/components/bike-status';
 import { Btn } from '@quest/components/btn';
 import { Icon } from '@quest/components/icon';
@@ -30,6 +30,9 @@ import { NextRide } from '../../ride/next-ride';
 export class RideSetupPage {
   private readonly injector = inject(Injector);
   private readonly nextRide = inject(NextRide);
+  private readonly engine = inject(RIDE_ENGINE);
+  private readonly router = inject(Router);
+  private readonly here = inject(ActivatedRoute);
   protected readonly link = inject(BIKE_LINK);
 
   /** Whether a bike can be reached at all: Web Bluetooth, or the simulated bike. */
@@ -49,6 +52,19 @@ export class RideSetupPage {
     if (!this.canConnect) return 'Riding needs Chrome or Edge';
     return this.link.ble() === 'connected' ? null : 'Connect your bike to start';
   });
+
+  /** Starts the ride on the route chosen, and goes to it. */
+  protected async start(): Promise<void> {
+    const route = this.nextRide.route();
+    if (!route || this.waitingFor()) return;
+    try {
+      this.engine.start(route);
+    } catch {
+      // The bike dropped between the page being drawn and the press: the note says why.
+      return;
+    }
+    await this.router.navigate(['riding'], { relativeTo: this.here });
+  }
 
   protected async connect(): Promise<void> {
     if (this.opening()) return;

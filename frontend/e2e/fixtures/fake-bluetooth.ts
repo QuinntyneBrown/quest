@@ -25,6 +25,19 @@ export class FakeBluetooth {
       window.fakeBike.name = name;
     }, name);
   }
+  /** The resistance range the bike reports when asked; 1 to 32 unless a spec says otherwise. */
+  reportsRange(min: number, max: number) {
+    return this.page.evaluate(
+      ({ min, max }) => {
+        window.fakeBike.range = { min, max };
+      },
+      { min, max },
+    );
+  }
+  /** The levels of the `B1` set-resistance frames written, in order. */
+  async targets() {
+    return (await this.writes()).filter((frame) => frame[1] === 0xb1).map((frame) => frame[3]);
+  }
   /** The bike is switched off or too far away: it can be picked but not connected. */
   outOfRange() {
     return this.page.evaluate(() => {
@@ -119,8 +132,11 @@ function installBike() {
           ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
           : new Uint8Array(data);
         writes.push([...bytes]);
-        // A bike answers the resistance range request: highest level first, 32 then 1.
-        if (bytes[1] === 0xa3) bike.push([0xf0, 0xa3, 0x02, 0x20, 0x01, 0xb6]);
+        // A bike answers the resistance range request: highest level first.
+        if (bytes[1] === 0xa3) {
+          const reply = [0xf0, 0xa3, 0x02, bike.range.max, bike.range.min];
+          bike.push([...reply, reply.reduce((sum, byte) => sum + byte, 0) & 255]);
+        }
       }
       async startNotifications() {
         if (!this.notify || !gatt.connected) return unexpected('startNotifications');
@@ -164,6 +180,7 @@ function installBike() {
     const device = Object.assign(new Counted(), { id: 'quest-bike', name: 'Echelon', gatt });
     const bike = {
       picker: '',
+      range: { min: 1, max: 32 },
       get name() {
         return device.name;
       },

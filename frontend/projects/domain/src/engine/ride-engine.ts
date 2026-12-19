@@ -29,6 +29,7 @@ export class RideEngine implements RideEngineContract {
   private readonly fullLength = signal(0);
   private readonly startedSegments = new Subject<TimelineEntry>();
   private readonly completedSeconds = new Subject<RideSecond>();
+  private readonly endings = new Subject<'finished' | 'ended-early'>();
   private stopTicking: (() => void) | null = null;
 
   readonly state = this.rideState.asReadonly();
@@ -38,6 +39,7 @@ export class RideEngine implements RideEngineContract {
   readonly length = this.fullLength.asReadonly();
   readonly segmentStarted = this.startedSegments.asObservable();
   readonly second = this.completedSeconds.asObservable();
+  readonly ended = this.endings.asObservable();
 
   constructor(
     private readonly clock: Clock,
@@ -75,8 +77,7 @@ export class RideEngine implements RideEngineContract {
   end(): void {
     const state = this.rideState();
     if (state !== 'running' && state !== 'paused' && state !== 'reconnecting') return;
-    this.halt();
-    this.rideState.set('ended-early');
+    this.finish('ended-early');
   }
 
   /** Stops the clock and lets go of everyone listening; the engine's owner calls it on leaving. */
@@ -84,6 +85,13 @@ export class RideEngine implements RideEngineContract {
     this.halt();
     this.startedSegments.complete();
     this.completedSeconds.complete();
+    this.endings.complete();
+  }
+
+  private finish(state: 'finished' | 'ended-early'): void {
+    this.halt();
+    this.rideState.set(state);
+    this.endings.next(state);
   }
 
   private run(): void {
@@ -104,8 +112,7 @@ export class RideEngine implements RideEngineContract {
     this.seconds.set(elapsed);
     this.completedSeconds.next({ elapsed, entry: ridden });
     if (elapsed >= timeline.length) {
-      this.halt();
-      this.rideState.set('finished');
+      this.finish('finished');
       return;
     }
     const next = timeline.at(elapsed);

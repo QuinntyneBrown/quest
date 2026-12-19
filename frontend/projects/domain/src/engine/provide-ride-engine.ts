@@ -1,10 +1,14 @@
 import { DestroyRef, type Provider, inject } from '@angular/core';
 import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
+import { ResistanceController } from './resistance-controller';
 import { RideEngine } from './ride-engine';
 
 /**
- * Binds `RIDE_ENGINE` for the ride flow, beside the bike link it reads. Provide it from the
- * flow's component, so the engine is disposed, and its timer released, when the rider leaves.
+ * Binds `RIDE_ENGINE` for the ride flow, beside the bike link it reads, and the
+ * `ResistanceController` that puts each segment's target on the bike. Provide it from the
+ * flow's component, so both are disposed, and the engine's timer released, when the rider
+ * leaves. The flow injects `ResistanceController` once, so that it follows the ride from the
+ * start.
  */
 export function provideRideEngine(): Provider[] {
   return [
@@ -14,6 +18,14 @@ export function provideRideEngine(): Provider[] {
         const engine = new RideEngine(inject(CLOCK), inject(BIKE_LINK));
         inject(DestroyRef).onDestroy(() => engine.dispose());
         return engine;
+      },
+    },
+    {
+      provide: ResistanceController,
+      useFactory: () => {
+        const controller = new ResistanceController(inject(RIDE_ENGINE), inject(BIKE_LINK));
+        inject(DestroyRef).onDestroy(() => controller.dispose());
+        return controller;
       },
     },
   ];

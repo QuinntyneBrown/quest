@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.ride-clock {
+  font: var(--text-metric-lg);
+  font-variant-numeric: tabular-nums;
+  margin-top: var(--space-4);
+}

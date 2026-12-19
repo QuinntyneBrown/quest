@@ -22,15 +22,23 @@ ride-screen feature and listed here because the values come from this slice.
 ## Description
 
 - **`ResistanceController`** (`domain/engine/`) — the only caller of
-  `BikeLink.setTargetResistance`. It receives each segment start from `RideEngine`, takes the
-  target from `IntensityScale` for a work segment and from the route otherwise, clamps it to
-  `BikeLink.range` and sends it within the same tick, well inside the 1-second limit.
+  `BikeLink.setTargetResistance`. It subscribes to the engine's `segmentStarted`, takes the
+  target from `IntensityScale` for a work segment (intensity-control) and from the route
+  otherwise, clamps it to `BikeLink.range` and sends it within the same tick, well inside the
+  1-second limit. It also subscribes to the engine's `ended`, and `release()` then sends the
+  range's `min` once, whether the ride finished or was ended early. A bike that has reported no
+  range is taken to have 1 to 32. A write that fails is dropped: the link reports the drop, and
+  the next segment start, or the reconnect, sends the target again. It is provided beside the
+  engine by `provideRideEngine()` and disposed with the ride flow.
 - **`clampToRange(level, range)`** (`domain/engine/`) — pure helper: `Math.min(max, Math.max(min,
   level))`.
 - **`FrameEncoder.setResistance(level)`** (`domain/protocol/`) — builds the `B1` frame.
 - **`RideEngine`** — emits `segmentStarted` only while running. While paused or ended it emits
-  nothing, so the controller sends nothing. When the last segment finishes it calls
-  `ResistanceController.release()`, which sends the range's `min` once.
+  nothing, so the controller sends nothing. `ended` emits once, `finished` or `ended-early`.
+- **Starting the ride** — Start ride on ride setup calls `RideEngine.start(route)` and goes to
+  `/routes/:id/ride/riding`, the ride page, inside the ride flow so it shares the link and the
+  engine. A ride lives only in memory, so that address opened without a ride under way leads
+  back to ride setup.
 - **`TargetReadout`** (`@quest/components`, mock block `.resistance`) — the target resistance
   large, the bike's resistance beside it, marked `data-settling` while the two differ.
 
