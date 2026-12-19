@@ -1,0 +1,20 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+.ride-clock__elapsed {
+  font: var(--text-metric-sm);
+  font-size: var(--font-size-3xl);
+  font-variant-numeric: tabular-nums;
+}
+.ride-clock__left {
+  font: var(--text-caption);
+  color: var(--color-cockpit-muted);
+}

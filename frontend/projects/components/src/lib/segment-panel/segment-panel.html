@@ -1,0 +1,26 @@
+<div class="segment-panel__kind">
+  <span class="segment-panel__icon"><qs-icon [name]="kind()" size="lg" /></span>
+  <span class="segment-panel__name">{{ word() }}</span>
+</div>
+<div class="segment-panel__time">
+  <span class="segment-panel__left num">{{ left() }}</span>
+  <span class="segment-panel__left-label">left in segment</span>
+</div>
+<svg class="drain" aria-hidden="true">
+  <rect class="drain__track" width="100%" height="100%" rx="4" />
+  <rect class="drain__bar" height="100%" rx="4" [attr.width]="drain()" />
+</svg>
+<p class="segment-panel__next">
+  <span class="segment-panel__next-label">Next:&ngsp;</span>
+  @if (next(); as next) {
+    <span class="segment-panel__next-kind" [attr.data-kind]="next.kind"
+      ><qs-icon [name]="next.kind" size="sm" />{{ nextWord() }}</span
+    ><span class="segment-panel__next-fact"
+      >&ngsp;·&ngsp;<span class="num">{{ next.targetResistance }}</span></span
+    ><span class="segment-panel__next-fact"
+      >&ngsp;·&ngsp;<span class="num">{{ next.length }}</span></span
+    >
+  } @else {
+    <span class="segment-panel__next-kind"><qs-icon name="check" size="sm" />Ride complete</span>
+  }
+</p>

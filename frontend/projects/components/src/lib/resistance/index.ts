@@ -1,0 +1,1 @@
+export { Resistance } from './resistance';

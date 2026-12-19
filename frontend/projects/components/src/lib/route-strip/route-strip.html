@@ -1,0 +1,14 @@
+<svg class="route-strip__chart" role="img" [attr.aria-label]="label()">
+  @for (bar of drawn(); track bar.start) {
+    <rect
+      class="route-strip__seg"
+      height="50%"
+      [attr.data-kind]="bar.kind"
+      [attr.data-done]="bar.end <= elapsed() ? '' : null"
+      [attr.x]="bar.x"
+      [attr.width]="bar.width"
+    />
+  }
+  <line class="route-strip__marker-edge" y1="0" y2="100%" [attr.x1]="at()" [attr.x2]="at()" />
+  <line class="route-strip__marker" y1="0" y2="100%" [attr.x1]="at()" [attr.x2]="at()" />
+</svg>

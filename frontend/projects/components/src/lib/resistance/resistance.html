@@ -1,0 +1,11 @@
+<div class="resistance__target">
+  <span class="resistance__label">Target resistance</span>
+  <span class="resistance__value num">{{ target() }}</span>
+</div>
+<div class="resistance__bike" [attr.data-settling]="settling() ? '' : null">
+  <span class="resistance__label">Bike</span>
+  <span class="num">{{ bike() ?? '–' }}</span>
+  @if (settling()) {
+    <span class="visually-hidden">settling to the target</span>
+  }
+</div>

@@ -1,0 +1,25 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+strong {
+  font: var(--text-label);
+  font-size: var(--font-size-lg);
+}
+small {
+  font: var(--text-caption);
+  color: var(--color-cockpit-muted);
+}
+/* On a phone the lap stands alone; the route's name is on the screen's heading. */
+@media (max-width: 47.99rem) {
+  small {
+    display: none;
+  }
+}

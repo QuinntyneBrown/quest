@@ -19,17 +19,32 @@ L2-032. The values come from the ride engine (run-a-ride) and the resistance con
 
 ## Description
 
-- **`RidePage`** (`quest`) — the cockpit grid of the mock (`.cockpit` with the areas `top`,
-  `segment`, `race`, `intensity` and `bottom`). It binds engine and link signals to presentation
-  components and places the player (pip-player) and the map (ride-map) in free corners.
-- **`RideClock`** (`.ride-clock`) and **`LapReadout`** (`.ride-lap`) — elapsed time, time left and
-  "Lap 2 of 3" (L2-005 AC2).
-- **`RouteStrip`** (`.route-strip`) — the whole timeline as a thin strip with a playhead.
+- **`RidePage`** (`quest`, `/routes/:id/ride/riding`, inside the ride flow) — the cockpit grid of
+  the mock (`.cockpit` with the areas `top`, `segment`, `race`, `intensity` and `bottom`). It
+  binds engine and link signals to presentation components and places the player (pip-player)
+  and the map (ride-map) in free corners. Until the 3D scene is built a dark gradient stands in
+  for it, tinted by the current segment's kind. The app's header, banner and page margins are
+  not drawn on this page, so the rider cannot be switched during a ride. When the route is
+  ridden to its end the segment panel gives way to "Ride complete" with the way back to the
+  routes, until the ride summary exists.
+- **`rideReadout(entries, elapsed)`** (`domain/engine/`) — pure: the current entry and the next,
+  the seconds left in the segment and in the ride, the share of the segment left for the
+  draining bar, whether the segment is in its last 3 seconds, and the lap in words: "Lap 1 of 3
+  next" during the warm-up, "Lap 2 of 3" in a lap, "Cool-down" after the last.
+- **`RideClock`** (`.ride-clock`) and **`RideLap`** (`.ride-lap`) — elapsed time, time left and
+  "Lap 2 of 3" (L2-005 AC2). The clock is a `timer`, named with both times.
+- **`RouteStrip`** (`.route-strip`) — the whole timeline as a thin strip with a marker where the
+  rider is; what is ridden is dimmed. It is one picture named "Ride progress: 14:28 of 30:00".
 - **`SegmentPanel`** (`.segment-panel`) — the current kind as icon and word, the time left in the
   segment as a large countdown with a draining bar, and the next segment's kind, target and
-  length (L2-009 AC3). In the last 3 seconds it carries `data-countdown`.
-- **`TargetReadout`** (`.resistance`) — target resistance and the resistance the bike reports
-  (send-target-resistance).
+  length, or "Ride complete" after the last (L2-009 AC3). In the last 3 seconds it carries
+  `data-countdown`.
+- **`Resistance`** (`.resistance`) — target resistance and the resistance the bike reports
+  (send-target-resistance), marked `data-settling`, and said in words, while the two differ. The
+  target shown is the one sent: the route's value within the bike's range.
+- **`Ble`** (`.ble`) — the link state as an icon and words, a `status`.
+- Live stats, the pause button, the race against the best and the intensity control join the
+  cockpit with their slices.
 - **`SegmentCue`** (`.cue`) — on `segmentStarted` it shows "Work" with the new target resistance,
   "Recover", "Warm-up" or "Cool-down", pulsing for `--duration-cue` (2000 ms), then settles into
   the segment panel. It sits in the scene's centre band, never over the target resistance, the

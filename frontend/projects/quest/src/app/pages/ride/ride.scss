@@ -1,11 +1,139 @@
 :host {
   display: block;
 }
-.page__title {
-  margin-top: var(--space-4);
+/* The ride screen is dark in both themes, over the scene. */
+.ride {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--palette-ink-950);
+  color: var(--color-cockpit-fg);
+  isolation: isolate;
 }
-.ride-clock {
-  font: var(--text-metric-lg);
-  font-variant-numeric: tabular-nums;
-  margin-top: var(--space-4);
+.ride :focus-visible {
+  outline-color: var(--color-cockpit-focus);
+}
+/* Stands in for the 3D scene until it is built: a sky over a road, tinted by the segment. */
+.ride__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(
+      120% 70% at 50% 108%,
+      color-mix(in oklab, var(--cockpit-kind, var(--palette-ink-600)) 26%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      var(--palette-ink-800),
+      var(--palette-ink-950) 62%,
+      var(--palette-ink-900)
+    );
+  transition: background var(--duration-slow) var(--ease-standard);
+}
+.ride::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-ride-scrim);
+  pointer-events: none;
+}
+.ride[data-kind='warm-up'] {
+  --cockpit-kind: var(--color-cockpit-warm-up);
+}
+.ride[data-kind='work'] {
+  --cockpit-kind: var(--color-cockpit-work);
+}
+.ride[data-kind='recovery'] {
+  --cockpit-kind: var(--color-cockpit-recovery);
+}
+.ride[data-kind='cool-down'] {
+  --cockpit-kind: var(--color-cockpit-cool-down);
+}
+.ride__strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+.cockpit {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-3) var(--space-3);
+  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    'top top'
+    'segment intensity'
+    'race intensity'
+    '. intensity'
+    'bottom bottom';
+}
+@media (min-width: 48rem) and (min-aspect-ratio: 1/1), (min-width: 64rem) {
+  .cockpit {
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    gap: var(--space-4);
+    grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr) 5.5rem;
+    grid-template-areas:
+      'top top top'
+      'segment . intensity'
+      'race . intensity'
+      '. . intensity'
+      'bottom bottom intensity';
+  }
+}
+.cockpit__top {
+  grid-area: top;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.cockpit__spacer {
+  flex: 1;
+}
+.cockpit__segment,
+.cockpit__sheet {
+  grid-area: segment;
+  align-self: start;
+}
+.cockpit__bottom {
+  grid-area: bottom;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.cockpit__resistance {
+  flex: 0 1 24rem;
+}
+.ride-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+.ride-sheet h2 {
+  font: var(--text-h2);
+  letter-spacing: var(--letter-spacing-tightest);
+}
+.ride-sheet__text {
+  color: var(--color-cockpit-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ride__scene {
+    transition: none;
+  }
 }

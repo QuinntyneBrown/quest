@@ -1,2 +1,46 @@
-<h1 class="page__title">{{ route()?.name }}</h1>
-<p class="ride-clock" role="timer" aria-label="Ride clock">{{ clock() }}</p>
+<div class="ride" [attr.data-kind]="view()?.entry?.kind ?? null">
+  <div class="ride__scene" aria-hidden="true"></div>
+  @if (view(); as view) {
+    <qs-route-strip
+      class="ride__strip"
+      [bars]="engine.entries()"
+      [elapsed]="view.elapsed"
+      [label]="view.progress"
+    />
+    <div class="cockpit">
+      <h1 class="visually-hidden">Riding {{ route()?.name }}</h1>
+      <div class="cockpit__top">
+        <qs-ride-clock [elapsed]="view.clock" [left]="view.rideLeft" />
+        <qs-ride-lap [lap]="view.lap" [route]="route()?.name ?? ''" />
+        <span class="cockpit__spacer"></span>
+        <qs-ble [state]="link.ble()" />
+      </div>
+      @if (engine.state() === 'finished') {
+        <section class="ride-sheet cockpit__sheet" aria-labelledby="ride-complete">
+          <qs-icon name="check" size="lg" />
+          <h2 id="ride-complete">Ride complete</h2>
+          <p class="ride-sheet__text">
+            {{ route()?.name }}, {{ view.clock }}. The bike is back at its lowest resistance.
+          </p>
+          <a qs-btn variant="primary" size="lg" routerLink="/">Back to routes</a>
+        </section>
+      } @else {
+        <qs-segment-panel
+          class="cockpit__segment"
+          [kind]="view.entry.kind"
+          [left]="view.segmentLeft"
+          [share]="view.segmentShare"
+          [countdown]="view.countdown"
+          [next]="view.next"
+        />
+      }
+      <div class="cockpit__bottom">
+        <qs-resistance
+          class="cockpit__resistance"
+          [target]="view.target"
+          [bike]="link.resistance()"
+        />
+      </div>
+    </div>
+  }
+</div>
