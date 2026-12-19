@@ -66,6 +66,13 @@
           [next]="view.next"
         />
       }
+      <!-- The cue is for the eye; the announcer says the change once to a screen reader. -->
+      <div class="cockpit__cue" aria-hidden="true">
+        @if (cue(); as cue) {
+          <qs-segment-cue [kind]="cue.kind" [target]="cue.target" />
+        }
+      </div>
+      <p class="ride__announcer visually-hidden" aria-live="polite">{{ cue()?.words }}</p>
       <div class="cockpit__bottom">
         <qs-resistance
           class="cockpit__resistance"

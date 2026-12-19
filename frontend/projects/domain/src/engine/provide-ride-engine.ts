@@ -2,6 +2,7 @@ import { DestroyRef, type Provider, effect, inject, untracked } from '@angular/c
 import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
 import { ResistanceController } from './resistance-controller';
 import { RideEngine } from './ride-engine';
+import { SegmentCueTimer } from './segment-cue-timer';
 
 /**
  * Binds `RIDE_ENGINE` for the ride flow, beside the bike link it reads, and the
@@ -32,6 +33,14 @@ export function provideRideEngine(): Provider[] {
         const controller = new ResistanceController(inject(RIDE_ENGINE), inject(BIKE_LINK));
         inject(DestroyRef).onDestroy(() => controller.dispose());
         return controller;
+      },
+    },
+    {
+      provide: SegmentCueTimer,
+      useFactory: () => {
+        const timer = new SegmentCueTimer(inject(CLOCK), inject(RIDE_ENGINE));
+        inject(DestroyRef).onDestroy(() => timer.dispose());
+        return timer;
       },
     },
   ];

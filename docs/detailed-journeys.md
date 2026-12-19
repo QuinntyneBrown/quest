@@ -33,3 +33,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #41 | Ride screen | Show the clock, the lap, the segment, what is next and the resistance | 4 | Ride a route | L2-009, L2-005 | 100% |
 | #42 | Pause and end | Pause and resume a ride, or end it early after asking | 2 | Pause, resume or end a ride | L2-011, L2-010 | 100% |
 | #35 | Reconnect | Pause the ride when the bike drops, look for it for 60 seconds and resume | 3 | Recover a dropped bike | L2-003 | 100% |
+| #43 | Segment cue | Cue each segment start with its kind and target, then settle | 2 | Ride a route | L2-032 | 100% |

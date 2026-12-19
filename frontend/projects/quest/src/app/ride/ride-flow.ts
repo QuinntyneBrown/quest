@@ -4,7 +4,7 @@ import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
 import { provideBikeLink } from '@quest/domain/bluetooth';
-import { ResistanceController, provideRideEngine } from '@quest/domain/engine';
+import { ResistanceController, SegmentCueTimer, provideRideEngine } from '@quest/domain/engine';
 import { BikeSession } from './bike-session';
 import { NextRide } from './next-ride';
 
@@ -36,6 +36,8 @@ export class RideFlow {
     inject(BikeSession);
     // So does the controller that puts each segment's target on the bike.
     inject(ResistanceController);
+    // And the cue's timer, so that the first segment of a ride is cued.
+    inject(SegmentCueTimer);
     effect(() => void this.choose(this.id()));
   }
 
