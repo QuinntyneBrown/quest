@@ -9,7 +9,8 @@ import {
 
 /**
  * A labelled text input with its help line, or its error in place of the help. The error is
- * text; an action that goes with it is projected into `[slot=error-action]`. The input is
+ * text; an action that goes with it is projected into `[slot=error-action]`. A button that
+ * acts on what is typed is projected into `[slot=action]` and stands beside the input. The input is
  * marked `aria-invalid` and described by whichever line is shown.
  */
 @Component({
@@ -29,6 +30,8 @@ export class TextField {
   readonly autocomplete = input<AutoFill>('off');
   readonly maxlength = input<number | null>(null);
   readonly readonly = input(false);
+  /** What the input holds: plain text, or an address, which brings the address keyboard. */
+  readonly type = input<'text' | 'url'>('text');
 
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 

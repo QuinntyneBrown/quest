@@ -55,3 +55,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #62 | Draw the ride map in the mocks | Draw the picture-in-picture map and the full map dialog in every form factor | 2 | Follow the ride map | L2-033, L2-034 | 80% |
 | #63 | Picture-in-picture map | Show a small map with the loop, the part ridden this lap and the rider, drawn from a cached layer | 3 | Follow the ride map | L2-033 | 100% |
 | #64 | Full map dialog | Open the whole loop over the ride, with the part ridden, the rider, the lap and the place | 2 | Follow the ride map | L2-034 | 100% |
+| #65 | Playlist page | Add a YouTube video by its address, refuse anything else, remove and reorder, kept on the device for each rider | 4 | Manage the playlist | L2-022 | 100% |

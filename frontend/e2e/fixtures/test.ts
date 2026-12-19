@@ -1,11 +1,14 @@
 import { test as base, expect } from '@playwright/test';
 import { Device } from './device';
 import { FakeBluetooth } from './fake-bluetooth';
+import { FakeYouTube } from './fake-youtube';
 export { expect };
 export const test = base.extend<{
   bluetooth: FakeBluetooth;
   device: Device;
   guard: void;
+  /** YouTube, answered on the machine. A spec that uses it names the videos it has. */
+  youtube: FakeYouTube;
   /** `false` for a browser without Web Bluetooth: `test.use({ webBluetooth: false })`. */
   webBluetooth: boolean;
 }>({
@@ -15,6 +18,11 @@ export const test = base.extend<{
   },
   bluetooth: async ({ page }, use) => {
     await use(new FakeBluetooth(page));
+  },
+  youtube: async ({ page }, use) => {
+    const youtube = new FakeYouTube(page);
+    await youtube.install();
+    await use(youtube);
   },
   guard: [
     async ({ context, page, bluetooth, webBluetooth }, use) => {
@@ -26,7 +34,10 @@ export const test = base.extend<{
       else await bluetooth.remove();
       context.on('weberror', (event) => violations.push(event.error().message));
       context.on('console', (msg) => {
-        if (msg.type() === 'error') violations.push(msg.text());
+        // The browser logs a request that failed; one to YouTube fails when a spec means it to.
+        const from = msg.location().url;
+        const youtube = /^https:\/\/(www\.youtube\.com|i\.ytimg\.com)\//.test(from);
+        if (msg.type() === 'error' && !youtube) violations.push(msg.text());
       });
       await context.route('**/*', async (route) => {
         const url = new URL(route.request().url());

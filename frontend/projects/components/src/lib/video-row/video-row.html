@@ -1,0 +1,66 @@
+<button
+  #handle
+  class="video-row__handle"
+  cdkDragHandle
+  type="button"
+  [attr.aria-label]="'Drag to reorder ' + name()"
+  (keydown.arrowUp)="moveUp($event)"
+  (keydown.arrowDown)="moveDown($event)"
+>
+  <qs-icon name="grip" />
+</button>
+<span class="video-row__thumb">
+  @if (pictured()) {
+    <img
+      class="video-row__picture"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      [src]="thumbnail()"
+      (error)="pictureFailed()"
+    />
+  } @else {
+    <qs-icon name="play" />
+  }
+</span>
+<div class="video-row__text">
+  <p class="video-row__title">{{ name() }}</p>
+  <p class="video-row__meta">{{ meta() }}</p>
+</div>
+<div class="video-row__actions">
+  <button
+    #upButton
+    qs-btn
+    variant="ghost"
+    [iconOnly]="true"
+    type="button"
+    [attr.aria-label]="'Move ' + name() + ' up'"
+    [disabled]="first()"
+    (click)="moveUp()"
+  >
+    <qs-icon name="arrow-up" />
+  </button>
+  <button
+    #downButton
+    qs-btn
+    variant="ghost"
+    [iconOnly]="true"
+    type="button"
+    [attr.aria-label]="'Move ' + name() + ' down'"
+    [disabled]="last()"
+    (click)="moveDown()"
+  >
+    <qs-icon name="arrow-down" />
+  </button>
+  <button
+    qs-btn
+    variant="ghost"
+    [iconOnly]="true"
+    type="button"
+    [attr.aria-label]="'Remove ' + name()"
+    (click)="remove.emit()"
+  >
+    <qs-icon name="trash" />
+  </button>
+</div>

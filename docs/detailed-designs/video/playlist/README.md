@@ -15,23 +15,41 @@ YouTube, so adding needs a network; the list itself does not.
 
 ## Description
 
-- **`parseYouTubeAddress(text)`** (`domain/playlist/`) — pure: accepts `youtube.com/watch?v=`,
-  `youtu.be/`, `youtube.com/shorts/`, `youtube.com/embed/` and `youtube-nocookie.com/embed/`
-  addresses and `list=` playlists. It returns `{ kind: 'video', id }` or `{ kind: 'playlist',
-  listId }`, or refuses with `code: 'not-youtube'` or `'bad-id'` when the ID is not 11 characters
-  of `[A-Za-z0-9_-]`.
-- **`YouTubeMetadata`** (`domain/playlist/`) — fetches a video's title from YouTube's oEmbed
-  endpoint. A playlist's videos come from `<TO SUPPLY>`: YouTube offers no keyless listing, so
-  the source for expanding a playlist address is an open question for the playlist slice.
+- **`parseYouTubeAddress(text)`** (`@quest/domain/playlist`) — pure: accepts `youtube.com/watch?v=`,
+  `youtu.be/`, `youtube.com/shorts/`, `/embed/`, `/live/` and `youtube-nocookie.com/embed/`
+  addresses, with or without `https://` and `www.`, and `list=` playlists. It returns
+  `{ kind: 'video', id }` or `{ kind: 'playlist', listId }`; an address with a video in it is
+  that video even when it names a playlist too. It refuses with a `PlaylistError` whose `code`
+  is `empty`, `not-youtube`, or `bad-id` when the ID is not 11 characters of `[A-Za-z0-9_-]`.
+- **`YouTubeMetadata`** (`@quest/domain/playlist`; contract `VideoMetadata`, token
+  `VIDEO_METADATA`) — fetches a video's title and channel from YouTube's oEmbed endpoint, which
+  needs no key and answers a browser on another origin. The request carries no cookies and no
+  referrer and gives up after 8 s. 404 and 400 refuse the video as `not-found`, 401 and 403 as
+  `private`; any other failure means YouTube could not be reached. A playlist's videos come
+  from `<TO SUPPLY>`: YouTube offers no keyless listing, so the source for expanding a playlist
+  address is an open question for the slice that adds a whole playlist (#66). Until then a
+  playlist's address is refused with `playlist`.
 - **`PlaylistStore`** (`@quest/api`, token `PLAYLIST_STORE`) and **`IndexedDbPlaylistStore`**
-  (`domain/storage/`) — one ordered list per rider: `list(riderId)`, `add(riderId, videos)`,
-  `remove(riderId, id)` and `move(riderId, id, to)`.
-- **`PlaylistPage`** (`quest`, route `/playlist`) — the add field with its button, the list of
-  video rows (mock `.video-row`) with move up, move down and remove buttons, and the empty state.
-  It needs no bike and never asks for one.
-- **`PlaylistToast`** (`@quest/components`, mock `playlist-toast`) — added, removed with Undo,
-  and refused, in a polite live region.
-- **Text only** — titles are bound with interpolation, never `innerHTML`.
+  (`@quest/domain/playlist`) — one ordered list per rider, one record in the `playlists` store:
+  `list(riderId)`, `add(riderId, videos, at?)`, `remove(riderId, id)`, `move(riderId, id, to)`
+  and `describe(riderId, id, details)`. Each change reads the list and writes it back in one
+  transaction. A video is in a playlist once (`duplicate`), and a playlist holds 200 (`full`).
+- **`PlaylistEditor`** (`@quest/domain/playlist`; contract `PlaylistEditorContract`, token
+  `PLAYLIST_EDITOR`) — the current rider's playlist as the screen edits it: every change is
+  written first and shown from what was written. A video YouTube could not be asked about is
+  added without its title, and the title is asked for the next time the playlist is read.
+- **`PlaylistPage`** (`quest`, route `/playlist`, with its providers in `playlist.routes.ts` so
+  its code loads with it) — the add field with its button, the list of video rows with a drag
+  handle (CDK drag and drop) and move up, move down and remove buttons, the loading, empty and
+  failed states, and the notice that titles need the internet. It needs no bike and never asks
+  for one. Focus follows a moved video, and a move is said in a polite live region.
+- **`VideoRow`**, **`VideoRowSkeleton`** (`@quest/components`, mock `.video-row`) and
+  **`Toast`** (`@quest/components`, mock `playlist-toast`) — added, removed with Undo, and
+  could not be saved, in a polite live region. A passing toast leaves after 8 s; a pointer over
+  it or focus inside it holds it.
+- **Text only** — titles and channel names are bound with interpolation, never `innerHTML`.
+- **Not in the mock's words yet** — the field says "Paste a YouTube video link" until #66 adds
+  playlists, and a row shows no length: oEmbed gives none.
 
 ### Mocks
 

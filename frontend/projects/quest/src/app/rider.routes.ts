@@ -18,13 +18,6 @@ import { riderGuard } from './rider.guard';
 
 const TITLE = ' · Quest';
 
-/** A page whose slice has not been built yet: its heading, until that slice replaces the route. */
-const placeholder = (heading: string) => ({
-  title: heading + TITLE,
-  data: { heading },
-  loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.PlaceholderPage),
-});
-
 /**
  * The pages that need to know who is riding. They share one route catalog, bound here and not in
  * the root, so its code loads with the first of these pages and the routes are read once.
@@ -62,7 +55,11 @@ export const riderRoutes: Routes = [
         loadComponent: () =>
           import('./pages/route-details/route-details').then((m) => m.RouteDetailsPage),
       },
-      { path: 'playlist', ...placeholder('Playlist') },
+      {
+        path: 'playlist',
+        loadChildren: () =>
+          import('./pages/playlist/playlist.routes').then((m) => m.playlistRoutes),
+      },
       {
         path: 'history',
         title: 'Ride history' + TITLE,

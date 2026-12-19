@@ -1,17 +1,21 @@
 <label class="field__label" [for]="inputId()">{{ label() }}</label>
-<input
-  #field
-  class="input input--lg"
-  type="text"
-  [id]="inputId()"
-  [value]="value()"
-  [attr.autocomplete]="autocomplete()"
-  [attr.maxlength]="maxlength()"
-  [readOnly]="readonly()"
-  [attr.aria-invalid]="error() ? 'true' : null"
-  [attr.aria-describedby]="inputId() + (error() ? '-error' : '-help')"
-  (input)="onInput($event)"
-/>
+<div class="field__row">
+  <input
+    #field
+    class="input input--lg"
+    [type]="type()"
+    [attr.inputmode]="type() === 'url' ? 'url' : null"
+    [id]="inputId()"
+    [value]="value()"
+    [attr.autocomplete]="autocomplete()"
+    [attr.maxlength]="maxlength()"
+    [readOnly]="readonly()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="inputId() + (error() ? '-error' : '-help')"
+    (input)="onInput($event)"
+  />
+  <ng-content select="[slot=action]" />
+</div>
 @if (error(); as message) {
   <p class="field__error" [id]="inputId() + '-error'">
     <span class="field__error-mark" aria-hidden="true">⚠</span>

@@ -1,0 +1,93 @@
+:host {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-bg-surface);
+  counter-increment: video;
+}
+.video-row__handle {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  background: none;
+  color: var(--color-fg-subtle);
+  cursor: grab;
+  border-radius: var(--radius-sm);
+}
+.video-row__handle:hover {
+  color: var(--color-fg-default);
+  background: var(--color-bg-subtle);
+}
+.video-row__thumb {
+  position: relative;
+  width: 6.5rem;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-bg-subtle);
+  display: grid;
+  place-items: center;
+  color: var(--color-fg-subtle);
+}
+.video-row__picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The video's place in the play order. */
+.video-row__thumb::before {
+  content: counter(video);
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-cockpit-panel-strong);
+  color: var(--color-cockpit-fg);
+  font: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  display: grid;
+  place-items: center;
+}
+.video-row__title {
+  font: var(--text-label);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.video-row__meta {
+  font: var(--text-body-sm);
+  color: var(--color-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.video-row__actions {
+  display: flex;
+  gap: var(--space-1);
+}
+/* On a phone the buttons move the video; there is no room, or need, for the handle. */
+@media (max-width: 39.99rem) {
+  :host {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .video-row__handle {
+    display: none;
+  }
+  .video-row__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .video-row__thumb {
+    width: 5.5rem;
+  }
+}
