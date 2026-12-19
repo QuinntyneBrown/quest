@@ -22,3 +22,9 @@ export function formatRideDate(startedAt: number, now: number): string {
   const year = started.getFullYear() === today.getFullYear() ? '' : ` ${started.getFullYear()}`;
   return `${day} ${started.getDate()} ${MONTHS[started.getMonth()]}${year}, ${time}`;
 }
+
+/** The day a ride was ridden, in full: "Sat 3 May 2025". */
+export function formatRideDay(startedAt: number): string {
+  const started = new Date(startedAt);
+  return `${DAYS[started.getDay()]} ${started.getDate()} ${MONTHS[started.getMonth()]} ${started.getFullYear()}`;
+}

@@ -17,6 +17,14 @@ export class HomePage extends BasePage {
       .getByRole('link')
       .filter({ has: this.page.getByText(name, { exact: true }) });
   }
+  /** The rider's best on a route, as its card shows it: "PB 182.0 kJ". */
+  best(name: string) {
+    return this.route(name).locator('.pb');
+  }
+  /** What a card says of a route the rider has no best on. */
+  notRidden(name: string) {
+    return this.route(name).getByText('Not ridden yet');
+  }
   /** A route's length and laps, such as "30 min · 3 laps". */
   routeMeta(name: string) {
     return this.route(name).locator('.route-card__meta');

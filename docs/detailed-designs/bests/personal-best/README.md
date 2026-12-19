@@ -17,20 +17,29 @@ The worked example of L2-015: 600 work seconds at 300 W and 900 other seconds at
 
 ## Description
 
-- **`WorkEnergyMeter`** (`domain/engine/`) — adds `sample.watts / 1000` kJ for each sample whose
-  timeline entry is `work`, and nothing otherwise. The recorder (record-a-ride) feeds it each
-  second and stores its total as the record's `workKj`. It also keeps the cumulative work energy
-  at each second, which ahead-or-behind reads.
-- **`BestBook`** (`domain/engine/`) — pure queries over records: `bestFor(rides)` returns the
-  closed ride with the highest `workKj` among rides that did not end early, ties going to the
-  earlier ride; `null` when there is none.
-- **`BestService`** (`domain/storage/`, token `BESTS`) — `bestFor(riderId, routeId)` reads the
-  rider's rides on the route from the `byRiderRoute` index and applies `BestBook`. There is no
-  separate best table, so a best can never disagree with the rides it comes from.
+- **`WorkEnergyMeter`** (`domain/engine/`) — `add(kind, watts)` adds the second's watts when the
+  segment is `work`, and nothing otherwise; `kj` is the sum. The recorder (record-a-ride) feeds
+  it each second and stores its total as the record's `workEnergyKj`. It holds one number. The
+  cumulative work energy at each second, which ahead-or-behind reads, joins with that slice.
+- **`bestOf`, `bestByRoute`** (`domain/rides/best-book.ts`) — pure queries over closed rides:
+  `bestOf(rides)` returns the ride with the highest `workEnergyKj` among rides that did not end
+  early, ties going to the earlier ride; `null` when there is none. `bestByRoute(rides)` gives
+  one rider's best on each route.
+- **`BestService`** (`domain/rides/`, token `BESTS`, contract `Bests` in `@quest/api`) —
+  `bestFor(riderId, routeId)` reads the rider's closed rides on the route from the
+  `byRiderRoute` index (`RideStore.listOnRoute`) and applies `bestOf`; `bestsFor(riderId)`
+  gives the home page every route's best from one read. There is no separate best table, so a
+  best can never disagree with the rides it comes from. It is bound on the lazy parent route of
+  the rider's pages.
 - **Rider scope** — every query takes a rider ID. Quinn is compared with Quinn's own best, never
   with another rider's higher one.
-- **`PersonalBest`** (`@quest/components`, mock block `.pb`) — the best in kJ with its date, or
-  "No best yet" for a route never finished.
+- **`PersonalBest`** (`@quest/components`, mock block `.pb`) — "PB 182.0 kJ" on a route card;
+  a card with no best says "Not ridden yet".
+- **Route details** — "Your best": the work energy to one decimal, "kJ work energy" and "Set
+  Sat 3 May 2025"; a dash and "Not ridden yet. Finish this route once and it becomes your
+  best." when there is none. If the rides cannot be read the route still shows, with no best.
+- **Ride history** — the row of a route's best carries the PB tag, from `bestByRoute` over the
+  rides already listed.
 
 ### Mocks
 

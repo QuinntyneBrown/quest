@@ -128,6 +128,23 @@ describe('IndexedDbRideStore', () => {
       expect(await store.list('nobody')).toEqual([]);
     });
 
+    it('lists a rider’s rides on one route alone', async () => {
+      const store = open();
+      for (const [id, riderId, routeId, startedAt] of [
+        ['r1', 'quinn', 'pyramid-30', 1000],
+        ['r2', 'quinn', 'tabata-ladder-20', 2000],
+        ['r3', 'maya', 'pyramid-30', 3000],
+        ['r4', 'quinn', 'pyramid-30', 4000],
+      ] as const) {
+        await store.open({ ...start(id, riderId, routeId), startedAt });
+        await store.close(id, summary);
+      }
+      await store.open(start('r5', 'quinn', 'pyramid-30'));
+      const rides = await store.listOnRoute('quinn', 'pyramid-30');
+      expect(rides.map((ride) => ride.id)).toEqual(['r4', 'r1']);
+      expect(await store.listOnRoute('quinn', 'long-climb-45')).toEqual([]);
+    });
+
     it('leaves out a ride that is still open', async () => {
       const store = open();
       await store.open(start('r1'));

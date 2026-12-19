@@ -31,6 +31,21 @@
     <qs-route-profile size="lg" [bars]="view.bars" [label]="view.profile" />
     <qs-profile-axis [parts]="view.parts" />
   </qs-panel>
+  <div class="route-columns">
+    <section class="route-details__best" aria-labelledby="route-best">
+      <h2 id="route-best">Your best</h2>
+      @if (best(); as best) {
+        <p class="best">
+          <span class="best__value">{{ best.kj }}</span>
+          <span class="best__unit">kJ work energy</span>
+        </p>
+        <p class="best__set">Set {{ best.set }}</p>
+      } @else {
+        <p class="best"><span class="best__value">—</span></p>
+        <p class="best__none">Not ridden yet. Finish this route once and it becomes your best.</p>
+      }
+    </section>
+  </div>
 } @else {
   <div class="route-details__loading" aria-busy="true">
     <span class="visually-hidden">Loading the route</span>

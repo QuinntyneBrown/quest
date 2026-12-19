@@ -128,3 +128,7 @@ An open ride is not always a ride cut short: it may be under way in another tab.
 ## #48
 
 A page that shows dates needs a fixed "now" in its tests: `page.clock.install({ time })` before the first navigation, and dates built with the local `Date` constructor so the test does not care which time zone runs it. The mock's `.history li:first-child .history-row` rule styles one block from another; the page's own `history__item + history__item` border does the same without reaching into the row. A screenshot of the built page at tablet and phone, thrown away afterwards, caught nothing this time but took a minute; worth it for a new screen. The #47 lesson, measure the bundle after touching shared code, was applied: two new icons cost 0.2 kB. Tests were written first and failed against the placeholder page.
+
+## #49
+
+Adding a tag inside an element broke an older test that read that element's whole text; the name got its own element and the page object reads that. A locator should point at the thing it means, not at its container. The issue's second acceptance test says "when Quinn rides, then the comparison is with 180 kJ", but the live comparison is the next slice; here it is proved on route details, the home card and in the service's unit test. Read an acceptance test against the slice's scope before writing it. The design put the best queries in `engine/` and `storage/`; they went in `rides/`, with the store they read, as ADR 0002 has it. The #48 lesson, a fixed "now" and local dates, made the date assertions trivial.

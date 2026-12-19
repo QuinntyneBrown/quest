@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RIDER_STORE, ROUTE_CATALOG, type Route, type TimelineEntry } from '@quest/api';
+import { BESTS, RIDER_STORE, ROUTE_CATALOG, type Route, type TimelineEntry } from '@quest/api';
 import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
+import { PersonalBest } from '@quest/components/personal-best';
 import { RouteCard } from '@quest/components/route-card';
 import { RouteCardSkeleton } from '@quest/components/route-card-skeleton';
 import { SegmentLegend } from '@quest/components/segment-legend';
@@ -16,18 +17,30 @@ interface RouteView {
   readonly laps: number;
   readonly profile: string;
   readonly bars: readonly TimelineEntry[];
+  /** The rider's best work energy on it, in kJ; `null` when they have none. */
+  readonly bestKj: number | null;
 }
 
 /** The home page: the routes shipped with Quest, to choose the next ride from. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Btn, Empty, Icon, RouteCard, RouteCardSkeleton, RouterLink, SegmentLegend],
+  imports: [
+    Btn,
+    Empty,
+    Icon,
+    PersonalBest,
+    RouteCard,
+    RouteCardSkeleton,
+    RouterLink,
+    SegmentLegend,
+  ],
   selector: 'qs-home-page',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
 export class HomePage {
   private readonly catalog = inject(ROUTE_CATALOG);
+  private readonly bests = inject(BESTS);
   protected readonly rider = inject(RIDER_STORE).current;
 
   /** The routes; `null` while they are read. */
@@ -43,11 +56,23 @@ export class HomePage {
     this.failed.set(false);
     this.routes.set(null);
     try {
-      const routes = await this.catalog.list();
+      const rider = this.rider();
+      const [routes, bests] = await Promise.all([
+        this.catalog.list(),
+        // A device whose rides cannot be read still offers its routes, with no bests.
+        rider ? this.bests.bestsFor(rider.id).catch(() => null) : null,
+      ]);
       this.routes.set(
         routes.map((route) => {
           const { minutes, laps, profile } = routeSummary(route);
-          return { route, minutes, laps, profile, bars: RouteTimeline.of(route).entries };
+          return {
+            route,
+            minutes,
+            laps,
+            profile,
+            bars: RouteTimeline.of(route).entries,
+            bestKj: bests?.get(route.id)?.summary.workEnergyKj ?? null,
+          };
         }),
       );
     } catch {

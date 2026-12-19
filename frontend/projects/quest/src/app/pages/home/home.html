@@ -29,8 +29,13 @@
             [laps]="item.laps"
             [bars]="item.bars"
             [profileLabel]="item.profile"
-            >Not ridden yet</a
           >
+            @if (item.bestKj !== null) {
+              <qs-personal-best [kj]="item.bestKj" />
+            } @else {
+              Not ridden yet
+            }
+          </a>
         </li>
       }
     </ul>

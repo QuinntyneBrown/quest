@@ -23,6 +23,8 @@ export class HistoryRow {
   readonly outputKj = input.required<number>();
   readonly workEnergyKj = input.required<number>();
   readonly endedEarly = input(false);
+  /** Whether this ride is the rider's personal best on its route. */
+  readonly best = input(false);
 
   protected readonly output = computed(() => this.outputKj().toFixed(1));
   protected readonly workEnergy = computed(() => this.workEnergyKj().toFixed(1));

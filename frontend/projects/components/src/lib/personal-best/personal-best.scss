@@ -1,0 +1,24 @@
+:host {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--color-fg-default);
+}
+.pb__label {
+  font: var(--text-overline);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-fg-muted);
+}
+.pb__abbr {
+  text-decoration: none;
+}
+.pb__value {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xl);
+  font-variant-numeric: tabular-nums;
+}
+.pb__unit {
+  font: var(--text-label);
+  color: var(--color-fg-muted);
+}
