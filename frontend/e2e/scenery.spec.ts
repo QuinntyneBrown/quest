@@ -19,7 +19,7 @@ const rideToTheEnd = async (page: Page, bluetooth: FakeBluetooth, setup: RideSet
   await bluetooth.d2(12);
   const ride = new RidePage(page);
   const scenery = await ride.scene.getAttribute('data-scenery');
-  await ride.pass(1800);
+  await ride.pass(1200);
   await ride.redraw();
   await ride.freeTime();
   const summary = new SummaryPage(page);
@@ -77,11 +77,13 @@ test('the same route in two sceneries has the same targets, length and laps', as
   device,
   bluetooth,
 }) => {
+  // Two whole rides: more than the usual limit allows on a busy machine.
+  test.setTimeout(60_000);
   await page.clock.install();
   const setup = new RideSetupPage(page);
   const scenery = new SceneryPage(page);
   // Given the route ridden in the first scenery
-  await setup.openFor('pyramid-30');
+  await setup.openFor('tabata-ladder-20');
   const first = await rideToTheEnd(page, bluetooth, setup);
   const firstTargets = await bluetooth.targets();
   // And ridden again in another
@@ -105,7 +107,7 @@ test('the same route in two sceneries has the same targets, length and laps', as
   expect(two.summary?.duration).toBe(one.summary?.duration);
   expect(two.summary?.lapsFinished).toBe(one.summary?.lapsFinished);
   expect(two.samples).toBe(one.samples);
-  expect(one.summary?.duration).toBe(1800);
+  expect(one.summary?.duration).toBe(1200);
 });
 
 test('with no choice the first scenery is used; after a choice, that one, for that rider', async ({

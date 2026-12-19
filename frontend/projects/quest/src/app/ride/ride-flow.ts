@@ -16,6 +16,7 @@ import { provideBikeLink } from '@quest/domain/bluetooth';
 import {
   PowerMeter,
   ResistanceController,
+  RiderMotion,
   SegmentCueTimer,
   provideRideEngine,
 } from '@quest/domain/engine';
@@ -77,6 +78,8 @@ export class RideFlow {
     inject(PowerMeter);
     // And the recorder, so that the ride is kept from its first second.
     inject(RideRecorder);
+    // And the rider's way through the scenery, which starts where the ride does.
+    inject(RiderMotion);
     // And the race with the rider's best, which starts with the ride.
     inject(RaceTracker);
     effect(() => void this.choose(this.id()));

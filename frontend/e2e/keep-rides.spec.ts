@@ -33,8 +33,10 @@ test('@critical a ride cut short by a reload is kept, with its samples, as ended
   await expect(header.recoveredRideNotice).toContainText('ended early');
   const [record] = await device.rides();
   expect(record.status).toBe('closed');
-  expect(record.samples).toBe(ridden);
-  expect(record.summary).toMatchObject({ duration: ridden, endedEarly: true });
+  // Time ran on between that look and the reload, so a second more may have been ridden:
+  // nothing seen before the reload is lost, and the ride is as long as its samples.
+  expect(record.samples).toBeGreaterThanOrEqual(ridden);
+  expect(record.summary).toMatchObject({ duration: record.samples, endedEarly: true });
   expect(record.summary?.averagePower).toBeCloseTo(183.4, 6);
   // And the rider is back at ride setup, with the notice to dismiss
   await expect(new RideSetupPage(page).heading).toBeVisible();

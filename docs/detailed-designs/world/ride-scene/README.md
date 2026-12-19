@@ -23,19 +23,34 @@ page only, so neither Three.js nor any scenery asset is in the initial bundle.
 ## Description
 
 - **`RideScene`** (`@quest/world`, selector `qs-ride-scene`) — the canvas behind the cockpit. It
-  takes `scenery`, `look`, `cadence` and `paused` as inputs and creates the renderer, scene and
-  loop. It is loaded with `@defer` from `RidePage`, which shows the mock's `loading` state
-  meanwhile.
+  takes `use`, the backend found for the device, and `distance`, a function it calls each frame
+  for how far the rider has moved; it creates the renderer, the scene and the loop, and emits
+  `failed` if the device cannot start it. `RidePage` fetches it with a dynamic import once the
+  ride screen has drawn (ADR 0005) and puts it behind the cockpit, where it fades in over the
+  scenery's picture on its first frame. `scenery`, `look` and `paused` inputs join with the
+  slices that use them.
+- **`drawBackend()`** (`@quest/world/support`) — `webgpu` if the browser gives an adapter,
+  `webgl2` if it has that, otherwise `null`. It holds no 3D code and is asked before the
+  library is fetched: a device that cannot draw the scene never pays for it and rides over the
+  picture.
 - **`SceneRenderer`** (`@quest/world`) — `WebGPURenderer` from `three/webgpu` with TSL node
-  materials, falling back to its WebGL 2 backend where WebGPU is missing. One
-  `requestAnimationFrame` loop drives it.
+  materials, on its WebGL 2 backend where WebGPU is missing. Pixel ratio is capped at 1.5 and
+  the low-power GPU is asked for. One animation loop drives it.
+- **Test scenery** (`@quest/world`, `buildTestScenery`) — flat ground in two greens, a road
+  round a 700 m loop with a dashed centre line, and instanced trees, lit by a sky light and a
+  sun without shadows. It stands in until the first real scenery.
 - **`SceneryLoader`** (`@quest/world`) — loads the scenery's glTF with KTX2 textures from
   `assetsUrl`, plus its baked lighting and its scene path.
-- **`ScenePath`** (`@quest/world`) — closed Catmull-Rom curve. `pose(distance)` returns the
-  position and heading at `distance mod length`, so the rider never reaches an end (L2-008 AC1).
-- **`speedFromCadence(cadence)`** (`domain/engine/`) — pure: 0 m/s at 0 rpm, rising with cadence.
-  The metres per crank revolution are `<TO SUPPLY>`, tuned to the sceneries' scale. The scene
-  integrates speed each frame into `distance` (L2-008 AC2).
+- **`ScenePath`** (`@quest/world`) — closed Catmull-Rom curve through the scenery's control
+  points, sampled into short pieces with their lengths. `pose(distance)` returns the position
+  and heading at `distance mod length`, so the rider never reaches an end (L2-008 AC1).
+- **`speedFromCadence(cadence)`** (`domain/engine/`) — pure: 0 m/s at 0 rpm, rising with cadence,
+  at 6 m for each turn of the cranks (ADR 0005).
+- **`RiderMotion`** (`domain/engine/`, provided with the ride engine) — each second of the ride
+  it adds the distance covered at the reported cadence, so a paused ride does not move and 0
+  rpm stands still (L2-008 AC2). `metres` is the distance at the last second; `now()` carries
+  it on between seconds for a frame. It is driven by the ride's clock, not by frames, so the
+  ride and its tests never depend on the scene being drawn.
 - **`RiderFigure`** (`@quest/world`) — the chosen look as a skinned model; its crank angle
   advances at the reported cadence (L2-019 AC1).
 - **`QualityGovernor`** (`@quest/world`) — measures frame time over a 2-second window. Above
@@ -43,9 +58,12 @@ page only, so neither Three.js nor any scenery asset is in the initial bundle.
   with 25% headroom for 10 seconds it steps up one tier (L2-021 AC2).
 - **`ReducedMotion`** (`@quest/world`) — reads `prefers-reduced-motion`. When it is `reduce`, the
   camera has no sway or bob and view transitions between screens are a fade (L2-020).
-- **Disposal** — `RideScene`'s `DestroyRef` cancels the frame loop and calls `dispose()` on every
-  geometry, material, texture, render target and the renderer, through one `Disposables` list
-  that every creation registers with (L2-019 AC3).
+- **Disposal** — `RideScene`'s `DestroyRef` stops the animation loop, disconnects its resize
+  observer and calls `dispose()` on every geometry, material, instanced mesh and the renderer,
+  through one `Disposables` list that every creation registers with (L2-019 AC3).
+- **Without the scene** — the ride goes on over the scenery's picture. A device that cannot
+  draw 3D is told nothing; one that fails to start the scene gets a notice. This departs from
+  the mock's `error` state, which stops the ride (ADR 0005).
 
 ### Mocks
 

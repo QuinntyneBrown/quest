@@ -1,8 +1,15 @@
 <div class="ride" [attr.data-kind]="view()?.entry?.kind ?? null">
-  <div class="ride__scene" aria-hidden="true" [attr.data-scenery]="scenery()?.id ?? null">
+  <div
+    class="ride__scene"
+    aria-hidden="true"
+    [attr.data-scenery]="scenery()?.id ?? null"
+    [attr.data-distance]="metres()"
+  >
     @if (scenery(); as scenery) {
       <img class="ride__picture" alt="" [src]="scenery.thumbnail" />
     }
+    <!-- The 3D scene is put here once its library has been fetched. -->
+    <ng-container #sceneHost />
   </div>
   @if (view(); as view) {
     <qs-route-strip
