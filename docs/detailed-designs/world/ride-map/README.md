@@ -40,10 +40,18 @@ the scenery, so it works without a network.
 - **`rideProgress(distance, loopLength)`** (`@quest/world/map`) — pure: the laps of the loop
   ridden, the distance round it this lap and that as a share. The ridden part resets when the
   distance wraps.
-- **`FullMapDialog`** (`@quest/world`, opened through CDK Dialog by `RidePage`) — draws the whole
-  layer to fit, with the ridden part, the moving marker, "Lap 2 of 3" and the place name. CDK
-  Dialog traps focus, closes on Escape, a backdrop tap or its 44 × 44 px close button, and returns
-  focus to the mini map.
+- **`FullMapDialog`** (`quest`, `dialogs/full-map/`, opened through CDK Dialog by `RidePage`
+  when the small map is pressed) — the place's name, the lap of the route as the cockpit says
+  it, a 44 × 44 px close button, the map and a legend. CDK Dialog traps focus, closes on Escape
+  and returns focus to the small map; a press on the dimmed ride outside it closes it too. The
+  ride is not paused: the engine, the clock and the targets go on behind it. It rises into
+  place as it opens, and opens with no animation under reduced motion. On a phone it is a sheet
+  from the bottom.
+- **`FullMap`** (`@quest/world/map`, selector `qs-full-map`) — the whole loop north up, fitted
+  to its box with room round it: the cached layer, the loop, the part ridden this lap and the
+  marker turned to the rider's heading. It follows the rider as the small map does and paints
+  only when they have moved a pixel. `map-paint.ts` holds what the two maps share: the palette
+  read from the tokens, the loop's strokes, the marker and the open water beyond the layer.
 - **Placement** — `RidePage` places the mini map in the cockpit's bottom row beside the resistance, never over
   the target resistance, the segment, ahead or behind, the intensity control or the player. On a
   phone in portrait it is a 4 rem tile just above the bottom row, a 64 × 64 px target.

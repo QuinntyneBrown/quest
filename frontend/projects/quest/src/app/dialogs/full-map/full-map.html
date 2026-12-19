@@ -1,0 +1,32 @@
+<div class="full-map cockpit-panel">
+  <div class="full-map__head">
+    <div>
+      <h2 class="full-map__place" id="full-map-title">{{ data.place }}</h2>
+      <p class="full-map__lap">{{ lap() }}</p>
+    </div>
+    <button
+      class="full-map__close"
+      id="full-map-close"
+      type="button"
+      aria-label="Close the map"
+      (click)="close()"
+    >
+      <qs-icon name="close" />
+    </button>
+  </div>
+  <p class="visually-hidden" id="full-map-description">
+    A map of the whole loop, with the part you have ridden this lap and where you are. The ride goes
+    on while the map is open.
+  </p>
+  <qs-full-map [assets]="data.assets" [distance]="data.distance" />
+  <ul class="full-map__legend">
+    <li class="full-map__entry"><span class="full-map__key" aria-hidden="true"></span>The loop</li>
+    <li class="full-map__entry">
+      <span class="full-map__key full-map__key--ridden" aria-hidden="true"></span>Ridden this lap
+    </li>
+    <li class="full-map__entry">
+      <span class="full-map__key full-map__key--you" aria-hidden="true"></span>You, and the way you
+      are riding
+    </li>
+  </ul>
+</div>

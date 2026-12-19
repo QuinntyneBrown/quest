@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  /* The map's colours, by role; the drawing reads them once. */
+  --ride-map-land: color-mix(in oklab, var(--palette-ink-800) 92%, var(--palette-white));
+  --ride-map-water: color-mix(in oklab, var(--palette-sky-500) 38%, var(--palette-ink-900));
+  --ride-map-street: var(--color-cockpit-line);
+  --ride-map-loop: var(--color-cockpit-ahead);
+  --ride-map-ridden: var(--palette-white);
+  --ride-map-edge: var(--palette-ink-900);
+}
+.full-map__drawing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+}

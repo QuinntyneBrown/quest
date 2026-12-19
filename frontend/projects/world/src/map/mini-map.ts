@@ -11,17 +11,19 @@ import {
   viewChild,
 } from '@angular/core';
 import { type MapData, loadMap } from './map-data';
-import { type MapColours, MapLayerCache } from './map-layer-cache';
+import { MapLayerCache } from './map-layer-cache';
+import {
+  MAP_TICK_MS,
+  type MapPalette,
+  drawMarker,
+  fillOpenWater,
+  mapPalette,
+  strokeLoop,
+} from './map-paint';
 import { rideProgress } from './ride-progress';
 
 /** How many metres of the scenery the map shows from side to side. */
 const SPAN_METRES = 130;
-/**
- * How often the map looks at where the rider is, in milliseconds. At a sprint the rider moves
- * about half a metre in this time, which is less than a pixel of the map, so the map is never
- * a pixel behind the 3D scene, and it costs a third of what a look on every frame would.
- */
-const TICK_MS = 50;
 /** The most device pixels drawn for each CSS pixel. */
 const MAX_PIXEL_RATIO = 2;
 
@@ -59,7 +61,7 @@ export class MiniMap {
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private data: MapData | null = null;
   private cache: MapLayerCache | null = null;
-  private colours: (MapColours & { loop: string; ridden: string; edge: string }) | null = null;
+  private colours: MapPalette | null = null;
   private ticking: ReturnType<typeof setInterval> | undefined;
   private destroyed = false;
   /** Where the map was last drawn, to draw again only once the picture has moved. */
@@ -99,16 +101,7 @@ export class MiniMap {
     }
     if (this.destroyed) return;
     const canvas = this.canvas().nativeElement;
-    const style = getComputedStyle(canvas);
-    const token = (name: string) => style.getPropertyValue(name).trim();
-    this.colours = {
-      land: token('--mini-map-land'),
-      water: token('--mini-map-water'),
-      street: token('--mini-map-street'),
-      loop: token('--mini-map-loop'),
-      ridden: token('--mini-map-ridden'),
-      edge: token('--mini-map-edge'),
-    };
+    this.colours = mapPalette(canvas);
     this.data = data;
     this.cache = new MapLayerCache(data, this.colours, (width, height) =>
       Object.assign(document.createElement('canvas'), { width, height }),
@@ -120,7 +113,7 @@ export class MiniMap {
     this.observer.observe(canvas);
     this.ready.set(true);
     this.draw();
-    this.ticking = setInterval(() => this.draw(), TICK_MS);
+    this.ticking = setInterval(() => this.draw(), MAP_TICK_MS);
   }
 
   private draw(): void {
@@ -162,38 +155,14 @@ export class MiniMap {
     context.rotate(pose.heading + Math.PI);
     context.scale(scale, scale);
     context.translate(-pose.x, -pose.z);
+    fillOpenWater(context, data, colours);
     const { minX, minZ, maxX, maxZ } = data.bounds;
     context.drawImage(layer.canvas as HTMLCanvasElement, minX, minZ, maxX - minX, maxZ - minZ);
 
-    context.lineJoin = context.lineCap = 'round';
-    context.lineWidth = 5 * metresToAPixel;
-    context.strokeStyle = colours.loop;
-    context.beginPath();
-    for (const [x, z] of data.loop) context.lineTo(x, z);
-    context.closePath();
-    context.stroke();
-    // The part ridden this lap, from the loop's start to the rider.
-    const reached = Math.floor(progress.share * data.loop.length);
-    context.strokeStyle = colours.ridden;
-    context.beginPath();
-    for (let index = 0; index <= reached && index < data.loop.length; index++)
-      context.lineTo(data.loop[index][0], data.loop[index][1]);
-    context.lineTo(pose.x, pose.z);
-    context.stroke();
+    strokeLoop(context, data, progress.share, pose, colours, 5 * metresToAPixel);
 
     // The marker: an arrowhead, drawn the same size whatever the map's scale.
     context.setTransform(1, 0, 0, 1, backing / 2, backing * 0.58);
-    const arrow = backing * 0.085;
-    context.beginPath();
-    context.moveTo(0, -arrow * 1.25);
-    context.lineTo(arrow, arrow);
-    context.lineTo(0, arrow * 0.55);
-    context.lineTo(-arrow, arrow);
-    context.closePath();
-    context.fillStyle = colours.ridden;
-    context.fill();
-    context.lineWidth = Math.max(1, backing * 0.012);
-    context.strokeStyle = colours.edge;
-    context.stroke();
+    drawMarker(context, backing * 0.085, colours);
   }
 }
