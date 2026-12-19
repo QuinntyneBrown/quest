@@ -37,6 +37,8 @@ export interface RideEngineContract {
   readonly state: Signal<RideState>;
   /** The seconds ridden. It stops while the ride is paused or reconnecting. */
   readonly elapsed: Signal<number>;
+  /** The route being ridden; `null` before a ride starts. */
+  readonly route: Signal<Route | null>;
   /** The stretch of the route being ridden; `null` before a ride starts. */
   readonly entry: Signal<TimelineEntry | null>;
   /** The whole ride, in the order it is ridden; empty before a ride starts. */

@@ -1,6 +1,27 @@
 import type { Page } from '@playwright/test';
 /** A rider to put on the device: a name, or a name with the rider's own choices. */
 export type SeedRider = string | { name: string; lookId?: string; sceneryId?: string };
+/** A ride as the device keeps it. */
+export interface StoredRide {
+  id: string;
+  riderId: string;
+  routeId: string;
+  sceneryId: string | null;
+  startedAt: number;
+  status: 'open' | 'closed';
+  summary: null | {
+    duration: number;
+    lapsFinished: number;
+    averagePower: number;
+    maxPower: number;
+    averageCadence: number;
+    maxCadence: number;
+    outputKj: number;
+    workEnergyKj: number;
+    endedEarly: boolean;
+    intensity: { second: number; level: number }[];
+  };
+}
 /** A rider as the device keeps it. */
 export interface StoredRider {
   id: string;
@@ -72,6 +93,31 @@ export class Device {
         riders: riders.sort((a, b) => a.createdAt - b.createdAt),
         currentId: current?.value ?? null,
       };
+    });
+  }
+  /** The rides the device keeps, oldest first, each with the number of seconds recorded. */
+  rides() {
+    return this.page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open('quest');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const all = <T>(store: string) =>
+        new Promise<T[]>((resolve, reject) => {
+          const request = db.transaction(store).objectStore(store).getAll();
+          request.onsuccess = () => resolve(request.result as T[]);
+          request.onerror = () => reject(request.error);
+        });
+      const rides = await all<StoredRide>('rides');
+      const samples = await all<{ rideId: string; t: number }>('samples');
+      db.close();
+      return rides
+        .sort((a, b) => a.startedAt - b.startedAt)
+        .map((ride) => ({
+          ...ride,
+          samples: samples.filter((sample) => sample.rideId === ride.id).length,
+        }));
     });
   }
   /** One rider, Quinn, who is riding: what most specs need to get past the riders page. */

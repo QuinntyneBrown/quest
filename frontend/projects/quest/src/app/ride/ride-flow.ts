@@ -10,6 +10,7 @@ import {
   SegmentCueTimer,
   provideRideEngine,
 } from '@quest/domain/engine';
+import { RideRecorder, provideRideRecorder } from '@quest/domain/rides';
 import { BikeSession } from './bike-session';
 import { NextRide } from './next-ride';
 
@@ -22,7 +23,7 @@ import { NextRide } from './next-ride';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Btn, Empty, Icon, RouterOutlet],
-  providers: [provideBikeLink(), provideRideEngine(), BikeSession, NextRide],
+  providers: [provideBikeLink(), provideRideEngine(), provideRideRecorder(), BikeSession, NextRide],
   selector: 'qs-ride-flow',
   styleUrl: './ride-flow.scss',
   templateUrl: './ride-flow.html',
@@ -45,6 +46,8 @@ export class RideFlow {
     inject(SegmentCueTimer);
     // And the power meter, so that the output counts from the ride's first second.
     inject(PowerMeter);
+    // And the recorder, so that the ride is kept from its first second.
+    inject(RideRecorder);
     effect(() => void this.choose(this.id()));
   }
 
