@@ -10,9 +10,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { PerspectiveCamera, type Scene } from 'three/webgpu';
+import { type Fog, PerspectiveCamera, type Scene } from 'three/webgpu';
 import type { DrawBackend } from '../support/draw-backend';
+import { cameraSway } from './camera-sway';
 import { Disposables } from './disposables';
+import { QUALITY_TIERS, QualityGovernor } from './quality-governor';
 import type { ScenePath } from './scene-path';
 import { type FigureLook, RiderFigure } from './rider-figure';
 import { SceneRenderer } from './scene-renderer';
@@ -42,6 +44,8 @@ const PUBLISH_EVERY = 30;
     '[attr.data-frames]': 'frames()',
     '[attr.data-scenery]': 'showing()',
     '[attr.data-rider]': 'riding()',
+    '[attr.data-sway]': "still() ? 'off' : 'on'",
+    '[attr.data-quality]': 'quality()',
   },
   selector: 'qs-ride-scene',
   styleUrl: './ride-scene.scss',
@@ -70,6 +74,13 @@ export class RideScene {
   private observer: ResizeObserver | null = null;
   private destroyed = false;
   private drawn = 0;
+  private readonly governor = new QualityGovernor();
+  private lastFrameAt = 0;
+  /** The scenery's own view distance and haze, which a lower tier draws a share of. */
+  private reach = { far: 600, hazeFrom: 0, hazeTo: 0 };
+  /** Whether the rider asked for less motion; followed while the scene lives. */
+  private readonly lessMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  private readonly motionChanged = () => this.still.set(this.lessMotion?.matches ?? false);
 
   /** Whether the scene has drawn its first frame. */
   protected readonly ready = signal(false);
@@ -79,10 +90,15 @@ export class RideScene {
   protected readonly showing = signal<string | null>(null);
   /** The look the rider is drawn with, by its ID; `null` while no rider is drawn. */
   protected readonly riding = signal<string | null>(null);
+  /** Whether the camera is held still, for a rider who asked for less motion. */
+  protected readonly still = signal(this.lessMotion?.matches ?? false);
+  /** The quality tier being drawn: 0 is the best, 3 the lowest. */
+  protected readonly quality = signal(0);
   /** How many frames have been drawn, to the nearest 30. */
   protected readonly frames = signal(0);
 
   constructor() {
+    this.lessMotion?.addEventListener('change', this.motionChanged);
     afterNextRender(() => void this.start());
     inject(DestroyRef).onDestroy(() => this.stop());
   }
@@ -127,6 +143,9 @@ export class RideScene {
     if (rider) scene.add(rider.group);
     this.riding.set(look?.id ?? null);
     const camera = new PerspectiveCamera(58, 1, 0.5, scenery.far);
+    const haze = scene.fog as Fog | null;
+    this.reach = { far: scenery.far, hazeFrom: haze?.near ?? 0, hazeTo: haze?.far ?? 0 };
+    renderer.pixelRatio(QUALITY_TIERS[0].pixelRatio);
     const fit = () => {
       const { clientWidth, clientHeight } = canvas;
       renderer.resize(clientWidth, clientHeight);
@@ -154,15 +173,43 @@ export class RideScene {
     }
     const eye = path.pose(distance - CAMERA_BEHIND);
     const ahead = path.pose(distance + LOOK_AHEAD);
-    camera.position.set(eye.x, eye.y + CAMERA_HEIGHT, eye.z);
+    // The camera sways a little with the pedalling, across the path and up; not for a rider
+    // who asked for less motion.
+    const sway = cameraSway(this.crank()(), this.still());
+    camera.position.set(
+      eye.x + Math.cos(eye.heading) * sway.across,
+      eye.y + CAMERA_HEIGHT + sway.up,
+      eye.z - Math.sin(eye.heading) * sway.across,
+    );
     camera.lookAt(ahead.x, ahead.y + LOOK_HEIGHT, ahead.z);
     this.renderer?.draw(scene, camera);
+    this.govern(scene, camera);
     if (this.drawn++ === 0) this.ready.set(true);
     if (this.drawn % PUBLISH_EVERY === 0) this.frames.set(this.drawn);
   }
 
+  /** Tells the governor how long the frame took, and draws less if it says so. */
+  private govern(scene: Scene, camera: PerspectiveCamera): void {
+    const now = performance.now();
+    const tier = this.governor.frame(this.lastFrameAt ? now - this.lastFrameAt : 0);
+    this.lastFrameAt = now;
+    if (tier === this.quality()) return;
+    this.quality.set(tier);
+    const { pixelRatio, distance } = QUALITY_TIERS[tier];
+    this.renderer?.pixelRatio(pixelRatio);
+    camera.far = this.reach.far * distance;
+    camera.updateProjectionMatrix();
+    // The haze comes in with the distance, so nothing is cut off sharp at the far edge.
+    const haze = scene.fog as Fog | null;
+    if (haze) {
+      haze.near = this.reach.hazeFrom * distance;
+      haze.far = this.reach.hazeTo * distance;
+    }
+  }
+
   private stop(): void {
     this.destroyed = true;
+    this.lessMotion?.removeEventListener('change', this.motionChanged);
     this.renderer?.stop();
     this.renderer = null;
     this.observer?.disconnect();

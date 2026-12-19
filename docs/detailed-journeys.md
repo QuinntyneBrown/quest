@@ -51,3 +51,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #58 | Rider figure | Draw the chosen look as a 3D rider whose cranks turn at the bike's cadence | 3 | Ride through 3D scenery | L2-019, L2-018 | 100% |
 | #59 | Sceneries: Alpine Pass and Coastal Cliffs | Build two more sceneries through the pipeline, with paths that climb and fall | 4 | Ride through 3D scenery | L2-008, L2-019 | 100% |
 | #60 | Sceneries: Canyon, Forest and City | Build the last three sceneries through the pipeline | 4 | Ride through 3D scenery | L2-008, L2-019 | 100% |
+| #61 | Quality governor and reduced motion | Step quality down before frames drop and back up with room; no camera sway under reduced motion | 3 | Ride through 3D scenery | L2-021, L2-020 | 90% |

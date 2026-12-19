@@ -2,9 +2,6 @@ import { type Camera, type Scene, WebGPURenderer } from 'three/webgpu';
 import type { DrawBackend } from '../support/draw-backend';
 import type { Disposables } from './disposables';
 
-/** The most device pixels drawn for each CSS pixel: sharp enough, and kind to a low-power GPU. */
-const MAX_PIXEL_RATIO = 1.5;
-
 /**
  * The scene's renderer: Three.js's `WebGPURenderer`, which draws with WebGPU where the browser
  * has it and with its WebGL 2 backend where it has not. One animation loop drives it, and it
@@ -35,14 +32,27 @@ export class SceneRenderer {
     // Held before it is started, so that a start that fails still lets go of what it took.
     disposables.add(renderer);
     await renderer.init();
-    renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, MAX_PIXEL_RATIO));
     const webgpu = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend === true;
     return new SceneRenderer(renderer, webgpu ? 'webgpu' : 'webgl2');
   }
 
+  private width = 1;
+  private height = 1;
+
   /** Fits the drawing to the canvas's box. The canvas's own style is left to the stylesheet. */
   resize(width: number, height: number): void {
-    this.renderer.setSize(Math.max(1, width), Math.max(1, height), false);
+    this.width = Math.max(1, width);
+    this.height = Math.max(1, height);
+    this.renderer.setSize(this.width, this.height, false);
+  }
+
+  /**
+   * Sets the most device pixels drawn for each CSS pixel: never more than the screen has, and
+   * fewer when the quality governor asks, which is the first thing given up to stay on time.
+   */
+  pixelRatio(most: number): void {
+    this.renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, most));
+    this.renderer.setSize(this.width, this.height, false);
   }
 
   /** Calls `frame` before each repaint, until `stop()`. */
