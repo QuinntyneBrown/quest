@@ -16,12 +16,19 @@ which ride is best is personal-best.
 
 ## Description
 
-- **`HistoryPage`** (`quest`, route `/history`) — `RIDE_STORE.list(currentRider.id)` sorted by
-  `startedAt` descending, rendered as history rows. A route filter narrows the list and shows the
-  mock's `no-results` state when nothing matches.
-- **`HistoryRow`** (`@quest/components`, mock block `.history-row`) — date, route name,
-  duration, output in kJ and a tag: PB for the route's current best, Ended early for an early
-  end. Each row links to that ride's summary.
+- **`HistoryPage`** (`quest`, route `/history`) — `RIDE_STORE.list(currentRider.id)`, which
+  returns that rider's closed rides newest first, rendered as history rows in an `ol.history`.
+  The lede counts them. A route filter of `qs-chip` buttons, one pressed, narrows the list and
+  shows the mock's `no-results` state when nothing matches; `empty`, `loading` (skeleton rows)
+  and `error` are the mocks' too. A ride on a route that no longer ships is listed under its
+  route ID.
+- **`HistoryRow`** (`@quest/components`, mock block `.history-row`) — a link to that ride's
+  summary (`/rides/:id`) with the route name, when it was ridden, duration, output and work
+  energy in kJ to one decimal, and an "Ended early" `qs-tag` for an early end. The PB tag joins
+  with personal-best.
+- **`formatRideDate`** (`domain/rides/`) — "Today, 07:08", "Yesterday, 07:08", "Mon, 18:55" for
+  the six days before today, then "Tue 8 Apr, 07:12", with the year when it is not this one, in
+  the device's own time and by calendar days.
 - **`RouteRides`** (`quest`, a section of `RouteDetailsPage`) — the rider's closed rides on the
   route from the `byRiderRoute` index, oldest to newest, as a trend chart and a list.
 - **`WorkTrend`** (`@quest/components`, mock block `.trend`) — SVG of work energy by ride. The

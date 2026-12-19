@@ -63,6 +63,9 @@ class MemoryRideStore implements RideStore {
   async recoverOpen() {
     return [];
   }
+  async list() {
+    return [];
+  }
   async get() {
     return null;
   }

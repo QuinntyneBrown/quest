@@ -18,7 +18,7 @@
 | Record rides on the device | Keep each ride on the device, second by second, with its power | 6 | 100% |
 | Race your best | See live whether you are ahead of or behind your best | 4 | 0% |
 | Review a ride | See work energy, new bests, leaderboard place and the power chart | 3 | 0% |
-| Browse ride history | List past rides and see progress on each route | 3 | 0% |
+| Browse ride history | List past rides and see progress on each route | 3 | 67% |
 | Compare on the leaderboard | Rank the household's riders by their best on each route | 2 | 0% |
 | Manage the playlist | Add, remove and reorder YouTube videos for your rides | 4 | 0% |
 | Watch videos while riding | Play the playlist in a picture-in-picture player during the ride | 4 | 0% |

@@ -8,7 +8,11 @@ import type { IconName } from '../icon/icon-paths';
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'empty', '[class.empty--error]': "tone() === 'error'" },
+  host: {
+    class: 'empty',
+    '[class.empty--error]': "tone() === 'error'",
+    '[class.empty--compact]': 'compact()',
+  },
   imports: [Icon],
   selector: 'qs-empty',
   styleUrl: './empty.scss',
@@ -21,4 +25,6 @@ export class Empty {
   readonly headingLevel = input<'h1' | 'p'>('h1');
   /** `error` when something went wrong. The words say so; the colour only supports them. */
   readonly tone = input<'default' | 'error'>('default');
+  /** Less room around it, for a list that is empty and not a whole page. */
+  readonly compact = input(false);
 }

@@ -50,7 +50,11 @@ export const riderRoutes: Routes = [
           import('./pages/route-details/route-details').then((m) => m.RouteDetailsPage),
       },
       { path: 'playlist', ...placeholder('Playlist') },
-      { path: 'history', ...placeholder('Ride history') },
+      {
+        path: 'history',
+        title: 'Ride history' + TITLE,
+        loadComponent: () => import('./pages/history/history').then((m) => m.HistoryPage),
+      },
       { path: 'rides/:id', ...placeholder('Ride summary') },
     ],
   },

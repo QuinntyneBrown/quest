@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.page__lede {
+  color: var(--color-fg-muted);
+  font: var(--text-body-lg);
+  margin-top: var(--space-2);
+}
+.history-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.history {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  overflow: hidden;
+}
+.history__item + .history__item {
+  border-top: var(--border-width-hairline) solid var(--color-border-default);
+}
+/* The empty states stand where the list would, in the same frame. */
+.history__empty {
+  margin-top: var(--space-4);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}

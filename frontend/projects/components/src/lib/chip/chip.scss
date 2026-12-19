@@ -1,0 +1,29 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  border: var(--border-width-hairline) solid var(--color-border-strong);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-default);
+  font: var(--text-label);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+:host(:hover) {
+  background: var(--color-bg-subtle);
+}
+:host([aria-pressed='true']) {
+  background: var(--color-accent-subtle);
+  border-color: var(--color-accent);
+  color: var(--color-fg-accent);
+  /* Not by colour alone: the chosen chip's edge is heavier too. */
+  box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}

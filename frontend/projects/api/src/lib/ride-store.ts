@@ -57,6 +57,9 @@ export type RideRecord = RideStart &
     | { readonly status: 'closed'; readonly summary: RideSummary }
   );
 
+/** A ride that has ended, with what it came to. */
+export type ClosedRide = Extract<RideRecord, { status: 'closed' }>;
+
 /** Why the store refused. `not-found`: no such ride. `closed`: the ride has already ended. */
 export type RideStoreErrorCode = 'not-found' | 'closed';
 
@@ -82,6 +85,8 @@ export interface RideStore {
    * such a ride is left alone. It resolves with the rides it closed.
    */
   recoverOpen(isLive?: (rideId: string) => Promise<boolean>): Promise<RideRecord[]>;
+  /** A rider's ended rides, newest first. No other rider's ride is among them. */
+  list(riderId: string): Promise<ClosedRide[]>;
   /** One ride, or `null` when the device has none with that ID. */
   get(id: string): Promise<RideRecord | null>;
   /** The seconds of a ride, in order. */

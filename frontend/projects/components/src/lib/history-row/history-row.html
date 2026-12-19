@@ -1,0 +1,23 @@
+<div>
+  <p class="history-row__route">
+    {{ route() }}
+    @if (endedEarly()) {
+      <qs-tag variant="early">Ended early</qs-tag>
+    }
+  </p>
+  <p class="history-row__when">{{ when() }}</p>
+</div>
+<dl class="history-row__numbers">
+  <div class="history-row__duration">
+    <dt>Duration</dt>
+    <dd>{{ duration() }}</dd>
+  </div>
+  <div>
+    <dt>Output</dt>
+    <dd>{{ output() }}<span class="history-row__unit">kJ</span></dd>
+  </div>
+  <div>
+    <dt>Work energy</dt>
+    <dd>{{ workEnergy() }}<span class="history-row__unit">kJ</span></dd>
+  </div>
+</dl>

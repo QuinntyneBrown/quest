@@ -103,6 +103,40 @@ describe('IndexedDbRideStore', () => {
     expect((await store.get('r1'))?.summary?.duration).toBe(3);
   });
 
+  describe('list', () => {
+    it('lists a rider’s ended rides, newest first', async () => {
+      const store = open();
+      for (const [id, startedAt] of [
+        ['r1', 2000],
+        ['r2', 3000],
+        ['r3', 1000],
+      ] as const) {
+        await store.open({ ...start(id), startedAt });
+        await store.close(id, summary);
+      }
+      expect((await store.list('quinn')).map((ride) => ride.id)).toEqual(['r2', 'r1', 'r3']);
+    });
+
+    it('lists no other rider’s rides', async () => {
+      const store = open();
+      await store.open(start('r1', 'quinn'));
+      await store.close('r1', summary);
+      await store.open(start('r2', 'maya'));
+      await store.close('r2', summary);
+      expect((await store.list('quinn')).map((ride) => ride.id)).toEqual(['r1']);
+      expect((await store.list('maya')).map((ride) => ride.id)).toEqual(['r2']);
+      expect(await store.list('nobody')).toEqual([]);
+    });
+
+    it('leaves out a ride that is still open', async () => {
+      const store = open();
+      await store.open(start('r1'));
+      await store.open(start('r2'));
+      await store.close('r2', summary);
+      expect((await store.list('quinn')).map((ride) => ride.id)).toEqual(['r2']);
+    });
+  });
+
   describe('recoverOpen', () => {
     it('closes a ride that was cut short from its samples, as ended early', async () => {
       const store = open();

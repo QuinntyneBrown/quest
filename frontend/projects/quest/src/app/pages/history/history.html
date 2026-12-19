@@ -1,0 +1,83 @@
+<h1 class="page__title">Ride history</h1>
+<p class="page__lede">{{ rider()?.name }}’s rides on this device, newest first. {{ count() }}</p>
+@if (routes().length) {
+  <div class="history-filter" role="group" aria-label="Filter by route">
+    <button
+      qs-chip
+      type="button"
+      [attr.aria-pressed]="routeId() === null"
+      (click)="routeId.set(null)"
+    >
+      All routes
+    </button>
+    @for (route of routes(); track route.id) {
+      <button
+        qs-chip
+        type="button"
+        [attr.aria-pressed]="routeId() === route.id"
+        (click)="routeId.set(route.id)"
+      >
+        {{ route.name }}
+      </button>
+    }
+  </div>
+}
+@if (failed()) {
+  <qs-empty
+    class="history__empty"
+    icon="storage"
+    tone="error"
+    headingLevel="p"
+    heading="Your rides couldn’t be loaded"
+  >
+    They are still on this device. Try again in a moment.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load()">
+      <qs-icon name="retry" />Try again
+    </button>
+  </qs-empty>
+} @else if (shown(); as rides) {
+  @if (rides.length) {
+    <ol class="history">
+      @for (ride of rides; track ride.id) {
+        <li class="history__item">
+          <a
+            qs-history-row
+            [routerLink]="['/rides', ride.id]"
+            [route]="ride.route"
+            [when]="ride.when"
+            [duration]="ride.duration"
+            [outputKj]="ride.outputKj"
+            [workEnergyKj]="ride.workEnergyKj"
+            [endedEarly]="ride.endedEarly"
+          ></a>
+        </li>
+      }
+    </ol>
+  } @else if (filtered(); as route) {
+    <qs-empty
+      class="history__empty"
+      icon="peak"
+      headingLevel="p"
+      [compact]="true"
+      [heading]="'No rides on ' + route.name + ' yet.'"
+    >
+      <button slot="actions" qs-btn type="button" (click)="routeId.set(null)">
+        Show all routes
+      </button>
+      <a slot="actions" qs-btn variant="primary" [routerLink]="['/routes', route.id]"
+        >Ride {{ route.name }}</a
+      >
+    </qs-empty>
+  } @else {
+    <qs-empty class="history__empty" icon="bike" headingLevel="p" heading="No rides yet.">
+      Pick a route to start. Every ride you finish is kept here, on this device.
+      <a slot="actions" qs-btn variant="primary" routerLink="/">Choose a route</a>
+    </qs-empty>
+  }
+} @else {
+  <ol class="history" aria-busy="true">
+    @for (row of [1, 2, 3, 4, 5]; track row) {
+      <li class="history__item"><qs-history-row-skeleton /></li>
+    }
+  </ol>
+}

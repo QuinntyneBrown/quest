@@ -1,6 +1,17 @@
 import type { Page } from '@playwright/test';
 /** A rider to put on the device: a name, or a name with the rider's own choices. */
 export type SeedRider = string | { name: string; lookId?: string; sceneryId?: string };
+/** A finished ride to put on the device. `rider` is the rider's place among those seeded, from 1. */
+export interface SeedRide {
+  rider: number;
+  routeId: string;
+  /** When it started, in milliseconds since the epoch. */
+  startedAt: number;
+  duration: number;
+  outputKj: number;
+  workEnergyKj: number;
+  endedEarly?: boolean;
+}
 /** A ride as the device keeps it. */
 export interface StoredRide {
   id: string;
@@ -70,6 +81,44 @@ export class Device {
       },
       { seeds, current },
     );
+  }
+  /** Puts finished rides on the device, for riders already seeded. Their IDs are `ride-1` on. */
+  async addRides(rides: SeedRide[]) {
+    await this.page.evaluate(async (rides) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open('quest');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction('rides', 'readwrite');
+        rides.forEach((ride, index) =>
+          tx.objectStore('rides').put({
+            id: 'ride-' + (index + 1),
+            riderId: 'rider-' + ride.rider,
+            routeId: ride.routeId,
+            sceneryId: null,
+            startedAt: ride.startedAt,
+            status: 'closed',
+            summary: {
+              duration: ride.duration,
+              lapsFinished: 0,
+              averagePower: 150,
+              maxPower: 300,
+              averageCadence: 80,
+              maxCadence: 100,
+              outputKj: ride.outputKj,
+              workEnergyKj: ride.workEnergyKj,
+              endedEarly: ride.endedEarly ?? false,
+              intensity: [],
+            },
+          }),
+        );
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    }, rides);
   }
   /** What the device keeps now: every rider, in the order added, and the ID of the one riding. */
   stored() {

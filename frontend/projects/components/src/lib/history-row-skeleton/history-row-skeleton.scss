@@ -1,0 +1,44 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  min-height: 4.5rem;
+  padding: var(--space-4);
+}
+.skeleton {
+  display: block;
+  height: 0.9em;
+  margin-block: 0.3em;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-subtle-hover) 37%,
+    var(--color-bg-subtle) 63%
+  );
+  background-size: 400% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer calc(var(--duration-deliberate) * 2.8) var(--ease-standard) infinite;
+}
+.skeleton--route {
+  width: 9rem;
+}
+.skeleton--when {
+  width: 6rem;
+}
+.skeleton--numbers {
+  width: 10rem;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -124,3 +124,7 @@ The recorder's tests waited "a few turns" for queued writes and failed when six 
 ## #47
 
 An open ride is not always a ride cut short: it may be under way in another tab. Recovery needed a way to tell, and a Web Lock gives it for nothing, because the browser lets go of it at the very moment the ride is cut short. One `@defer` in the app shell cost 8 kB of the initial bundle for its runtime; a lazy parent component for the rider's pages cost nothing. Measure the bundle after a change to the shell, not at the end. The acceptance tests were written first and failed for the expected reason before the wiring, as #46 said they should be. The `settled()` lesson of #46 held: no waiting by turns in the new tests.
+
+## #48
+
+A page that shows dates needs a fixed "now" in its tests: `page.clock.install({ time })` before the first navigation, and dates built with the local `Date` constructor so the test does not care which time zone runs it. The mock's `.history li:first-child .history-row` rule styles one block from another; the page's own `history__item + history__item` border does the same without reaching into the row. A screenshot of the built page at tablet and phone, thrown away afterwards, caught nothing this time but took a minute; worth it for a new screen. The #47 lesson, measure the bundle after touching shared code, was applied: two new icons cost 0.2 kB. Tests were written first and failed against the placeholder page.
