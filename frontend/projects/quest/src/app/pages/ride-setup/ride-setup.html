@@ -1,6 +1,26 @@
 <h1 class="page__title">Ready to ride</h1>
 <div class="setup">
   <div class="setup__main">
+    @if (scenery(); as scenery) {
+      <section class="setup__scenery" aria-labelledby="setup-scenery">
+        <div class="scenery-hero">
+          <img
+            class="scenery-hero__picture"
+            [src]="scenery.thumbnail"
+            [alt]="scenery.name + ': ' + scenery.picture"
+          />
+          <div class="scenery-hero__bar">
+            <div>
+              <small class="scenery-hero__label" id="setup-scenery">Scenery</small>
+              <strong class="scenery-hero__name">{{ scenery.name }}</strong>
+            </div>
+            <a qs-btn variant="on-dark" routerLink="scenery"
+              >Change<span class="visually-hidden"> scenery</span></a
+            >
+          </div>
+        </div>
+      </section>
+    }
     <qs-panel label="Route" labelId="setup-route">
       <a slot="action" qs-link-action routerLink="/"
         >Change<span class="visually-hidden"> route</span></a
@@ -69,7 +89,11 @@
         @if (waitingFor(); as reason) {
           {{ reason }}
         } @else if (route(); as next) {
-          {{ next.route.name }} · {{ next.summary.minutes }} min
+          {{ next.route.name }} ·
+          @if (scenery(); as scenery) {
+            {{ scenery.name }} ·
+          }
+          {{ next.summary.minutes }} min
         }
       </p>
     </div>

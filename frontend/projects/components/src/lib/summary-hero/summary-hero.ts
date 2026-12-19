@@ -59,6 +59,8 @@ export class SummaryHero {
   /** Whether to play the confetti: for a best just set, not one looked back on. */
   readonly celebrate = input(false);
   readonly endedEarly = input(false);
+  /** A picture of the scenery ridden through, behind the words; a best has the lime alone. */
+  readonly photo = input('');
   /** The rider's new place on the leaderboard, in words, when the ride moved them up. */
   readonly place = input('');
 

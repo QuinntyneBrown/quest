@@ -148,3 +148,7 @@ The timeout #51 could not explain, and a new failure in the race tests, had one 
 ## #53
 
 `&ngsp;` after a control-flow block's closing brace was dropped; inside the block, after the element, it was kept. When text must read with spaces, check the rendered text, not the template. The design asked for every closed ride on a route, which the database has no index for; asking each rider for theirs uses the index there is and avoids a schema change for a household's handful of riders. Choosing the read by the size of the data, not by the shape of the first design, saved a migration. A place among one rider is not worth saying, so it is named only when more than one is ranked. The #52 fix held: no timing failure in a full run and repeats.
+
+## #54
+
+A component whose host is a `label` hides its input from the lint rule that every label has a control; the label belongs in the component's own template, with the input inside it. A page-object shortcut, "connect only if Connect is visible", read the page before it had drawn and skipped connecting; wait for the state to settle, then branch on it. A default that appears everywhere (the first scenery) changes text other tests assert: four older expectations gained "Lakeside Park", each an intended change. The scenery reaches the recorder through a token, not through the engine, so the engine stays blind to it by construction. The six thumbnails add about 320 kB to what ships, none of it in the initial bundle.

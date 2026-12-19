@@ -84,6 +84,8 @@ export class RidePage {
   protected readonly engine = inject(RIDE_ENGINE);
   protected readonly link = inject(BIKE_LINK);
   protected readonly route = inject(NextRide).route;
+  /** The scenery ridden through: the scene's backdrop until the 3D scene is built. */
+  protected readonly scenery = inject(NextRide).scenery;
   private readonly cueTimer = inject(SegmentCueTimer);
   private readonly clock = inject(CLOCK);
   protected readonly intensity = inject(IntensityState);

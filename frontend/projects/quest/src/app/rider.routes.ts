@@ -1,8 +1,9 @@
 import { provideEnvironmentInitializer } from '@angular/core';
 import type { Routes } from '@angular/router';
-import { BESTS, LEADERBOARD, RIDE_STORE, ROUTE_CATALOG } from '@quest/api';
+import { BESTS, LEADERBOARD, RIDE_STORE, ROUTE_CATALOG, SCENERY_CATALOG } from '@quest/api';
 import { BestService, IndexedDbRideStore, LeaderboardService } from '@quest/domain/rides';
 import { HttpRouteCatalog } from '@quest/domain/routes';
+import { HttpSceneryCatalog } from '@quest/domain/scenery';
 import { recoverRides } from './ride/recover-rides';
 import { RecoveredRideNotice } from './ride/recovered-ride-notice';
 import { riderGuard } from './rider.guard';
@@ -27,6 +28,7 @@ export const riderRoutes: Routes = [
     loadComponent: () => import('./pages/rider-shell/rider-shell').then((m) => m.RiderShell),
     providers: [
       { provide: ROUTE_CATALOG, useClass: HttpRouteCatalog },
+      { provide: SCENERY_CATALOG, useClass: HttpSceneryCatalog },
       { provide: RIDE_STORE, useClass: IndexedDbRideStore },
       { provide: BESTS, useClass: BestService },
       { provide: LEADERBOARD, useClass: LeaderboardService },

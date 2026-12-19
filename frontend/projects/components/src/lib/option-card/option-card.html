@@ -1,0 +1,22 @@
+<label class="option">
+  <input
+    class="option__input"
+    type="radio"
+    [name]="group()"
+    [value]="value()"
+    [checked]="checked()"
+    (change)="choose.emit(value())"
+  />
+  <span class="option__media"
+    ><img class="option__image" alt="" loading="lazy" decoding="async" [src]="image()"
+  /></span>
+  <span class="option__body">
+    <span>
+      <span class="option__title">{{ heading() }}</span>
+      @if (text()) {
+        <br /><span class="option__text">{{ text() }}</span>
+      }
+    </span>
+    <span class="option__check" aria-hidden="true"><qs-icon name="check" size="sm" /></span>
+  </span>
+</label>

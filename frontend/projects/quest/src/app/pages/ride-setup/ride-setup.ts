@@ -47,6 +47,9 @@ export class RideSetupPage {
     return { route, summary: routeSummary(route), bars: RouteTimeline.of(route).entries };
   });
 
+  /** The scenery of the next ride; `null` until it is known, or if the list cannot be read. */
+  protected readonly scenery = this.nextRide.scenery;
+
   /** Why the ride cannot start yet; `null` once it can. */
   protected readonly waitingFor = computed(() => {
     if (!this.canConnect) return 'Riding needs Chrome or Edge';

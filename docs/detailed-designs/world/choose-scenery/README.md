@@ -16,19 +16,37 @@ only, so Three.js stays out of the bundle until the ride screen opens (ride-scen
 
 ## Description
 
-- **`Scenery`** (`@quest/api`) — `id`, `name`, `place`, `thumbnail` and `assetsUrl`. The list
-  ships as `public/scenery/index.json`.
+- **`Scenery`** (`@quest/api`) — `id`, `name`, `place` (a line for its card), `picture` (the
+  thumbnail in words) and `thumbnail`. The list ships as `public/scenery/index.json` with its
+  six thumbnails beside it; the first in the list is the one a new rider gets. `assetsUrl`
+  joins with the first 3D scenery.
 - **`SceneryCatalog`** (`@quest/api`, token `SCENERY_CATALOG`) and **`HttpSceneryCatalog`**
-  (`domain/storage/`) — read the list from the same origin.
-- **`SceneryPage`** (`quest`, route `/ride/scenery`) — renders the list as option cards. Choosing
-  one calls `RIDER_STORE.setScenery(id)` and returns to ride setup.
-- **`OptionCard`** (`@quest/components`, mock block `.option`) — a toggle button with an image,
-  a name and `aria-pressed`.
-- **`resolveScenery(rider, list)`** (`domain/engine/`) — pure helper: the rider's last choice if it
-  is still in the list, otherwise the first scenery.
-- **`RideEngine`** takes the route and the scenery as separate inputs. Nothing in the engine reads
-  the scenery, so resistance, length and laps cannot depend on it; the scenery goes to the
-  renderer only.
+  (`domain/scenery/`) — read the list from the same origin, once for the session. A list that
+  cannot be read, is empty, repeats an ID, or holds a thumbnail that is not a plain file under
+  `scenery/` is refused whole with `SceneryError('unavailable')`. It is bound on the lazy parent
+  route of the rider's pages.
+- **`resolveScenery(rider, list)`** (`domain/scenery/`) — pure helper: the rider's last choice if
+  it is still in the list, otherwise the first scenery.
+- **`NextRide.scenery`** (`quest`) — the next ride's scenery, from `resolveScenery` over the
+  current rider and the list, so it follows the rider's choice as they make it. A list that
+  cannot be read leaves the ride with no scenery to show; it never stops a ride.
+- **`SceneryPage`** (`quest`, route `/routes/:id/ride/scenery`, inside the ride flow so the bike
+  stays connected) — renders the list as option cards in a `fieldset`. Choosing one calls
+  `RIDER_STORE.setScenery(id)` at once and says "<name> chosen. Remembered for your next
+  ride."; Done and the back link return to ride setup. `loading` and `error` are the mocks'.
+- **`OptionCard`** (`@quest/components`, mock block `.option`) — a radio button drawn as a card
+  with a picture, a title and a line of text, as the mock draws it; the cards of one group are
+  one Tab stop and the arrow keys move between them. The chosen card has a check mark and a
+  heavier edge.
+- **Ride setup** — the scenery's picture, its name and Change, above the route; the line under
+  Start ride names the route, the scenery and the length.
+- **The ride** — `RideFlow` binds `RIDE_SCENERY`, the ID of the next ride's scenery, which the
+  recorder reads when the ride starts and writes into the record. Until the 3D scene is built
+  the ride screen shows the scenery's thumbnail, dimmed, behind the cockpit, and the summary
+  shows it behind a hero that is not a new best and names it in the line under the chart.
+- **`RideEngine`** takes the route alone. Nothing in the engine, the resistance controller or
+  the timeline reads the scenery, so resistance, length and laps cannot depend on it; an
+  acceptance test rides one route in two sceneries and compares them.
 
 ### Mocks
 

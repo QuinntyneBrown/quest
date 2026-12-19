@@ -14,6 +14,14 @@
   outline-color: var(--color-cockpit-focus);
 }
 /* Stands in for the 3D scene until it is built: a sky over a road, tinted by the segment. */
+.ride__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A backdrop, not a picture to read: dim enough that the cockpit keeps its contrast. */
+  opacity: 0.3;
+}
 .ride__scene {
   position: absolute;
   inset: 0;

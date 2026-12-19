@@ -58,6 +58,10 @@ export class RidePage {
   get routeStrip() {
     return this.page.getByRole('img', { name: /^Ride progress/ });
   }
+  /** The scenery ridden through, by its ID, as the scene behind the cockpit carries it. */
+  get scene() {
+    return this.page.locator('.ride__scene');
+  }
   /** The app's header, which the ride screen does not have. */
   get appHeader() {
     return this.page.getByRole('banner');

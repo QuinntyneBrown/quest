@@ -13,6 +13,9 @@
     }
   </div>
 }
+@if (photo() && !best()) {
+  <img class="summary-hero__photo" alt="" [src]="photo()" />
+}
 <p class="summary-hero__kicker">{{ kicker() }}</p>
 <h1 class="summary-hero__heading" id="summary-heading">{{ heading() }}</h1>
 <p class="summary-hero__line">{{ line() }}</p>

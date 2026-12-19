@@ -48,3 +48,11 @@ export {
 export { BESTS, type Bests } from './lib/bests';
 export type { RaceStanding, RaceState } from './lib/race';
 export { LEADERBOARD, type Leaderboard, type LeaderboardEntry } from './lib/leaderboard';
+export {
+  RIDE_SCENERY,
+  SCENERY_CATALOG,
+  type Scenery,
+  type SceneryCatalog,
+  SceneryError,
+  type SceneryErrorCode,
+} from './lib/scenery';

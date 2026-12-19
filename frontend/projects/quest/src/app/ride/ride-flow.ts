@@ -1,5 +1,14 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
+import { RIDE_SCENERY } from '@quest/api';
 import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
@@ -31,10 +40,18 @@ import { NextRide } from './next-ride';
   providers: [
     provideBikeLink(),
     provideRideEngine(),
+    NextRide,
+    // The scenery is the ride's backdrop and a line of its record; the engine never reads it.
+    {
+      provide: RIDE_SCENERY,
+      useFactory: () => {
+        const scenery = inject(NextRide).scenery;
+        return computed(() => scenery()?.id ?? null);
+      },
+    },
     provideRideRecorder(),
     provideRaceTracker(),
     BikeSession,
-    NextRide,
   ],
   selector: 'qs-ride-flow',
   styleUrl: './ride-flow.scss',
