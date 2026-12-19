@@ -44,6 +44,43 @@
         <p class="best"><span class="best__value">—</span></p>
         <p class="best__none">Not ridden yet. Finish this route once and it becomes your best.</p>
       }
+      @if (progress(); as progress) {
+        <h3 class="section-label route-details__rides">Your rides on this route</h3>
+        <qs-work-trend
+          [dots]="progress.trend.dots"
+          [line]="progress.trend.line"
+          [label]="progress.trend.label"
+          [words]="progress.trend.words"
+        />
+        <ul class="ride-list">
+          @for (ride of progress.rides; track $index) {
+            <li class="ride-list__item">
+              <!-- &ngsp; keeps a space between the parts, so the row reads "8 Apr 164.2 kJ". -->
+              <span class="ride-list__date">{{ ride.day }}</span>&ngsp;<span
+                class="ride-list__kj"
+                >{{ ride.kj }}</span
+              >&ngsp;<span class="ride-list__unit">kJ</span>&ngsp;<span class="ride-list__tag">
+                @if (ride.endedEarly) {
+                  <qs-tag variant="early">Ended early</qs-tag>
+                } @else if (ride.best) {
+                  <qs-tag variant="pb"
+                    ><qs-icon name="star" size="sm" /><abbr
+                      class="ride-list__abbr"
+                      title="Personal best"
+                      >PB</abbr
+                    ></qs-tag
+                  >
+                }
+              </span>
+            </li>
+          }
+        </ul>
+        @if (progress.total > progress.rides.length) {
+          <p class="ride-list__more">
+            The latest {{ progress.rides.length }} of {{ progress.total }} rides.
+          </p>
+        }
+      }
     </section>
   </div>
 } @else {

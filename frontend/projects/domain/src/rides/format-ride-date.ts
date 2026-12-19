@@ -28,3 +28,11 @@ export function formatRideDay(startedAt: number): string {
   const started = new Date(startedAt);
   return `${DAYS[started.getDay()]} ${started.getDate()} ${MONTHS[started.getMonth()]} ${started.getFullYear()}`;
 }
+
+/** The day a ride was ridden, in short: "8 Apr", with the year when it is not this one. */
+export function formatRideShortDay(startedAt: number, now: number): string {
+  const started = new Date(startedAt);
+  const year =
+    started.getFullYear() === new Date(now).getFullYear() ? '' : ` ${started.getFullYear()}`;
+  return `${started.getDate()} ${MONTHS[started.getMonth()]}${year}`;
+}

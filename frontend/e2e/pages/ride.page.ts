@@ -242,7 +242,16 @@ export class RidePage {
    * first, such as a dialog. It takes well under a second of the ride's time.
    */
   async redrawUntil(shown: () => Promise<boolean>) {
-    for (let nudge = 0; nudge < 25 && !(await shown()); nudge++) await this.redraw();
+    // Up to 5 seconds of real time, for work that does not run on the page's clock, such as a
+    // read from the device. Each nudge moves the ride's clock by a millisecond, so the whole
+    // wait costs the ride at most a fifth of a second.
+    const deadline = Date.now() + 5000;
+    while (!(await shown()) && Date.now() < deadline) {
+      await this.page.clock.runFor(1);
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    // One full frame, so that what has just arrived is drawn.
+    await this.redraw();
   }
   /** Lets the screen redraw while time is held: a held clock holds the redraw too. */
   redraw() {

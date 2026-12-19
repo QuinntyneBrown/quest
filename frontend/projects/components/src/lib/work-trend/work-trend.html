@@ -1,0 +1,23 @@
+<svg
+  class="trend"
+  role="img"
+  [attr.viewBox]="'0 0 ' + width() + ' ' + height()"
+  [attr.aria-label]="words()"
+>
+  @if (line()) {
+    <polyline class="trend__line" [attr.points]="line()" />
+  }
+  @for (dot of dots(); track $index) {
+    <circle
+      class="trend__dot"
+      [class.trend__dot--best]="dot.kind === 'best'"
+      [class.trend__dot--early]="dot.kind === 'early'"
+      [attr.cx]="dot.x"
+      [attr.cy]="dot.y"
+      [attr.r]="dot.kind === 'best' ? 7 : 4.5"
+    />
+  }
+  @if (label(); as label) {
+    <text class="trend__label" text-anchor="middle" [attr.x]="label.x" [attr.y]="label.y">PB</text>
+  }
+</svg>

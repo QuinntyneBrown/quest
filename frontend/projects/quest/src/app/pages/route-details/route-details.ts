@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { BESTS, RIDER_STORE, ROUTE_CATALOG, type Route } from '@quest/api';
+import { CLOCK, RIDER_STORE, RIDE_STORE, ROUTE_CATALOG, type Route } from '@quest/api';
 import { BackLink } from '@quest/components/back-link';
 import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
@@ -17,8 +17,19 @@ import { Panel } from '@quest/components/panel';
 import { ProfileAxis } from '@quest/components/profile-axis';
 import { RouteProfile } from '@quest/components/route-profile';
 import { SegmentLegend } from '@quest/components/segment-legend';
+import { Tag } from '@quest/components/tag';
+import { WorkTrend } from '@quest/components/work-trend';
 import { RouteTimeline, formatClock, routeSummary } from '@quest/domain/engine';
-import { formatRideDay } from '@quest/domain/rides';
+import {
+  type TrendRide,
+  bestOf,
+  formatRideDay,
+  formatRideShortDay,
+  workTrend,
+} from '@quest/domain/rides';
+
+/** How many of the rider's latest rides on a route its details show. */
+const RIDES_SHOWN = 20;
 
 /** Route details: what a route asks, segment by segment, and the way to ride it. */
 @Component({
@@ -33,6 +44,8 @@ import { formatRideDay } from '@quest/domain/rides';
     RouteProfile,
     RouterLink,
     SegmentLegend,
+    Tag,
+    WorkTrend,
   ],
   selector: 'qs-route-details-page',
   styleUrl: './route-details.scss',
@@ -41,7 +54,8 @@ import { formatRideDay } from '@quest/domain/rides';
 export class RouteDetailsPage {
   private readonly catalog = inject(ROUTE_CATALOG);
   private readonly router = inject(Router);
-  private readonly bests = inject(BESTS);
+  private readonly rides = inject(RIDE_STORE);
+  private readonly clock = inject(CLOCK);
   private readonly rider = inject(RIDER_STORE).current;
 
   /** The route's ID, from the address. */
@@ -50,6 +64,16 @@ export class RouteDetailsPage {
   protected readonly route = signal<Route | null>(null);
   /** The rider's best on the route, as it is shown; `null` when they have none. */
   protected readonly best = signal<{ readonly kj: string; readonly set: string } | null>(null);
+  /**
+   * The rider's rides on the route, oldest first, as a trend and a list; `null` when they have
+   * none. Only the latest rides are shown, so the page stays light however often a route is
+   * ridden; `total` is how many there are.
+   */
+  protected readonly progress = signal<{
+    readonly rides: readonly (TrendRide & { readonly kj: string })[];
+    readonly trend: ReturnType<typeof workTrend>;
+    readonly total: number;
+  } | null>(null);
   /** Whether the routes could not be read. */
   protected readonly failed = signal(false);
 
@@ -75,15 +99,32 @@ export class RouteDetailsPage {
     this.failed.set(false);
     this.route.set(null);
     this.best.set(null);
+    this.progress.set(null);
     try {
       const rider = this.rider();
-      const [route, best] = await Promise.all([
+      const [route, onRoute] = await Promise.all([
         this.catalog.get(id),
         // A device whose rides cannot be read still shows the route, with no best.
-        rider ? this.bests.bestFor(rider.id, id).catch(() => null) : null,
+        rider ? this.rides.listOnRoute(rider.id, id).catch(() => []) : [],
       ]);
       // The rider may have moved on to another route while this one was read.
       if (id !== this.id()) return;
+      const best = bestOf(onRoute);
+      if (onRoute.length) {
+        const now = this.clock.now();
+        // Newest first from the store: keep the latest, then turn them oldest first.
+        const rides = onRoute
+          .slice(0, RIDES_SHOWN)
+          .reverse()
+          .map((ride) => ({
+            day: formatRideShortDay(ride.startedAt, now),
+            workEnergyKj: ride.summary.workEnergyKj,
+            kj: ride.summary.workEnergyKj.toFixed(1),
+            endedEarly: ride.summary.endedEarly,
+            best: ride.id === best?.id,
+          }));
+        this.progress.set({ rides, trend: workTrend(rides), total: onRoute.length });
+      }
       if (best)
         this.best.set({
           kj: best.summary.workEnergyKj.toFixed(1),

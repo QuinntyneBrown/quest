@@ -26,8 +26,15 @@ export class RideSetupPage extends BasePage {
     await this.startRide.click();
     // The ride screen is drawn on timers, which stand still with the clock: nudge them along.
     const clock = this.page.locator('.ride-clock__elapsed');
-    for (let nudge = 0; nudge < 30 && !(await clock.isVisible()); nudge++)
-      await this.page.clock.runFor(20);
+    // The screen's code is fetched in real time, however busy the machine, so the wait is in
+    // real time too: up to 10 seconds, each nudge a millisecond of the ride's clock, which
+    // keeps the ride well inside its first second.
+    const deadline = Date.now() + 10_000;
+    while (!(await clock.isVisible()) && Date.now() < deadline) {
+      await this.page.clock.runFor(1);
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    await this.page.clock.runFor(20);
     await clock.waitFor();
   }
   /**

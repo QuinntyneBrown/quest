@@ -48,6 +48,36 @@ export class RouteDetailsPage {
       'Not ridden yet. Finish this route once and it becomes your best.',
     );
   }
+  /** "Your rides on this route": the heading over the trend and the list. */
+  get yourRides() {
+    return this.page.getByRole('heading', { name: 'Your rides on this route' });
+  }
+  /** The trend of work energy by ride: a picture with every ride said in words. */
+  get trend() {
+    return this.page.locator('svg.trend');
+  }
+  get trendDots() {
+    return this.trend.locator('.trend__dot');
+  }
+  /** The dot of the best ride, which is larger and labelled PB. */
+  get trendBest() {
+    return this.trend.locator('.trend__dot--best');
+  }
+  /** The dots of rides that ended early, drawn hollow on the floor of the chart. */
+  get trendEarly() {
+    return this.trend.locator('.trend__dot--early');
+  }
+  get trendLabel() {
+    return this.trend.locator('.trend__label');
+  }
+  /** The rider's rides on the route, oldest first: each "8 Apr 164.2 kJ" with any tag. */
+  get rideRows() {
+    return this.page.locator('.ride-list li');
+  }
+  /** How many of the rider's rides are shown, when there are more than fit. */
+  get ridesShown() {
+    return this.page.locator('.ride-list__more');
+  }
   get rideThisRoute() {
     return this.page.getByRole('link', { name: 'Ride this route' });
   }
