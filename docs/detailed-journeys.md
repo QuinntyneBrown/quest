@@ -49,3 +49,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #56 | Scaffold @quest/world | Add the lazy 3D library: renderer, looping path moved by cadence, and disposal | 4 | Ride through 3D scenery | L2-019, L2-008 | 100% |
 | #57 | First scenery: Lakeside | Build Lakeside Park with the asset pipeline and draw it from the app's own files | 4 | Ride through 3D scenery | L2-019, L2-008 | 100% |
 | #58 | Rider figure | Draw the chosen look as a 3D rider whose cranks turn at the bike's cadence | 3 | Ride through 3D scenery | L2-019, L2-018 | 100% |
+| #59 | Sceneries: Alpine Pass and Coastal Cliffs | Build two more sceneries through the pipeline, with paths that climb and fall | 4 | Ride through 3D scenery | L2-008, L2-019 | 100% |

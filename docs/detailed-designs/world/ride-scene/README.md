@@ -51,7 +51,9 @@ page only, so neither Three.js nor any scenery asset is in the initial bundle.
   `map.json` into `public/scenery/<id>/`. See `tools/blender/README.md`. Lakeside Park is the
   first: a path round a park beside a lake, with willows, rocks, benches, lamps, a skyline
   across the water and sails on it; 36,513 triangles in four draw calls, 694 kB. It has no
-  textures, so KTX2 is not used yet.
+  textures, so KTX2 is not used yet. Alpine Pass and Coastal Cliffs are built by the same script
+  from their own themes, with paths that climb and fall; the other three sceneries are ridden
+  through the test scenery until they are built.
 - **`ScenePath`** (`@quest/world`) — closed Catmull-Rom curve through the scenery's control
   points, sampled into short pieces with their lengths. `pose(distance)` returns the position
   and heading at `distance mod length`, so the rider never reaches an end (L2-008 AC1).

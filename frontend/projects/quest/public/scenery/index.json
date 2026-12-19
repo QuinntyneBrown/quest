@@ -13,14 +13,16 @@
       "name": "Alpine Pass",
       "place": "Meadows and granite under a summer sky",
       "picture": "A road climbing through meadows towards granite peaks.",
-      "thumbnail": "scenery/alpine.jpg"
+      "thumbnail": "scenery/alpine.jpg",
+      "assets": "scenery/alpine"
     },
     {
       "id": "coast",
       "name": "Coastal Cliffs",
       "place": "Gorse, sea air and a lighthouse at golden hour",
       "picture": "A cliff-top road above the sea, with a lighthouse ahead.",
-      "thumbnail": "scenery/coast.jpg"
+      "thumbnail": "scenery/coast.jpg",
+      "assets": "scenery/coast"
     },
     {
       "id": "canyon",
