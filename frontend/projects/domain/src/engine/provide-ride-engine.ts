@@ -1,6 +1,7 @@
 import { DestroyRef, type Provider, effect, inject, untracked } from '@angular/core';
-import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
+import { BIKE_LINK, CLOCK, POWER_MODEL, RIDE_ENGINE } from '@quest/api';
 import { IntensityState } from './intensity';
+import { PowerMeter, estimatePower } from './power-model';
 import { ResistanceController } from './resistance-controller';
 import { RideEngine } from './ride-engine';
 import { SegmentCueTimer } from './segment-cue-timer';
@@ -46,6 +47,16 @@ export function provideRideEngine(): Provider[] {
         );
         inject(DestroyRef).onDestroy(() => controller.dispose());
         return controller;
+      },
+    },
+    // The one power model: the ride screen, the record and the work energy all use it.
+    { provide: POWER_MODEL, useValue: { watts: estimatePower } },
+    {
+      provide: PowerMeter,
+      useFactory: () => {
+        const meter = new PowerMeter(inject(RIDE_ENGINE), inject(BIKE_LINK), inject(POWER_MODEL));
+        inject(DestroyRef).onDestroy(() => meter.dispose());
+        return meter;
       },
     },
     {

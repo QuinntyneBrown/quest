@@ -35,3 +35,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #35 | Reconnect | Pause the ride when the bike drops, look for it for 60 seconds and resume | 3 | Recover a dropped bike | L2-003 | 100% |
 | #43 | Segment cue | Cue each segment start with its kind and target, then settle | 2 | Ride a route | L2-032 | 100% |
 | #44 | Intensity control | Scale work segments with a thermometer from 1 to 10 and log each change | 3 | Change the intensity | L2-024, L2-025 | 100% |
+| #45 | Power model | Estimate power from cadence and resistance and show the live stats | 1 | Record rides on the device | L2-012 | 100% |

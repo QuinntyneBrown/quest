@@ -23,16 +23,21 @@ calibration against a power meter is `<TO SUPPLY>`.
 ## Description
 
 - **`estimatePower(resistance, cadence)`** (`domain/engine/power-model.ts`) — the model above as a
-  pure function. It returns 0 for a cadence of 0 or less and rounds nothing; callers round for
-  display only.
+  pure function ([ADR 0004](../../../adr/0004-power-model.md)). It returns 0 for a cadence of 0 or
+  less and rounds nothing; callers round for display only.
 - **`PowerModel`** (`@quest/api`, token `POWER_MODEL`) — contract with one method, `watts(r, c)`.
-  The app binds the function above. Unit tests prove criterion 2 by sweeping cadence at a fixed
-  resistance and resistance at a fixed cadence.
+  `provideRideEngine()` binds the function above. Unit tests prove criterion 2 by sweeping
+  cadence at a fixed resistance and resistance at a fixed cadence.
+- **`PowerMeter`** (`domain/engine/`) — the one reader of the model during a ride. `watts` is the
+  power now, from the cadence and resistance the bike reports, 0 until it has reported a
+  resistance. At each second of the ride it adds that second's power to `outputJoules` and
+  emits the second with its cadence, resistance and unrounded watts on `second`. It is provided
+  beside the engine and follows the ride from its start; a paused ride adds nothing.
 - **`LiveStats`** (`@quest/components`, mock block `.live-stats`) — power, cadence and output, the
-  watts rounded to whole numbers.
-- **Callers** — `RideRecorder` (record-a-ride) stores the unrounded watts in each sample;
-  `WorkEnergyMeter` (personal-best) sums the same value; the ride page shows it. None of them
-  computes power any other way.
+  watts rounded to whole numbers and the output to a tenth of a kilojoule.
+- **Callers** — the ride page shows `PowerMeter.watts` and `outputJoules`; `RideRecorder`
+  (record-a-ride) stores the unrounded watts of each `second`; `WorkEnergyMeter` (personal-best)
+  sums the same value. None of them computes power any other way.
 
 Both inputs come from the bike: the resistance is the reported value, not the target, so power
 follows what the rider actually pedals against while the bike settles.

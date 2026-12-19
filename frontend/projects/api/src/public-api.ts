@@ -33,3 +33,4 @@ export {
   type RideSecond,
   type RideState,
 } from './lib/ride-engine';
+export { POWER_MODEL, type PowerModel } from './lib/power-model';

@@ -15,6 +15,7 @@
 | Ride through 3D scenery | Watch the rider pedal through looping 3D scenery at your cadence | 15 | 0% |
 | Follow the ride map | Follow your place on the loop and open the full map | 4 | 0% |
 | Change the intensity | Raise or lower intensity to scale work-segment resistance | 3 | 100% |
+| Record rides on the device | Keep each ride on the device, second by second, with its power | 6 | 17% |
 | Race your best | See live whether you are ahead of or behind your best | 4 | 0% |
 | Review a ride | See work energy, new bests, leaderboard place and the power chart | 3 | 0% |
 | Browse ride history | List past rides and see progress on each route | 3 | 0% |

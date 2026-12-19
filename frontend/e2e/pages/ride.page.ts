@@ -86,6 +86,13 @@ export class RidePage {
   get rideEndedEarly() {
     return this.page.getByRole('heading', { name: 'Ride ended early' });
   }
+  /** A live stat by its name: "Power", "Cadence" or "Output", as a number with its unit. */
+  stat(name: 'Power' | 'Cadence' | 'Output') {
+    return this.page
+      .locator('.live-stats div')
+      .filter({ has: this.page.getByText(name, { exact: true }) })
+      .locator('dd');
+  }
   private get intensityPanel() {
     return this.page.getByRole('region', { name: 'Intensity' });
   }

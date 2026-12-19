@@ -17,6 +17,7 @@ import { Btn } from '@quest/components/btn';
 import { BtnRound } from '@quest/components/btn-round';
 import { Icon } from '@quest/components/icon';
 import { Intensity } from '@quest/components/intensity';
+import { LiveStats } from '@quest/components/live-stats';
 import { Resistance } from '@quest/components/resistance';
 import { RideClock } from '@quest/components/ride-clock';
 import { RideLap } from '@quest/components/ride-lap';
@@ -28,6 +29,7 @@ import { SegmentPanel } from '@quest/components/segment-panel';
 import {
   IntensityScale,
   IntensityState,
+  PowerMeter,
   SegmentCueTimer,
   formatClock,
   rideReadout,
@@ -54,6 +56,7 @@ const TIP_MS = 3000;
     BtnRound,
     Icon,
     Intensity,
+    LiveStats,
     Resistance,
     RideClock,
     RideLap,
@@ -76,6 +79,7 @@ export class RidePage {
   private readonly cueTimer = inject(SegmentCueTimer);
   private readonly clock = inject(CLOCK);
   protected readonly intensity = inject(IntensityState);
+  protected readonly power = inject(PowerMeter);
 
   /** What a change of intensity just made will do, for a moment; `null` otherwise. */
   protected readonly tip = signal<string | null>(null);
