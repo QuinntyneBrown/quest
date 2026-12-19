@@ -1,7 +1,15 @@
 export { formatClock } from './format-clock';
 export { type RouteSummary, routeSummary } from './route-summary';
+export {
+  INTENSITY_MAX,
+  INTENSITY_MIN,
+  INTENSITY_START,
+  type IntensityChange,
+  IntensityScale,
+  IntensityState,
+} from './intensity';
 export { provideRideEngine } from './provide-ride-engine';
-export { ResistanceController, clampToRange } from './resistance-controller';
+export { ResistanceController, clampToRange, sentTarget } from './resistance-controller';
 export { RideEngine } from './ride-engine';
 export { type RideReadout, rideReadout } from './ride-readout';
 export { RouteTimeline, type TimelinePart } from './route-timeline';

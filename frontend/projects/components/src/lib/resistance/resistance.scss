@@ -27,6 +27,14 @@
   font-size: 5.5rem;
   font-variant-numeric: tabular-nums;
 }
+.resistance__change {
+  align-self: flex-start;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-cockpit-accent);
+  color: var(--palette-ink-900);
+  font: var(--text-label);
+}
 .resistance__bike {
   display: flex;
   flex-direction: column;

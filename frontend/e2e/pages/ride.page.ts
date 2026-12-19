@@ -86,6 +86,51 @@ export class RidePage {
   get rideEndedEarly() {
     return this.page.getByRole('heading', { name: 'Ride ended early' });
   }
+  private get intensityPanel() {
+    return this.page.getByRole('region', { name: 'Intensity' });
+  }
+  /** The intensity control: a slider from 1 to 10. */
+  get intensity() {
+    return this.intensityPanel.getByRole('slider', { name: 'Intensity' });
+  }
+  get raiseIntensity() {
+    return this.intensityPanel.getByRole('button', { name: 'Raise intensity' });
+  }
+  get lowerIntensity() {
+    return this.intensityPanel.getByRole('button', { name: 'Lower intensity' });
+  }
+  /** One level of the thermometer's tube, to tap. */
+  intensityLevel(level: number) {
+    return this.intensityPanel.locator(`.thermo__level[data-level="${level}"]`);
+  }
+  /** The levels of the tube that are filled. */
+  get filledLevels() {
+    return this.intensityPanel.locator('.thermo__level[data-filled]');
+  }
+  /** The number in the thermometer's bulb. */
+  get intensityBulb() {
+    return this.intensityPanel.locator('.thermo__bulb');
+  }
+  /** What the control says a change will do. */
+  get intensityTip() {
+    return this.intensityPanel.locator('.thermo__tip');
+  }
+  /** Drags along the tube from one level to another, as a finger would. */
+  async dragIntensity(from: number, to: number) {
+    const start = await this.intensityLevel(from).boundingBox();
+    const end = await this.intensityLevel(to).boundingBox();
+    if (!start || !end) throw new Error('The thermometer is not on the screen');
+    const middle = (box: { x: number; y: number; width: number; height: number }) =>
+      [box.x + box.width / 2, box.y + box.height / 2] as const;
+    await this.page.mouse.move(...middle(start));
+    await this.page.mouse.down();
+    await this.page.mouse.move(...middle(end), { steps: 6 });
+    await this.page.mouse.up();
+  }
+  /** The note beside the target resistance: what the intensity is doing to it. */
+  get resistanceChange() {
+    return this.page.locator('.resistance__change');
+  }
   /** The large label shown over the scene when a segment starts. */
   get cue() {
     return this.page.locator('.cue__label');
@@ -112,17 +157,21 @@ export class RidePage {
   }
   /** Whether the cue lies over the target resistance, which it must never cover. */
   cueCoversResistance() {
-    return this.page.evaluate(() => {
+    return this.cueCovers('qs-resistance');
+  }
+  /** Whether the cue lies over a panel of the cockpit. */
+  cueCovers(panel: string) {
+    return this.page.evaluate((panel) => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
       const cue = box('.cue__label');
-      const resistance = box('qs-resistance');
+      const other = box(panel);
       return !(
-        cue.right <= resistance.left ||
-        cue.left >= resistance.right ||
-        cue.bottom <= resistance.top ||
-        cue.top >= resistance.bottom
+        cue.right <= other.left ||
+        cue.left >= other.right ||
+        cue.bottom <= other.top ||
+        cue.top >= other.bottom
       );
-    });
+    }, panel);
   }
   /** A notice over the ride, such as that the bike is back. */
   get notice() {

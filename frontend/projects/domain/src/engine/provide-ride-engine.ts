@@ -1,5 +1,6 @@
 import { DestroyRef, type Provider, effect, inject, untracked } from '@angular/core';
 import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
+import { IntensityState } from './intensity';
 import { ResistanceController } from './resistance-controller';
 import { RideEngine } from './ride-engine';
 import { SegmentCueTimer } from './segment-cue-timer';
@@ -28,9 +29,21 @@ export function provideRideEngine(): Provider[] {
       },
     },
     {
+      provide: IntensityState,
+      useFactory: () => {
+        const intensity = new IntensityState(inject(RIDE_ENGINE));
+        inject(DestroyRef).onDestroy(() => intensity.dispose());
+        return intensity;
+      },
+    },
+    {
       provide: ResistanceController,
       useFactory: () => {
-        const controller = new ResistanceController(inject(RIDE_ENGINE), inject(BIKE_LINK));
+        const controller = new ResistanceController(
+          inject(RIDE_ENGINE),
+          inject(IntensityState),
+          inject(BIKE_LINK),
+        );
         inject(DestroyRef).onDestroy(() => controller.dispose());
         return controller;
       },

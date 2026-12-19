@@ -16,19 +16,32 @@ best. Each change is stored in the ride's record with the second it was made.
 
 ## Description
 
-- **`IntensityScale`** (`domain/engine/`) — pure: `target(segment, level)` returns
-  `round(segment.targetResistance × (1 + 0.1 × (level − 5)))` for a work segment and the route's
-  value for any other kind. The resistance controller clamps the result to the bike's range.
+- **`IntensityScale`** (`domain/engine/`) — pure: `factor(level)` is `1 + 0.1 × (level − 5)`;
+  `target(entry, level)` returns `round(entry.targetResistance × factor)` for a work segment and
+  the route's value for any other kind; `change(level)` is the change in words, such as "+20%".
   Level 7 on a target of 20 gives 24.
+- **`sentTarget(entry, level, range)`** (`domain/engine/`) — the scaled target clamped to the
+  bike's range. The resistance controller sends it and the ride screen, the cue and the
+  reconnect sheet show it, so what is shown is what was sent.
 - **`IntensityState`** (`domain/engine/`) — the level as a signal, 5 at every ride start, with
-  `raise()` and `lower()` that do nothing at 10 and 1. Each change appends
-  `{ second, level }` to the record's intensity log and, during a work segment, asks the
-  controller to resend the scaled target at once, within 1 second.
-- **`Thermometer`** (`@quest/components`, selector `qs-intensity`, mock block `.thermo`) — the
-  tube of ten levels, the bulb with the number, raise and lower buttons of 52 px. The tube is
-  `role="slider"` with `aria-valuemin="1"`, `aria-valuemax="10"`, `aria-valuenow` and
-  `aria-valuetext="7 of 10"`. Arrow keys, a tap on a level and a vertical drag (pointer events)
-  each emit `levelChange`. Colour runs from cool through lime to hot, and the number always shows.
+  `raise()`, `lower()` and `set(level)` that do nothing past 10 and 1. Each change appends
+  `{ second, level }` to `log`, which the ride's record saves (L2-025 AC2), and emits on
+  `changed`. It is provided beside the engine by `provideRideEngine()`.
+- **`ResistanceController`** — on `changed` during a work segment of a running ride it sends the
+  scaled target at once, within the second. A change made while the ride is paused or waiting
+  for its bike is held, and sent with the ride's next second, so nothing is sent while paused
+  (L2-010). Outside a work segment a change sends nothing; the next work segment is scaled.
+- **`Intensity`** (`@quest/components`, selector `qs-intensity`, mock block `.thermo`) — the tube
+  of ten levels, the bulb with the number, raise and lower buttons of 52 px (44 px on a phone).
+  The tube is `role="slider"` with `aria-valuemin="1"`, `aria-valuemax="10"`, `aria-valuenow`
+  and `aria-valuetext="7 of 10"`. The buttons and the arrow keys emit `raise` and `lower`, which
+  are steps, so two presses in quick succession count as two; Home, End, a tap on a level and a
+  vertical drag (pointer events) emit `levelChange`. Each level has its own colour, from cool
+  through lime to hot (`--color-step-1` to `--color-step-10`), and the number always shows.
+- **On the ride screen** — for 3 seconds after a change the control says what it will do: "Work
+  +20% from now on" during a work segment, "Applies to your next Work segment" otherwise. Under
+  the target resistance a note says what the intensity is doing to it: "Work +20%", or "Bike
+  maximum" when the scaled target is above the bike's range.
 - **Comparison** — the work energy of a ride is compared with the best as recorded
   (personal-best); intensity takes no part in the comparison.
 

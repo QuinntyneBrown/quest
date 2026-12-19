@@ -2,6 +2,7 @@ import type { DialogRef } from '@angular/cdk/dialog';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Injector,
   computed,
   effect,
@@ -10,11 +11,12 @@ import {
   untracked,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BIKE_LINK, RIDE_ENGINE } from '@quest/api';
+import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
 import { Ble } from '@quest/components/ble';
 import { Btn } from '@quest/components/btn';
 import { BtnRound } from '@quest/components/btn-round';
 import { Icon } from '@quest/components/icon';
+import { Intensity } from '@quest/components/intensity';
 import { Resistance } from '@quest/components/resistance';
 import { RideClock } from '@quest/components/ride-clock';
 import { RideLap } from '@quest/components/ride-lap';
@@ -23,13 +25,20 @@ import { RideSheet } from '@quest/components/ride-sheet';
 import { RouteStrip } from '@quest/components/route-strip';
 import { SegmentCue } from '@quest/components/segment-cue';
 import { SegmentPanel } from '@quest/components/segment-panel';
-import { SegmentCueTimer, clampToRange, formatClock, rideReadout } from '@quest/domain/engine';
+import {
+  IntensityScale,
+  IntensityState,
+  SegmentCueTimer,
+  formatClock,
+  rideReadout,
+  sentTarget,
+} from '@quest/domain/engine';
 import { openDialog } from '../../dialogs/open-dialog';
 import type { PauseResult } from '../../dialogs/pause/pause';
 import { NextRide } from '../../ride/next-ride';
 
-/** The range taken for a bike that has not reported one. */
-const ASSUMED_RANGE = { min: 1, max: 32 };
+/** How long the control says what a change of intensity will do. */
+const TIP_MS = 3000;
 
 /**
  * The ride screen: the cockpit over the scene. It binds the engine's and the link's signals to
@@ -44,6 +53,7 @@ const ASSUMED_RANGE = { min: 1, max: 32 };
     Btn,
     BtnRound,
     Icon,
+    Intensity,
     Resistance,
     RideClock,
     RideLap,
@@ -64,6 +74,12 @@ export class RidePage {
   protected readonly link = inject(BIKE_LINK);
   protected readonly route = inject(NextRide).route;
   private readonly cueTimer = inject(SegmentCueTimer);
+  private readonly clock = inject(CLOCK);
+  protected readonly intensity = inject(IntensityState);
+
+  /** What a change of intensity just made will do, for a moment; `null` otherwise. */
+  protected readonly tip = signal<string | null>(null);
+  private clearTip: (() => void) | null = null;
 
   /** What the screen reads off the ride at this second; `null` until a ride has started. */
   protected readonly view = computed(() => {
@@ -71,6 +87,8 @@ export class RidePage {
     const readout = rideReadout(this.engine.entries(), elapsed);
     if (!readout) return null;
     const { entry, next } = readout;
+    const level = this.intensity.level();
+    const range = this.link.range();
     return {
       ...readout,
       elapsed,
@@ -78,11 +96,13 @@ export class RidePage {
       rideLeft: formatClock(readout.rideLeft),
       segmentLeft: formatClock(readout.segmentLeft),
       progress: `Ride progress: ${formatClock(elapsed)} of ${formatClock(readout.length)}`,
-      // The target is what was sent to the bike: the route's value, within the bike's range.
-      target: clampToRange(entry.targetResistance, this.link.range() ?? ASSUMED_RANGE),
+      // The target is what was sent to the bike: the route's value, scaled by the intensity
+      // if it is a work segment, within the bike's range.
+      target: sentTarget(entry, level, range),
+      change: this.changeFor(entry, level),
       next: next && {
         kind: next.kind,
-        targetResistance: clampToRange(next.targetResistance, this.link.range() ?? ASSUMED_RANGE),
+        targetResistance: sentTarget(next, level, range),
         length: formatClock(next.seconds),
       },
     };
@@ -95,7 +115,7 @@ export class RidePage {
   protected readonly cue = computed(() => {
     const entry = this.cueTimer.cue();
     if (!entry || this.engine.state() !== 'running') return null;
-    const target = clampToRange(entry.targetResistance, this.link.range() ?? ASSUMED_RANGE);
+    const target = sentTarget(entry, this.intensity.level(), this.link.range());
     return { kind: entry.kind, target, words: SegmentCue.announcement(entry.kind, target) };
   });
 
@@ -112,6 +132,7 @@ export class RidePage {
       const resumed = this.engine.state() === 'running';
       untracked(() => (waiting ? this.showReconnect() : this.hideReconnect(resumed)));
     });
+    inject(DestroyRef).onDestroy(() => this.hideTip());
     if (this.engine.state() === 'ready')
       void inject(Router).navigate(['..'], {
         relativeTo: inject(ActivatedRoute),
@@ -184,5 +205,46 @@ export class RidePage {
     const target = this.view()?.target;
     if (resumed && target !== undefined)
       this.notice.set(`Bike reconnected. Target resistance ${target} sent again.`);
+  }
+
+  /** Sets the intensity the rider asked for, and says for a moment what it will do. */
+  protected setIntensity(level: number): void {
+    const before = this.intensity.level();
+    this.intensity.set(level);
+    if (this.intensity.level() === before) return;
+    const change = IntensityScale.change(this.intensity.level());
+    const working = this.engine.entry()?.kind === 'work';
+    this.tip.set(
+      working
+        ? change
+          ? `Work ${change} from now on`
+          : 'Work as the route has it from now on'
+        : 'Applies to your next Work segment',
+    );
+    this.clearTip?.();
+    this.clearTip = this.clock.every(TIP_MS, () => this.hideTip());
+  }
+
+  private hideTip(): void {
+    this.clearTip?.();
+    this.clearTip = null;
+    this.tip.set(null);
+  }
+
+  /** What the intensity is doing to a work segment's target; `null` when it does nothing. */
+  private changeFor(
+    entry: { kind: string; targetResistance: number },
+    level: number,
+  ): string | null {
+    if (entry.kind !== 'work') return null;
+    const asked = IntensityScale.target(
+      { kind: 'work', targetResistance: entry.targetResistance },
+      level,
+    );
+    const range = this.link.range();
+    if (range && asked > range.max) return 'Bike maximum';
+    if (range && asked < range.min) return 'Bike minimum';
+    const change = IntensityScale.change(level);
+    return change && `Work ${change}`;
   }
 }

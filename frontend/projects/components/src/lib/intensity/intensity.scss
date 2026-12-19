@@ -1,0 +1,155 @@
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+.thermo__label {
+  font: var(--text-overline);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-cockpit-muted);
+}
+.thermo__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-cockpit-control);
+  color: var(--color-cockpit-fg);
+  cursor: pointer;
+}
+.thermo__step:hover {
+  background: var(--color-cockpit-control-hover);
+}
+.thermo__step:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.thermo__step:focus-visible,
+.thermo__tube:focus-visible {
+  outline-color: var(--color-cockpit-focus);
+  border-radius: var(--radius-full);
+}
+.thermo__tube {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  width: 3rem;
+  min-height: 9rem;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-cockpit-control);
+  cursor: pointer;
+  /* A drag along the tube sets the level; it must not scroll the page. */
+  touch-action: none;
+  user-select: none;
+}
+.thermo__level {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 1.1rem;
+  border-radius: var(--radius-sm);
+  font: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  color: var(--color-cockpit-muted);
+}
+.thermo__level:first-child {
+  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-full) var(--radius-full);
+}
+.thermo__level:last-child {
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-sm) var(--radius-sm);
+}
+.thermo__level[data-filled],
+.thermo__bulb {
+  background: var(--heat);
+  color: var(--palette-ink-900);
+}
+.thermo__bulb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: var(--radius-full);
+  font: var(--text-metric-md);
+  font-weight: var(--font-weight-heavy);
+  box-shadow: 0 0 0 4px var(--color-cockpit-panel);
+}
+:host([data-moving]) .thermo__bulb {
+  box-shadow:
+    0 0 0 4px var(--color-cockpit-panel),
+    0 0 0 7px var(--color-cockpit-accent);
+}
+.thermo__tip {
+  position: absolute;
+  right: calc(100% + var(--space-3));
+  top: 50%;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: 13rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-cockpit-accent);
+  color: var(--palette-ink-900);
+  font: var(--text-label);
+}
+/* The heat of each level: cool at 1, lime at 5, hot at 10. */
+[data-level='1'] {
+  --heat: var(--color-step-1);
+}
+[data-level='2'] {
+  --heat: var(--color-step-2);
+}
+[data-level='3'] {
+  --heat: var(--color-step-3);
+}
+[data-level='4'] {
+  --heat: var(--color-step-4);
+}
+[data-level='5'] {
+  --heat: var(--color-step-5);
+}
+[data-level='6'] {
+  --heat: var(--color-step-6);
+}
+[data-level='7'] {
+  --heat: var(--color-step-7);
+}
+[data-level='8'] {
+  --heat: var(--color-step-8);
+}
+[data-level='9'] {
+  --heat: var(--color-step-9);
+}
+[data-level='10'] {
+  --heat: var(--color-step-10);
+}
+@media (max-width: 47.99rem) and (max-aspect-ratio: 1/1) {
+  .thermo__step {
+    width: var(--target-min);
+    height: var(--target-min);
+  }
+  .thermo__bulb {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: var(--font-size-metric-sm);
+  }
+  .thermo__tube {
+    width: 2.5rem;
+    min-height: 7rem;
+  }
+}

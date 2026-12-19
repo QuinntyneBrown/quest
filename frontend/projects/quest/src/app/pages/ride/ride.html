@@ -66,6 +66,16 @@
           [next]="view.next"
         />
       }
+      @if (engine.state() !== 'finished' && engine.state() !== 'ended-early') {
+        <qs-intensity
+          class="cockpit__intensity"
+          [level]="intensity.level()"
+          [tip]="tip()"
+          (levelChange)="setIntensity($event)"
+          (raise)="setIntensity(intensity.level() + 1)"
+          (lower)="setIntensity(intensity.level() - 1)"
+        />
+      }
       <!-- The cue is for the eye; the announcer says the change once to a screen reader. -->
       <div class="cockpit__cue" aria-hidden="true">
         @if (cue(); as cue) {
@@ -77,6 +87,7 @@
         <qs-resistance
           class="cockpit__resistance"
           [target]="view.target"
+          [change]="view.change"
           [bike]="link.resistance()"
         />
       </div>
