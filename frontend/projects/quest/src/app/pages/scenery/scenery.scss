@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.page__lede {
+  color: var(--color-fg-muted);
+  font: var(--text-body-lg);
+  margin-top: var(--space-2);
+}
+.option-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.choice-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding: var(--space-4) 0;
+  background: linear-gradient(transparent, var(--color-bg-canvas) 30%);
+}
+.choice-bar__status {
+  color: var(--color-fg-muted);
+}
+.scenery__skeleton {
+  display: block;
+  aspect-ratio: 16 / 13;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-subtle-hover) 37%,
+    var(--color-bg-subtle) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer calc(var(--duration-deliberate) * 2.8) var(--ease-standard) infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scenery__skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,44 @@
+<a qs-back-link routerLink="..">Ride setup</a>
+<h1 class="page__title">Choose a scenery</h1>
+<p class="page__lede">Scenery doesn’t change your workout. {{ route() }}</p>
+@if (failed()) {
+  <qs-empty icon="warning" tone="error" headingLevel="p" heading="The sceneries couldn’t be loaded">
+    Your ride keeps its scenery. Try again, or go back and start riding.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load()">
+      <qs-icon name="retry" />Try again
+    </button>
+    <a slot="actions" qs-btn routerLink="..">Back to ride setup</a>
+  </qs-empty>
+} @else if (sceneries(); as list) {
+  <fieldset class="option-grid">
+    <legend class="visually-hidden">Scenery</legend>
+    @for (scenery of list; track scenery.id) {
+      <qs-option-card
+        group="scenery"
+        [value]="scenery.id"
+        [heading]="scenery.name"
+        [text]="scenery.place"
+        [image]="scenery.thumbnail"
+        [checked]="scenery.id === chosen()?.id"
+        (choose)="choose($event)"
+      />
+    }
+  </fieldset>
+  <div class="choice-bar">
+    <p class="choice-bar__status" role="status">
+      @if (notKept()) {
+        Your choice couldn’t be kept on this device. Try again.
+      } @else if (chosen(); as scenery) {
+        {{ scenery.name }} chosen. Remembered for your next ride.
+      }
+    </p>
+    <a qs-btn variant="primary" size="lg" routerLink="..">Done</a>
+  </div>
+} @else {
+  <div class="option-grid" aria-busy="true">
+    <span class="visually-hidden">Loading the sceneries</span>
+    @for (card of [1, 2, 3, 4, 5, 6]; track card) {
+      <span class="scenery__skeleton"></span>
+    }
+  </div>
+}

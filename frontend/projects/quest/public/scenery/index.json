@@ -1,0 +1,46 @@
+{
+  "sceneries": [
+    {
+      "id": "lakeside",
+      "name": "Lakeside Park",
+      "place": "Willows, rocks and a long view across the water",
+      "picture": "A path under willows beside the lake.",
+      "thumbnail": "scenery/lakeside.jpg"
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine Pass",
+      "place": "Meadows and granite under a summer sky",
+      "picture": "A road climbing through meadows towards granite peaks.",
+      "thumbnail": "scenery/alpine.jpg"
+    },
+    {
+      "id": "coast",
+      "name": "Coastal Cliffs",
+      "place": "Gorse, sea air and a lighthouse at golden hour",
+      "picture": "A cliff-top road above the sea, with a lighthouse ahead.",
+      "thumbnail": "scenery/coast.jpg"
+    },
+    {
+      "id": "canyon",
+      "name": "Desert Canyon",
+      "place": "Red rock walls glowing at dusk",
+      "picture": "A road between red rock walls at dusk.",
+      "thumbnail": "scenery/canyon.jpg"
+    },
+    {
+      "id": "forest",
+      "name": "Forest Trail",
+      "place": "Old pines, ferns and morning mist",
+      "picture": "A trail through old pines in morning mist.",
+      "thumbnail": "scenery/forest.jpg"
+    },
+    {
+      "id": "city",
+      "name": "River City at Night",
+      "place": "Towers and street lamps along the water",
+      "picture": "A riverside road at night, under towers and street lamps.",
+      "thumbnail": "scenery/city.jpg"
+    }
+  ]
+}

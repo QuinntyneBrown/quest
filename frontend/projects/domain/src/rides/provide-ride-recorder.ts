@@ -1,5 +1,5 @@
 import { DestroyRef, type Provider, computed, inject, signal } from '@angular/core';
-import { BIKE_LINK, CLOCK, RIDER_STORE, RIDE_ENGINE, RIDE_STORE } from '@quest/api';
+import { BIKE_LINK, CLOCK, RIDER_STORE, RIDE_ENGINE, RIDE_SCENERY, RIDE_STORE } from '@quest/api';
 import { IntensityState } from '../engine/intensity';
 import { PowerMeter } from '../engine/power-model';
 import { RideRecorder } from './ride-recorder';
@@ -22,8 +22,8 @@ export function provideRideRecorder(): Provider[] {
           inject(BIKE_LINK),
           {
             riderId: computed(() => riders.current()?.id ?? null),
-            // No scenery can be chosen yet; the record keeps the place for it.
-            sceneryId: signal(null),
+            // The scenery is read when the ride starts; a flow that binds none records none.
+            sceneryId: inject(RIDE_SCENERY, { optional: true }) ?? signal(null),
           },
           inject(RIDE_STORE),
           inject(CLOCK),

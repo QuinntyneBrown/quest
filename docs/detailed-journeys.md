@@ -44,3 +44,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #51 | Ride summary | Show what a ride came to after it ends, and any past ride read-only | 3 | Review a ride | L2-013, L2-015, L2-025 | 100% |
 | #52 | Progress over time on a route | Show the rider's work energy on a route by date as a trend and a list, with the best marked | 2 | Browse ride history | L2-017 | 100% |
 | #53 | Leaderboard and moving up | Rank the device's riders by their best on a route, and name a new place on the summary | 3 | Compare on the leaderboard | L2-031 | 100% |
+| #54 | Choose a scenery | List the sceneries as option cards, keep the rider's choice and use it for the next ride | 2 | Choose a scenery | L2-007 | 100% |

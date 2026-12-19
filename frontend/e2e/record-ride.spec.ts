@@ -36,7 +36,11 @@ test('@critical a ride that is ended is kept on the device with what it came to'
   // average and maximum power and cadence, the output in kJ and whether it ended early
   await expect.poll(async () => (await device.rides())[0]?.status).toBe('closed');
   const [record] = await device.rides();
-  expect(record).toMatchObject({ riderId: 'rider-1', routeId: 'pyramid-30', sceneryId: null });
+  expect(record).toMatchObject({
+    riderId: 'rider-1',
+    routeId: 'pyramid-30',
+    sceneryId: 'lakeside',
+  });
   expect(Math.abs(record.startedAt - started)).toBeLessThan(2000);
   expect(record.summary).toMatchObject({
     duration: 30,

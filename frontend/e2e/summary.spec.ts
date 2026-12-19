@@ -83,7 +83,7 @@ test('@critical a finished ride that beats the best says it is a new personal be
   await expect(summary.powerAxis).toHaveText(['0:00', '10:00', '20:00', '30:00']);
   // And the intensity it was ridden at, and when
   await expect(summary.meta).toHaveText(
-    'Pyramid 30 · Intensity 5 → 8 at 0:10 · Wed 14 May 2025, 07:10',
+    'Pyramid 30 · Lakeside Park · Intensity 5 → 8 at 0:10 · Wed 14 May 2025, 07:10',
   );
   // The celebration goes for a rider who asked for less motion
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -108,7 +108,9 @@ test('the first finished ride on a route is a new personal best', async ({
     'Your first ride on Pyramid 30 sets the mark to beat. You are 2nd of 2 on this route.',
   );
   await expect(summary.confetti).toBeVisible();
-  await expect(summary.meta).toHaveText('Pyramid 30 · Intensity 5 · Wed 14 May 2025, 07:10');
+  await expect(summary.meta).toHaveText(
+    'Pyramid 30 · Lakeside Park · Intensity 5 · Wed 14 May 2025, 07:10',
+  );
 });
 
 test('a finished ride that does not beat the best says how close it came', async ({

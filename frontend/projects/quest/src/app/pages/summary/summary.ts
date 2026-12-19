@@ -16,8 +16,10 @@ import {
   RIDER_STORE,
   RIDE_STORE,
   ROUTE_CATALOG,
+  SCENERY_CATALOG,
   type RideSample,
   type Route,
+  type Scenery,
 } from '@quest/api';
 import { BackLink } from '@quest/components/back-link';
 import { Btn } from '@quest/components/btn';
@@ -46,6 +48,8 @@ interface Loaded {
   /** The route ridden; `null` when Quest no longer ships it. */
   readonly route: Route | null;
   readonly samples: readonly RideSample[];
+  /** The scenery ridden through; `null` for a ride with none, or one no longer shipped. */
+  readonly scenery: Scenery | null;
   readonly standing: RideStanding;
   /** The rider's place on the route's leaderboard now; `null` when they are not on it. */
   readonly place: number | null;
@@ -85,6 +89,7 @@ export class SummaryPage {
   private readonly rides = inject(RIDE_STORE);
   private readonly board = inject(LEADERBOARD);
   private readonly catalog = inject(ROUTE_CATALOG);
+  private readonly sceneries = inject(SCENERY_CATALOG);
   private readonly rider = inject(RIDER_STORE).current;
   private readonly router = inject(Router);
 
@@ -101,7 +106,7 @@ export class SummaryPage {
   protected readonly view = computed(() => {
     const loaded = this.loaded();
     if (!loaded) return null;
-    const { ride, route, samples } = loaded;
+    const { ride, route, samples, scenery } = loaded;
     const { summary } = ride;
     const name = route?.name ?? ride.routeId;
     const timeline = route ? RouteTimeline.of(route) : null;
@@ -131,8 +136,10 @@ export class SummaryPage {
       stats,
       chart,
       axis: chartAxis(length).map((second) => formatClock(second)),
+      photo: scenery?.thumbnail ?? '',
       meta: [
         name,
+        ...(scenery ? [scenery.name] : []),
         formatIntensity(summary.intensity),
         // The day in full with its time, whenever the summary is read.
         `${formatRideDay(ride.startedAt)}, ${formatRideDate(ride.startedAt, ride.startedAt).split(', ')[1]}`,
@@ -157,12 +164,14 @@ export class SummaryPage {
       }
       // A leaderboard that cannot be read names no place; the ride is still shown.
       const noBoard = (): LeaderboardEntry[] => [];
-      const [route, samples, onRoute, board, before] = await Promise.all([
+      const [route, samples, onRoute, board, before, sceneries] = await Promise.all([
         this.catalog.get(ride.routeId),
         this.rides.samples(id),
         this.rides.listOnRoute(ride.riderId, ride.routeId),
         this.board.forRoute(ride.routeId).catch(noBoard),
         this.board.forRoute(ride.routeId, { excludingRideId: id }).catch(noBoard),
+        // A summary without its scenery's name and picture is still the ride's summary.
+        this.sceneries.list().catch((): Scenery[] => []),
       ]);
       if (id !== this.id()) return;
       const placeIn = (entries: LeaderboardEntry[]) =>
@@ -171,6 +180,7 @@ export class SummaryPage {
         ride,
         route,
         samples,
+        scenery: sceneries.find((scenery) => scenery.id === ride.sceneryId) ?? null,
         standing: summarize(ride, onRoute),
         place: placeIn(board),
         placeBefore: placeIn(before),

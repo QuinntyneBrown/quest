@@ -21,7 +21,11 @@ export class RideSetupPage extends BasePage {
    * a second of the ride could already have gone by.
    */
   async startRideOnBike() {
-    await this.connectBike();
+    // A spec may have connected the bike already, to look at ride setup first.
+    // Wait until the bike panel shows which it is, then connect only if it is not.
+    const connected = this.linkState.filter({ hasText: 'Connected' });
+    await this.connect.or(connected).first().waitFor();
+    if (await this.connect.isVisible()) await this.connectBike();
     await this.holdTime();
     await this.startRide.click();
     // The ride screen is drawn on timers, which stand still with the clock: nudge them along.
@@ -69,6 +73,17 @@ export class RideSetupPage extends BasePage {
   }
   get routeProfile() {
     return this.route.getByRole('img');
+  }
+  /** The scenery of the next ride, by name. */
+  get sceneryName() {
+    return this.page.locator('.scenery-hero__name');
+  }
+  /** The picture of the scenery, said in words. */
+  get sceneryPicture() {
+    return this.page.locator('.scenery-hero img');
+  }
+  get changeScenery() {
+    return this.page.getByRole('link', { name: 'Change scenery' });
   }
   get changeRoute() {
     return this.route.getByRole('link', { name: 'Change route' });

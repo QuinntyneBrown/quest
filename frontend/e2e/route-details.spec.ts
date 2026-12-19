@@ -92,7 +92,7 @@ test('Start ride waits for the bike, and says why', async ({ page }) => {
   await expect(setup.startNote).toHaveText('Connect your bike to start');
   await setup.connectBike();
   await expect(setup.startRide).toBeEnabled();
-  await expect(setup.startNote).toHaveText('Pyramid 30 · 30 min');
+  await expect(setup.startNote).toHaveText('Pyramid 30 · Lakeside Park · 30 min');
 });
 
 test.describe('a browser without Web Bluetooth', () => {
