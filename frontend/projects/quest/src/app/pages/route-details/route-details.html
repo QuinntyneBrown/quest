@@ -1,0 +1,38 @@
+<a qs-back-link routerLink="/">Routes</a>
+@if (failed()) {
+  <qs-empty icon="warning" tone="error" heading="Quest couldn't load this route">
+    The routes ship with Quest, so this should not happen. Check that Quest finished installing,
+    then try again.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load(id())">
+      <qs-icon name="retry" />Try again
+    </button>
+  </qs-empty>
+} @else if (view(); as view) {
+  <div class="route-head">
+    <div>
+      <h1 class="route-head__name">{{ view.route.name }}</h1>
+      <p class="route-head__meta">
+        {{ view.summary.minutes }} min · {{ view.summary.laps }}
+        {{ view.summary.laps === 1 ? 'lap' : 'laps' }} · {{ view.summary.workSegments }} Work
+        {{ view.summary.workSegments === 1 ? 'segment' : 'segments' }}
+      </p>
+      <p class="route-head__description">{{ view.route.description }}</p>
+    </div>
+    <a qs-btn variant="primary" size="xl" [routerLink]="['/routes', view.route.id, 'ride']">
+      <qs-icon name="play" />Ride this route
+    </a>
+  </div>
+  <qs-panel
+    class="route-details__profile"
+    label="Target resistance, segment by segment"
+    labelId="route-profile"
+  >
+    <qs-segment-legend slot="action" />
+    <qs-route-profile size="lg" [bars]="view.bars" [label]="view.profile" />
+    <qs-profile-axis [parts]="view.parts" />
+  </qs-panel>
+} @else {
+  <div class="route-details__loading" aria-busy="true">
+    <span class="visually-hidden">Loading the route</span>
+  </div>
+}

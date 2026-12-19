@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+.route-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.route-head__name {
+  font: var(--text-display);
+  letter-spacing: var(--letter-spacing-tightest);
+}
+.route-head__meta {
+  font: var(--text-label);
+  margin-top: var(--space-2);
+}
+.route-head__description {
+  color: var(--color-fg-muted);
+  margin-top: var(--space-2);
+}
+.route-details__profile {
+  margin-top: var(--space-8);
+}
+.route-details__loading {
+  min-height: 20rem;
+}

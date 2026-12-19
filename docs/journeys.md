@@ -6,7 +6,7 @@
 | Choose who's riding | Add a rider or pick one from the household before riding | 7 | 100% |
 | Open in an unsupported browser | Learn that Quest needs Chrome or Edge to ride | 1 | 100% |
 | Connect the bike | Pair the bike through the browser picker and see it connected | 6 | 100% |
-| Choose a route | Browse routes with their profiles and open a route's details | 9 | 67% |
+| Choose a route | Browse routes with their profiles and open a route's details | 9 | 100% |
 | Choose a scenery | Pick the scenery to ride through on the next ride | 2 | 0% |
 | Choose a look | Pick how the on-screen rider looks | 3 | 0% |
 | Ride a route | Ride a route with the bike's resistance set for each segment | 8 | 0% |

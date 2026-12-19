@@ -12,6 +12,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     '[class.btn--ghost]': "variant() === 'ghost'",
     '[class.btn--icon]': 'iconOnly()',
     '[class.btn--lg]': "size() === 'lg'",
+    '[class.btn--xl]': "size() === 'xl'",
     '[class.btn--block]': 'block()',
   },
   selector: 'button[qs-btn], a[qs-btn]',
@@ -20,7 +21,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class Btn {
   readonly variant = input<'default' | 'primary' | 'ghost'>('default');
-  readonly size = input<'md' | 'lg'>('md');
+  readonly size = input<'md' | 'lg' | 'xl'>('md');
   /** As wide as what holds it. */
   readonly block = input(false);
   /** A square button that holds an icon alone; give it an `aria-label`. */

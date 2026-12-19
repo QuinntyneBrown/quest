@@ -1,6 +1,10 @@
 :host {
   display: block;
   height: 3rem;
+  container-type: inline-size;
+}
+:host(.profile--lg) {
+  height: 10.5rem;
 }
 .profile__chart {
   display: block;
@@ -10,12 +14,30 @@
 .profile__bar {
   fill: var(--segment-color);
 }
-/* The hatch is drawn in screen pixels, whatever the bars are stretched to. */
-.profile__hatch {
-  vector-effect: non-scaling-stroke;
-}
 .profile__stripe {
   fill: rgb(255 255 255 / 0.42);
+}
+.profile__target {
+  fill: var(--color-fg-default);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  text-anchor: middle;
+}
+.profile__icon {
+  fill: none;
+  stroke: var(--color-fg-on-segment);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Where the bars are too narrow to hold them, the numbers and icons go; the legend, the
+   hatching and the words of the picture's name still tell the kinds apart. */
+@container (max-width: 44rem) {
+  .profile__target,
+  .profile__icon {
+    display: none;
+  }
 }
 [data-kind='warm-up'] {
   --segment-color: var(--color-segment-warm-up);

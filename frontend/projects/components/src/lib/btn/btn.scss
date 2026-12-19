@@ -74,6 +74,12 @@
   padding-inline: var(--space-6);
   font-size: var(--font-size-lg);
 }
+:host(.btn--xl) {
+  min-height: 4rem;
+  padding-inline: var(--space-8);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-lg);
+}
 :host(.btn--block) {
   display: flex;
   width: 100%;

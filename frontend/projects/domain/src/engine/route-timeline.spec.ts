@@ -101,4 +101,27 @@ describe('RouteTimeline', () => {
     const timeline = RouteTimeline.of(route(2, [segment('work', 30), segment('recovery', 30)]));
     expect(timeline.entries.map((entry) => entry.index)).toEqual([0, 1, 2, 3]);
   });
+
+  it('divides the ride into the warm-up, each lap and the cool-down, for the lap ruler', () => {
+    const timeline = RouteTimeline.of(
+      route(3, [
+        segment('warm-up', 300),
+        segment('work', 60),
+        segment('recovery', 340),
+        segment('cool-down', 300),
+      ]),
+    );
+    expect(timeline.parts).toEqual([
+      { label: 'Warm-up', start: 0, seconds: 300 },
+      { label: 'Lap 1', start: 300, seconds: 400 },
+      { label: 'Lap 2', start: 700, seconds: 400 },
+      { label: 'Lap 3', start: 1100, seconds: 400 },
+      { label: 'Cool-down', start: 1500, seconds: 300 },
+    ]);
+  });
+
+  it('leaves out of the ruler a warm-up or a cool-down the route does not have', () => {
+    const timeline = RouteTimeline.of(route(2, [segment('work', 30), segment('recovery', 30)]));
+    expect(timeline.parts.map((part) => part.label)).toEqual(['Lap 1', 'Lap 2']);
+  });
 });

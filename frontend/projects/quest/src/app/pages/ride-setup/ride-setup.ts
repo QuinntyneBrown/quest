@@ -1,28 +1,54 @@
-import { ChangeDetectionStrategy, Component, Injector, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injector,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BIKE_LINK, BLUETOOTH_SUPPORT } from '@quest/api';
 import { BikeStatus } from '@quest/components/bike-status';
 import { Btn } from '@quest/components/btn';
 import { Icon } from '@quest/components/icon';
+import { LinkAction } from '@quest/components/link-action';
 import { Panel } from '@quest/components/panel';
+import { RouteProfile } from '@quest/components/route-profile';
 import { isSimulated } from '@quest/domain/bluetooth';
+import { RouteTimeline, routeSummary } from '@quest/domain/engine';
 import { openDialog } from '../../dialogs/open-dialog';
+import { NextRide } from '../../ride/next-ride';
 
-/** Ride setup: what the ride needs before it starts. So far, the bike. */
+/** Ride setup: what the next ride will be, and what it needs before it starts. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BikeStatus, Btn, Icon, Panel],
+  imports: [BikeStatus, Btn, Icon, LinkAction, Panel, RouteProfile, RouterLink],
   selector: 'qs-ride-setup-page',
   styleUrl: './ride-setup.scss',
   templateUrl: './ride-setup.html',
 })
 export class RideSetupPage {
   private readonly injector = inject(Injector);
+  private readonly nextRide = inject(NextRide);
   protected readonly link = inject(BIKE_LINK);
 
   /** Whether a bike can be reached at all: Web Bluetooth, or the simulated bike. */
   protected readonly canConnect = inject(BLUETOOTH_SUPPORT).available() || isSimulated();
   /** The Connect dialog is being loaded. */
   protected readonly opening = signal(false);
+
+  /** The route of the next ride, as its panel shows it; `null` until it has been read. */
+  protected readonly route = computed(() => {
+    const route = this.nextRide.route();
+    if (!route) return null;
+    return { route, summary: routeSummary(route), bars: RouteTimeline.of(route).entries };
+  });
+
+  /** Why the ride cannot start yet; `null` once it can. */
+  protected readonly waitingFor = computed(() => {
+    if (!this.canConnect) return 'Riding needs Chrome or Edge';
+    return this.link.ble() === 'connected' ? null : 'Connect your bike to start';
+  });
 
   protected async connect(): Promise<void> {
     if (this.opening()) return;

@@ -31,6 +31,33 @@ export class RideSetupPage extends BasePage {
   closeQuest() {
     return this.page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')));
   }
+  /** Opens ride setup for a route by its ID. */
+  openFor(id: string, search = '') {
+    return this.page.goto(`/routes/${id}/ride${search}`);
+  }
+  private get route() {
+    return this.page.getByRole('region', { name: 'Route' });
+  }
+  /** The route of the next ride. */
+  get routeName() {
+    return this.route.locator('.route-card__name');
+  }
+  get routeMeta() {
+    return this.route.locator('.route-card__meta');
+  }
+  get routeProfile() {
+    return this.route.getByRole('img');
+  }
+  get changeRoute() {
+    return this.route.getByRole('link', { name: 'Change route' });
+  }
+  get startRide() {
+    return this.page.getByRole('button', { name: 'Start ride' });
+  }
+  /** Why the ride cannot start yet, or what it will be. */
+  get startNote() {
+    return this.page.locator('.start__why');
+  }
   get heading() {
     return this.page.getByRole('heading', { level: 1, name: 'Ready to ride' });
   }

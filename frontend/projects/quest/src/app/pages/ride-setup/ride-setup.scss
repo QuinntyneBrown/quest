@@ -8,7 +8,28 @@
   display: grid;
   gap: var(--space-4);
   margin-top: var(--space-8);
-  max-width: 28rem;
+}
+@media (min-width: 64rem) {
+  .setup {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+.setup__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.route-card__name {
+  font: var(--text-h3);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tightest);
+}
+.route-card__meta {
+  font: var(--text-body-sm);
+  color: var(--color-fg-muted);
+}
+.setup__profile {
+  margin-top: var(--space-6);
 }
 .setup__text {
   margin-top: var(--space-2);
@@ -19,4 +40,16 @@
 }
 .setup__bike {
   margin-top: var(--space-3);
+}
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  text-align: center;
+}
+.start__why {
+  max-width: none;
+  font: var(--text-body-sm);
+  color: var(--color-fg-muted);
 }
