@@ -7,6 +7,11 @@
       [elapsed]="view.elapsed"
       [label]="view.progress"
     />
+    @if (notice(); as note) {
+      <div class="ride__notes">
+        <qs-ride-note (dismiss)="notice.set(null)">{{ note }}</qs-ride-note>
+      </div>
+    }
     <div class="cockpit">
       <h1 class="visually-hidden">Riding {{ route()?.name }}</h1>
       <div class="cockpit__top">

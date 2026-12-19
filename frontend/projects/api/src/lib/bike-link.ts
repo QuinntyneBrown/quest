@@ -33,9 +33,17 @@ export interface BikeLink {
   readonly resistance: Signal<number | null>;
   /** The cadence the bike reports, in rpm. */
   readonly cadence: Signal<number>;
+  /**
+   * While the link is reconnecting, when it will stop trying, on the clock in milliseconds;
+   * `null` at every other time.
+   */
+  readonly reconnectDeadline: Signal<number | null>;
   /** Connects to a bike the rider picks. */
   connect(): Promise<void>;
-  /** Connects again to the same bike, without the picker. */
+  /**
+   * Reaches the same bike again, without the picker. A link that drops tries on its own for
+   * 60 seconds; this resolves when it is connected and refuses with `lost` when it gives up.
+   */
   reconnect(): Promise<void>;
   /** Asks the bike for a target resistance. */
   setTargetResistance(level: number): Promise<void>;

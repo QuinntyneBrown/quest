@@ -1,0 +1,96 @@
+@switch (mode()) {
+  @case ('looking') {
+    <qs-ride-sheet
+      heading="Bike disconnected. Reconnecting…"
+      headingId="reconnect-title"
+      textId="reconnect-description"
+      [text]="
+        'Your ride is paused at ' +
+        pausedAt() +
+        '. Quest is looking for ' +
+        bike() +
+        ' by itself; pedal a few strokes to wake it.'
+      "
+    >
+      <qs-countdown-ring
+        slot="icon"
+        [share]="leftShare()"
+        [time]="leftClock()"
+        [label]="left() + ' seconds left to reconnect'"
+      />
+      <button
+        slot="actions"
+        id="reconnect-action"
+        qs-btn
+        variant="on-dark"
+        size="lg"
+        type="button"
+        (click)="endRide()"
+      >
+        End ride
+      </button>
+    </qs-ride-sheet>
+  }
+  @case ('connecting') {
+    <qs-ride-sheet
+      heading="Connecting…"
+      headingId="reconnect-title"
+      textId="reconnect-description"
+      [text]="'Connecting to ' + bike() + ' you picked. Your ride stays paused.'"
+    >
+      <button
+        slot="actions"
+        id="reconnect-action"
+        qs-btn
+        variant="on-dark"
+        size="lg"
+        type="button"
+        (click)="endRide()"
+      >
+        End ride
+      </button>
+    </qs-ride-sheet>
+  }
+  @case ('lost') {
+    <qs-ride-sheet
+      heading="Couldn't reconnect to the bike."
+      headingId="reconnect-title"
+      textId="reconnect-description"
+      text="Check that it's on and nearby. Try again to pick it in the list, or end the ride and keep it as recorded so far."
+    >
+      <qs-icon slot="icon" name="warning" size="lg" />
+      <button
+        slot="actions"
+        id="reconnect-action"
+        qs-btn
+        variant="primary"
+        size="lg"
+        type="button"
+        (click)="tryAgain()"
+      >
+        <qs-icon name="retry" />Try again
+      </button>
+      <button slot="actions" qs-btn variant="on-dark" size="lg" type="button" (click)="endRide()">
+        End ride
+      </button>
+    </qs-ride-sheet>
+  }
+  @default {
+    <qs-ride-sheet
+      heading="Bike reconnected"
+      headingId="reconnect-title"
+      textId="reconnect-description"
+      [text]="
+        'Target resistance ' +
+        target() +
+        ' is sent again. Your ride resumes from ' +
+        pausedAt() +
+        ' in ' +
+        (engine.resumeIn() ?? 3) +
+        ' seconds.'
+      "
+    >
+      <span slot="icon" class="big-count num" aria-hidden="true">{{ engine.resumeIn() ?? 3 }}</span>
+    </qs-ride-sheet>
+  }
+}

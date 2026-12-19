@@ -152,6 +152,20 @@ describe('ResistanceController', () => {
     expect(sent.at(-1)?.level).toBe(4);
   });
 
+  it('sends the current target again when the bike comes back', () => {
+    // L2-003 AC2
+    engine.start(twoLaps);
+    clock.advance(6000);
+    ble.set('reconnecting');
+    engine.sync();
+    clock.advance(10_000);
+    expect(sent).toHaveLength(2);
+    ble.set('connected');
+    engine.sync();
+    expect(sent.at(-1)).toEqual({ level: 24, at: 6 });
+    expect(sent).toHaveLength(3);
+  });
+
   it('carries on when the bike cannot be written to', async () => {
     fails = true;
     engine.start(twoLaps);

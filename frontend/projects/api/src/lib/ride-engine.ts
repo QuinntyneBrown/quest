@@ -47,6 +47,13 @@ export interface RideEngineContract {
   readonly segmentStarted: Observable<TimelineEntry>;
   /** Each second as it is completed. */
   readonly second: Observable<RideSecond>;
+  /** The bike has come back after dropping; the ride resumes when `resumeIn` reaches 0. */
+  readonly reconnected: Observable<void>;
+  /**
+   * The seconds until a ride whose bike has come back resumes, counting down from 3; `null`
+   * at every other time.
+   */
+  readonly resumeIn: Signal<number | null>;
   /** How the ride ended, once: `finished`, or `ended-early`. */
   readonly ended: Observable<'finished' | 'ended-early'>;
   /** Starts the ride at 0:00 with the route's first segment. It needs a connected bike. */

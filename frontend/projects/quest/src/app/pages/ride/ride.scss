@@ -59,6 +59,19 @@
   right: 0;
   z-index: 1;
 }
+.ride__notes {
+  position: absolute;
+  top: var(--space-6);
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.ride__notes > * {
+  pointer-events: auto;
+}
 .cockpit {
   position: relative;
   min-height: 100dvh;

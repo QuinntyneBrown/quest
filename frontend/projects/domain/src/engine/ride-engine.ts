@@ -13,6 +13,8 @@ import { Subject } from 'rxjs';
 import { RouteTimeline } from './route-timeline';
 
 const TICK_MS = 1000;
+/** How long a ride waits, once its bike is back, before the clock runs again. */
+const RESUME_AFTER_SECONDS = 3;
 
 /**
  * Runs a ride: a state machine over `RideState` that ticks once a second on the clock. Each
@@ -30,6 +32,8 @@ export class RideEngine implements RideEngineContract {
   private readonly startedSegments = new Subject<TimelineEntry>();
   private readonly completedSeconds = new Subject<RideSecond>();
   private readonly endings = new Subject<'finished' | 'ended-early'>();
+  private readonly returns = new Subject<void>();
+  private readonly countdown = signal<number | null>(null);
   private stopTicking: (() => void) | null = null;
 
   readonly state = this.rideState.asReadonly();
@@ -40,6 +44,8 @@ export class RideEngine implements RideEngineContract {
   readonly segmentStarted = this.startedSegments.asObservable();
   readonly second = this.completedSeconds.asObservable();
   readonly ended = this.endings.asObservable();
+  readonly reconnected = this.returns.asObservable();
+  readonly resumeIn = this.countdown.asReadonly();
 
   constructor(
     private readonly clock: Clock,
@@ -72,6 +78,26 @@ export class RideEngine implements RideEngineContract {
     if (this.rideState() !== 'paused') return;
     this.rideState.set('running');
     this.run();
+    this.sync();
+  }
+
+  /**
+   * Brings the ride in step with the bike link. A running ride whose bike has dropped waits,
+   * with its clock stopped; when the bike is back it says so and counts down 3 seconds before
+   * the clock runs again. The engine calls this at every tick, so a drop is noticed within a
+   * second; its owner also calls it whenever `ble` changes, so it is noticed at once.
+   */
+  sync(): void {
+    const connected = this.link.ble() === 'connected';
+    const state = this.rideState();
+    if (state === 'running' && !connected) {
+      this.rideState.set('reconnecting');
+    } else if (state === 'reconnecting' && connected && this.countdown() === null) {
+      this.countdown.set(RESUME_AFTER_SECONDS);
+      this.returns.next();
+    } else if (state === 'reconnecting' && !connected) {
+      this.countdown.set(null);
+    }
   }
 
   end(): void {
@@ -86,12 +112,23 @@ export class RideEngine implements RideEngineContract {
     this.startedSegments.complete();
     this.completedSeconds.complete();
     this.endings.complete();
+    this.returns.complete();
   }
 
   private finish(state: 'finished' | 'ended-early'): void {
     this.halt();
+    this.countdown.set(null);
     this.rideState.set(state);
     this.endings.next(state);
+  }
+
+  /** A second of waiting: while the bike is back, one second less until the ride resumes. */
+  private wait(): void {
+    const left = this.countdown();
+    if (left === null) return;
+    if (left > 1) return this.countdown.set(left - 1);
+    this.countdown.set(null);
+    this.rideState.set('running');
   }
 
   private run(): void {
@@ -103,8 +140,10 @@ export class RideEngine implements RideEngineContract {
     this.stopTicking = null;
   }
 
-  /** One second has been ridden. */
+  /** One second has passed: ridden, unless the ride is waiting for its bike. */
   private tick(): void {
+    this.sync();
+    if (this.rideState() === 'reconnecting') return this.wait();
     const timeline = this.timeline();
     const ridden = this.current();
     if (!timeline || !ridden) return;

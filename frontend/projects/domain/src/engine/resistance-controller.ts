@@ -20,19 +20,25 @@ export interface ResistanceTarget {
  * Puts the route's resistance on the bike, and is the only caller of
  * `BikeLink.setTargetResistance`. At each segment start it sends that segment's target, clamped
  * to the bike's range, in the same tick. The engine starts no segment while the ride is paused
- * or over, so nothing is sent then. When the ride ends, finished or early, it sets the bike to
+ * or over, so nothing is sent then. When a bike that dropped comes back it sends the current
+ * segment's target again. When the ride ends, finished or early, it sets the bike to
  * the lowest resistance of its range, once.
  */
 export class ResistanceController {
   private readonly listening: Subscription[];
 
   constructor(
-    engine: Pick<RideEngineContract, 'segmentStarted' | 'ended'>,
+    engine: Pick<RideEngineContract, 'segmentStarted' | 'ended' | 'reconnected' | 'entry'>,
     private readonly link: ResistanceTarget,
   ) {
     this.listening = [
       engine.segmentStarted.subscribe((entry) => this.onSegmentStarted(entry)),
       engine.ended.subscribe(() => this.release()),
+      // A bike that dropped has forgotten its target: send the current segment's again.
+      engine.reconnected.subscribe(() => {
+        const entry = engine.entry();
+        if (entry) this.onSegmentStarted(entry);
+      }),
     ];
   }
 

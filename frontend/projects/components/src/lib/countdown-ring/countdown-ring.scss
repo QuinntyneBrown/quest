@@ -1,0 +1,29 @@
+:host {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+}
+.countdown-ring__ring {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+circle {
+  fill: none;
+  stroke-width: 6;
+}
+.countdown-ring__track {
+  stroke: var(--color-cockpit-control);
+}
+.countdown-ring__bar {
+  stroke: var(--color-cockpit-behind);
+  stroke-linecap: round;
+}
+.num {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-metric-md);
+}
