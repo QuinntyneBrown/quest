@@ -42,7 +42,11 @@
           heading="Ride complete"
           headingId="ride-over"
           [text]="
-            route()?.name + ', ' + view.clock + '. The bike is back at its lowest resistance.'
+            route()?.name +
+            ', ' +
+            view.clock +
+            '. The bike is back at its lowest resistance.' +
+            (saved() ? ' Opening your summary…' : '')
           "
         >
           <qs-icon slot="icon" name="check" size="lg" />
@@ -57,7 +61,8 @@
             route()?.name +
             ', ended at ' +
             view.clock +
-            '. The bike is back at its lowest resistance.'
+            '. The bike is back at its lowest resistance.' +
+            (saved() ? ' Opening your summary…' : '')
           "
         >
           <a slot="actions" qs-btn variant="primary" size="lg" routerLink="/">Back to routes</a>

@@ -1,0 +1,28 @@
+<figure class="power-chart">
+  <svg
+    class="power-chart__plot"
+    preserveAspectRatio="none"
+    role="img"
+    [attr.viewBox]="'0 0 ' + width() + ' ' + height()"
+    [attr.aria-label]="label()"
+  >
+    @for (band of bands(); track $index) {
+      <rect
+        class="power-chart__band"
+        y="0"
+        [attr.data-kind]="band.kind"
+        [attr.x]="band.x"
+        [attr.width]="band.width"
+        [attr.height]="height()"
+      />
+    }
+    @if (line()) {
+      <path class="power-chart__line" vector-effect="non-scaling-stroke" [attr.d]="line()" />
+    }
+  </svg>
+  <figcaption class="power-chart__axis" aria-hidden="true">
+    @for (time of axis(); track $index) {
+      <span class="power-chart__time">{{ time }}</span>
+    }
+  </figcaption>
+</figure>

@@ -17,7 +17,7 @@
 | Change the intensity | Raise or lower intensity to scale work-segment resistance | 3 | 100% |
 | Record rides on the device | Keep each ride on the device, second by second, with its power | 6 | 100% |
 | Race your best | See live whether you are ahead of or behind your best | 4 | 100% |
-| Review a ride | See work energy, new bests, leaderboard place and the power chart | 3 | 0% |
+| Review a ride | See work energy, new bests, leaderboard place and the power chart | 3 | 100% |
 | Browse ride history | List past rides and see progress on each route | 3 | 67% |
 | Compare on the leaderboard | Rank the household's riders by their best on each route | 2 | 0% |
 | Manage the playlist | Add, remove and reorder YouTube videos for your rides | 4 | 0% |

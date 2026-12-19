@@ -1,7 +1,7 @@
 import type { DialogRef } from '@angular/cdk/dialog';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { RaceTracker } from '@quest/domain/rides';
+import { RaceTracker, RideRecorder } from '@quest/domain/rides';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -51,6 +51,9 @@ const TIP_MS = 3000;
  * presentation components and holds no rule of its own. A ride lives only in memory, so this
  * address opened without one, as after a reload, leads back to ride setup.
  */
+/** How long the end of a ride stands on the screen before its summary opens. */
+const SUMMARY_AFTER_MS = 2000;
+
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.space)': 'onSpace($event)' },
@@ -137,12 +140,29 @@ export class RidePage {
     return { kind: entry.kind, target, words: SegmentCue.announcement(entry.kind, target) };
   });
 
+  /** The ride's record once it has ended and been saved; the summary opens on it. */
+  protected readonly saved = inject(RideRecorder).record;
+
   /** A notice over the ride, such as that the bike is back; `null` when there is none. */
   protected readonly notice = signal<string | null>(null);
   /** The sheet shown while the ride waits for its bike, or the promise of it while it loads. */
   private reconnect: Promise<DialogRef<void>> | null = null;
 
   constructor() {
+    // Once the ride is over and saved, the sheet stands for about 2 seconds while the bike
+    // drops to its lowest resistance, then the summary opens. A ride that could not be saved
+    // has no summary: the sheet stays, with the way back to the routes.
+    const router = inject(Router);
+    let opening: (() => void) | null = null;
+    effect(() => {
+      const record = this.saved();
+      if (!record || opening) return;
+      opening = this.clock.every(SUMMARY_AFTER_MS, () => {
+        opening?.();
+        void router.navigate(['/rides', record.id], { state: { justRidden: true } });
+      });
+    });
+    inject(DestroyRef).onDestroy(() => opening?.());
     // While the ride waits for its bike the reconnect sheet is over it; when the ride goes on,
     // or ends, the sheet goes.
     effect(() => {

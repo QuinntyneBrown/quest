@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.summary__hero {
+  margin-top: var(--space-4);
+}
+.summary__stats,
+.summary__power {
+  margin-top: var(--space-6);
+}
+.summary__meta {
+  margin-top: var(--space-4);
+  color: var(--color-fg-muted);
+}
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+.summary__loading {
+  margin-top: var(--space-4);
+}
+.summary__tiles {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  margin-top: var(--space-6);
+}
+.summary__skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-subtle-hover) 37%,
+    var(--color-bg-subtle) 63%
+  );
+  background-size: 400% 100%;
+  border-radius: var(--radius-md);
+  animation: shimmer calc(var(--duration-deliberate) * 2.8) var(--ease-standard) infinite;
+}
+.summary__skeleton--hero {
+  height: 20rem;
+  border-radius: var(--radius-xl);
+}
+.summary__skeleton--tile {
+  height: 5.5rem;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summary__skeleton {
+    animation: none;
+  }
+}

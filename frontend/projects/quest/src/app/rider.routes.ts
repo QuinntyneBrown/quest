@@ -56,7 +56,11 @@ export const riderRoutes: Routes = [
         title: 'Ride history' + TITLE,
         loadComponent: () => import('./pages/history/history').then((m) => m.HistoryPage),
       },
-      { path: 'rides/:id', ...placeholder('Ride summary') },
+      {
+        path: 'rides/:id',
+        title: 'Ride summary' + TITLE,
+        loadComponent: () => import('./pages/summary/summary').then((m) => m.SummaryPage),
+      },
     ],
   },
 ];

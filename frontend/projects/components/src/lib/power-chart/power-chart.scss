@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+.power-chart {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+.power-chart__plot {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  border-radius: var(--radius-sm);
+}
+.power-chart__band {
+  opacity: 0.22;
+  fill: var(--segment-color);
+}
+.power-chart__band[data-kind='warm-up'] {
+  --segment-color: var(--color-segment-warm-up);
+}
+.power-chart__band[data-kind='work'] {
+  --segment-color: var(--color-segment-work);
+  opacity: 0.34;
+}
+.power-chart__band[data-kind='recovery'] {
+  --segment-color: var(--color-segment-recovery);
+}
+.power-chart__band[data-kind='cool-down'] {
+  --segment-color: var(--color-segment-cool-down);
+}
+.power-chart__line {
+  fill: none;
+  stroke: var(--color-fg-default);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.power-chart__axis {
+  display: flex;
+  justify-content: space-between;
+}
+.power-chart__time {
+  font: var(--text-caption);
+  color: var(--color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
