@@ -34,3 +34,13 @@ export {
   type RideState,
 } from './lib/ride-engine';
 export { POWER_MODEL, type PowerModel } from './lib/power-model';
+export {
+  RIDE_STORE,
+  type RideRecord,
+  type RideSample,
+  type RideStart,
+  type RideStore,
+  RideStoreError,
+  type RideStoreErrorCode,
+  type RideSummary,
+} from './lib/ride-store';

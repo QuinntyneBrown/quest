@@ -1,5 +1,6 @@
 import type { Routes } from '@angular/router';
-import { ROUTE_CATALOG } from '@quest/api';
+import { RIDE_STORE, ROUTE_CATALOG } from '@quest/api';
+import { IndexedDbRideStore } from '@quest/domain/rides';
 import { HttpRouteCatalog } from '@quest/domain/routes';
 import { riderGuard } from './rider.guard';
 
@@ -20,7 +21,10 @@ export const riderRoutes: Routes = [
   {
     path: '',
     canActivate: [riderGuard],
-    providers: [{ provide: ROUTE_CATALOG, useClass: HttpRouteCatalog }],
+    providers: [
+      { provide: ROUTE_CATALOG, useClass: HttpRouteCatalog },
+      { provide: RIDE_STORE, useClass: IndexedDbRideStore },
+    ],
     children: [
       {
         path: '',

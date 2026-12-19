@@ -27,6 +27,7 @@ export class RideEngine implements RideEngineContract {
   private readonly seconds = signal(0);
   private readonly current = signal<TimelineEntry | null>(null);
   private readonly timeline = signal<RouteTimeline | null>(null);
+  private readonly ridden = signal<Route | null>(null);
   private readonly allEntries = signal<readonly TimelineEntry[]>([]);
   private readonly fullLength = signal(0);
   private readonly startedSegments = new Subject<TimelineEntry>();
@@ -38,6 +39,7 @@ export class RideEngine implements RideEngineContract {
 
   readonly state = this.rideState.asReadonly();
   readonly elapsed = this.seconds.asReadonly();
+  readonly route = this.ridden.asReadonly();
   readonly entry = this.current.asReadonly();
   readonly entries = this.allEntries.asReadonly();
   readonly length = this.fullLength.asReadonly();
@@ -58,6 +60,7 @@ export class RideEngine implements RideEngineContract {
     if (this.link.ble() !== 'connected') throw new RideEngineError('not-connected');
     const timeline = RouteTimeline.of(route);
     const first = timeline.entries[0] ?? null;
+    this.ridden.set(route);
     this.timeline.set(timeline);
     this.allEntries.set(timeline.entries);
     this.fullLength.set(timeline.length);
