@@ -78,11 +78,24 @@ page only, so neither Three.js nor any scenery asset is in the initial bundle.
   still at 0 rpm and do not turn while the ride is paused. The ride screen carries the turns
   on the scene (`data-crank-turns`) and the scene carries the look drawn (`data-rider`), which
   is what the tests read.
-- **`QualityGovernor`** (`@quest/world`) — measures frame time over a 2-second window. Above
-  16.7 ms it steps down one quality tier (pixel ratio first, then shadows, then draw distance);
-  with 25% headroom for 10 seconds it steps up one tier (L2-021 AC2).
-- **`ReducedMotion`** (`@quest/world`) — reads `prefers-reduced-motion`. When it is `reduce`, the
-  camera has no sway or bob and view transitions between screens are a fade (L2-020).
+- **`QualityGovernor`** (`@quest/world`) — pure. It is told each frame's time and judges them two
+  seconds at a time: a median over 16.7 ms steps down one tier; a median within three quarters
+  of that for 10 seconds steps up one. After a step it watches afresh. A frame of no length, or
+  of more than a second (a hidden tab), is not counted. There are four tiers
+  (`QUALITY_TIERS`): pixel ratio 1.5, 1.2, 1 and 0.75, and from the third tier the scenery is
+  drawn to 80% and then 60% of its distance, with the haze brought in to match. There are no
+  shadows to give up: the sceneries' light is baked (L2-021 AC2). The scene carries its tier
+  as `data-quality`.
+- **Reduced motion** — `cameraSway(crankAngle, reduced)` leans the camera a little from side to
+  side once a turn of the cranks and lifts it twice a turn, so it moves only while the rider
+  pedals. `RideScene` follows `prefers-reduced-motion` while it lives: when it is `reduce` the
+  sway is nothing, even if asked for mid-ride, and the scene carries `data-sway="off"`. View
+  transitions between screens are already instant under reduced motion (the reset stylesheet)
+  (L2-020).
+- **The frame-time check** (`e2e/perf/frame-times.spec.ts`) — a ride on the simulated low-power
+  tablet, 1194 × 834 with the CPU throttled 4 times, measuring every frame from one repaint to
+  the next and asserting L2-021 AC1. It is left out of every run unless `QUEST_PERF=1` is set,
+  and must be run headed to measure a GPU.
 - **Disposal** — `RideScene`'s `DestroyRef` stops the animation loop, disconnects its resize
   observer and calls `dispose()` on every geometry, material, instanced mesh and the renderer,
   through one `Disposables` list that every creation registers with (L2-019 AC3).

@@ -220,3 +220,23 @@ test('the scene’s rider is drawn with the look the rider chose', async ({
   await page.waitForTimeout(1500);
   expect(await ride.crankTurns()).toBe(stopped);
 });
+
+test('the camera sways with the pedalling, and not for a rider who asked for less motion', async ({
+  page,
+  bluetooth,
+}) => {
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await startRide(bluetooth, setup);
+  const ride = new RidePage(page);
+  // A rider with no such preference: the camera sways a little as they pedal
+  await expect(ride.scene3d).toHaveAttribute('data-sway', 'on', { timeout: 20_000 });
+  // The scene draws at its best quality until it has reason not to
+  await expect(ride.scene3d).toHaveAttribute('data-quality', /^[0-3]$/);
+  // Given reduced motion, even asked for in the middle of a ride
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Then the camera has no sway
+  await expect(ride.scene3d).toHaveAttribute('data-sway', 'off');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(ride.scene3d).toHaveAttribute('data-sway', 'on');
+});

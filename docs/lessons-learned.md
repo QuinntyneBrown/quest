@@ -176,3 +176,7 @@ The second and third sceneries were where the first one's script showed what was
 ## #60
 
 Three more themes went into the base without changing it, bar one group: things that give their own light must not take the scenery's, so lamps and windows are a `Glow` group the bake leaves alone. Night was built too dark to see and brightened after a look; a night scene is lit by what stands in it, and the first build had too little standing lit. A thin road marking was wound face-down, the third such mistake in four slices; thin decals are now faced both ways, which costs two triangles and ends it. The only scenery without files is now made by the test that needs one, by taking the files out of the list it is served. The #59 lesson held: three screenshots were read before anything was rebuilt.
+
+## #61
+
+"No sway under reduced motion" had nothing to switch off: the camera did not sway. The requirement was read as describing a scene that had motion worth having, so a small sway tied to the cranks was added and then removed for the riders who ask; say so, since it adds motion the mocks do not draw. The governor is a pure class fed frame times, so its two rules are unit tests with no clock and no renderer. A performance spec run headless measures software rendering: the 20-second trial read 100 ms a frame, which says the spec works and nothing about a tablet. Left out of the default run by `testIgnore`, it cannot slow or redden anything until a person sets the flag. The requirement it checks is not proved by this slice, and the journey is not marked complete.

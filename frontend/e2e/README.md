@@ -1,7 +1,7 @@
 # E2E
 
 Playwright behaviour specs, the shared fixture (a fake `navigator.bluetooth`, no network beyond
-localhost) and one page object per screen or dialog. Chromium only. Specs run with 3D drawing off (`--disable-3d-apis`), so a ride of an hour passes in seconds on the page's clock; `scene.spec.ts` turns it back on with `test.use({ launchOptions: { args: [] } })` and runs in real time. `await setup.shipRoute({...})` ships one more route for a spec. See `AGENTS.md`, _E2E_. `test.use({ webBluetooth: false })` makes the browser one without
+localhost) and one page object per screen or dialog. Chromium only. Specs run with 3D drawing off (`--disable-3d-apis`), so a ride of an hour passes in seconds on the page's clock; `scene.spec.ts` turns it back on with `test.use({ launchOptions: { args: [] } })` and runs in real time. `await setup.shipRoute({...})` ships one more route for a spec. `e2e/perf/` holds the frame-time check on the simulated low-power tablet, which is left out of every run unless a person asks: `QUEST_PERF=1 npx playwright test perf --headed`. See `AGENTS.md`, _E2E_. `test.use({ webBluetooth: false })` makes the browser one without
 Web Bluetooth. The test server answers an unknown path with
 `index.html`, as the static host does, so a spec can open any route directly.
 

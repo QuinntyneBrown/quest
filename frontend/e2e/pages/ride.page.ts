@@ -74,6 +74,10 @@ export class RidePage {
   get sceneRider() {
     return this.scene.locator('qs-ride-scene[data-rider]');
   }
+  /** The 3D scene, once it is drawing: it carries whether its camera sways and its quality. */
+  get scene3d() {
+    return this.scene.locator('qs-ride-scene[data-ready="true"]');
+  }
   /** The 3D scene's canvas, once the scene is drawing. */
   get sceneCanvas() {
     return this.scene.locator('qs-ride-scene[data-ready="true"] canvas');
