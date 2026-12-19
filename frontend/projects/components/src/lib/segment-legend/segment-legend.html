@@ -1,0 +1,6 @@
+@for (item of kinds; track item.kind) {
+  <span class="segment-tag" role="listitem" [attr.data-kind]="item.kind">
+    <span class="segment-tag__chip"><qs-icon class="segment-tag__icon" [name]="item.kind" /></span
+    >{{ item.word }}
+  </span>
+}

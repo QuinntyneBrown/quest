@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.segment-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--text-label);
+  white-space: nowrap;
+}
+.segment-tag__chip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--segment-color);
+  color: var(--color-fg-on-segment);
+}
+.segment-tag__icon {
+  scale: 0.64;
+}
+[data-kind='warm-up'] {
+  --segment-color: var(--color-segment-warm-up);
+}
+[data-kind='work'] {
+  --segment-color: var(--color-segment-work);
+}
+[data-kind='work'] .segment-tag__chip {
+  background-image: var(--segment-hatch);
+}
+[data-kind='recovery'] {
+  --segment-color: var(--color-segment-recovery);
+}
+[data-kind='cool-down'] {
+  --segment-color: var(--color-segment-cool-down);
+}

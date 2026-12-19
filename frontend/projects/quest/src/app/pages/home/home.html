@@ -1,0 +1,44 @@
+<div class="page-header">
+  <div>
+    <h1>What are we riding, {{ rider()?.name }}?</h1>
+    <p class="page__lede">
+      Hand-built interval routes. Quest sets the resistance; you set the pace.
+    </p>
+  </div>
+  <qs-segment-legend />
+</div>
+@if (failed()) {
+  <qs-empty icon="warning" tone="error" headingLevel="p" heading="Quest couldn't load the routes">
+    The routes ship with Quest, so this should not happen. Check that Quest finished installing,
+    then try again.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load()">
+      <qs-icon name="retry" />Try again
+    </button>
+  </qs-empty>
+} @else {
+  <h2 class="section-label" id="home-routes">All routes</h2>
+  @if (routes(); as found) {
+    <ul class="routes" aria-labelledby="home-routes">
+      @for (item of found; track item.route.id) {
+        <li class="routes__item">
+          <a
+            qs-route-card
+            [routerLink]="['/routes', item.route.id]"
+            [name]="item.route.name"
+            [minutes]="item.minutes"
+            [laps]="item.laps"
+            [bars]="item.bars"
+            [profileLabel]="item.profile"
+            >Not ridden yet</a
+          >
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="routes" aria-busy="true">
+      @for (card of [1, 2, 3, 4, 5]; track card) {
+        <qs-route-card-skeleton />
+      }
+    </div>
+  }
+}

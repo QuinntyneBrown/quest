@@ -1,0 +1,39 @@
+<svg
+  class="profile__chart"
+  role="img"
+  preserveAspectRatio="none"
+  [attr.aria-label]="label()"
+  [attr.viewBox]="'0 0 ' + length() + ' ' + fullHeight"
+>
+  <defs>
+    <pattern
+      [id]="hatchId"
+      width="7"
+      height="7"
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(45)"
+    >
+      <rect class="profile__stripe" width="2" height="7" />
+    </pattern>
+  </defs>
+  @for (bar of bars(); track bar.start) {
+    <rect
+      class="profile__bar"
+      [attr.data-kind]="bar.kind"
+      [attr.x]="bar.start"
+      [attr.y]="fullHeight - bar.targetResistance"
+      [attr.width]="bar.seconds - gap() > 0 ? bar.seconds - gap() : bar.seconds"
+      [attr.height]="bar.targetResistance"
+    />
+    @if (bar.kind === 'work') {
+      <rect
+        class="profile__hatch"
+        [attr.fill]="'url(#' + hatchId + ')'"
+        [attr.x]="bar.start"
+        [attr.y]="fullHeight - bar.targetResistance"
+        [attr.width]="bar.seconds - gap() > 0 ? bar.seconds - gap() : bar.seconds"
+        [attr.height]="bar.targetResistance"
+      />
+    }
+  }
+</svg>

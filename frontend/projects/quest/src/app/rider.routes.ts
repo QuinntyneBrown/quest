@@ -1,0 +1,41 @@
+import type { Routes } from '@angular/router';
+import { ROUTE_CATALOG } from '@quest/api';
+import { HttpRouteCatalog } from '@quest/domain/routes';
+import { riderGuard } from './rider.guard';
+
+const TITLE = ' · Quest';
+
+/** A page whose slice has not been built yet: its heading, until that slice replaces the route. */
+const placeholder = (heading: string) => ({
+  title: heading + TITLE,
+  data: { heading },
+  loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.PlaceholderPage),
+});
+
+/**
+ * The pages that need to know who is riding. They share one route catalog, bound here and not in
+ * the root, so its code loads with the first of these pages and the routes are read once.
+ */
+export const riderRoutes: Routes = [
+  {
+    path: '',
+    canActivate: [riderGuard],
+    providers: [{ provide: ROUTE_CATALOG, useClass: HttpRouteCatalog }],
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Routes' + TITLE,
+        loadComponent: () => import('./pages/home/home').then((m) => m.HomePage),
+      },
+      {
+        path: 'routes/:id/ride',
+        loadChildren: () => import('./ride/ride.routes').then((m) => m.rideRoutes),
+      },
+      { path: 'routes/:id', ...placeholder('Route') },
+      { path: 'playlist', ...placeholder('Playlist') },
+      { path: 'history', ...placeholder('Ride history') },
+      { path: 'rides/:id', ...placeholder('Ride summary') },
+    ],
+  },
+];

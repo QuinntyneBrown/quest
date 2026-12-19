@@ -18,17 +18,33 @@ and every kind carries its icon, as in the mocks' legend.
 
 ## Description
 
-- **`HomePage`** (`quest`, route `/`) — lists `ROUTE_CATALOG.list()` as route cards, the first one
-  featured (mock `.route-card--feature`), each with the current rider's best (personal-best).
+- **`HomePage`** (`quest`, route `/`) — lists `ROUTE_CATALOG.list()` as route cards under "All
+  routes", each a link to `/routes/:id`, with the segment legend beside the heading, which greets
+  the current rider by name. While the routes are read it shows card outlines; if they cannot be
+  read it says so and offers Try again. Until rides are recorded every card says "Not ridden
+  yet"; the featured card (mock `.route-card--feature`, "Ride it again") is the route the rider
+  rode last, so it appears with the ride history, and each card then carries the rider's best
+  (personal-best).
+- **`riderRoutes`** (`quest`, `rider.routes.ts`) — the pages that need a rider, under one lazy
+  parent that runs `riderGuard` and binds `ROUTE_CATALOG` to `HttpRouteCatalog`, so the home page,
+  route details and the ride flow share one catalog and the routes are read once. An address none
+  of them has falls through to not-found.
 - **`RouteDetailsPage`** (`quest`, route `/routes/:id`) — the profile at full size with its lap
   ruler, the rider's best, their rides on the route (ride-history) and the leaderboard
   (leaderboard). An unknown ID routes to the not-found page.
-- **`RouteCard`** (`@quest/components`, mock block `.route-card`) — name, "30 min · 3 laps · 9 Work
-  segments" (`.route-head`) and a small profile.
-- **`RouteProfile`** (`@quest/components`, mock block `.profile`, `.profile--lg`) — an SVG of the
-  timeline. Each bar carries `data-kind`; work bars use the hatch pattern and each bar shows the
-  kind's icon. The SVG has `role="img"` and a text alternative listing the segments.
-- **`SegmentLegend`** (`@quest/components`, mock block `.segment-tag`) — icon and word per kind.
+- **`RouteCard`** (`@quest/components`, `a[qs-route-card]`, mock block `.route-card`) — name,
+  "30 min · 3 laps" and a small profile; its content is the card's foot. `feature` gives the
+  larger card with the description.
+- **`RouteProfile`** (`@quest/components`, mock block `.profile`) — an SVG of the timeline: each
+  bar's width is its seconds and its height its target resistance out of 32, with `data-kind`.
+  Work bars carry a hatch pattern over their colour (`.profile__hatch`). The SVG has
+  `role="img"` and its name is the profile in words, from `routeSummary`. The large profile of
+  route details (`.profile--lg`), with an icon in each bar, comes with that page.
+- **`routeSummary(route)`** (`domain/engine/`) — pure: the minutes, the laps, the count of work
+  segments and the profile in words, such as "Pyramid 30: warm-up, then 3 laps of 6 segments,
+  then cool-down".
+- **`SegmentLegend`** (`@quest/components`, mock block `.segment-tag`) — icon and word per kind;
+  the Work chip is hatched as the bars are.
 - **`NextRide`** (`quest`, provided on the lazy ride-flow parent route) — holds the next ride's
   route ID as a signal. Ride this route navigates to `/routes/:id/ride`, whose resolver sets it.
 
