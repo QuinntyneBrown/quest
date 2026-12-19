@@ -161,6 +161,17 @@
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+.cockpit__bottom {
+  position: relative;
+}
+/* On a phone the map sits just above the bottom row, beside the intensity control. */
+@media (max-width: 47.99rem) {
+  .cockpit__map {
+    position: absolute;
+    right: calc(4.75rem + var(--space-3));
+    bottom: calc(100% + var(--space-3));
+  }
+}
 .cockpit__resistance {
   flex: 0 1 24rem;
 }

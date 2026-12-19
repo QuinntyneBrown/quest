@@ -21,16 +21,24 @@ the scenery, so it works without a network.
 
 ## Description
 
-- **`MapData`** (`@quest/world`) — the scenery's loop as a 2D polyline and its street map as
-  vector paths, shipped in the scenery's assets as `map.json`. No map tile is fetched.
-- **`MapLayerCache`** (`@quest/world`) — draws `MapData` once into an `OffscreenCanvas` at load
-  and keeps it for the ride. It is closed and dropped when the ride screen is left.
-- **`MiniMap`** (`@quest/world`, selector `qs-mini-map`) — a `<button>` named "Open the map"
-  holding an `aria-hidden` canvas. Each frame it crops and rotates the cached layer around the
-  rider's pose, then strokes the loop, the part ridden this lap and the marker: about one
-  `drawImage` and three short paths a frame, within 1 ms on the simulated low-power tablet.
-- **`RideProgress`** (`@quest/world`) — the distance the scene computes, shared as a signal so the
-  map and the scene read the same value in the same frame. The ridden part resets when the
+- **`MapData`** (`@quest/world/map`) — built by `mapData` from two files that ship with the
+  scenery: `path.json`, whose points are the very loop the 3D scene rides (so the map and the
+  scene agree on where the rider is), and `map.json`, the water's edge and the land's bounds.
+  No map tile is fetched.
+- **`MapLayerCache`** (`@quest/world/map`) — draws the still layer (the land, the water and a
+  faint 40 m grid, so the map is seen to move) once into a canvas of its own, two pixels to the
+  metre and never more than 1400 px on a side, and keeps it for the ride. `release()` gives its
+  memory back when the ride screen is left.
+- **`MiniMap`** (`@quest/world/map`, selector `qs-mini-map`, mock block `.mini-map`) — a
+  `<button>` named "Open the map" holding an `aria-hidden` canvas. Twenty times a second it
+  asks where the rider is; at a sprint that is under a pixel of the map, so the map is never a
+  pixel behind the scene. When the picture has moved a pixel it crops and turns the cached
+  layer round the rider's pose, strokes the loop and the part ridden this lap, and draws the
+  marker: one `drawImage` and two paths. It paints at most once for each frame the display
+  shows, and reads its size from a resize observer, not from the page. It carries `data-lap`
+  and `data-ridden` for the tests.
+- **`rideProgress(distance, loopLength)`** (`@quest/world/map`) — pure: the laps of the loop
+  ridden, the distance round it this lap and that as a share. The ridden part resets when the
   distance wraps.
 - **`FullMapDialog`** (`@quest/world`, opened through CDK Dialog by `RidePage`) — draws the whole
   layer to fit, with the ridden part, the moving marker, "Lap 2 of 3" and the place name. CDK
@@ -38,7 +46,7 @@ the scenery, so it works without a network.
   focus to the mini map.
 - **Placement** — `RidePage` places the mini map in the cockpit's bottom row beside the resistance, never over
   the target resistance, the segment, ahead or behind, the intensity control or the player. On a
-  phone in portrait it shrinks with the other panels, keeping a target of at least 44 × 44 px.
+  phone in portrait it is a 4 rem tile just above the bottom row, a 64 × 64 px target.
 - **Reduced motion** — with `prefers-reduced-motion: reduce` the map turns without easing and the
   dialog opens and closes without animation.
 

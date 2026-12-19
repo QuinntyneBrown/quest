@@ -2,6 +2,7 @@ import type { DialogRef } from '@angular/cdk/dialog';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { RaceTracker, RideRecorder } from '@quest/domain/rides';
+import { MiniMap } from '@quest/world/map';
 import { drawBackend } from '@quest/world/support';
 import {
   ChangeDetectionStrategy,
@@ -66,6 +67,7 @@ const SUMMARY_AFTER_MS = 2000;
   imports: [
     Ble,
     Btn,
+    MiniMap,
     RacePanel,
     BtnRound,
     Icon,

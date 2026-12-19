@@ -28,6 +28,8 @@ Three questions had to be settled before the first scene could be drawn.
 - **A `world` library**, imported as `@quest/world`, holds the 3D scene and is the only place
   that imports `three`. It is one lazy unit with one entry point. `@quest/world/support` is a
   second, tiny entry point with no 3D code: the check that decides whether to fetch the library.
+  `@quest/world/map` (added with the ride map, #63) is a third, also without 3D code: the map is
+  drawn on a 2D canvas and is shown whether or not the scene can be.
   Direction: `quest` → `world`; `world` → `api`, `domain`. ESLint enforces it.
 - **Three.js `WebGPURenderer`** (`three/webgpu`) with node materials written in **TSL**
   (`three/tsl`). It draws with WebGPU where the browser gives an adapter and with its WebGL 2
