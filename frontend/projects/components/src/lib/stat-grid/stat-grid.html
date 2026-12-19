@@ -1,0 +1,16 @@
+<dl class="stat-grid">
+  @for (stat of stats(); track stat.label) {
+    <div class="stat-tile">
+      <dt class="stat-tile__label">{{ stat.label }}</dt>
+      <dd class="stat-tile__value">
+        {{ stat.value }}
+        @if (stat.unit) {
+          <span class="stat-tile__unit">{{ stat.unit }}</span>
+        }
+        @if (stat.note) {
+          <small class="stat-tile__note">{{ stat.note }}</small>
+        }
+      </dd>
+    </div>
+  }
+</dl>

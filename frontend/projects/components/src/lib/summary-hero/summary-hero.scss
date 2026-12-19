@@ -1,0 +1,97 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--space-10) var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--palette-ink-900);
+  color: var(--palette-white);
+}
+:host(.summary-hero--best) {
+  background: var(--palette-lime-400);
+  color: var(--palette-ink-900);
+}
+.summary-hero__kicker {
+  font: var(--text-overline);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--palette-ink-100);
+}
+.summary-hero__heading {
+  margin-top: var(--space-2);
+  font: var(--text-display);
+  letter-spacing: var(--letter-spacing-tightest);
+  color: inherit;
+}
+.summary-hero__line {
+  margin-top: var(--space-2);
+  font: var(--text-body-lg);
+  color: var(--palette-ink-100);
+}
+.summary-hero__work {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+}
+.summary-hero__value {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: clamp(var(--font-size-5xl), 22vw, var(--font-size-metric-xl));
+  line-height: var(--line-height-none);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--letter-spacing-tight);
+}
+.summary-hero__unit {
+  font: var(--text-label);
+  font-size: var(--font-size-lg);
+  color: var(--palette-ink-100);
+}
+:host(.summary-hero--best) .summary-hero__kicker,
+:host(.summary-hero--best) .summary-hero__line,
+:host(.summary-hero--best) .summary-hero__unit {
+  color: var(--palette-ink-700);
+}
+.summary-hero__early {
+  margin-top: var(--space-4);
+  color: inherit;
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti__piece {
+  position: absolute;
+  top: -1rem;
+  left: var(--x);
+  width: 0.5rem;
+  height: 0.9rem;
+  border-radius: var(--radius-xs, 2px);
+  background: var(--c);
+  rotate: var(--r);
+  animation: confetti-fall var(--duration-celebrate) var(--ease-out-quint) var(--d) both;
+}
+@keyframes confetti-fall {
+  from {
+    translate: 0 -2rem;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: var(--dx) var(--y);
+    opacity: 1;
+  }
+}
+/* A rider who asked for less motion gets the lime hero and the words, and no confetti. */
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}

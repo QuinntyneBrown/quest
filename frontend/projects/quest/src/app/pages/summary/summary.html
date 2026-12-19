@@ -1,0 +1,55 @@
+@if (!justRidden) {
+  <a qs-back-link routerLink="/history">Ride history</a>
+}
+@if (failed()) {
+  <h1 class="page__title">Ride summary</h1>
+  <qs-empty icon="storage" tone="error" headingLevel="p" heading="This ride couldn’t be loaded">
+    It is still saved on this device. Try again, or go back to your ride history.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load(id())">
+      <qs-icon name="retry" />Try again
+    </button>
+    <a slot="actions" qs-btn routerLink="/history">Ride history</a>
+  </qs-empty>
+} @else if (view(); as view) {
+  <qs-summary-hero
+    class="summary__hero"
+    [kicker]="view.hero.kicker"
+    [heading]="view.hero.heading"
+    [line]="view.hero.line"
+    [workKj]="view.ride.summary.workEnergyKj"
+    [best]="view.hero.best"
+    [celebrate]="view.hero.best"
+    [endedEarly]="view.ride.summary.endedEarly"
+  />
+  <qs-stat-grid class="summary__stats" [stats]="view.stats" />
+  <qs-panel class="summary__power" label="Power across the ride" labelId="summary-power">
+    <qs-segment-legend slot="action" />
+    <qs-power-chart
+      [bands]="view.chart.bands"
+      [line]="view.chart.line"
+      [label]="view.chart.label"
+      [axis]="view.axis"
+    />
+  </qs-panel>
+  <p class="summary__meta">{{ view.meta }}</p>
+  <div class="actions-bar">
+    @if (justRidden) {
+      <a qs-btn variant="primary" size="lg" routerLink="/">Done</a>
+      @if (view.routeId) {
+        <a qs-btn size="lg" [routerLink]="['/routes', view.routeId, 'ride']">Ride again</a>
+      }
+    } @else {
+      <a qs-btn variant="primary" size="lg" routerLink="/history">Back to ride history</a>
+    }
+  </div>
+} @else {
+  <div class="summary__loading" aria-busy="true">
+    <span class="visually-hidden">Loading the ride</span>
+    <span class="summary__skeleton summary__skeleton--hero"></span>
+    <div class="summary__tiles">
+      @for (tile of [1, 2, 3, 4, 5, 6, 7]; track tile) {
+        <span class="summary__skeleton summary__skeleton--tile"></span>
+      }
+    </div>
+  </div>
+}

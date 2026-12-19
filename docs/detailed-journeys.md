@@ -41,3 +41,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #48 | Ride history page | List the current rider's rides, newest first, with a filter by route | 2 | Browse ride history | L2-014, L2-030 | 100% |
 | #49 | Work energy and the personal best | Pick the rider's own best finished ride on a route and show it | 3 | Race your best and the household | L2-015 | 100% |
 | #50 | Ahead or behind, live | Say during the ride whether the rider is ahead of or behind their best, and by how many kJ | 3 | Race your best and the household | L2-016 | 100% |
+| #51 | Ride summary | Show what a ride came to after it ends, and any past ride read-only | 3 | Review a ride | L2-013, L2-015, L2-025 | 100% |

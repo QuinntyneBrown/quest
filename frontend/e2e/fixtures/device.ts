@@ -125,7 +125,13 @@ export class Device {
    * from the first second to the last, so that a later ride on the route has a best to race.
    * The route is read from the app's own files. It resolves with the ride's work energy in kJ.
    */
-  async addSteadyRide(ride: { rider: number; routeId: string; watts: number; id?: string }) {
+  async addSteadyRide(ride: {
+    rider: number;
+    routeId: string;
+    watts: number;
+    id?: string;
+    startedAt?: number;
+  }) {
     return this.page.evaluate(async (ride) => {
       const route = (await (await fetch(`/routes/${ride.routeId}.json`)).json()) as {
         laps: number;
@@ -168,7 +174,7 @@ export class Device {
           riderId: 'rider-' + ride.rider,
           routeId: ride.routeId,
           sceneryId: null,
-          startedAt: 1_700_000_000_000,
+          startedAt: ride.startedAt ?? 1_700_000_000_000,
           status: 'closed',
           summary: {
             duration: t,
