@@ -39,8 +39,19 @@ page only, so neither Three.js nor any scenery asset is in the initial bundle.
 - **Test scenery** (`@quest/world`, `buildTestScenery`) — flat ground in two greens, a road
   round a 700 m loop with a dashed centre line, and instanced trees, lit by a sky light and a
   sun without shadows. It stands in until the first real scenery.
-- **`SceneryLoader`** (`@quest/world`) — loads the scenery's glTF with KTX2 textures from
-  `assetsUrl`, plus its baked lighting and its scene path.
+- **`loadScenery`** (`@quest/world`) — loads a built scenery from its `assets` folder on Quest's
+  own origin: `path.json` (its looping path, its sky colour and haze) and `<id>.glb`, read with
+  Three.js's `GLTFLoader`. The geometry carries its colours and its baked light in its vertices,
+  so it is drawn unlit with three node materials: one for the land and what stands on it, one
+  seen from both sides for the leaves, and one for the water, whose colour ripples in TSL. A
+  file that cannot be read, or is not a path and a sky, rejects, and the ride goes on over the
+  scenery's picture. A scenery with no `assets` yet is ridden through the test scenery.
+- **The asset pipeline** (`tools/blender/build_scenery.py`, `tools/blender/sceneries/`) — builds
+  a scenery in Blender from a script and a scenery file, and writes the `.glb`, `path.json` and
+  `map.json` into `public/scenery/<id>/`. See `tools/blender/README.md`. Lakeside Park is the
+  first: a path round a park beside a lake, with willows, rocks, benches, lamps, a skyline
+  across the water and sails on it; 36,513 triangles in four draw calls, 694 kB. It has no
+  textures, so KTX2 is not used yet.
 - **`ScenePath`** (`@quest/world`) — closed Catmull-Rom curve through the scenery's control
   points, sampled into short pieces with their lengths. `pose(distance)` returns the position
   and heading at `distance mod length`, so the rider never reaches an end (L2-008 AC1).

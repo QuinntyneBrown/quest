@@ -70,6 +70,10 @@ export class RidePage {
   get sceneCanvas() {
     return this.scene.locator('qs-ride-scene[data-ready="true"] canvas');
   }
+  /** Which scenery the 3D scene has drawn: a scenery's ID, or `test` for the stand-in. */
+  get sceneDrawn() {
+    return this.scene.locator('qs-ride-scene[data-ready="true"]');
+  }
   /** How many frames the 3D scene has drawn. */
   async framesDrawn() {
     return Number(await this.scene.locator('qs-ride-scene').getAttribute('data-frames'));

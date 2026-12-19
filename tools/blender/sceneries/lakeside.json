@@ -1,0 +1,12 @@
+{
+  "id": "lakeside",
+  "name": "Lakeside Park",
+  "seed": 20261218,
+  "path": { "centre": [137, 0], "radius": [105, 185], "squareness": 2.6, "points": 240, "width": 4.4 },
+  "land": { "west": -30, "east": 430, "south": -340, "north": 340, "cell": 6, "level": 0.6, "rim": 16 },
+  "water": { "west": -1400, "south": -1200, "north": 1200, "color": [0.27, 0.52, 0.70] },
+  "sky": { "color": [0.72, 0.85, 0.95], "hazeFrom": 140, "hazeTo": 1250, "far": 1500 },
+  "trees": 150,
+  "skyline": { "towers": 46, "west": -1050, "east": -780, "south": -520, "north": 520, "mast": [-900, 60] },
+  "boats": [[-150, 40], [-260, -180], [-330, 230]]
+}
