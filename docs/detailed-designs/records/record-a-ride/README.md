@@ -32,8 +32,8 @@ personal-best, ahead-or-behind and leaderboard read.
   tests run against `fake-indexeddb`, replaced before each test so each starts empty.
 - **`RideStore`** (`@quest/api`, token `RIDE_STORE`) and **`IndexedDbRideStore`**
   (`domain/rides/`, imported as `@quest/domain/rides`) — `open(start)`, `append(rideId, sample)`,
-  `close(rideId, summary)`, `get(id)` and `samples(id)`; `list(riderId)` and `recoverOpen()` join
-  with the slices that need them. A ride is `open` with no summary until it is `closed` with
+  `close(rideId, summary)`, `get(id)`, `samples(id)`, `recoverOpen(isLive)` and `list(riderId)`,
+  a rider's closed rides from the `byRider` index, newest first. A ride is `open` with no summary until it is `closed` with
   one. `append` and `close` check, in the same transaction, that the ride exists and is open,
   and refuse with a `RideStoreError` whose `code` is `not-found` or `closed`. It is bound on the
   lazy parent route of the rider's pages. It has its own folder, not `storage/`, so that a page

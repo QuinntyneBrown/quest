@@ -6,6 +6,12 @@
   gap: var(--space-3);
   padding: var(--space-12) var(--space-6);
 }
+:host(.empty--compact) {
+  padding: var(--space-8) var(--space-4);
+}
+.empty__text:empty {
+  display: none;
+}
 .empty__icon {
   width: 4rem;
   height: 4rem;

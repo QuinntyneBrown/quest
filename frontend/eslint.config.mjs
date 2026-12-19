@@ -51,7 +51,7 @@ export default defineConfig(
       // the round button holds an icon and is named by its `aria-label`.
       '@angular-eslint/template/elements-content': [
         'error',
-        { allowList: ['qs-rider-switch', 'qs-btn-round'] },
+        { allowList: ['qs-rider-switch', 'qs-btn-round', 'qs-history-row'] },
       ],
     },
   },

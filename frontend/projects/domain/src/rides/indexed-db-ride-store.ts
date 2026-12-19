@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import {
+  type ClosedRide,
   type RideRecord,
   type RideSample,
   type RideStart,
@@ -58,6 +59,15 @@ export class IndexedDbRideStore implements RideStore {
       }
     }
     return recovered;
+  }
+
+  async list(riderId: string): Promise<ClosedRide[]> {
+    const rides = await this.db.run<RideRecord[]>('rides', 'readonly', (tx) =>
+      tx.objectStore('rides').index('byRider').getAll(riderId),
+    );
+    return (rides ?? [])
+      .filter((ride): ride is ClosedRide => ride.status === 'closed')
+      .sort((a, b) => b.startedAt - a.startedAt);
   }
 
   async get(id: string): Promise<RideRecord | null> {

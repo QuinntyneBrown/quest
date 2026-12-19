@@ -35,6 +35,7 @@ export {
 } from './lib/ride-engine';
 export { POWER_MODEL, type PowerModel } from './lib/power-model';
 export {
+  type ClosedRide,
   RIDE_STORE,
   type RideRecord,
   type RideSample,
