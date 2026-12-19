@@ -20,5 +20,5 @@
 | Review a ride | See work energy, new bests, leaderboard place and the power chart | 3 | 100% |
 | Browse ride history | List past rides and see progress on each route | 3 | 100% |
 | Compare on the leaderboard | Rank the household's riders by their best on each route | 2 | 100% |
-| Manage the playlist | Add, remove and reorder YouTube videos for your rides | 4 | 0% |
+| Manage the playlist | Add, remove and reorder YouTube videos for your rides | 4 | 80% |
 | Watch videos while riding | Play the playlist in a picture-in-picture player during the ride | 4 | 0% |

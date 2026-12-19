@@ -1,0 +1,102 @@
+<h1 class="page__title">{{ rider()?.name }}’s playlist</h1>
+<p class="page__lede">{{ lede() }}</p>
+<div class="playlist">
+  @if (untitled()) {
+    <qs-alert heading="Connect to the internet to see video titles.">
+      Your playlist is saved; you can still reorder and remove videos.
+    </qs-alert>
+  }
+  <form class="add-video" novalidate (submit)="add($event)">
+    <qs-text-field
+      label="Paste a YouTube video link"
+      inputId="link"
+      type="url"
+      help="The video goes to the end of your playlist."
+      [(value)]="address"
+      [error]="refusal()"
+      [readonly]="adding()"
+    >
+      <button
+        slot="action"
+        qs-btn
+        variant="primary"
+        size="lg"
+        type="submit"
+        [attr.aria-busy]="adding() ? 'true' : null"
+      >
+        Add
+      </button>
+    </qs-text-field>
+  </form>
+  @if (failed()) {
+    <qs-empty
+      class="playlist__empty"
+      icon="storage"
+      tone="error"
+      headingLevel="p"
+      heading="Your playlist couldn’t be loaded"
+    >
+      It is still on this device. Try again; your rides are not affected.
+      <button slot="actions" qs-btn variant="primary" type="button" (click)="load()">
+        <qs-icon name="retry" />Try again
+      </button>
+    </qs-empty>
+  } @else if (videos(); as videos) {
+    @if (videos.length) {
+      <ol
+        class="videos"
+        aria-label="Videos in play order"
+        cdkDropList
+        cdkDropListLockAxis="y"
+        (cdkDropListDropped)="dropped($event)"
+      >
+        @for (video of videos; track video.id; let index = $index) {
+          <li
+            class="videos__item"
+            qs-video-row
+            cdkDrag
+            cdkDragPreviewContainer="parent"
+            [videoTitle]="video.title"
+            [channel]="video.channel"
+            [address]="addressOf(video.id)"
+            [thumbnail]="thumbnailOf(video.id)"
+            [first]="$first"
+            [last]="$last"
+            (up)="move(video, index - 1, 'up')"
+            (down)="move(video, index + 1, 'down')"
+            (remove)="remove(video)"
+          ></li>
+        }
+      </ol>
+    } @else {
+      <qs-empty
+        class="playlist__empty"
+        icon="playlist"
+        headingLevel="p"
+        heading="Your playlist is empty."
+      >
+        Paste a YouTube link to add a video. It plays in a small window while you ride.
+      </qs-empty>
+    }
+  } @else {
+    <ol class="videos" aria-label="Videos in play order" aria-busy="true">
+      <li class="videos__item" qs-video-row-skeleton></li>
+      <li class="videos__item" qs-video-row-skeleton></li>
+      <li class="videos__item" qs-video-row-skeleton></li>
+    </ol>
+  }
+</div>
+<p class="visually-hidden" role="status">{{ moved() }}</p>
+<div class="toast-region" role="status" aria-live="polite">
+  @for (shown of notice() ? [notice()!] : []; track shown.key) {
+    <qs-toast
+      [tone]="shown.tone"
+      [heading]="shown.heading"
+      [text]="shown.text ?? ''"
+      [action]="shown.undo ? 'Undo' : ''"
+      (acted)="undo(shown)"
+      (dismissed)="dismiss()"
+      (expired)="dismiss()"
+    />
+  }
+</div>

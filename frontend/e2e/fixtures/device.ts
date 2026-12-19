@@ -41,6 +41,12 @@ export interface StoredRider {
   sceneryId: string | null;
   createdAt: number;
 }
+/** A video as the device keeps it in a playlist. */
+export interface StoredVideo {
+  id: string;
+  title: string | null;
+  channel: string | null;
+}
 /** What is kept on the device before a spec starts: its riders and who is riding. */
 export class Device {
   constructor(private readonly page: Page) {}
@@ -245,6 +251,54 @@ export class Device {
           samples: samples.filter((sample) => sample.rideId === ride.id).length,
         }));
     });
+  }
+  /** Puts a playlist on the device for the rider with this name. */
+  setPlaylist(rider: string, videos: StoredVideo[]) {
+    return this.page.evaluate(
+      async ({ rider, videos }) => {
+        const db = await new Promise<IDBDatabase>((resolve, reject) => {
+          const request = indexedDB.open('quest');
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        const riders = await new Promise<{ id: string; name: string }[]>((resolve, reject) => {
+          const request = db.transaction('riders').objectStore('riders').getAll();
+          request.onsuccess = () => resolve(request.result as { id: string; name: string }[]);
+          request.onerror = () => reject(request.error);
+        });
+        const riderId = riders.find((other) => other.name === rider)?.id;
+        if (!riderId) throw new Error('No rider named ' + rider);
+        await new Promise<void>((resolve, reject) => {
+          const tx = db.transaction('playlists', 'readwrite');
+          tx.objectStore('playlists').put({ riderId, videos });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      },
+      { rider, videos },
+    );
+  }
+  /** The IDs of the videos the device keeps for the rider with this name, in order. */
+  playlist(rider: string) {
+    return this.page.evaluate(async (rider) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open('quest');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const all = <T>(store: string) =>
+        new Promise<T[]>((resolve, reject) => {
+          const request = db.transaction(store).objectStore(store).getAll();
+          request.onsuccess = () => resolve(request.result as T[]);
+          request.onerror = () => reject(request.error);
+        });
+      const riders = await all<{ id: string; name: string }>('riders');
+      const lists = await all<{ riderId: string; videos: { id: string }[] }>('playlists');
+      db.close();
+      const riderId = riders.find((other) => other.name === rider)?.id;
+      return (lists.find((list) => list.riderId === riderId)?.videos ?? []).map((v) => v.id);
+    }, rider);
   }
   /** One rider, Quinn, who is riding: what most specs need to get past the riders page. */
   quinn() {

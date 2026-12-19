@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  /* Room to scroll the last video clear of a notice at the foot of the screen. */
+  padding-bottom: var(--space-24);
+}
+.page__title {
+  margin-top: var(--space-4);
+}
+.page__lede {
+  color: var(--color-fg-muted);
+  font: var(--text-body-lg);
+  margin-top: var(--space-2);
+}
+.playlist {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+.add-video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.videos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  overflow: hidden;
+  counter-reset: video;
+}
+.videos__item + .videos__item {
+  border-top: var(--border-width-hairline) solid var(--color-border-default);
+}
+/* While a video is dragged: where it will land is dimmed, the others make room, and the one
+   in the hand is lifted. */
+.videos__item.cdk-drag-placeholder {
+  opacity: 0.35;
+}
+.videos.cdk-drop-list-dragging .videos__item:not(.cdk-drag-placeholder) {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.videos__item.cdk-drag-animating {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+.videos__item.cdk-drag-preview {
+  box-shadow: var(--shadow-4);
+  background: var(--color-bg-surface-raised);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: grabbing;
+}
+/* The empty states stand where the list would, in the same frame. */
+.playlist__empty {
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}
+.toast-region {
+  position: fixed;
+  z-index: var(--z-toast);
+  bottom: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+@media (min-width: 40rem) {
+  .toast-region {
+    left: auto;
+    width: 24rem;
+    bottom: var(--space-6);
+    right: var(--space-6);
+  }
+}

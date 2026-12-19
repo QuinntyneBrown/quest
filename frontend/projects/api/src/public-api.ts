@@ -63,3 +63,15 @@ export {
   LookError,
   type LookErrorCode,
 } from './lib/look';
+export {
+  PLAYLIST_EDITOR,
+  PLAYLIST_STORE,
+  type PlaylistEditorContract,
+  PlaylistError,
+  type PlaylistErrorCode,
+  type PlaylistStore,
+  type PlaylistVideo,
+  VIDEO_METADATA,
+  type VideoDetails,
+  type VideoMetadata,
+} from './lib/playlist';
