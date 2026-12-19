@@ -30,3 +30,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #38 | Route details | Show a route's profile and laps, and take it to ride setup | 3 | Choose a route | L2-006 | 100% |
 | #39 | Ride engine | Run a ride on the clock: start, each second, each segment, the finish | 3 | Ride a route | L2-011, L2-005 | 100% |
 | #40 | Target resistance | Set the bike to each segment's target and release it when the ride ends | 2 | Ride a route | L2-009, L2-010 | 100% |
+| #41 | Ride screen | Show the clock, the lap, the segment, what is next and the resistance | 4 | Ride a route | L2-009, L2-005 | 100% |

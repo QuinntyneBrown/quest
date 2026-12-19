@@ -1,0 +1,124 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+:host([data-kind='warm-up']),
+[data-kind='warm-up'] {
+  --cockpit-kind: var(--color-cockpit-warm-up);
+}
+:host([data-kind='work']),
+[data-kind='work'] {
+  --cockpit-kind: var(--color-cockpit-work);
+}
+:host([data-kind='recovery']),
+[data-kind='recovery'] {
+  --cockpit-kind: var(--color-cockpit-recovery);
+}
+:host([data-kind='cool-down']),
+[data-kind='cool-down'] {
+  --cockpit-kind: var(--color-cockpit-cool-down);
+}
+.segment-panel__kind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--cockpit-kind);
+}
+.segment-panel__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background-color: var(--cockpit-kind);
+  color: var(--palette-ink-900);
+  flex: none;
+}
+/* Work is hatched as well as coloured, as it is in a profile. */
+:host([data-kind='work']) .segment-panel__icon {
+  background-image: var(--segment-hatch);
+}
+.segment-panel__name {
+  font: var(--text-metric-md);
+  font-size: 2.75rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.segment-panel__time {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.num {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.segment-panel__left {
+  font: var(--text-metric-lg);
+  font-size: 5.5rem;
+  font-variant-numeric: tabular-nums;
+}
+:host([data-countdown]) .segment-panel__left {
+  color: var(--color-cockpit-accent);
+}
+.segment-panel__left-label {
+  font: var(--text-body-sm);
+  color: var(--color-cockpit-muted);
+  max-width: 5rem;
+}
+.drain {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+}
+.drain__track {
+  fill: var(--color-cockpit-control);
+}
+.drain__bar {
+  fill: var(--cockpit-kind);
+}
+.segment-panel__next {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: none;
+  white-space: pre-wrap;
+  font: var(--text-label);
+  font-size: var(--font-size-lg);
+  color: var(--color-cockpit-fg);
+}
+.segment-panel__next-label {
+  color: var(--color-cockpit-muted);
+}
+.segment-panel__next-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.segment-panel__next-kind qs-icon {
+  color: var(--cockpit-kind, var(--color-cockpit-accent));
+}
+.segment-panel__next .num {
+  font-size: var(--font-size-xl);
+}
+@media (max-width: 47.99rem) and (max-aspect-ratio: 1/1) {
+  .segment-panel__left {
+    font-size: var(--font-size-metric-lg);
+  }
+  .segment-panel__name {
+    font-size: 2rem;
+  }
+  .segment-panel__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

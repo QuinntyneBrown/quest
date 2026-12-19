@@ -18,7 +18,7 @@ test('@critical each segment start sets the bike to that segment’s target resi
   await bluetooth.offer();
   await setup.startRideOnBike();
   const ride = new RidePage(page);
-  await expect(ride.heading).toHaveText('Pyramid 30');
+  await expect(ride.heading).toHaveText('Riding Pyramid 30');
   await expect(page).toHaveURL(baseURL + '/routes/pyramid-30/ride/riding');
   await expect(ride.clock).toHaveText('0:00');
   expect(await bluetooth.targets()).toEqual([10]);

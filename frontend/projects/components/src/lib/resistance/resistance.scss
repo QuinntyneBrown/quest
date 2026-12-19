@@ -1,0 +1,54 @@
+:host {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+}
+.resistance__target {
+  display: flex;
+  flex-direction: column;
+}
+.resistance__label {
+  font: var(--text-label);
+  color: var(--color-cockpit-muted);
+}
+.num {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.resistance__value {
+  font: var(--text-metric-lg);
+  font-size: 5.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.resistance__bike {
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  text-align: right;
+}
+.resistance__bike .num {
+  font-size: var(--font-size-metric-md);
+  line-height: 1;
+  color: var(--color-cockpit-muted);
+}
+/* The bike is still on its way to the target: its number is brighter and carries an arrow. */
+.resistance__bike[data-settling] .num {
+  color: var(--color-cockpit-fg);
+}
+.resistance__bike[data-settling] .num::after {
+  content: ' →';
+  font-size: var(--font-size-lg);
+  color: var(--color-cockpit-muted);
+}
+@media (max-width: 47.99rem) and (max-aspect-ratio: 1/1) {
+  .resistance__value {
+    font-size: var(--font-size-metric-lg);
+  }
+}

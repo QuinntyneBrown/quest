@@ -36,6 +36,7 @@
   padding-block: var(--space-8) var(--space-24);
 }
 /* The content takes focus from the skip link; it is not a control, so it shows no ring. */
-.page:focus {
+.page:focus,
+.app__immersive:focus {
   outline: none;
 }

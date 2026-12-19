@@ -63,6 +63,14 @@ export class App {
     this.riders.restore().catch(() => null);
   }
 
+  /**
+   * The ride screen fills the display: no header, no banner and no page margins, so the rider
+   * cannot switch rider or wander off mid-ride by a stray touch.
+   */
+  protected readonly immersive = computed(() =>
+    /\/ride\/riding$/.test(this.url().split(/[?#]/)[0]),
+  );
+
   /** Moves focus to the content. A bare `#main` link would leave the page, given `<base href>`. */
   protected skipToContent(event: Event): void {
     event.preventDefault();
