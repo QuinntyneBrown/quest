@@ -1,6 +1,9 @@
 <div class="resistance__target">
   <span class="resistance__label">Target resistance</span>
   <span class="resistance__value num">{{ target() }}</span>
+  @if (change(); as words) {
+    <span class="resistance__change">{{ words }}</span>
+  }
 </div>
 <div class="resistance__bike" [attr.data-settling]="settling() ? '' : null">
   <span class="resistance__label">Bike</span>

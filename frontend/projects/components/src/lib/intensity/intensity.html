@@ -1,0 +1,49 @@
+<span class="thermo__label" aria-hidden="true">Intensity</span>
+<button
+  class="thermo__step"
+  type="button"
+  aria-label="Raise intensity"
+  [disabled]="level() >= max()"
+  (click)="raise.emit()"
+>
+  <qs-icon name="plus" />
+</button>
+<div
+  #tube
+  class="thermo__tube"
+  role="slider"
+  tabindex="0"
+  aria-label="Intensity"
+  aria-orientation="vertical"
+  [attr.aria-valuemin]="min()"
+  [attr.aria-valuemax]="max()"
+  [attr.aria-valuenow]="level()"
+  [attr.aria-valuetext]="level() + ' of ' + max()"
+  (keydown)="onKey($event)"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+  (pointercancel)="onPointerUp()"
+>
+  @for (step of levels(); track step) {
+    <span
+      class="thermo__level"
+      [attr.data-level]="step"
+      [attr.data-filled]="step <= level() ? '' : null"
+      >{{ step }}</span
+    >
+  }
+</div>
+<span class="thermo__bulb num" aria-hidden="true" [attr.data-level]="level()">{{ level() }}</span>
+<button
+  class="thermo__step"
+  type="button"
+  aria-label="Lower intensity"
+  [disabled]="level() <= min()"
+  (click)="lower.emit()"
+>
+  <qs-icon name="minus" />
+</button>
+@if (tip(); as words) {
+  <span class="thermo__tip" role="status">{{ words }}</span>
+}

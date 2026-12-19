@@ -5,6 +5,7 @@ export const ICON_PATHS = {
   playlist: 'M12 12H3M16 6H3M12 18H3M16 12l5 3-5 3v-6Z',
   'not-found': 'M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM21 21l-4.35-4.35M8.5 8.5l5 5M13.5 8.5l-5 5',
   plus: 'M5 12h14M12 5v14',
+  minus: 'M5 12h14',
   'arrow-right': 'M5 12h14M12 5l7 7-7 7',
   'arrow-left': 'M19 12H5M12 19l-7-7 7-7',
   play: 'M7 4.5v15l12-7.5z',

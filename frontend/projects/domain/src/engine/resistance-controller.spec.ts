@@ -8,7 +8,8 @@ import {
   type SegmentKind,
 } from '@quest/api';
 import { FakeClock } from '../clock/fake-clock';
-import { ResistanceController, clampToRange } from './resistance-controller';
+import { IntensityState } from './intensity';
+import { ResistanceController, clampToRange, sentTarget } from './resistance-controller';
 import { RideEngine } from './ride-engine';
 
 const segment = (kind: SegmentKind, seconds: number, targetResistance: number): Segment => ({
@@ -57,6 +58,7 @@ describe('ResistanceController', () => {
   let fails: boolean;
   let engine: RideEngine;
   let controller: ResistanceController;
+  let intensity: IntensityState;
 
   beforeEach(() => {
     clock = new FakeClock();
@@ -65,7 +67,8 @@ describe('ResistanceController', () => {
     sent = [];
     fails = false;
     engine = new RideEngine(clock, { ble });
-    controller = new ResistanceController(engine, {
+    intensity = new IntensityState(engine);
+    controller = new ResistanceController(engine, intensity, {
       range,
       setTargetResistance: async (level: number) => {
         if (fails) throw new BikeLinkError('lost');
@@ -164,6 +167,80 @@ describe('ResistanceController', () => {
     engine.sync();
     expect(sent.at(-1)).toEqual({ level: 24, at: 6 });
     expect(sent).toHaveLength(3);
+  });
+
+  describe('with the intensity control', () => {
+    it('scales a work segment by the level, and leaves the others as the route has them', () => {
+      // L2-024 AC2, AC3
+      engine.start(twoLaps);
+      intensity.set(7);
+      clock.advance(19_000);
+      // warm-up 10, work 24 × 1.2, recovery 12, work, recovery, cool-down 8, release
+      expect(sent.map((frame) => frame.level)).toEqual([10, 29, 12, 29, 12, 8, 1]);
+    });
+
+    it('sends the new target at once when the level changes during a work segment', () => {
+      engine.start(twoLaps);
+      clock.advance(6000);
+      intensity.raise();
+      expect(sent.at(-1)).toEqual({ level: 26, at: 6 });
+      intensity.raise();
+      expect(sent.at(-1)).toEqual({ level: 29, at: 6 });
+    });
+
+    it('sends nothing when the level changes outside a work segment', () => {
+      engine.start(twoLaps);
+      clock.advance(2000);
+      intensity.set(9);
+      expect(sent).toHaveLength(1);
+      clock.advance(3000);
+      // The work segment that follows is scaled: 24 × 1.4 is 33.6, 34, and the bike tops out at 32.
+      expect(sent.at(-1)).toEqual({ level: 32, at: 5 });
+    });
+
+    it('clamps a scaled target to the range of the bike', () => {
+      engine.start(twoLaps);
+      clock.advance(6000);
+      intensity.set(10);
+      expect(sent.at(-1)?.level).toBe(32);
+      intensity.set(1);
+      expect(sent.at(-1)?.level).toBe(14);
+    });
+
+    it('holds a change made while the ride is paused until the ride runs again', () => {
+      // L2-010 AC1: nothing is sent while paused
+      engine.start(twoLaps);
+      clock.advance(6000);
+      engine.pause();
+      intensity.set(7);
+      clock.advance(30_000);
+      expect(sent).toHaveLength(2);
+      engine.resume();
+      clock.advance(1000);
+      expect(sent.at(-1)).toEqual({ level: 29, at: 7 });
+      expect(sent).toHaveLength(3);
+    });
+
+    it('sends the scaled target again when the bike comes back', () => {
+      engine.start(twoLaps);
+      intensity.set(7);
+      clock.advance(6000);
+      ble.set('reconnecting');
+      engine.sync();
+      ble.set('connected');
+      engine.sync();
+      expect(sent.at(-1)).toEqual({ level: 29, at: 6 });
+    });
+  });
+
+  it('gives the target that is sent for a segment: scaled, then within the range', () => {
+    const work = { kind: 'work', targetResistance: 24 } as const;
+    expect(sentTarget(work, 5, { min: 1, max: 32 })).toBe(24);
+    expect(sentTarget(work, 10, { min: 1, max: 32 })).toBe(32);
+    expect(sentTarget(work, 7, null)).toBe(29);
+    expect(sentTarget({ kind: 'recovery', targetResistance: 12 }, 10, { min: 1, max: 32 })).toBe(
+      12,
+    );
   });
 
   it('carries on when the bike cannot be written to', async () => {

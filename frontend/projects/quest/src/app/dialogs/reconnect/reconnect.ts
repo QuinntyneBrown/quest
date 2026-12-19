@@ -14,11 +14,8 @@ import { CountdownRing } from '@quest/components/countdown-ring';
 import { Icon } from '@quest/components/icon';
 import { RideSheet } from '@quest/components/ride-sheet';
 import { RECONNECT_WINDOW_MS } from '@quest/domain/bluetooth';
-import { clampToRange, formatClock } from '@quest/domain/engine';
+import { IntensityState, formatClock, sentTarget } from '@quest/domain/engine';
 import { openDialog } from '../open-dialog';
-
-/** The range taken for a bike that has not reported one. */
-const ASSUMED_RANGE = { min: 1, max: 32 };
 
 /**
  * The sheet over a ride whose bike has dropped. While the link looks for the bike it counts
@@ -39,6 +36,7 @@ export class ReconnectDialog {
   private readonly clock = inject(CLOCK);
   private readonly link = inject(BIKE_LINK);
   protected readonly engine = inject(RIDE_ENGINE);
+  private readonly intensity = inject(IntensityState);
 
   /** The time, kept in step with the clock so the countdown moves. */
   private readonly now = signal(this.clock.now());
@@ -72,7 +70,7 @@ export class ReconnectDialog {
   /** The target resistance the bike is sent again when it is back. */
   protected readonly target = computed(() => {
     const entry = this.engine.entry();
-    return entry ? clampToRange(entry.targetResistance, this.link.range() ?? ASSUMED_RANGE) : null;
+    return entry ? sentTarget(entry, this.intensity.level(), this.link.range()) : null;
   });
 
   constructor() {

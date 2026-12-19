@@ -14,6 +14,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 })
 export class Resistance {
   readonly target = input.required<number>();
+  /** What the intensity is doing to the target, such as "Work +20%"; `null` for nothing. */
+  readonly change = input<string | null>(null);
   /** The resistance the bike reports; `null` until it has reported one. */
   readonly bike = input<number | null>(null);
 

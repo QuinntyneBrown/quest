@@ -115,6 +115,10 @@
   grid-area: segment;
   align-self: start;
 }
+.cockpit__intensity {
+  grid-area: intensity;
+  align-self: stretch;
+}
 /* The cue sits where the scene is clear: the free row on a phone, the centre band otherwise.
    It is never over the target resistance, the intensity control or the race. */
 .cockpit__cue {
