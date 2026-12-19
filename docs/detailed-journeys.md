@@ -48,3 +48,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #55 | Choose the rider's look | Offer eight looks named in words, keep the rider's choice and draw them with it | 2 | Choose a look | L2-018 | 100% |
 | #56 | Scaffold @quest/world | Add the lazy 3D library: renderer, looping path moved by cadence, and disposal | 4 | Ride through 3D scenery | L2-019, L2-008 | 100% |
 | #57 | First scenery: Lakeside | Build Lakeside Park with the asset pipeline and draw it from the app's own files | 4 | Ride through 3D scenery | L2-019, L2-008 | 100% |
+| #58 | Rider figure | Draw the chosen look as a 3D rider whose cranks turn at the bike's cadence | 3 | Ride through 3D scenery | L2-019, L2-018 | 100% |

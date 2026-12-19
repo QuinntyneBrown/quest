@@ -62,8 +62,18 @@ page only, so neither Three.js nor any scenery asset is in the initial bundle.
   rpm stands still (L2-008 AC2). `metres` is the distance at the last second; `now()` carries
   it on between seconds for a frame. It is driven by the ride's clock, not by frames, so the
   ride and its tests never depend on the scene being drawn.
-- **`RiderFigure`** (`@quest/world`) — the chosen look as a skinned model; its crank angle
-  advances at the reported cadence (L2-019 AC1).
+- **`RiderFigure`** (`@quest/world`) — the chosen look as a rider on a bike, placed on the path
+  at the rider's distance and seen from behind. It is a few dozen simple shapes sharing four
+  geometries, with no skeleton and no file to load: the look's height scales it, its build
+  thickens the limbs and body, the helmet and the frame take one colour and the kit the other.
+  Each frame the cranks are turned to the angle the ride gives and each leg is bent by
+  `kneeAt`, a two-bar solver, to keep its foot on its pedal (L2-019 AC1). Its geometries and
+  materials go into the scene's `Disposables`.
+- **`crankTurns(metres)`** (`domain/engine/`) — the turns of the cranks for a distance moved,
+  which is the cadence added up over the ride: the pedals turn at the reported cadence, stand
+  still at 0 rpm and do not turn while the ride is paused. The ride screen carries the turns
+  on the scene (`data-crank-turns`) and the scene carries the look drawn (`data-rider`), which
+  is what the tests read.
 - **`QualityGovernor`** (`@quest/world`) — measures frame time over a 2-second window. Above
   16.7 ms it steps down one quality tier (pixel ratio first, then shadows, then draw distance);
   with 25% headroom for 10 seconds it steps up one tier (L2-021 AC2).

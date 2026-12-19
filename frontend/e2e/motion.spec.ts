@@ -79,3 +79,27 @@ test('pedalling faster moves the rider faster, and not pedalling stops them', as
   await ride.redraw();
   expect(await ride.distance()).toBe(189);
 });
+
+test('the rider’s cranks turn at the cadence the bike reports', async ({ page, bluetooth }) => {
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await bluetooth.offer();
+  await setup.startRideOnBike();
+  const ride = new RidePage(page);
+  expect(await ride.crankTurns()).toBe(0);
+  // At 90 rpm the cranks turn one and a half times a second
+  await bluetooth.d1(90);
+  await ride.pass(10);
+  await ride.redraw();
+  expect(await ride.crankTurns()).toBe(15);
+  // At 60 rpm, once a second
+  await bluetooth.d1(60);
+  await ride.pass(4);
+  await ride.redraw();
+  expect(await ride.crankTurns()).toBe(19);
+  // And they stand still when the rider does
+  await bluetooth.d1(0);
+  await ride.pass(20);
+  await ride.redraw();
+  expect(await ride.crankTurns()).toBe(19);
+});

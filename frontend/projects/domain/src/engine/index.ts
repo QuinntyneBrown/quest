@@ -19,4 +19,4 @@ export { SegmentCueTimer } from './segment-cue-timer';
 export { type RouteRefusal, validateRoute } from './validate-route';
 export { WorkEnergyMeter } from './work-energy-meter';
 export { RiderMotion } from './rider-motion';
-export { METRES_PER_REVOLUTION, speedFromCadence } from './speed-from-cadence';
+export { METRES_PER_REVOLUTION, crankTurns, speedFromCadence } from './speed-from-cadence';
