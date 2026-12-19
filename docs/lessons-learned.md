@@ -180,3 +180,7 @@ Three more themes went into the base without changing it, bar one group: things 
 ## #61
 
 "No sway under reduced motion" had nothing to switch off: the camera did not sway. The requirement was read as describing a scene that had motion worth having, so a small sway tied to the cranks was added and then removed for the riders who ask; say so, since it adds motion the mocks do not draw. The governor is a pure class fed frame times, so its two rules are unit tests with no clock and no renderer. A performance spec run headless measures software rendering: the 20-second trial read 100 ms a frame, which says the spec works and nothing about a tablet. Left out of the default run by `testIgnore`, it cannot slow or redden anything until a person sets the flag. The requirement it checks is not proved by this slice, and the journey is not marked complete.
+
+## #62
+
+The map was first put in the cockpit's one free cell and pushed the resistance panel off a tablet's screen, which only the screenshot showed: a free cell in a grid is not free height. It went into the bottom row, where the player already makes the row taller than the resistance. Three states were generated from the existing ride mock by a script, so their chrome cannot drift from it. The mocks consume the design system's stylesheet, so the new blocks went there, not into a mock. The issue asked for the design to be made in Magic Patterns and confirmed there; that was not done, since confirming is a person's step, and the PR says so.

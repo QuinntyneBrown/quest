@@ -36,7 +36,7 @@ the scenery, so it works without a network.
   layer to fit, with the ridden part, the moving marker, "Lap 2 of 3" and the place name. CDK
   Dialog traps focus, closes on Escape, a backdrop tap or its 44 × 44 px close button, and returns
   focus to the mini map.
-- **Placement** — `RidePage` places the mini map in a free corner of the cockpit grid, never over
+- **Placement** — `RidePage` places the mini map in the cockpit's bottom row beside the resistance, never over
   the target resistance, the segment, ahead or behind, the intensity control or the player. On a
   phone in portrait it shrinks with the other panels, keeping a target of at least 44 × 44 px.
 - **Reduced motion** — with `prefers-reduced-motion: reduce` the map turns without easing and the
@@ -47,7 +47,20 @@ the scenery, so it works without a network.
 The mocks in `docs/mocks/` are the source of truth for this slice's screens and states. The
 BEM blocks named above are the mocks' own classes, kept by the components.
 
-The map is not drawn in `docs/mocks/` yet: the picture-in-picture map and the full map dialog are `<TO SUPPLY>` as ride states before this slice is built. The ride study's map (`docs/mocks/ride/src/map.js`, the `#map` button of `ride.template.html`) is the reference this design follows.
+The map is drawn in `docs/mocks/`:
+
+- **The ride** (page): [`map`](../../../mocks/pages/ride/map.html) is the picture-in-picture map
+  (`.mini-map`), a button named "Open the map" in the cockpit's bottom row beside the
+  resistance, turned so the rider's heading is up, with the loop, the part ridden this lap and
+  the rider's marker. [`map-phone`](../../../mocks/pages/ride/map-phone.html) holds it at its
+  phone size: a 4 rem tile just above the bottom row.
+- **Full map** (dialog): [`default`](../../../mocks/dialogs/full-map/default.html) is the whole
+  loop north up (`.full-map`), with the place's name, the lap, a legend and a 44 × 44 px close
+  button; a sheet from the bottom on a phone.
+
+Both draw with the `.ride-map__*` classes (land, water, street, loop, ridden, marker). The ride
+study's map (`docs/mocks/ride/src/map.js`, the `#map` button of `ride.template.html`) is the
+reference for how the street layer is cached and cropped.
 
 ## Requirements
 

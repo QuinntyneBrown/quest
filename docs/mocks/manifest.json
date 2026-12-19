@@ -187,7 +187,8 @@
         "L2-023",
         "L2-024",
         "L2-026",
-        "L2-032"
+        "L2-032",
+        "L2-033"
       ],
       "states": [
         "default",
@@ -213,7 +214,9 @@
         "playlist-end",
         "offline",
         "final",
-        "finishing"
+        "finishing",
+        "map",
+        "map-phone"
       ]
     },
     {
@@ -346,6 +349,22 @@
       ],
       "not_applicable": {
         "busy": "Resume and End ride act at once; nothing waits.",
+        "invalid": "No inputs."
+      }
+    },
+    {
+      "id": "full-map",
+      "kind": "dialog",
+      "title": "Full map",
+      "opens_from": "ride",
+      "requirements": [
+        "L2-034"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "The map is drawn from data already loaded with the scenery; nothing waits.",
         "invalid": "No inputs."
       }
     },
