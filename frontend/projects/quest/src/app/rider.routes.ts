@@ -1,7 +1,7 @@
 import { provideEnvironmentInitializer } from '@angular/core';
 import type { Routes } from '@angular/router';
-import { BESTS, RIDE_STORE, ROUTE_CATALOG } from '@quest/api';
-import { BestService, IndexedDbRideStore } from '@quest/domain/rides';
+import { BESTS, LEADERBOARD, RIDE_STORE, ROUTE_CATALOG } from '@quest/api';
+import { BestService, IndexedDbRideStore, LeaderboardService } from '@quest/domain/rides';
 import { HttpRouteCatalog } from '@quest/domain/routes';
 import { recoverRides } from './ride/recover-rides';
 import { RecoveredRideNotice } from './ride/recovered-ride-notice';
@@ -29,6 +29,7 @@ export const riderRoutes: Routes = [
       { provide: ROUTE_CATALOG, useClass: HttpRouteCatalog },
       { provide: RIDE_STORE, useClass: IndexedDbRideStore },
       { provide: BESTS, useClass: BestService },
+      { provide: LEADERBOARD, useClass: LeaderboardService },
       RecoveredRideNotice,
       // Once, as the rider's pages first load: keep the rides that were cut short.
       provideEnvironmentInitializer(() => void recoverRides()),

@@ -8,11 +8,12 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { CLOCK, RIDER_STORE, RIDE_STORE, ROUTE_CATALOG, type Route } from '@quest/api';
+import { CLOCK, LEADERBOARD, RIDER_STORE, RIDE_STORE, ROUTE_CATALOG, type Route } from '@quest/api';
 import { BackLink } from '@quest/components/back-link';
 import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
+import { LeaderboardList, type LeaderboardRow } from '@quest/components/leaderboard-list';
 import { Panel } from '@quest/components/panel';
 import { ProfileAxis } from '@quest/components/profile-axis';
 import { RouteProfile } from '@quest/components/route-profile';
@@ -25,6 +26,7 @@ import {
   bestOf,
   formatRideDay,
   formatRideShortDay,
+  ordinal,
   workTrend,
 } from '@quest/domain/rides';
 
@@ -39,6 +41,7 @@ const RIDES_SHOWN = 20;
     Btn,
     Empty,
     Icon,
+    LeaderboardList,
     Panel,
     ProfileAxis,
     RouteProfile,
@@ -56,6 +59,7 @@ export class RouteDetailsPage {
   private readonly router = inject(Router);
   private readonly rides = inject(RIDE_STORE);
   private readonly clock = inject(CLOCK);
+  private readonly board = inject(LEADERBOARD);
   private readonly rider = inject(RIDER_STORE).current;
 
   /** The route's ID, from the address. */
@@ -74,6 +78,8 @@ export class RouteDetailsPage {
     readonly trend: ReturnType<typeof workTrend>;
     readonly total: number;
   } | null>(null);
+  /** The route's leaderboard, first place first; empty when nobody has finished the route. */
+  protected readonly leaders = signal<readonly LeaderboardRow[]>([]);
   /** Whether the routes could not be read. */
   protected readonly failed = signal(false);
 
@@ -100,18 +106,29 @@ export class RouteDetailsPage {
     this.route.set(null);
     this.best.set(null);
     this.progress.set(null);
+    this.leaders.set([]);
     try {
       const rider = this.rider();
-      const [route, onRoute] = await Promise.all([
+      const [route, onRoute, leaders] = await Promise.all([
         this.catalog.get(id),
         // A device whose rides cannot be read still shows the route, with no best.
         rider ? this.rides.listOnRoute(rider.id, id).catch(() => []) : [],
+        this.board.forRoute(id).catch(() => []),
       ]);
       // The rider may have moved on to another route while this one was read.
       if (id !== this.id()) return;
+      const now = this.clock.now();
+      this.leaders.set(
+        leaders.map((entry) => ({
+          place: ordinal(entry.place),
+          name: entry.rider.name,
+          day: formatRideShortDay(entry.best.startedAt, now),
+          kj: entry.best.summary.workEnergyKj.toFixed(1),
+          you: entry.rider.id === rider?.id,
+        })),
+      );
       const best = bestOf(onRoute);
       if (onRoute.length) {
-        const now = this.clock.now();
         // Newest first from the store: keep the latest, then turn them oldest first.
         const rides = onRoute
           .slice(0, RIDES_SHOWN)

@@ -82,6 +82,19 @@
         }
       }
     </section>
+    <section class="route-details__board" aria-labelledby="route-board">
+      <div class="route-details__board-head">
+        <h2 id="route-board">Leaderboard</h2>
+        <span class="route-details__board-note">Best work energy · this device</span>
+      </div>
+      @if (leaders().length) {
+        <qs-leaderboard-list class="route-details__leaders" [rows]="leaders()" />
+      } @else {
+        <p class="route-details__board-empty">
+          No one has finished this route yet. The first rider to finish it leads.
+        </p>
+      }
+    </section>
   </div>
 } @else {
   <div class="route-details__loading" aria-busy="true">

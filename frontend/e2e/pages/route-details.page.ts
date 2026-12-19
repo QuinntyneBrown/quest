@@ -78,6 +78,27 @@ export class RouteDetailsPage {
   get ridesShown() {
     return this.page.locator('.ride-list__more');
   }
+  private get board() {
+    return this.page.getByRole('region', { name: 'Leaderboard' });
+  }
+  get leaderboardHeading() {
+    return this.page.getByRole('heading', { name: 'Leaderboard' });
+  }
+  /** The leaderboard's rows, first place first: "1st Maya 9 May 196.4 kJ". */
+  get leaderboardRows() {
+    return this.board.locator('.leaderboard__row');
+  }
+  /** The row of the rider who is looking, marked for assistive technology and with "You". */
+  get leaderboardYou() {
+    return this.board.locator('.leaderboard__row[aria-current="true"]');
+  }
+  /** The trophy beside first place. */
+  get leaderboardTrophy() {
+    return this.board.locator('.leaderboard__place svg');
+  }
+  get leaderboardEmpty() {
+    return this.board.getByText('No one has finished this route yet.');
+  }
   get rideThisRoute() {
     return this.page.getByRole('link', { name: 'Ride this route' });
   }

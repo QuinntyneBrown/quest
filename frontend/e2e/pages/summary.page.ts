@@ -28,6 +28,13 @@ export class SummaryPage {
   get workEnergy() {
     return this.hero.locator('.summary-hero__value');
   }
+  /** The rider's new place on the leaderboard, when the ride moved them up. */
+  get place() {
+    return this.hero.locator('.summary-hero__place');
+  }
+  get seeLeaderboard() {
+    return this.page.getByRole('link', { name: 'See leaderboard' });
+  }
   get endedEarlyTag() {
     return this.hero.getByText('Ended early · not counted for your best');
   }

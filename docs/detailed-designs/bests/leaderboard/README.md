@@ -16,18 +16,27 @@ ranking across riders.
 
 ## Description
 
-- **`rankRiders(bests)`** (`domain/engine/`) — pure: takes one best per rider, sorts by `workKj`
-  descending and then by `startedAt` ascending, and numbers the places. Riders without a best are
-  absent.
-- **`LeaderboardService`** (`domain/storage/`, token `LEADERBOARD`) — `forRoute(routeId)` reads
-  every closed ride on the route, groups them by rider, applies `BestBook.bestFor` to each group
-  and ranks the results. `placeOf(riderId, routeId, { excluding })` gives a rider's place with or
-  without one ride, which the summary uses for before and after.
+- **`rankRiders(bests)`** (`domain/rides/`) — pure: takes one best per rider, sorts by work
+  energy descending and then by `startedAt` ascending, and numbers the places from 1; no two
+  riders share a place. Riders without a best are absent. `ordinal(place)` says a place in
+  words.
+- **`LeaderboardService`** (`domain/rides/`, token `LEADERBOARD`, contract `Leaderboard` in
+  `@quest/api`) — `forRoute(routeId, { excludingRideId })` asks each of the device's riders for
+  their closed rides on the route (`RideStore.listOnRoute`), takes each one's best with `bestOf`
+  and ranks them, with the rider beside each. A household has a handful of riders, so that is a
+  handful of reads and needs no new index. Leaving one ride out gives the leaderboard as it
+  stood before that ride, which the summary uses for before and after. It is bound on the lazy
+  parent route of the rider's pages.
 - **`LeaderboardList`** (`@quest/components`, mock block `.leaderboard`) — rows with the place
-  (a trophy with the text "1st" for the first), the rider's look and name, the date of the ride
-  and the kJ. The current rider's row carries `aria-current="true"` and the word You.
-- **Placement** — `RouteDetailsPage` shows it beside "Your best"; the summary links to it with See
-  leaderboard.
+  (a trophy with the text "1st" for the first), the rider's avatar and name, the date of the
+  ride and the kJ. The current rider's row carries `aria-current="true"` and the word You.
+- **Placement** — `RouteDetailsPage` shows it beside "Your best" on a wide screen and under it
+  on a phone, with "No one has finished this route yet. The first rider to finish it leads."
+  when it is empty. The summary links to it with See leaderboard.
+- **Moving up** — after a ride that is a new best, the summary compares the rider's place with
+  and without the ride; if it is higher it says "You're now 2nd on <route>" in the hero. A
+  first finished ride says "You are 2nd of 3 on this route."; a past best says "…and 2nd of 4 on
+  this device." A place is named only when more than one rider is ranked.
 
 ### Mocks
 
