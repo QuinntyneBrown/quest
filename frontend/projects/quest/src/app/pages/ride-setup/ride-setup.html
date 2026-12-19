@@ -21,23 +21,40 @@
         </div>
       </section>
     }
-    <qs-panel label="Route" labelId="setup-route">
-      <a slot="action" qs-link-action routerLink="/"
-        >Change<span class="visually-hidden"> route</span></a
-      >
-      @if (route(); as next) {
-        <p class="route-card__name">{{ next.route.name }}</p>
-        <p class="route-card__meta">
-          {{ next.summary.minutes }} min · {{ next.summary.laps }}
-          {{ next.summary.laps === 1 ? 'lap' : 'laps' }}
-        </p>
-        <qs-route-profile
-          class="setup__profile"
-          [bars]="next.bars"
-          [label]="next.summary.profile"
-        />
-      }
-    </qs-panel>
+    <div class="setup__pair">
+      <qs-panel label="Route" labelId="setup-route">
+        <a slot="action" qs-link-action routerLink="/"
+          >Change<span class="visually-hidden"> route</span></a
+        >
+        @if (route(); as next) {
+          <p class="route-card__name">{{ next.route.name }}</p>
+          <p class="route-card__meta">
+            {{ next.summary.minutes }} min · {{ next.summary.laps }}
+            {{ next.summary.laps === 1 ? 'lap' : 'laps' }}
+          </p>
+          <qs-route-profile
+            class="setup__profile"
+            [bars]="next.bars"
+            [label]="next.summary.profile"
+          />
+        }
+      </qs-panel>
+      <qs-panel label="Look" labelId="setup-look">
+        <a slot="action" qs-link-action routerLink="look"
+          >Change<span class="visually-hidden"> look</span></a
+        >
+        @if (look(); as look) {
+          <qs-rider-figure
+            class="setup__figure"
+            [height]="look.height"
+            [build]="look.build"
+            [helmet]="look.helmet"
+            [kit]="look.kit"
+          />
+          <p class="setup__look-name">{{ look.name }}</p>
+        }
+      </qs-panel>
+    </div>
   </div>
   <div class="setup__side">
     <qs-panel label="Bike" labelId="setup-bike" tone="dark">

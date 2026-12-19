@@ -56,3 +56,10 @@ export {
   SceneryError,
   type SceneryErrorCode,
 } from './lib/scenery';
+export {
+  LOOK_CATALOG,
+  type Look,
+  type LookCatalog,
+  LookError,
+  type LookErrorCode,
+} from './lib/look';

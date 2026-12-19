@@ -45,6 +45,25 @@
   aspect-ratio: 16 / 10;
   background: var(--color-bg-subtle);
 }
+.option--look .option__media {
+  aspect-ratio: 4 / 3;
+  padding: var(--space-4);
+  background: radial-gradient(
+    circle at 50% 70%,
+    var(--color-bg-surface) 0,
+    var(--color-bg-subtle) 70%
+  );
+}
+/* The chosen look gives a small nod, once, as it is chosen. */
+.option--look:has(.option__input:checked) .option__media {
+  animation: look-chosen var(--duration-deliberate) var(--ease-spring);
+}
+@keyframes look-chosen {
+  40% {
+    rotate: -4deg;
+    scale: 1.04;
+  }
+}
 .option__image {
   width: 100%;
   height: 100%;
@@ -79,6 +98,9 @@
   display: grid;
 }
 @media (prefers-reduced-motion: reduce) {
+  .option--look:has(.option__input:checked) .option__media {
+    animation: none;
+  }
   .option {
     transition: none;
   }

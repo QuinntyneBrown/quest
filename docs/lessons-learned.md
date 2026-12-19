@@ -152,3 +152,7 @@ The timeout #51 could not explain, and a new failure in the race tests, had one 
 ## #54
 
 A component whose host is a `label` hides its input from the lint rule that every label has a control; the label belongs in the component's own template, with the input inside it. A page-object shortcut, "connect only if Connect is visible", read the page before it had drawn and skipped connecting; wait for the state to settle, then branch on it. A default that appears everywhere (the first scenery) changes text other tests assert: four older expectations gained "Lakeside Park", each an intended change. The scenery reaches the recorder through a token, not through the engine, so the engine stays blind to it by construction. The six thumbnails add about 320 kB to what ships, none of it in the initial bundle.
+
+## #55
+
+Eight drawings in the mock were one drawing with four parameters; reading them side by side before writing any markup turned eight SVGs into one component and a data file. A provider with `useClass` for a class with no Angular decorator compiles on a route and is refused on a component (NG2005); a component provides it with a factory. A Python edit script that asserts and stops at the first miss leaves the later edits unmade; after a traceback, the rest are re-run, not assumed. The #54 option card took a second variant without changing its first, because the picture was already a slot away. The riders page stands outside the rider's routes, so it brings its own look catalog; a token bound on a lazy route is not there for a sibling route.

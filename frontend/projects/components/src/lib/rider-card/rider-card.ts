@@ -24,4 +24,7 @@ export class RiderCard {
   readonly current = input(false);
   /** The card that adds a rider. */
   readonly add = input(false);
+  /** The colours of the rider's look, for the portrait. */
+  readonly helmet = input('');
+  readonly kit = input('');
 }

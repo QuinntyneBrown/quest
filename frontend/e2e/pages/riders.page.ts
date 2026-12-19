@@ -11,6 +11,12 @@ export class RidersPage extends BasePage {
   get names() {
     return this.list.locator('.rider-card__name');
   }
+  /** The colour of the helmet on a rider's portrait, as the browser paints it. */
+  helmetColour(name: string) {
+    return this.rider(name)
+      .locator('.rider-avatar__helmet')
+      .evaluate((helmet) => getComputedStyle(helmet).fill);
+  }
   rider(name: string) {
     return this.list
       .getByRole('button')

@@ -1,20 +1,30 @@
-<label class="option">
+<label class="option" [class.option--look]="variant() === 'look'">
   <input
     class="option__input"
     type="radio"
     [name]="group()"
     [value]="value()"
     [checked]="checked()"
+    [attr.aria-label]="label() || null"
     (change)="choose.emit(value())"
   />
-  <span class="option__media"
-    ><img class="option__image" alt="" loading="lazy" decoding="async" [src]="image()"
-  /></span>
+  <span class="option__media">
+    @if (image()) {
+      <img class="option__image" alt="" loading="lazy" decoding="async" [src]="image()" />
+    } @else {
+      <ng-content select="[slot=media]" />
+    }
+  </span>
   <span class="option__body">
     <span>
-      <span class="option__title">{{ heading() }}</span>
+      @if (heading()) {
+        <span class="option__title">{{ heading() }}</span>
+      }
+      @if (heading() && text()) {
+        <br />
+      }
       @if (text()) {
-        <br /><span class="option__text">{{ text() }}</span>
+        <span class="option__text">{{ text() }}</span>
       }
     </span>
     <span class="option__check" aria-hidden="true"><qs-icon name="check" size="sm" /></span>

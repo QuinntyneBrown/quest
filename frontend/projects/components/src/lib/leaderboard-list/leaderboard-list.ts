@@ -14,6 +14,9 @@ export interface LeaderboardRow {
   readonly kj: string;
   /** Whether this is the rider who is looking. */
   readonly you: boolean;
+  /** The colours of the rider's look, for the portrait; none when the looks are not known. */
+  readonly helmet?: string;
+  readonly kit?: string;
 }
 
 /**

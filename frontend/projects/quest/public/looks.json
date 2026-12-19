@@ -1,0 +1,68 @@
+{
+  "looks": [
+    {
+      "id": "tall-muscular-red",
+      "name": "Tall, muscular, red helmet, charcoal kit",
+      "height": "tall",
+      "build": "muscular",
+      "helmet": "#e5322b",
+      "kit": "#1f2a33"
+    },
+    {
+      "id": "tall-slim-green",
+      "name": "Tall, slim, green helmet, white kit",
+      "height": "tall",
+      "build": "slim",
+      "helmet": "#2fb45a",
+      "kit": "#f3f1ec"
+    },
+    {
+      "id": "short-muscular-yellow",
+      "name": "Short, muscular, yellow helmet, blue kit",
+      "height": "short",
+      "build": "muscular",
+      "helmet": "#f5c518",
+      "kit": "#1d4ed8"
+    },
+    {
+      "id": "short-slim-white",
+      "name": "Short, slim, white helmet, orange kit",
+      "height": "short",
+      "build": "slim",
+      "helmet": "#f5f5f2",
+      "kit": "#ff501c"
+    },
+    {
+      "id": "tall-slim-blue",
+      "name": "Tall, slim, blue helmet, lime kit",
+      "height": "tall",
+      "build": "slim",
+      "helmet": "#2a7de1",
+      "kit": "#c1fa54"
+    },
+    {
+      "id": "short-muscular-black",
+      "name": "Short, muscular, black helmet, pink kit",
+      "height": "short",
+      "build": "muscular",
+      "helmet": "#1b1f22",
+      "kit": "#d6336c"
+    },
+    {
+      "id": "tall-muscular-orange",
+      "name": "Tall, muscular, orange helmet, teal kit",
+      "height": "tall",
+      "build": "muscular",
+      "helmet": "#ff7a1a",
+      "kit": "#0f766e"
+    },
+    {
+      "id": "short-slim-purple",
+      "name": "Short, slim, purple helmet, slate kit",
+      "height": "short",
+      "build": "slim",
+      "helmet": "#8b5cf6",
+      "kit": "#334155"
+    }
+  ]
+}

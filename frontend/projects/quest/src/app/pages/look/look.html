@@ -1,0 +1,64 @@
+<a qs-back-link routerLink="..">Ride setup</a>
+<h1 class="page__title">Choose your look</h1>
+<p class="page__lede">
+  How your rider looks on screen. It never changes the ride: the resistance, power and bests are the
+  same for every look.
+</p>
+@if (failed()) {
+  <qs-empty icon="warning" tone="error" headingLevel="p" heading="The looks couldn’t be loaded">
+    Your rider keeps their look. Try again, or go back and start riding.
+    <button slot="actions" qs-btn variant="primary" type="button" (click)="load()">
+      <qs-icon name="retry" />Try again
+    </button>
+    <a slot="actions" qs-btn routerLink="..">Back to ride setup</a>
+  </qs-empty>
+} @else if (looks(); as list) {
+  @if (unsaved(); as look) {
+    <qs-alert class="look__alert" tone="danger" heading="Your look couldn’t be saved">
+      It is shown here but not kept on this device.
+      <button class="look__retry" qs-btn type="button" (click)="choose(look.id)">Try again</button>
+    </qs-alert>
+  }
+  <fieldset class="option-grid">
+    <legend class="visually-hidden">Look</legend>
+    @for (look of list; track look.id) {
+      <qs-option-card
+        group="look"
+        variant="look"
+        [value]="look.id"
+        [label]="look.name"
+        [text]="look.name"
+        [checked]="look.id === chosen()?.id"
+        (choose)="choose($event)"
+      >
+        <qs-rider-figure
+          slot="media"
+          [height]="look.height"
+          [build]="look.build"
+          [helmet]="look.helmet"
+          [kit]="look.kit"
+        />
+      </qs-option-card>
+    }
+  </fieldset>
+  <div class="choice-bar">
+    <p class="choice-bar__status" role="status">
+      @if (chosen(); as look) {
+        {{ look.name }}.
+        @if (unsaved()) {
+          Not saved yet.
+        } @else {
+          Saved for {{ rider()?.name }}.
+        }
+      }
+    </p>
+    <a qs-btn variant="primary" size="lg" routerLink="..">Done</a>
+  </div>
+} @else {
+  <div class="option-grid" aria-busy="true">
+    <span class="visually-hidden">Loading the looks</span>
+    @for (card of [1, 2, 3, 4, 5, 6, 7, 8]; track card) {
+      <span class="look__skeleton"></span>
+    }
+  </div>
+}

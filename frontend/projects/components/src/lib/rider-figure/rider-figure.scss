@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+.rider-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rider-figure__shadow {
+  fill: var(--color-figure-shadow);
+}
+.rider-figure__wheel,
+.rider-figure__bars,
+.rider-figure__saddle {
+  stroke: var(--color-figure-bike);
+  stroke-width: 5;
+}
+.rider-figure__bars {
+  stroke-width: 4;
+}
+.rider-figure__frame {
+  stroke-width: 5;
+}
+.rider-figure__limb {
+  stroke: var(--color-figure-skin);
+}
+.rider-figure__limb--far {
+  stroke: var(--color-figure-skin-shade);
+}
+.rider-figure__seam {
+  stroke: var(--color-figure-shadow);
+  stroke-width: 1.5;
+}
+.rider-figure__shorts {
+  stroke: var(--color-figure-shorts);
+}
+.rider-figure__head {
+  fill: var(--color-figure-skin);
+}
+.rider-figure__helmet {
+  stroke: var(--color-figure-shadow);
+  stroke-width: 1;
+}

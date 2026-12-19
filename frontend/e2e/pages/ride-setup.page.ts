@@ -85,6 +85,17 @@ export class RideSetupPage extends BasePage {
   get changeScenery() {
     return this.page.getByRole('link', { name: 'Change scenery' });
   }
+  /** The look of the rider on screen, in words. */
+  get lookName() {
+    return this.page.getByRole('region', { name: 'Look' }).locator('.setup__look-name');
+  }
+  /** The figure drawn for the look. */
+  get lookFigure() {
+    return this.page.getByRole('region', { name: 'Look' }).locator('svg.rider-figure');
+  }
+  get changeLook() {
+    return this.page.getByRole('link', { name: 'Change look' });
+  }
   get changeRoute() {
     return this.route.getByRole('link', { name: 'Change route' });
   }

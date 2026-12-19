@@ -12,6 +12,8 @@ import type { IconName } from '../icon/icon-paths';
     class: 'rider-avatar',
     '[class.rider-avatar--sm]': "size() === 'sm'",
     '[class.rider-avatar--lg]': "size() === 'lg'",
+    '[style.--rider-avatar-helmet]': 'helmet() || null',
+    '[style.--rider-avatar-kit]': 'kit() || null',
   },
   imports: [Icon],
   selector: 'qs-rider-avatar',
@@ -22,4 +24,8 @@ export class RiderAvatar {
   readonly size = input<'sm' | 'md' | 'lg'>('md');
   /** An icon to show instead of a rider, as on Add a rider. */
   readonly icon = input<IconName | null>(null);
+  /** The helmet's colour, from the rider's look; the accent when it is not given. */
+  readonly helmet = input('');
+  /** The kit's colour, from the rider's look. */
+  readonly kit = input('');
 }

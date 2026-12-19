@@ -30,6 +30,8 @@
           type="button"
           meta="New"
           [current]="rider.id === found.currentId"
+          [helmet]="lookOf(rider)?.helmet ?? ''"
+          [kit]="lookOf(rider)?.kit ?? ''"
           (click)="choose(rider)"
         >
           {{ rider.name }}

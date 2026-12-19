@@ -1,6 +1,14 @@
 import { provideEnvironmentInitializer } from '@angular/core';
 import type { Routes } from '@angular/router';
-import { BESTS, LEADERBOARD, RIDE_STORE, ROUTE_CATALOG, SCENERY_CATALOG } from '@quest/api';
+import {
+  BESTS,
+  LEADERBOARD,
+  LOOK_CATALOG,
+  RIDE_STORE,
+  ROUTE_CATALOG,
+  SCENERY_CATALOG,
+} from '@quest/api';
+import { HttpLookCatalog } from '@quest/domain/looks';
 import { BestService, IndexedDbRideStore, LeaderboardService } from '@quest/domain/rides';
 import { HttpRouteCatalog } from '@quest/domain/routes';
 import { HttpSceneryCatalog } from '@quest/domain/scenery';
@@ -29,6 +37,7 @@ export const riderRoutes: Routes = [
     providers: [
       { provide: ROUTE_CATALOG, useClass: HttpRouteCatalog },
       { provide: SCENERY_CATALOG, useClass: HttpSceneryCatalog },
+      { provide: LOOK_CATALOG, useClass: HttpLookCatalog },
       { provide: RIDE_STORE, useClass: IndexedDbRideStore },
       { provide: BESTS, useClass: BestService },
       { provide: LEADERBOARD, useClass: LeaderboardService },
