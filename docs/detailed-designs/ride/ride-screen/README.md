@@ -45,13 +45,19 @@ L2-032. The values come from the ride engine (run-a-ride) and the resistance con
 - **`Ble`** (`.ble`) — the link state as an icon and words, a `status`.
 - Live stats, the pause button, the race against the best and the intensity control join the
   cockpit with their slices.
-- **`SegmentCue`** (`.cue`) — on `segmentStarted` it shows "Work" with the new target resistance,
-  "Recover", "Warm-up" or "Cool-down", pulsing for `--duration-cue` (2000 ms), then settles into
-  the segment panel. It sits in the scene's centre band, never over the target resistance, the
-  intensity control or ahead or behind. A visually hidden live region announces it once. Under
-  `prefers-reduced-motion: reduce` it fades in and out instead of pulsing.
-- **`SegmentCueTimer`** (`domain/engine/`) — pure state for the cue: shown at a segment start,
-  settled after 2 seconds on the `Clock`, so a unit test proves the timing with the fake clock.
+- **`SegmentCue`** (`.cue`) — while the cue is shown it draws "Work" with the new target
+  resistance, "Recover", "Warm-up" or "Cool-down", pulsing three beats over `--duration-cue`
+  (2000 ms), the work cue harder and with a glow. It sits in the cockpit grid where the scene is
+  clear, the centre band, or the free row on a phone, so it is never over the target resistance,
+  the intensity control or ahead or behind. It is hidden from assistive technology: a visually
+  hidden `aria-live="polite"` region on the page says "Work. Target resistance 24." once and is
+  emptied when the cue settles. Under `prefers-reduced-motion: reduce` it fades in once instead
+  of pulsing.
+- **`SegmentCueTimer`** (`domain/engine/`) — pure state for the cue: the segment that started,
+  for exactly 2 seconds on the `Clock`, then nothing; a segment that starts during a cue gets
+  its own 2 seconds. It is provided beside the engine by `provideRideEngine()` and follows the
+  ride from its start, so the first segment is cued too. The page shows the cue only while the
+  ride is running.
 
 All presentation components are in `@quest/components`, take inputs and emit outputs, and use the
 mocks' BEM blocks. Each segment kind always shows its icon and its word, never colour alone.

@@ -6,4 +6,5 @@ export { RideEngine } from './ride-engine';
 export { type RideReadout, rideReadout } from './ride-readout';
 export { RouteTimeline, type TimelinePart } from './route-timeline';
 export { RIDER_NAME_MAX, type RiderNameRefusal, validateRiderName } from './validate-rider-name';
+export { SegmentCueTimer } from './segment-cue-timer';
 export { type RouteRefusal, validateRoute } from './validate-route';

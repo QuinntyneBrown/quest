@@ -1,0 +1,104 @@
+:host {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  container-type: inline-size;
+}
+:host([data-kind='warm-up']) {
+  --cockpit-kind: var(--color-cockpit-warm-up);
+}
+:host([data-kind='work']) {
+  --cockpit-kind: var(--color-cockpit-work);
+}
+:host([data-kind='recovery']) {
+  --cockpit-kind: var(--color-cockpit-recovery);
+}
+:host([data-kind='cool-down']) {
+  --cockpit-kind: var(--color-cockpit-cool-down);
+}
+.cue__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-xl);
+  background: var(--color-cockpit-panel-strong);
+  border: var(--border-width-thick) solid var(--cockpit-kind);
+  color: var(--cockpit-kind);
+  text-align: center;
+  /* Three beats over the length of the cue. */
+  animation: cue-pulse-soft calc(var(--duration-cue) / 3) var(--ease-out-quint) 3 both;
+}
+/* Work is the one to brace for: a harder beat and a glow. */
+:host([data-kind='work']) .cue__label {
+  animation-name: cue-pulse;
+  box-shadow:
+    0 0 0 0.5rem color-mix(in srgb, var(--cockpit-kind) 30%, transparent),
+    0 0 4rem color-mix(in srgb, var(--cockpit-kind) 55%, transparent);
+}
+.cue__word {
+  font: var(--text-metric-xl);
+  font-size: clamp(3.5rem, 22cqi, var(--font-size-metric-xl));
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.cue__target {
+  font: var(--text-label);
+  font-size: var(--font-size-xl);
+  color: var(--color-cockpit-fg);
+}
+.num {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-3xl);
+}
+@container (max-width: 24rem) {
+  .cue__label {
+    padding-inline: var(--space-5);
+  }
+}
+@keyframes cue-pulse {
+  0% {
+    scale: 0.9;
+    opacity: 0.4;
+  }
+  35% {
+    scale: 1.06;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes cue-pulse-soft {
+  0% {
+    scale: 0.97;
+    opacity: 0.6;
+  }
+  50% {
+    scale: 1.02;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes cue-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Under reduced motion nothing moves: the cue fades in once and stays until it settles. The
+   fade is opacity alone, so it keeps its own short time where the motion tokens are zero. */
+@media (prefers-reduced-motion: reduce) {
+  .cue__label,
+  :host([data-kind='work']) .cue__label {
+    animation: cue-fade 300ms ease-out 1 both;
+  }
+}

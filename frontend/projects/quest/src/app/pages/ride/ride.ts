@@ -21,8 +21,9 @@ import { RideLap } from '@quest/components/ride-lap';
 import { RideNote } from '@quest/components/ride-note';
 import { RideSheet } from '@quest/components/ride-sheet';
 import { RouteStrip } from '@quest/components/route-strip';
+import { SegmentCue } from '@quest/components/segment-cue';
 import { SegmentPanel } from '@quest/components/segment-panel';
-import { clampToRange, formatClock, rideReadout } from '@quest/domain/engine';
+import { SegmentCueTimer, clampToRange, formatClock, rideReadout } from '@quest/domain/engine';
 import { openDialog } from '../../dialogs/open-dialog';
 import type { PauseResult } from '../../dialogs/pause/pause';
 import { NextRide } from '../../ride/next-ride';
@@ -50,6 +51,7 @@ const ASSUMED_RANGE = { min: 1, max: 32 };
     RideSheet,
     RouteStrip,
     RouterLink,
+    SegmentCue,
     SegmentPanel,
   ],
   selector: 'qs-ride-page',
@@ -61,6 +63,7 @@ export class RidePage {
   protected readonly engine = inject(RIDE_ENGINE);
   protected readonly link = inject(BIKE_LINK);
   protected readonly route = inject(NextRide).route;
+  private readonly cueTimer = inject(SegmentCueTimer);
 
   /** What the screen reads off the ride at this second; `null` until a ride has started. */
   protected readonly view = computed(() => {
@@ -83,6 +86,17 @@ export class RidePage {
         length: formatClock(next.seconds),
       },
     };
+  });
+
+  /**
+   * The segment change cue: the segment that has just started and the target the bike was
+   * sent, for 2 seconds; `null` between changes, when the screen is calm.
+   */
+  protected readonly cue = computed(() => {
+    const entry = this.cueTimer.cue();
+    if (!entry || this.engine.state() !== 'running') return null;
+    const target = clampToRange(entry.targetResistance, this.link.range() ?? ASSUMED_RANGE);
+    return { kind: entry.kind, target, words: SegmentCue.announcement(entry.kind, target) };
   });
 
   /** A notice over the ride, such as that the bike is back; `null` when there is none. */

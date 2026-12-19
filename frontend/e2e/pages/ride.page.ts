@@ -86,6 +86,44 @@ export class RidePage {
   get rideEndedEarly() {
     return this.page.getByRole('heading', { name: 'Ride ended early' });
   }
+  /** The large label shown over the scene when a segment starts. */
+  get cue() {
+    return this.page.locator('.cue__label');
+  }
+  get cueWord() {
+    return this.page.locator('.cue__word');
+  }
+  get cueTarget() {
+    return this.page.locator('.cue__target');
+  }
+  /** What a screen reader is told when a segment starts. */
+  get cueAnnouncement() {
+    return this.page.locator('.ride__announcer');
+  }
+  /** Whether the cue is hidden from assistive technology, which hears the announcement. */
+  cueIsDecoration() {
+    return this.page
+      .locator('.cue')
+      .evaluate((cue) => cue.closest('[aria-hidden="true"]') !== null);
+  }
+  /** The name of the animation that brings the cue in: a pulse, or a fade. */
+  cueAnimation() {
+    return this.cue.evaluate((label) => getComputedStyle(label).animationName);
+  }
+  /** Whether the cue lies over the target resistance, which it must never cover. */
+  cueCoversResistance() {
+    return this.page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const cue = box('.cue__label');
+      const resistance = box('qs-resistance');
+      return !(
+        cue.right <= resistance.left ||
+        cue.left >= resistance.right ||
+        cue.bottom <= resistance.top ||
+        cue.top >= resistance.bottom
+      );
+    });
+  }
   /** A notice over the ride, such as that the bike is back. */
   get notice() {
     return this.page.locator('.ride-note');
