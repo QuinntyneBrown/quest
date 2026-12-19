@@ -5,7 +5,8 @@
       "name": "Lakeside Park",
       "place": "Willows, rocks and a long view across the water",
       "picture": "A path under willows beside the lake.",
-      "thumbnail": "scenery/lakeside.jpg"
+      "thumbnail": "scenery/lakeside.jpg",
+      "assets": "scenery/lakeside"
     },
     {
       "id": "alpine",

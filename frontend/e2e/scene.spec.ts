@@ -98,3 +98,48 @@ test('leaving the ride takes the scene away, and it comes back for the next ride
     await expect(setup.heading).toBeVisible();
   }
 });
+
+test('a ride in Lakeside Park draws its scenery from the app’s own files', async ({
+  page,
+  bluetooth,
+}) => {
+  const fetched: { url: string; status: number }[] = [];
+  page.on('response', (response) => {
+    if (response.url().includes('/scenery/lakeside/'))
+      fetched.push({ url: new URL(response.url()).pathname, status: response.status() });
+  });
+  // Given a ride in Lakeside Park, the scenery a rider who has not chosen gets
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await expect(setup.sceneryName).toHaveText('Lakeside Park');
+  await startRide(bluetooth, setup);
+  // When the ride screen shows, then the scene renders Lakeside, with no page error (the
+  // fixture fails the spec on one, and on any request that leaves the app's own origin)
+  const ride = new RidePage(page);
+  await expect(ride.sceneDrawn).toHaveAttribute('data-scenery', 'lakeside', { timeout: 20_000 });
+  await expect(ride.sceneCanvas).toBeVisible();
+  // And its assets came from the app's own origin
+  expect(fetched).toEqual(
+    expect.arrayContaining([
+      { url: '/scenery/lakeside/lakeside.glb', status: 200 },
+      { url: '/scenery/lakeside/path.json', status: 200 },
+    ]),
+  );
+  // And the rider moves through it
+  await bluetooth.d1(90);
+  await expect.poll(() => ride.distance(), { timeout: 15_000 }).toBeGreaterThan(10);
+});
+
+test('a scenery with no 3D files yet is ridden through the stand-in scenery', async ({
+  page,
+  device,
+  bluetooth,
+}) => {
+  await device.riders([{ name: 'Quinn', sceneryId: 'alpine' }], 'Quinn');
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await expect(setup.sceneryName).toHaveText('Alpine Pass');
+  await startRide(bluetooth, setup);
+  const ride = new RidePage(page);
+  await expect(ride.sceneDrawn).toHaveAttribute('data-scenery', 'test', { timeout: 20_000 });
+});

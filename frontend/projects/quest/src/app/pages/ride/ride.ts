@@ -187,6 +187,8 @@ export class RidePage {
           const scene = this.sceneHost().createComponent(RideScene);
           scene.setInput('use', backend);
           scene.setInput('distance', this.distanceNow);
+          // The scenery of this ride, as it stood when the screen opened.
+          scene.setInput('scenery', this.scenery());
           scene.instance.failed.subscribe(() => this.sceneFailed());
         } catch {
           if (!left) this.sceneFailed();

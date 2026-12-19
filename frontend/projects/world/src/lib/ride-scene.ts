@@ -15,6 +15,7 @@ import type { DrawBackend } from '../support/draw-backend';
 import { Disposables } from './disposables';
 import type { ScenePath } from './scene-path';
 import { SceneRenderer } from './scene-renderer';
+import { loadScenery } from './scenery-loader';
 import { buildTestScenery } from './test-scenery';
 
 /** The camera rides this far behind the rider's place and this high, looking this far ahead. */
@@ -38,6 +39,7 @@ const PUBLISH_EVERY = 30;
     '[attr.data-ready]': 'ready()',
     '[attr.data-backend]': 'backend()',
     '[attr.data-frames]': 'frames()',
+    '[attr.data-scenery]': 'showing()',
   },
   selector: 'qs-ride-scene',
   styleUrl: './ride-scene.scss',
@@ -48,6 +50,11 @@ export class RideScene {
   readonly distance = input.required<() => number>();
   /** The backend the device was found to have, before this library was fetched. */
   readonly use = input.required<DrawBackend>();
+  /**
+   * The scenery to ride through: its ID and the folder of its 3D files. A scenery with no
+   * files yet is ridden through the stand-in.
+   */
+  readonly scenery = input<{ readonly id: string; readonly assets?: string } | null>(null);
   /** The device could not start the scene. */
   readonly failed = output<void>();
 
@@ -62,6 +69,8 @@ export class RideScene {
   protected readonly ready = signal(false);
   /** Which backend draws it: `webgpu` or `webgl2`; `null` until it has started. */
   protected readonly backend = signal<DrawBackend | null>(null);
+  /** What is being drawn: a scenery's ID, or `test` for the stand-in; `null` until it is. */
+  protected readonly showing = signal<string | null>(null);
   /** How many frames have been drawn, to the nearest 30. */
   protected readonly frames = signal(0);
 
@@ -87,8 +96,25 @@ export class RideScene {
     }
     this.renderer = renderer;
     this.backend.set(renderer.backend);
-    const { scene, path } = buildTestScenery(this.disposables);
-    const camera = new PerspectiveCamera(58, 1, 0.5, 600);
+    const chosen = this.scenery();
+    let scenery: { scene: Scene; path: ScenePath; far: number };
+    try {
+      scenery = chosen?.assets
+        ? await loadScenery(chosen.assets, chosen.id, this.disposables)
+        : { ...buildTestScenery(this.disposables), far: 600 };
+    } catch {
+      // The scenery's files could not be read: the ride goes on over its picture.
+      this.stop();
+      this.failed.emit();
+      return;
+    }
+    if (this.destroyed) {
+      this.disposables.disposeAll();
+      return;
+    }
+    this.showing.set(chosen?.assets ? chosen.id : 'test');
+    const { scene, path } = scenery;
+    const camera = new PerspectiveCamera(58, 1, 0.5, scenery.far);
     const fit = () => {
       const { clientWidth, clientHeight } = canvas;
       renderer.resize(clientWidth, clientHeight);

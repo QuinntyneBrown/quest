@@ -16,7 +16,10 @@ function isScenery(value: unknown): value is Scenery {
   return (
     FIELDS.every((field) => typeof scenery[field] === 'string' && scenery[field] !== '') &&
     // A relative address under scenery/: never another origin, never a scheme.
-    /^scenery\/[\w.-]+$/.test(scenery['thumbnail'] as string)
+    /^scenery\/[\w.-]+$/.test(scenery['thumbnail'] as string) &&
+    // The 3D files, if it has them, are a plain folder under scenery/ too.
+    (scenery['assets'] === undefined ||
+      (typeof scenery['assets'] === 'string' && /^scenery\/[\w-]+$/.test(scenery['assets'])))
   );
 }
 
@@ -51,12 +54,13 @@ export class HttpSceneryCatalog implements SceneryCatalog {
       throw new SceneryError('unavailable');
     if (new Set(listed.map((scenery) => scenery.id)).size !== listed.length)
       throw new SceneryError('unavailable');
-    return listed.map(({ id, name, place, picture, thumbnail }) => ({
+    return listed.map(({ id, name, place, picture, thumbnail, assets }) => ({
       id,
       name,
       place,
       picture,
       thumbnail,
+      ...(assets ? { assets } : {}),
     }));
   }
 }

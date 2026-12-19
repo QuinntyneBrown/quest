@@ -10,6 +10,11 @@ export interface Scenery {
   readonly picture: string;
   /** The thumbnail's address, on Quest's own origin. */
   readonly thumbnail: string;
+  /**
+   * The folder of its 3D files, on Quest's own origin; absent until the scenery has been built,
+   * when the ride draws a stand-in.
+   */
+  readonly assets?: string;
 }
 
 /** Why the sceneries could not be given. `unavailable`: the list could not be read. */

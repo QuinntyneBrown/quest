@@ -47,3 +47,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #54 | Choose a scenery | List the sceneries as option cards, keep the rider's choice and use it for the next ride | 2 | Choose a scenery | L2-007 | 100% |
 | #55 | Choose the rider's look | Offer eight looks named in words, keep the rider's choice and draw them with it | 2 | Choose a look | L2-018 | 100% |
 | #56 | Scaffold @quest/world | Add the lazy 3D library: renderer, looping path moved by cadence, and disposal | 4 | Ride through 3D scenery | L2-019, L2-008 | 100% |
+| #57 | First scenery: Lakeside | Build Lakeside Park with the asset pipeline and draw it from the app's own files | 4 | Ride through 3D scenery | L2-019, L2-008 | 100% |

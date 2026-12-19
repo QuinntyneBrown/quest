@@ -12,7 +12,7 @@
 | Ride a route | Ride a route with the bike's resistance set for each segment | 11 | 100% |
 | Pause, resume or end a ride | Pause, resume or end a ride early and keep it | 2 | 100% |
 | Recover a dropped bike | Reconnect on its own when the bike drops mid-ride | 3 | 100% |
-| Ride through 3D scenery | Watch the rider pedal through looping 3D scenery at your cadence | 15 | 27% |
+| Ride through 3D scenery | Watch the rider pedal through looping 3D scenery at your cadence | 15 | 53% |
 | Follow the ride map | Follow your place on the loop and open the full map | 4 | 0% |
 | Change the intensity | Raise or lower intensity to scale work-segment resistance | 3 | 100% |
 | Record rides on the device | Keep each ride on the device, second by second, with its power | 6 | 100% |

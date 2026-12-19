@@ -45,8 +45,27 @@ describe('HttpSceneryCatalog', () => {
     expect(await catalog.list()).toEqual([scenery('lakeside')]);
   });
 
+  it('keeps the folder of a scenery’s 3D files, when it has one', async () => {
+    const catalog = new HttpSceneryCatalog(
+      serving({
+        sceneries: [scenery('lakeside', { assets: 'scenery/lakeside' }), scenery('alpine')],
+      }),
+    );
+    const [lakeside, alpine] = await catalog.list();
+    expect(lakeside.assets).toBe('scenery/lakeside');
+    expect('assets' in alpine).toBe(false);
+  });
+
   it.each([
     ['is not there', null],
+    [
+      'points its 3D files at another origin',
+      { sceneries: [scenery('lakeside', { assets: 'https://example.com/lakeside' })] },
+    ],
+    [
+      'points its 3D files outside the scenery folder',
+      { sceneries: [scenery('lakeside', { assets: 'scenery/../routes' })] },
+    ],
     ['has no list', {}],
     ['lists nothing', { sceneries: [] }],
     ['holds something that is not a scenery', { sceneries: [scenery('lakeside'), 'alpine'] }],
