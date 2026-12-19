@@ -15,6 +15,11 @@ export class RideSetupPage extends BasePage {
     await this.linkState.filter({ hasText: 'Connected' }).waitFor();
     await this.page.getByRole('dialog').waitFor({ state: 'hidden' });
   }
+  /** Connects the bike and starts the ride. */
+  async startRideOnBike() {
+    await this.connectBike();
+    await this.startRide.click();
+  }
   /**
    * Stops the page's clock, so that time passes only when `pass` says so. Hold time only to
    * count what a timer does: a page cannot navigate or render while its clock stands still.

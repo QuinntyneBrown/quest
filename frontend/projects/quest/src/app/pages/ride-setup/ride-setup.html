@@ -61,6 +61,7 @@
         aria-describedby="setup-start-note"
         [block]="true"
         [disabled]="waitingFor() !== null"
+        (click)="start()"
       >
         <qs-icon name="play" />Start ride
       </button>

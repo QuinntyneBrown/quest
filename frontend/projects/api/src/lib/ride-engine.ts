@@ -47,6 +47,8 @@ export interface RideEngineContract {
   readonly segmentStarted: Observable<TimelineEntry>;
   /** Each second as it is completed. */
   readonly second: Observable<RideSecond>;
+  /** How the ride ended, once: `finished`, or `ended-early`. */
+  readonly ended: Observable<'finished' | 'ended-early'>;
   /** Starts the ride at 0:00 with the route's first segment. It needs a connected bike. */
   start(route: Route): void;
   /** Stops the clock and the segments where they are. */

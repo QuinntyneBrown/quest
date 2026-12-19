@@ -231,6 +231,26 @@ describe('RideEngine', () => {
     expect(other.state()).toBe('finished');
   });
 
+  it('says once how the ride ended: finished, or ended early', () => {
+    const ended: string[] = [];
+    engine.ended.subscribe((state) => ended.push(state));
+    engine.start(threeLaps);
+    clock.advance(23_000);
+    expect(ended).toEqual([]);
+    clock.advance(1000);
+    expect(ended).toEqual(['finished']);
+    engine.end();
+    expect(ended).toEqual(['finished']);
+
+    const other = new RideEngine(clock, { ble });
+    const early: string[] = [];
+    other.ended.subscribe((state) => early.push(state));
+    other.start(threeLaps);
+    other.end();
+    other.end();
+    expect(early).toEqual(['ended-early']);
+  });
+
   it('releases its timer and its listeners when it is disposed', () => {
     engine.start(threeLaps);
     clock.advance(2000);

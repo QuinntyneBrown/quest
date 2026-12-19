@@ -12,6 +12,11 @@ export const rideRoutes: Routes = [
         title: 'Ready to ride · Quest',
         loadComponent: () => import('../pages/ride-setup/ride-setup').then((m) => m.RideSetupPage),
       },
+      {
+        path: 'riding',
+        title: 'Riding · Quest',
+        loadComponent: () => import('../pages/ride/ride').then((m) => m.RidePage),
+      },
     ],
   },
 ];
