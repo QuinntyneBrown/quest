@@ -4,6 +4,7 @@
     aria-hidden="true"
     [attr.data-scenery]="scenery()?.id ?? null"
     [attr.data-distance]="metres()"
+    [attr.data-crank-turns]="turns()"
   >
     @if (scenery(); as scenery) {
       <img class="ride__picture" alt="" [src]="scenery.thumbnail" />

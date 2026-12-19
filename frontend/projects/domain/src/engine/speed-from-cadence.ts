@@ -13,3 +13,12 @@ export const METRES_PER_REVOLUTION = 6;
 export function speedFromCadence(cadence: number): number {
   return Number.isFinite(cadence) && cadence > 0 ? (cadence / 60) * METRES_PER_REVOLUTION : 0;
 }
+
+/**
+ * How many times the cranks have turned for a distance moved through the scenery. The distance
+ * is the cadence added up over the ride, so the turns are the cadence times the time: the
+ * rider's pedals turn at the cadence the bike reports, and stand still when the rider does.
+ */
+export function crankTurns(metres: number): number {
+  return Number.isFinite(metres) && metres > 0 ? metres / METRES_PER_REVOLUTION : 0;
+}

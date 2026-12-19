@@ -66,6 +66,14 @@ export class RidePage {
   async distance() {
     return Number(await this.scene.getAttribute('data-distance'));
   }
+  /** How many times the rider's cranks have turned, to a hundredth of a turn. */
+  async crankTurns() {
+    return Number(await this.scene.getAttribute('data-crank-turns'));
+  }
+  /** The look the 3D scene's rider is drawn with, by its ID; absent until the rider is drawn. */
+  get sceneRider() {
+    return this.scene.locator('qs-ride-scene[data-rider]');
+  }
   /** The 3D scene's canvas, once the scene is drawing. */
   get sceneCanvas() {
     return this.scene.locator('qs-ride-scene[data-ready="true"] canvas');

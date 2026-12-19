@@ -39,6 +39,7 @@ import {
   IntensityState,
   PowerMeter,
   RiderMotion,
+  crankTurns,
   SegmentCueTimer,
   formatClock,
   rideReadout,
@@ -101,6 +102,14 @@ export class RidePage {
   protected readonly distanceNow = () => this.motion.now();
   /** Where the 3D scene is put, behind the cockpit. */
   private readonly sceneHost = viewChild.required('sceneHost', { read: ViewContainerRef });
+  /** How far the cranks have turned at this instant, in radians, for the scene's rider. */
+  protected readonly crankNow = () => crankTurns(this.motion.now()) * 2 * Math.PI;
+  /** The turns of the cranks so far, to a hundredth, as the scene carries them. */
+  protected readonly turns = computed(
+    () => Math.round(crankTurns(this.motion.metres()) * 100) / 100,
+  );
+  /** The look the rider is drawn with. */
+  private readonly look = inject(NextRide).look;
   /** That distance in whole metres, as the scene carries it. */
   protected readonly metres = computed(() => Math.round(this.motion.metres()));
   /** The race with the rider's personal best; `null` until the best has been looked for. */
@@ -189,6 +198,8 @@ export class RidePage {
           scene.setInput('distance', this.distanceNow);
           // The scenery of this ride, as it stood when the screen opened.
           scene.setInput('scenery', this.scenery());
+          scene.setInput('look', this.look());
+          scene.setInput('crank', this.crankNow);
           scene.instance.failed.subscribe(() => this.sceneFailed());
         } catch {
           if (!left) this.sceneFailed();

@@ -143,3 +143,30 @@ test('a scenery with no 3D files yet is ridden through the stand-in scenery', as
   const ride = new RidePage(page);
   await expect(ride.sceneDrawn).toHaveAttribute('data-scenery', 'test', { timeout: 20_000 });
 });
+
+test('the scene’s rider is drawn with the look the rider chose', async ({
+  page,
+  device,
+  bluetooth,
+}) => {
+  // Given the rider chose "Tall, slim, blue helmet, lime kit"
+  await device.riders([{ name: 'Quinn', lookId: 'tall-slim-blue' }], 'Quinn');
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await expect(setup.lookName).toHaveText('Tall, slim, blue helmet, lime kit');
+  // When the ride starts
+  await startRide(bluetooth, setup);
+  // Then the scene's rider uses that look
+  const ride = new RidePage(page);
+  await expect(ride.sceneRider).toHaveAttribute('data-rider', 'tall-slim-blue', {
+    timeout: 20_000,
+  });
+  // And its pedals turn at the reported cadence: about 1.5 turns a second at 90 rpm
+  await bluetooth.d1(90);
+  await expect.poll(() => ride.crankTurns(), { timeout: 15_000 }).toBeGreaterThan(6);
+  await bluetooth.d1(0);
+  await page.waitForTimeout(1500);
+  const stopped = await ride.crankTurns();
+  await page.waitForTimeout(1500);
+  expect(await ride.crankTurns()).toBe(stopped);
+});

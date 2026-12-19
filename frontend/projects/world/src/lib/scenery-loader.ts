@@ -3,8 +3,10 @@ import { color, mix, positionWorld, sin, time, vertexColor } from 'three/tsl';
 import {
   type BufferGeometry,
   Color,
+  DirectionalLight,
   DoubleSide,
   Fog,
+  HemisphereLight,
   type Mesh,
   MeshBasicNodeMaterial,
   Scene,
@@ -106,6 +108,11 @@ export async function loadScenery(
     mesh.updateMatrix();
   });
   scene.add(gltf.scene);
+  // The scenery carries its own light; these light the rider, who is not baked.
+  scene.add(new HemisphereLight(0xe6f2ff, 0x5a7340, 1.6));
+  const sun = new DirectionalLight(0xfff4dc, 1.7);
+  sun.position.set(-45, 82, 35);
+  scene.add(sun);
 
   const points: PathPoint[] = file.points.map(([x, y, z]) => ({ x, y, z }));
   return { scene, path: new ScenePath(points), far: file.sky.far };

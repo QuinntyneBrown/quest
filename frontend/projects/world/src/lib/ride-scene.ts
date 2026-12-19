@@ -14,13 +14,14 @@ import { PerspectiveCamera, type Scene } from 'three/webgpu';
 import type { DrawBackend } from '../support/draw-backend';
 import { Disposables } from './disposables';
 import type { ScenePath } from './scene-path';
+import { type FigureLook, RiderFigure } from './rider-figure';
 import { SceneRenderer } from './scene-renderer';
 import { loadScenery } from './scenery-loader';
 import { buildTestScenery } from './test-scenery';
 
 /** The camera rides this far behind the rider's place and this high, looking this far ahead. */
-const CAMERA_BEHIND = 7;
-const CAMERA_HEIGHT = 2.4;
+const CAMERA_BEHIND = 5.2;
+const CAMERA_HEIGHT = 2.1;
 const LOOK_AHEAD = 14;
 const LOOK_HEIGHT = 1.1;
 /** The count of frames drawn is published once in this many, not on every frame. */
@@ -40,6 +41,7 @@ const PUBLISH_EVERY = 30;
     '[attr.data-backend]': 'backend()',
     '[attr.data-frames]': 'frames()',
     '[attr.data-scenery]': 'showing()',
+    '[attr.data-rider]': 'riding()',
   },
   selector: 'qs-ride-scene',
   styleUrl: './ride-scene.scss',
@@ -55,6 +57,10 @@ export class RideScene {
    * files yet is ridden through the stand-in.
    */
   readonly scenery = input<{ readonly id: string; readonly assets?: string } | null>(null);
+  /** The look the rider is drawn with: its ID and what it looks like; `null` draws no rider. */
+  readonly look = input<(FigureLook & { readonly id: string }) | null>(null);
+  /** Gives how far the cranks have turned, in radians, when a frame asks. */
+  readonly crank = input<() => number>(() => 0);
   /** The device could not start the scene. */
   readonly failed = output<void>();
 
@@ -71,6 +77,8 @@ export class RideScene {
   protected readonly backend = signal<DrawBackend | null>(null);
   /** What is being drawn: a scenery's ID, or `test` for the stand-in; `null` until it is. */
   protected readonly showing = signal<string | null>(null);
+  /** The look the rider is drawn with, by its ID; `null` while no rider is drawn. */
+  protected readonly riding = signal<string | null>(null);
   /** How many frames have been drawn, to the nearest 30. */
   protected readonly frames = signal(0);
 
@@ -114,6 +122,10 @@ export class RideScene {
     }
     this.showing.set(chosen?.assets ? chosen.id : 'test');
     const { scene, path } = scenery;
+    const look = this.look();
+    const rider = look ? new RiderFigure(look, this.disposables) : null;
+    if (rider) scene.add(rider.group);
+    this.riding.set(look?.id ?? null);
     const camera = new PerspectiveCamera(58, 1, 0.5, scenery.far);
     const fit = () => {
       const { clientWidth, clientHeight } = canvas;
@@ -124,11 +136,22 @@ export class RideScene {
     fit();
     this.observer = new ResizeObserver(fit);
     this.observer.observe(canvas);
-    renderer.start(() => this.frame(scene, camera, path));
+    renderer.start(() => this.frame(scene, camera, path, rider));
   }
 
-  private frame(scene: Scene, camera: PerspectiveCamera, path: ScenePath): void {
+  private frame(
+    scene: Scene,
+    camera: PerspectiveCamera,
+    path: ScenePath,
+    rider: RiderFigure | null,
+  ): void {
     const distance = this.distance()();
+    if (rider) {
+      const at = path.pose(distance);
+      rider.group.position.set(at.x, at.y, at.z);
+      rider.group.rotation.y = at.heading;
+      rider.turn(this.crank()());
+    }
     const eye = path.pose(distance - CAMERA_BEHIND);
     const ahead = path.pose(distance + LOOK_AHEAD);
     camera.position.set(eye.x, eye.y + CAMERA_HEIGHT, eye.z);
