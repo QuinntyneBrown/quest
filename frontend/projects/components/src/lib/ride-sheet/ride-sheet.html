@@ -1,0 +1,5 @@
+<ng-content select="[slot=icon]" />
+<h2 class="ride-sheet__heading" [id]="headingId()">{{ heading() }}</h2>
+<p class="ride-sheet__text" [attr.id]="textId()">{{ text() }}</p>
+<ng-content select="[slot=facts]" />
+<div class="ride-sheet__actions"><ng-content select="[slot=actions]" /></div>

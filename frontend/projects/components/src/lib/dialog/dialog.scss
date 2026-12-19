@@ -50,6 +50,10 @@
   background: var(--color-success-bg);
   color: var(--color-success-icon);
 }
+.dialog__icon--danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-icon);
+}
 .dialog__heading {
   flex: 1;
 }
@@ -96,4 +100,21 @@
     opacity: 0;
     scale: 0.96;
   }
+}
+/* Over the ride screen the dialog is dark in both themes, as the cockpit is. */
+:host(.dialog--cockpit) {
+  background: var(--color-cockpit-veil);
+}
+:host(.dialog--cockpit) .dialog__panel,
+:host(.dialog--cockpit) .dialog__footer {
+  background: var(--palette-ink-850);
+  color: var(--color-cockpit-fg);
+  border-color: var(--color-cockpit-line);
+}
+:host(.dialog--cockpit) .dialog__description {
+  color: var(--color-cockpit-muted);
+}
+:host(.dialog--cockpit) .dialog__icon--danger {
+  background: var(--palette-red-950);
+  color: var(--color-cockpit-danger);
 }

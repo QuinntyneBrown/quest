@@ -19,6 +19,7 @@ test('@critical the ride screen shows the resistance, the target, the segment an
   // Given a ride in progress
   const ride = new RidePage(page);
   await bluetooth.d2(10);
+  await ride.redraw();
   // When the rider looks at the ride screen
   // Then it shows the bike's resistance and the target resistance
   await expect(ride.targetResistance).toHaveText('10');
@@ -33,8 +34,7 @@ test('@critical the ride screen shows the resistance, the target, the segment an
   await expect(ride.ble).toHaveText('Bike connected');
 
   // And it follows the ride into the next segment
-  await ride.holdTime();
-  await ride.pass(300);
+  await ride.passTo(300);
   await expect(ride.clock).toHaveText('5:00');
   await expect(ride.clockLeft).toHaveText('25:00 left');
   await expect(ride.kind).toHaveText('Work');
@@ -51,8 +51,7 @@ test('@critical the ride screen shows the resistance, the target, the segment an
 test('the ride screen reads the lap', async ({ page }) => {
   const ride = new RidePage(page);
   await expect(ride.lap).toHaveText('Lap 1 of 3 next');
-  await ride.holdTime();
-  await ride.pass(300);
+  await ride.passTo(300);
   await expect(ride.lap).toHaveText('Lap 1 of 3');
   // Given a 3-lap route in its second lap
   await ride.pass(400);
@@ -65,8 +64,7 @@ test('the ride screen reads the lap', async ({ page }) => {
 
 test('the last 3 seconds of a segment count down', async ({ page }) => {
   const ride = new RidePage(page);
-  await ride.holdTime();
-  await ride.pass(296);
+  await ride.passTo(296);
   await expect(ride.countingDown).toHaveCount(0);
   await ride.pass(1);
   await expect(ride.segmentLeft).toHaveText('0:03');
@@ -79,8 +77,7 @@ test('the ride screen has no header, and a strip of the whole ride', async ({ pa
   const ride = new RidePage(page);
   await expect(ride.appHeader).toHaveCount(0);
   await expect(ride.routeStrip).toHaveAccessibleName('Ride progress: 0:00 of 30:00');
-  await ride.holdTime();
-  await ride.pass(868);
+  await ride.passTo(868);
   await expect(ride.routeStrip).toHaveAccessibleName('Ride progress: 14:28 of 30:00');
 });
 
@@ -88,8 +85,7 @@ test('when the route is ridden to its end the screen says the ride is complete',
   page,
 }) => {
   const ride = new RidePage(page);
-  await ride.holdTime();
-  await ride.pass(1800);
+  await ride.passTo(1800);
   await expect(ride.rideComplete).toBeVisible();
   await expect(ride.clock).toHaveText('30:00');
 });

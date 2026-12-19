@@ -40,9 +40,15 @@ the race tracker (ahead-or-behind) and the ride screen (ride-screen) all follow 
 - **`end()`** — ends the ride early: it stops the ticks and sets the state to `ended-early`.
   Releasing the bike (send-target-resistance), closing the record with `endedEarly` and routing
   to the summary join it with their slices.
-- **`RidePage`** (`quest`, route `/ride`) — the cockpit. Its pause button (`.btn-round`) and the
-  Space key call `pause()` and open **`PauseDialog`** (Resume, End ride). End ride opens
-  **`EndRideDialog`**, which confirms before `end({ early: true })`.
+- **`RidePage`** (`quest`, `/routes/:id/ride/riding`) — the cockpit. Its pause button
+  (`.btn-round`, `BtnRound`) and the Space key call `pause()` at once and then open
+  **`PauseDialog`**, a `RideSheet` over a veil, showing where the ride stopped (segment and time
+  left, lap, ride time) with Resume and End ride. Leaving the sheet any way but End ride, Escape
+  included, resumes the ride, and focus returns to the pause button. Space pauses from anywhere
+  but a control that Space itself works. End ride opens **`EndRideDialog`**, which asks first:
+  Keep riding resumes the ride, End ride calls `end()`. The screen then says "Ride ended early"
+  with the way back to the routes, until the ride summary exists. Keeping the ride as recorded,
+  and the dialog's busy and failed states, join with the recording slices.
 - **Start** — `RideSetupPage`'s Start ride button is disabled, with the reason as text, until
   `ble` is connected, as the setup mock shows.
 

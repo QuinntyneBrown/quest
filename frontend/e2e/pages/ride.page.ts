@@ -75,9 +75,32 @@ export class RidePage {
   async holdTime() {
     await this.page.clock.pauseAt(await this.page.evaluate(() => Date.now() + 500));
   }
+  /** Lets time run again at its own pace, as it does for a rider. */
+  freeTime() {
+    return this.page.clock.resume();
+  }
+  get pause() {
+    return this.page.getByRole('button', { name: 'Pause ride' });
+  }
+  /** What the screen says once a ride has been ended before the route's end. */
+  get rideEndedEarly() {
+    return this.page.getByRole('heading', { name: 'Ride ended early' });
+  }
   /** Lets the screen redraw while time is held: a held clock holds the redraw too. */
   redraw() {
     return this.page.clock.runFor(20);
+  }
+  /**
+   * Lets the ride run on to this many seconds on its clock, with time held. A second of the
+   * ride may already have gone by when time was held, so the first move of a spec is to a time
+   * on the ride's own clock, not by a count of seconds.
+   */
+  async passTo(seconds: number) {
+    await this.redraw();
+    await this.redraw();
+    const [minutes, rest] = (await this.clock.innerText()).split(':').map(Number);
+    await this.pass(seconds - (minutes * 60 + rest));
+    await this.redraw();
   }
   /** Lets exactly this many seconds of the ride pass. */
   pass(seconds: number) {

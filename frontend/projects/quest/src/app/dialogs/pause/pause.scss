@@ -1,0 +1,41 @@
+/* The veil over the ride: the cockpit shows through, dimmed, behind the sheet. */
+:host {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--color-cockpit-veil);
+  backdrop-filter: blur(8px);
+  animation: fade-in var(--duration-base) var(--ease-enter);
+}
+:host :focus-visible {
+  outline-color: var(--color-cockpit-focus);
+}
+.ride-sheet__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+}
+.ride-sheet__facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-cockpit-control);
+  text-align: left;
+}
+.ride-sheet__facts dt {
+  font: var(--text-caption);
+  color: var(--color-cockpit-muted);
+}
+.ride-sheet__facts dd {
+  margin: 0;
+  font: var(--text-metric-sm);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

@@ -14,16 +14,43 @@
         <qs-ride-lap [lap]="view.lap" [route]="route()?.name ?? ''" />
         <span class="cockpit__spacer"></span>
         <qs-ble [state]="link.ble()" />
+        @if (engine.state() === 'running' || engine.state() === 'paused') {
+          <button
+            qs-btn-round
+            icon="pause"
+            type="button"
+            aria-label="Pause ride"
+            aria-keyshortcuts="Space"
+            (click)="pause()"
+          ></button>
+        }
       </div>
       @if (engine.state() === 'finished') {
-        <section class="ride-sheet cockpit__sheet" aria-labelledby="ride-complete">
-          <qs-icon name="check" size="lg" />
-          <h2 id="ride-complete">Ride complete</h2>
-          <p class="ride-sheet__text">
-            {{ route()?.name }}, {{ view.clock }}. The bike is back at its lowest resistance.
-          </p>
-          <a qs-btn variant="primary" size="lg" routerLink="/">Back to routes</a>
-        </section>
+        <qs-ride-sheet
+          class="cockpit__sheet"
+          heading="Ride complete"
+          headingId="ride-over"
+          [text]="
+            route()?.name + ', ' + view.clock + '. The bike is back at its lowest resistance.'
+          "
+        >
+          <qs-icon slot="icon" name="check" size="lg" />
+          <a slot="actions" qs-btn variant="primary" size="lg" routerLink="/">Back to routes</a>
+        </qs-ride-sheet>
+      } @else if (engine.state() === 'ended-early') {
+        <qs-ride-sheet
+          class="cockpit__sheet"
+          heading="Ride ended early"
+          headingId="ride-over"
+          [text]="
+            route()?.name +
+            ', ended at ' +
+            view.clock +
+            '. The bike is back at its lowest resistance.'
+          "
+        >
+          <a slot="actions" qs-btn variant="primary" size="lg" routerLink="/">Back to routes</a>
+        </qs-ride-sheet>
       } @else {
         <qs-segment-panel
           class="cockpit__segment"

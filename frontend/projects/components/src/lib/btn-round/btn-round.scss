@@ -1,0 +1,23 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--palette-white);
+  color: var(--palette-ink-900);
+  box-shadow: var(--shadow-3);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+:host(:hover) {
+  background: var(--palette-lime-300);
+}
+:host(:focus-visible) {
+  border-radius: var(--radius-full);
+  outline-color: var(--color-cockpit-focus);
+  outline-offset: var(--focus-ring-offset);
+}

@@ -47,8 +47,12 @@ export default defineConfig(
     ignores: ['**/index.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
-      // The rider switch draws its own content and labels itself from its `name` input.
-      '@angular-eslint/template/elements-content': ['error', { allowList: ['qs-rider-switch'] }],
+      // These draw their own content: the rider switch labels itself from its `name` input, and
+      // the round button holds an icon and is named by its `aria-label`.
+      '@angular-eslint/template/elements-content': [
+        'error',
+        { allowList: ['qs-rider-switch', 'qs-btn-round'] },
+      ],
     },
   },
   boundaries('api', []),

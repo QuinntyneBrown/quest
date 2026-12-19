@@ -1,0 +1,22 @@
+<qs-dialog
+  tone="cockpit"
+  icon="warning"
+  iconTone="danger"
+  heading="End this ride?"
+  headingId="end-ride-title"
+  description="Your ride so far will be saved, but a ride ended early can't become your personal best."
+  descriptionId="end-ride-description"
+  [closable]="false"
+>
+  <button
+    slot="footer"
+    id="end-ride-keep"
+    qs-btn
+    variant="on-dark"
+    type="button"
+    (click)="keepRiding()"
+  >
+    Keep riding
+  </button>
+  <button slot="footer" qs-btn variant="danger" type="button" (click)="endRide()">End ride</button>
+</qs-dialog>

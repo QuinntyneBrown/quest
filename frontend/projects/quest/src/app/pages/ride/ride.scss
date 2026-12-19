@@ -112,26 +112,6 @@
 .cockpit__resistance {
   flex: 0 1 24rem;
 }
-.ride-sheet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-8) var(--space-6);
-  text-align: center;
-  background: var(--color-cockpit-panel);
-  backdrop-filter: blur(var(--blur-cockpit));
-  border: var(--border-width-hairline) solid var(--color-cockpit-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-cockpit);
-}
-.ride-sheet h2 {
-  font: var(--text-h2);
-  letter-spacing: var(--letter-spacing-tightest);
-}
-.ride-sheet__text {
-  color: var(--color-cockpit-muted);
-}
 @media (prefers-reduced-motion: reduce) {
   .ride__scene {
     transition: none;

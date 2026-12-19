@@ -1,0 +1,39 @@
+<qs-ride-sheet
+  heading="Paused"
+  headingId="pause-title"
+  text="The clock and segments are stopped. Quest sends no resistance changes until you resume."
+  textId="pause-description"
+>
+  @if (facts(); as facts) {
+    <dl slot="facts" class="ride-sheet__facts">
+      <div>
+        <dt>Segment</dt>
+        <dd>
+          {{ facts.kind }} · <span class="num">{{ facts.segmentLeft }}</span>
+        </dd>
+      </div>
+      <div>
+        <dt>Lap</dt>
+        <dd class="num">{{ facts.lap }}</dd>
+      </div>
+      <div>
+        <dt>Ride time</dt>
+        <dd class="num">{{ facts.rideTime }}</dd>
+      </div>
+    </dl>
+  }
+  <button
+    slot="actions"
+    id="pause-resume"
+    qs-btn
+    variant="primary"
+    size="xl"
+    type="button"
+    (click)="resume()"
+  >
+    <qs-icon name="play" />Resume
+  </button>
+  <button slot="actions" qs-btn variant="on-dark" size="lg" type="button" (click)="end()">
+    End ride
+  </button>
+</qs-ride-sheet>

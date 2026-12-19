@@ -64,6 +64,20 @@
   --btn-bg: transparent;
   --btn-border: transparent;
 }
+:host(.btn--danger) {
+  --btn-bg: var(--color-danger-solid);
+  --btn-fg: var(--color-fg-on-danger);
+  --btn-border: var(--color-danger-solid);
+  --btn-bg-hover: var(--color-danger-solid-hover);
+  --btn-bg-active: var(--color-danger-solid-hover);
+}
+:host(.btn--on-dark) {
+  --btn-bg: var(--color-cockpit-control);
+  --btn-fg: var(--color-cockpit-fg);
+  --btn-border: transparent;
+  --btn-bg-hover: var(--color-cockpit-control-hover);
+  --btn-bg-active: var(--color-cockpit-control-hover);
+}
 :host(.btn--icon) {
   padding: 0;
   width: var(--control-height-md);
