@@ -29,11 +29,18 @@ which ride is best is personal-best.
 - **`formatRideDate`** (`domain/rides/`) — "Today, 07:08", "Yesterday, 07:08", "Mon, 18:55" for
   the six days before today, then "Tue 8 Apr, 07:12", with the year when it is not this one, in
   the device's own time and by calendar days.
-- **`RouteRides`** (`quest`, a section of `RouteDetailsPage`) — the rider's closed rides on the
-  route from the `byRiderRoute` index, oldest to newest, as a trend chart and a list.
-- **`WorkTrend`** (`@quest/components`, mock block `.trend`) — SVG of work energy by ride. The
-  scale is taken from rides that count; an ended-early ride sits on the floor, drawn hollow. The
-  best carries a larger dot and a "PB" label, and the chart's text alternative lists every ride.
+- **Your rides on this route** (`quest`, a section of `RouteDetailsPage` under "Your best") —
+  the rider's closed rides on the route from the `byRiderRoute` index
+  (`RIDE_STORE.listOnRoute`), oldest to newest, as a trend chart and a list: each ride's day,
+  its work energy, and a PB or Ended early tag. The same read gives the page its best
+  (`bestOf`). Only the latest 20 rides are shown, with "The latest 20 of N rides." under the
+  list, so the page stays light however often a route is ridden. A rider with no rides on the
+  route sees no section.
+- **`WorkTrend`** (`@quest/components`, mock block `.trend`) and **`workTrend(rides)`**
+  (`domain/rides/`) — SVG of work energy by ride, evenly spaced in order. The scale is taken
+  from rides that count; an ended-early ride sits on the floor, drawn hollow and off the line.
+  The best carries a larger dot and a "PB" label, and the chart's text alternative lists every
+  ride.
 - **Rider scope** — both queries take the current rider's ID; there is no query across riders
   here.
 

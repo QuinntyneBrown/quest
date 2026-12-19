@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+.trend {
+  display: block;
+  /* As wide as its place, and as tall as that makes it: the dots stay round. */
+  width: 100%;
+  height: auto;
+  color: var(--color-fg-default);
+  overflow: visible;
+}
+.trend__line {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.trend__dot {
+  fill: var(--color-fg-default);
+}
+.trend__dot--best {
+  fill: var(--color-accent);
+  stroke: var(--color-fg-default);
+  stroke-width: 2;
+}
+.trend__dot--early {
+  fill: var(--color-bg-surface);
+  stroke: var(--color-fg-muted);
+  stroke-width: 2;
+}
+.trend__label {
+  font: var(--text-caption);
+  font-weight: var(--font-weight-bold);
+  fill: var(--color-fg-default);
+}

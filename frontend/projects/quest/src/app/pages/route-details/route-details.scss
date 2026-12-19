@@ -51,6 +51,57 @@
 .best__none {
   color: var(--color-fg-muted);
 }
+/* One column for now: the best and the rider's rides keep a readable width. */
+.route-details__best {
+  max-width: 36rem;
+}
+.section-label {
+  font: var(--text-label);
+  color: var(--color-fg-muted);
+}
+.route-details__rides {
+  margin: var(--space-6) 0 var(--space-3);
+}
+.ride-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+}
+.ride-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--target-min);
+  padding-block: var(--space-2);
+  border-top: var(--border-width-hairline) solid var(--color-border-default);
+  font: var(--text-body-sm);
+}
+.ride-list__date {
+  width: 6rem;
+  color: var(--color-fg-muted);
+}
+.ride-list__kj {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+.ride-list__unit {
+  margin-left: calc(-1 * var(--space-3));
+  font: var(--text-label);
+  color: var(--color-fg-muted);
+}
+.ride-list__tag {
+  margin-left: auto;
+}
+.ride-list__abbr {
+  text-decoration: none;
+}
+.ride-list__more {
+  margin-top: var(--space-2);
+  font: var(--text-caption);
+  color: var(--color-fg-muted);
+}
 .route-details__loading {
   min-height: 20rem;
 }

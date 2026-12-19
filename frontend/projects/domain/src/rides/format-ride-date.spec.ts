@@ -1,4 +1,4 @@
-import { formatRideDate, formatRideDay } from './format-ride-date';
+import { formatRideDate, formatRideDay, formatRideShortDay } from './format-ride-date';
 
 /** Wednesday 14 May 2025, at noon. */
 const now = new Date(2025, 4, 14, 12, 0).getTime();
@@ -45,5 +45,12 @@ describe('formatRideDay', () => {
   it('gives the day in full, with its year', () => {
     expect(formatRideDay(at(2025, 5, 3))).toBe('Sat 3 May 2025');
     expect(formatRideDay(at(2024, 12, 30, 23, 59))).toBe('Mon 30 Dec 2024');
+  });
+});
+
+describe('formatRideShortDay', () => {
+  it('gives the day and the month, and the year when it is not this one', () => {
+    expect(formatRideShortDay(at(2025, 4, 8), now)).toBe('8 Apr');
+    expect(formatRideShortDay(at(2024, 12, 30), now)).toBe('30 Dec 2024');
   });
 });

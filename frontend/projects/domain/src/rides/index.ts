@@ -1,6 +1,6 @@
 export { bestByRoute, bestOf } from './best-book';
 export { BestService } from './best-service';
-export { formatRideDate, formatRideDay } from './format-ride-date';
+export { formatRideDate, formatRideDay, formatRideShortDay } from './format-ride-date';
 export { IndexedDbRideStore } from './indexed-db-ride-store';
 export { provideRaceTracker } from './provide-race-tracker';
 export { provideRideRecorder } from './provide-ride-recorder';
@@ -10,3 +10,4 @@ export { RideRecorder, WINDOW_SECONDS } from './ride-recorder';
 export { formatIntensity } from './format-intensity';
 export { CHART_HEIGHT, CHART_WIDTH, type PowerBand, chartAxis, powerChart } from './power-chart';
 export { type RideStanding, summarize } from './summarize';
+export { TREND_HEIGHT, TREND_WIDTH, type TrendDot, type TrendRide, workTrend } from './work-trend';
