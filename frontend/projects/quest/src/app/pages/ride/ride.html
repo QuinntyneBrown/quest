@@ -82,6 +82,20 @@
           (lower)="setIntensity(intensity.level() - 1)"
         />
       }
+      @if (race(); as race) {
+        @if (engine.state() !== 'finished' && engine.state() !== 'ended-early') {
+          <qs-race-panel
+            class="cockpit__race"
+            [state]="race.state"
+            [gapKj]="race.gapKj"
+            [workKj]="race.workKj"
+            [bestKj]="race.bestKj"
+            [bestTotalKj]="race.bestTotalKj"
+            [held]="view.entry.kind !== 'work'"
+            [route]="route()?.name ?? ''"
+          />
+        }
+      }
       <!-- The cue is for the eye; the announcer says the change once to a screen reader. -->
       <div class="cockpit__cue" aria-hidden="true">
         @if (cue(); as cue) {
@@ -89,6 +103,8 @@
         }
       </div>
       <p class="ride__announcer visually-hidden" aria-live="polite">{{ cue()?.words }}</p>
+      <!-- Going ahead of the best or falling behind is said once, when it happens. -->
+      <p class="ride__race-announcer visually-hidden" aria-live="polite">{{ raceWords() }}</p>
       <div class="cockpit__bottom">
         <qs-resistance
           class="cockpit__resistance"

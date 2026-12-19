@@ -1,0 +1,18 @@
+<div class="race__head">
+  <span class="race__icon"><qs-icon [name]="icon()" /></span>
+  <span class="race__words">{{ words() }}</span>
+  <span class="race__delta">{{ delta() }}<small class="race__unit"> kJ</small></span>
+</div>
+@if (state() === 'none') {
+  <p class="race__hold">Set your first best on {{ route() }}: finish the route.</p>
+} @else {
+  <div class="race__lanes" aria-hidden="true">
+    <span>You</span>
+    <span class="race__lane race__lane--you"><i class="race__at" [style.--at]="you()"></i></span>
+    <span>Best</span>
+    <span class="race__lane"><i class="race__at" [style.--at]="best()"></i></span>
+  </div>
+  @if (held()) {
+    <p class="race__hold">Held still until the next Work segment.</p>
+  }
+}
