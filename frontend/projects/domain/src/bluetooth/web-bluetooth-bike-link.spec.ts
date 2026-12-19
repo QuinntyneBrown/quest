@@ -88,7 +88,7 @@ describe('WebBluetoothBikeLink', () => {
       () => (done = true),
       () => (done = true),
     );
-    for (let turn = 0; !done && turn < 200; turn++) {
+    for (let turn = 0; !done && turn < 900; turn++) {
       for (let tick = 0; tick < 10; tick++) await Promise.resolve();
       if (!done) clock.advance(100);
     }
@@ -244,16 +244,85 @@ describe('WebBluetoothBikeLink', () => {
     expect(await code(link.setTargetResistance(12))).toBe('lost');
   });
 
-  it('reconnects to the same bike without the picker', async () => {
+  it('says when it will stop trying to reach a bike that dropped', async () => {
+    await run(link.connect());
+    expect(link.reconnectDeadline()).toBeNull();
+    const dropped = clock.now();
+    fake.bike.drop();
+    expect(link.reconnectDeadline()).toBe(dropped + 60_000);
+  });
+
+  it('reconnects on its own to the same bike, without the picker', async () => {
+    // L2-003 AC1, AC2
     await run(link.connect());
     fake.bike.drop();
-    expect(await code(link.reconnect())).toBe('lost');
+    expect(link.ble()).toBe('reconnecting');
+    clock.advance(5000);
+    await settle();
     expect(link.ble()).toBe('reconnecting');
     fake.bike.reachable = true;
-    await run(link.reconnect());
+    for (let second = 0; second < 5 && link.ble() !== 'connected'; second++) {
+      for (let step = 0; step < 10; step++) {
+        clock.advance(100);
+        await settle();
+      }
+    }
     expect(link.ble()).toBe('connected');
+    expect(link.bikeName()).toBe('ECH-SPORT-4B21');
+    expect(link.reconnectDeadline()).toBeNull();
     expect(fake.bike.requests).toHaveLength(1);
     expect(sent().slice(3)).toEqual(['F0 A1 00 91', 'F0 A3 00 93', 'F0 B0 01 01 A2']);
+  });
+
+  it('gives up after 60 seconds: disconnected, and the bike forgotten', async () => {
+    // L2-003 AC3
+    await run(link.connect());
+    fake.bike.drop();
+    for (let second = 0; second < 59; second++) {
+      clock.advance(1000);
+      await settle();
+    }
+    expect(link.ble()).toBe('reconnecting');
+    clock.advance(1000);
+    await settle();
+    expect(link.ble()).toBe('disconnected');
+    expect(link.bikeName()).toBeNull();
+    expect(link.reconnectDeadline()).toBeNull();
+    expect(clock.pending).toBe(0);
+    expect(await code(link.reconnect())).toBe('lost');
+  });
+
+  it('can be connected again through the picker after giving up', async () => {
+    await run(link.connect());
+    fake.bike.drop();
+    clock.advance(60_000);
+    await settle();
+    fake.bike.reachable = true;
+    await run(link.connect());
+    expect(link.ble()).toBe('connected');
+    expect(fake.bike.requests).toHaveLength(2);
+  });
+
+  it('reconnect() joins the window that is already open', async () => {
+    await run(link.connect());
+    fake.bike.drop();
+    const deadline = link.reconnectDeadline();
+    const reconnecting = link.reconnect();
+    expect(link.reconnectDeadline()).toBe(deadline);
+    fake.bike.reachable = true;
+    await run(reconnecting);
+    expect(link.ble()).toBe('connected');
+  });
+
+  it('stops trying when it is disconnected', async () => {
+    await run(link.connect());
+    fake.bike.drop();
+    await run(link.disconnect());
+    fake.bike.reachable = true;
+    clock.advance(60_000);
+    await settle();
+    expect(link.ble()).toBe('disconnected');
+    expect(clock.pending).toBe(0);
   });
 
   it('disconnects: listeners, timers and the link are released', async () => {
@@ -301,7 +370,6 @@ describe('WebBluetoothBikeLink', () => {
     clock.advance(5000);
     await settle();
     expect(keepalives()).toBe(dropped);
-    expect(clock.pending).toBe(0);
     fake.bike.reachable = true;
     await run(link.reconnect());
     const reconnected = keepalives();

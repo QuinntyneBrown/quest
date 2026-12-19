@@ -79,22 +79,40 @@ describe('SimulatedBikeLink', () => {
     link.bike.drop();
     expect(link.ble()).toBe('reconnecting');
     expect(link.cadence()).toBe(0);
-    expect(clock.pending).toBe(0);
     expect(await refusal(link.setTargetResistance(12))).toBe('lost');
   });
 
-  it('cannot reconnect while the bike is away, and can once it is back', async () => {
+  it('reconnects on its own once the bike is back', async () => {
     await link.connect();
     await link.setTargetResistance(20);
     link.bike.drop();
-    expect(await refusal(link.reconnect())).toBe('lost');
+    expect(link.ble()).toBe('reconnecting');
+    expect(link.reconnectDeadline()).toBe(clock.now() + 60_000);
+    clock.advance(5000);
+    await Promise.resolve();
     expect(link.ble()).toBe('reconnecting');
     link.bike.comeBack();
-    await link.reconnect();
+    clock.advance(5000);
+    await Promise.resolve();
+    await Promise.resolve();
     expect(link.ble()).toBe('connected');
     expect(link.resistance()).toBe(20);
     clock.advance(1000);
     expect(link.cadence()).toBe(80);
+  });
+
+  it('gives up after 60 seconds without the bike', async () => {
+    await link.connect();
+    link.bike.drop();
+    for (let second = 0; second < 60; second++) {
+      clock.advance(1000);
+      await Promise.resolve();
+      await Promise.resolve();
+    }
+    expect(link.ble()).toBe('disconnected');
+    expect(link.bikeName()).toBeNull();
+    expect(await refusal(link.reconnect())).toBe('lost');
+    expect(clock.pending).toBe(0);
   });
 
   it('fails to connect while the bike is away', async () => {

@@ -9,6 +9,7 @@ import {
 import { FrameDecoder } from '../protocol/frame-decoder';
 import { FrameEncoder } from '../protocol/frame-encoder';
 import { KeepaliveTimer } from './keepalive-timer';
+import { ReconnectPolicy } from './reconnect-policy';
 
 // The Echelon GATT service and its two characteristics (docs/protocol/echelon-ble-frames.md).
 const SERVICE = '0bf669f1-45f2-11e7-9598-0800200c9a66';
@@ -79,6 +80,11 @@ export class WebBluetoothBikeLink implements BikeLink {
   private readonly timers = new Set<() => void>();
   private rangeArrived: (() => void) | null = null;
   private readonly keepalive: KeepaliveTimer;
+  /** Reaches a bike that dropped, on the remembered device, so the picker never opens. */
+  private readonly retry: ReconnectPolicy;
+  /** The window of attempts under way, shared by a drop and a call to `reconnect()`. */
+  private reconnecting: Promise<void> | null = null;
+  readonly reconnectDeadline: BikeLink['reconnectDeadline'];
 
   constructor(
     private readonly clock: Clock,
@@ -89,6 +95,11 @@ export class WebBluetoothBikeLink implements BikeLink {
     this.keepalive = new KeepaliveTimer(clock, () => {
       this.write(FrameEncoder.keepalive()).catch(() => undefined);
     });
+    this.retry = new ReconnectPolicy(clock, () => {
+      if (!this.device) throw new Error('No bike to reach');
+      return this.open(this.device);
+    });
+    this.reconnectDeadline = this.retry.deadline;
   }
 
   async connect(): Promise<void> {
@@ -115,15 +126,25 @@ export class WebBluetoothBikeLink implements BikeLink {
 
   async reconnect(): Promise<void> {
     if (this.state() === 'connected') return;
-    const device = this.device;
-    if (!device) throw new BikeLinkError('lost');
+    if (!this.device) throw new BikeLinkError('lost');
+    return this.reach();
+  }
+
+  /**
+   * Tries to reach the remembered bike for 60 seconds. When the window closes without it the
+   * link is disconnected and the bike forgotten; the rider can connect again through the picker.
+   */
+  private reach(): Promise<void> {
     this.state.set('reconnecting');
-    try {
-      await this.open(device);
-    } catch {
-      this.close();
-      throw new BikeLinkError('lost');
-    }
+    return (this.reconnecting ??= this.retry.start().then(
+      () => {
+        this.reconnecting = null;
+      },
+      () => {
+        this.release();
+        throw new BikeLinkError('lost');
+      },
+    ));
   }
 
   async setTargetResistance(level: number): Promise<void> {
@@ -218,7 +239,8 @@ export class WebBluetoothBikeLink implements BikeLink {
   private onDropped(): void {
     const wasConnected = this.state() === 'connected';
     this.close();
-    if (wasConnected) this.state.set('reconnecting');
+    // A bike that was connected is looked for again; nobody may be waiting on the outcome.
+    if (wasConnected) this.reach().catch(() => undefined);
   }
 
   /** Waits on the clock; the wait ends early, without firing, if the link is closed. */
@@ -249,6 +271,8 @@ export class WebBluetoothBikeLink implements BikeLink {
 
   /** Lets go of everything and forgets the bike. */
   private release(): void {
+    this.retry.stop();
+    this.reconnecting = null;
     this.close();
     this.device = null;
     this.state.set('disconnected');

@@ -251,6 +251,110 @@ describe('RideEngine', () => {
     expect(early).toEqual(['ended-early']);
   });
 
+  describe('when the bike drops', () => {
+    let reconnected: number;
+    beforeEach(() => {
+      reconnected = 0;
+      engine.reconnected.subscribe(() => reconnected++);
+      engine.start(threeLaps);
+      clock.advance(6000);
+    });
+
+    it('pauses the clock as soon as it is told, and by its next second at the latest', () => {
+      // L2-003 AC1
+      ble.set('reconnecting');
+      engine.sync();
+      expect(engine.state()).toBe('reconnecting');
+      clock.advance(30_000);
+      expect(engine.elapsed()).toBe(6);
+
+      const other = new RideEngine(clock, { ble });
+      ble.set('connected');
+      other.start(threeLaps);
+      clock.advance(2000);
+      ble.set('reconnecting');
+      clock.advance(5000);
+      expect(other.state()).toBe('reconnecting');
+      expect(other.elapsed()).toBe(2);
+    });
+
+    it('starts no segment and reports no second while it waits', () => {
+      ble.set('reconnecting');
+      engine.sync();
+      const segments = started.length;
+      const reported = seconds.length;
+      clock.advance(30_000);
+      expect(started).toHaveLength(segments);
+      expect(seconds).toHaveLength(reported);
+    });
+
+    it('says the bike is back, counts down 3 seconds, then resumes from where it paused', () => {
+      // L2-003 AC2
+      ble.set('reconnecting');
+      engine.sync();
+      clock.advance(20_000);
+      ble.set('connected');
+      engine.sync();
+      expect(reconnected).toBe(1);
+      expect(engine.state()).toBe('reconnecting');
+      expect(engine.resumeIn()).toBe(3);
+      clock.advance(1000);
+      expect(engine.resumeIn()).toBe(2);
+      clock.advance(1000);
+      expect(engine.resumeIn()).toBe(1);
+      expect(engine.elapsed()).toBe(6);
+      clock.advance(1000);
+      expect(engine.state()).toBe('running');
+      expect(engine.resumeIn()).toBeNull();
+      expect(engine.elapsed()).toBe(6);
+      clock.advance(2000);
+      expect(engine.elapsed()).toBe(8);
+      expect(started.at(-1)).toEqual({ kind: 'recovery', lap: 1, at: 8 });
+    });
+
+    it('goes on waiting if the bike drops again during the countdown', () => {
+      ble.set('reconnecting');
+      engine.sync();
+      ble.set('connected');
+      engine.sync();
+      clock.advance(1000);
+      ble.set('reconnecting');
+      engine.sync();
+      expect(engine.resumeIn()).toBeNull();
+      clock.advance(10_000);
+      expect(engine.state()).toBe('reconnecting');
+      ble.set('connected');
+      engine.sync();
+      expect(reconnected).toBe(2);
+      clock.advance(3000);
+      expect(engine.state()).toBe('running');
+    });
+
+    it('waits on, with the clock stopped, once the link has given up', () => {
+      // L2-003 AC3: the rider can try again or end the ride
+      ble.set('reconnecting');
+      engine.sync();
+      ble.set('disconnected');
+      engine.sync();
+      clock.advance(120_000);
+      expect(engine.state()).toBe('reconnecting');
+      expect(engine.elapsed()).toBe(6);
+      engine.end();
+      expect(engine.state()).toBe('ended-early');
+      expect(clock.pending).toBe(0);
+    });
+
+    it('leaves a paused ride paused, and waits for the bike when it is resumed without one', () => {
+      engine.pause();
+      ble.set('reconnecting');
+      engine.sync();
+      expect(engine.state()).toBe('paused');
+      engine.resume();
+      expect(engine.state()).toBe('reconnecting');
+      expect(reconnected).toBe(0);
+    });
+  });
+
   it('releases its timer and its listeners when it is disposed', () => {
     engine.start(threeLaps);
     clock.advance(2000);

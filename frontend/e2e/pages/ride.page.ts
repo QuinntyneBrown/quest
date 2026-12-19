@@ -86,6 +86,29 @@ export class RidePage {
   get rideEndedEarly() {
     return this.page.getByRole('heading', { name: 'Ride ended early' });
   }
+  /** A notice over the ride, such as that the bike is back. */
+  get notice() {
+    return this.page.locator('.ride-note');
+  }
+  /**
+   * Lets the ride run, a second at a time, until the screen shows something, for what happens
+   * at a time a spec need not know, such as the next attempt to reach the bike.
+   */
+  async passUntil(shown: () => Promise<boolean>, atMostSeconds = 20) {
+    for (let second = 0; second < atMostSeconds; second++) {
+      await this.redraw();
+      if (await shown()) return;
+      await this.pass(1);
+    }
+    await this.redraw();
+  }
+  /**
+   * Lets the screen redraw, with time held, until it shows something that has to be loaded
+   * first, such as a dialog. It takes well under a second of the ride's time.
+   */
+  async redrawUntil(shown: () => Promise<boolean>) {
+    for (let nudge = 0; nudge < 25 && !(await shown()); nudge++) await this.redraw();
+  }
   /** Lets the screen redraw while time is held: a held clock holds the redraw too. */
   redraw() {
     return this.page.clock.runFor(20);

@@ -1,4 +1,4 @@
-import { DestroyRef, type Provider, inject } from '@angular/core';
+import { DestroyRef, type Provider, effect, inject, untracked } from '@angular/core';
 import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
 import { ResistanceController } from './resistance-controller';
 import { RideEngine } from './ride-engine';
@@ -15,7 +15,13 @@ export function provideRideEngine(): Provider[] {
     {
       provide: RIDE_ENGINE,
       useFactory: () => {
-        const engine = new RideEngine(inject(CLOCK), inject(BIKE_LINK));
+        const link = inject(BIKE_LINK);
+        const engine = new RideEngine(inject(CLOCK), link);
+        // The ride waits for a dropped bike the moment the link says so, not a tick later.
+        effect(() => {
+          link.ble();
+          untracked(() => engine.sync());
+        });
         inject(DestroyRef).onDestroy(() => engine.dispose());
         return engine;
       },

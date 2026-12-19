@@ -1,0 +1,25 @@
+/* The veil over the ride: the cockpit shows through, dimmed, behind the sheet. */
+:host {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--color-cockpit-veil);
+  backdrop-filter: blur(8px);
+  animation: fade-in var(--duration-base) var(--ease-enter);
+}
+:host :focus-visible {
+  outline-color: var(--color-cockpit-focus);
+}
+.big-count {
+  font: var(--text-metric-xl);
+  font-size: 10rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-cockpit-accent);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

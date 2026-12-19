@@ -9,6 +9,7 @@ import {
 import { FrameDecoder } from '../protocol/frame-decoder';
 import { FrameEncoder } from '../protocol/frame-encoder';
 import { KeepaliveTimer } from './keepalive-timer';
+import { ReconnectPolicy } from './reconnect-policy';
 import { SimulatedBike } from './simulated-bike';
 
 const NAME = 'Simulated bike';
@@ -34,10 +35,17 @@ export class SimulatedBikeLink implements BikeLink {
   readonly cadence = this.reportedCadence.asReadonly();
 
   private readonly keepalive: KeepaliveTimer;
+  private readonly retry: ReconnectPolicy;
+  private reconnecting: Promise<void> | null = null;
+  readonly reconnectDeadline: BikeLink['reconnectDeadline'];
 
   constructor(clock: Clock) {
     this.bike = new SimulatedBike(clock);
     this.keepalive = new KeepaliveTimer(clock, () => this.bike.write(FrameEncoder.keepalive()));
+    this.retry = new ReconnectPolicy(clock, async () => {
+      if (!this.startUp()) throw new Error('The simulated bike is away');
+    });
+    this.reconnectDeadline = this.retry.deadline;
   }
 
   async connect(): Promise<void> {
@@ -51,8 +59,22 @@ export class SimulatedBikeLink implements BikeLink {
 
   async reconnect(): Promise<void> {
     if (this.state() === 'connected') return;
+    if (this.state() === 'disconnected') throw new BikeLinkError('lost');
+    return this.reach();
+  }
+
+  /** Tries to reach the bike for 60 seconds, as the real link does; then it is disconnected. */
+  private reach(): Promise<void> {
     this.state.set('reconnecting');
-    if (!this.startUp()) throw new BikeLinkError('lost');
+    return (this.reconnecting ??= this.retry.start().then(
+      () => {
+        this.reconnecting = null;
+      },
+      () => {
+        this.release();
+        throw new BikeLinkError('lost');
+      },
+    ));
   }
 
   async setTargetResistance(level: number): Promise<void> {
@@ -101,10 +123,12 @@ export class SimulatedBikeLink implements BikeLink {
     this.keepalive.stop();
     if (this.state() === 'disconnected') return;
     this.reportedCadence.set(0);
-    this.state.set('reconnecting');
+    this.reach().catch(() => undefined);
   }
 
   private release(): void {
+    this.retry.stop();
+    this.reconnecting = null;
     this.keepalive.stop();
     this.bike.detach();
     this.state.set('disconnected');

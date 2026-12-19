@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, Injector, computed, inject } from '@angular/core';
+import type { DialogRef } from '@angular/cdk/dialog';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injector,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BIKE_LINK, RIDE_ENGINE } from '@quest/api';
 import { Ble } from '@quest/components/ble';
@@ -8,6 +18,7 @@ import { Icon } from '@quest/components/icon';
 import { Resistance } from '@quest/components/resistance';
 import { RideClock } from '@quest/components/ride-clock';
 import { RideLap } from '@quest/components/ride-lap';
+import { RideNote } from '@quest/components/ride-note';
 import { RideSheet } from '@quest/components/ride-sheet';
 import { RouteStrip } from '@quest/components/route-strip';
 import { SegmentPanel } from '@quest/components/segment-panel';
@@ -35,6 +46,7 @@ const ASSUMED_RANGE = { min: 1, max: 32 };
     Resistance,
     RideClock,
     RideLap,
+    RideNote,
     RideSheet,
     RouteStrip,
     RouterLink,
@@ -73,7 +85,19 @@ export class RidePage {
     };
   });
 
+  /** A notice over the ride, such as that the bike is back; `null` when there is none. */
+  protected readonly notice = signal<string | null>(null);
+  /** The sheet shown while the ride waits for its bike, or the promise of it while it loads. */
+  private reconnect: Promise<DialogRef<void>> | null = null;
+
   constructor() {
+    // While the ride waits for its bike the reconnect sheet is over it; when the ride goes on,
+    // or ends, the sheet goes.
+    effect(() => {
+      const waiting = this.engine.state() === 'reconnecting';
+      const resumed = this.engine.state() === 'running';
+      untracked(() => (waiting ? this.showReconnect() : this.hideReconnect(resumed)));
+    });
     if (this.engine.state() === 'ready')
       void inject(Router).navigate(['..'], {
         relativeTo: inject(ActivatedRoute),
@@ -123,5 +147,28 @@ export class RidePage {
       if (confirmed) this.engine.end();
       else this.engine.resume();
     });
+  }
+
+  private showReconnect(): void {
+    this.notice.set(null);
+    this.reconnect ??= openDialog<void>(
+      this.injector,
+      () => import('../../dialogs/reconnect/reconnect').then((m) => m.ReconnectDialog),
+      {
+        labelledBy: 'reconnect-title',
+        describedBy: 'reconnect-description',
+        autoFocus: '#reconnect-action',
+      },
+    );
+  }
+
+  private hideReconnect(resumed: boolean): void {
+    const sheet = this.reconnect;
+    if (!sheet) return;
+    this.reconnect = null;
+    void sheet.then((ref) => ref.close());
+    const target = this.view()?.target;
+    if (resumed && target !== undefined)
+      this.notice.set(`Bike reconnected. Target resistance ${target} sent again.`);
   }
 }

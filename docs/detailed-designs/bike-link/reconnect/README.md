@@ -18,21 +18,34 @@ engine pauses while `ble` is `reconnecting` and resumes when it is `connected` a
 ## Description
 
 - **`ReconnectPolicy`** (`domain/bluetooth/`) — schedules attempts on the `Clock` with a back-off
-  of 1, 2, 4 and then 5 seconds between attempts, until an attempt succeeds or the 60-second
-  window closes. It is pure and unit-tested with the fake clock.
-- **`WebBluetoothBikeLink`** — on `gattserverdisconnected` during a ride it sets `ble` to
-  `reconnecting` and runs the policy against the remembered device, so the picker never opens.
-  On success it reruns the start-up exchange and sets `ble` to `connected`; on timeout it sets
-  `ble` to `disconnected` and refuses with `BikeLinkError('lost')`.
-- **`RideEngine`** (`domain/engine/`) — watches `ble`. On `reconnecting` it pauses the ride clock;
-  on `connected` it resends the current target resistance through `ResistanceController` and
-  resumes from the paused second.
-- **`ReconnectDialog`** (`quest`) — CDK Dialog over the ride screen in the mock's `busy` state
-  while `ble` is `reconnecting`, with the seconds left. On `lost` it shows the `failed` state with
-  Try again (`BikeLink.reconnect()`, a fresh window) and End ride, which keeps the ride as
-  recorded so far through `RideEngine.end({ early: true })`.
-- **`RideNotice`** (`@quest/components`, mock `ride-notice`) — the `success` notice "Bike back" in
-  the ride's live region.
+  of 1, 2 and 4 seconds and then 5 seconds between attempts, until an attempt succeeds or the
+  60-second window closes. `start()` resolves on success and rejects when the window closes;
+  `deadline` is when it closes. It never makes a second attempt while one is under way, and
+  holds a timer only while it is trying. It is unit-tested with the fake clock.
+- **`WebBluetoothBikeLink`** and **`SimulatedBikeLink`** — when a connected bike drops they set
+  `ble` to `reconnecting` and run the policy against the remembered device, so the picker never
+  opens. On success the start-up exchange has run again and `ble` is `connected`; on timeout
+  the bike is forgotten and `ble` is `disconnected`. `BikeLink.reconnectDeadline` is the
+  policy's deadline, and `reconnect()` joins the window under way, refusing with
+  `BikeLinkError('lost')` when it closes.
+- **`RideEngine`** (`domain/engine/`) — `sync()` brings the ride in step with `ble`: a running
+  ride whose bike is not connected becomes `reconnecting` and its clock stops. The engine calls
+  it at every tick and `provideRideEngine()` calls it from an effect on `ble`, so the pause is
+  immediate. When `ble` is `connected` again the engine emits `reconnected`, on which
+  `ResistanceController` sends the current segment's target again, and counts `resumeIn` down
+  from 3 seconds; then the clock runs on from the paused second. A drop during the countdown
+  goes back to waiting. Once the link has given up the engine waits on until the rider
+  reconnects or ends the ride.
+- **`ReconnectDialog`** (`quest`) — a `RideSheet` over the ride screen, which the ride page opens
+  while the engine is `reconnecting` and closes when the ride goes on or ends; the rider cannot
+  dismiss it. It shows the mock's states from `ble` and `resumeIn`: looking, with a
+  `CountdownRing` of the seconds left; "Bike reconnected", counting down to the resume; and,
+  when the link has given up, "Couldn't reconnect to the bike" with Try again and End ride.
+  Try again is `BikeLink.connect()`, through the browser's list, as the mock's words say, with
+  "Connecting…" while it runs. End ride asks first (`EndRideDialog`); Keep riding leaves the
+  sheet looking for the bike.
+- **`RideNote`** (`@quest/components`, mock `ride-note`) — "Bike reconnected. Target resistance 24
+  sent again." over the ride once it has resumed, a status the rider can dismiss.
 
 ### Mocks
 
