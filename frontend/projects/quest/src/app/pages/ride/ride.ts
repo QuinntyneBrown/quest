@@ -47,6 +47,7 @@ import {
   sentTarget,
 } from '@quest/domain/engine';
 import { openDialog } from '../../dialogs/open-dialog';
+import type { FullMapData } from '../../dialogs/full-map/full-map';
 import type { PauseResult } from '../../dialogs/pause/pause';
 import { NextRide } from '../../ride/next-ride';
 
@@ -253,6 +254,22 @@ export class RidePage {
       if (result === 'end') void this.confirmEnd();
       else this.engine.resume();
     });
+  }
+
+  /** Opens the full map over the ride, which goes on behind it. */
+  protected async openMap(): Promise<void> {
+    const scenery = this.scenery();
+    if (!scenery?.assets) return;
+    await openDialog<void, FullMapData>(
+      this.injector,
+      () => import('../../dialogs/full-map/full-map').then((m) => m.FullMapDialog),
+      {
+        labelledBy: 'full-map-title',
+        describedBy: 'full-map-description',
+        autoFocus: '#full-map-close',
+        data: { place: scenery.name, assets: scenery.assets, distance: this.distanceNow },
+      },
+    );
   }
 
   /** Space pauses the ride, wherever focus is, unless it is on a control that Space works. */

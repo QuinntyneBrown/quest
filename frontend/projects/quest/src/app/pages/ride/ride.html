@@ -131,7 +131,12 @@
         />
         @if (engine.state() !== 'finished' && engine.state() !== 'ended-early') {
           @if (scenery()?.assets; as assets) {
-            <qs-mini-map class="cockpit__map" [assets]="assets" [distance]="distanceNow" />
+            <qs-mini-map
+              class="cockpit__map"
+              [assets]="assets"
+              [distance]="distanceNow"
+              (open)="openMap()"
+            />
           }
         }
       </div>
