@@ -1,0 +1,21 @@
+{
+  "id": "city",
+  "name": "River City at Night",
+  "theme": "city",
+  "seed": 20261223,
+  "light": { "sun": [-0.4, -0.3, 0.86], "tint": [0.62, 0.72, 1.0], "shade": 0.2, "ambient": 0.6 },
+  "path": {
+    "centre": [142, 0], "radius": [105, 185], "squareness": 3.2, "points": 240, "width": 5.0,
+    "wander": [2, 1], "edge": [0.26, 0.27, 0.31], "middle": [0.19, 0.20, 0.24]
+  },
+  "shore": { "x": 18, "sway": [3, 1] },
+  "land": { "west": -10, "east": 420, "south": -330, "north": 330, "cell": 6, "level": 3, "rim": 0 },
+  "water": { "west": -1400, "east": 24, "south": -1300, "north": 1300, "color": [0.05, 0.08, 0.15] },
+  "sky": {
+    "color": [0.07, 0.10, 0.20], "hazeFrom": 160, "hazeTo": 1500, "far": 1700,
+    "light": 0.5, "ripple": [0.30, 0.34, 0.50]
+  },
+  "towers": 60,
+  "trees": 40,
+  "skyline": { "towers": 34, "west": -620, "east": -330, "south": -620, "north": 620 }
+}

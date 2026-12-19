@@ -25,6 +25,10 @@ interface SceneryFile {
     readonly hazeTo: number;
     /** How far the camera sees, in metres. */
     readonly far: number;
+    /** How bright the light on the rider is, from 0 to 1; full daylight when absent. */
+    readonly light?: number;
+    /** The colour the water's ripples catch, as sRGB from 0 to 1; a pale sky blue when absent. */
+    readonly ripple?: readonly [number, number, number];
   };
 }
 
@@ -54,7 +58,10 @@ function isSceneryFile(value: unknown): value is SceneryFile {
     sky.color.every(isNumber) &&
     isNumber(sky.hazeFrom) &&
     isNumber(sky.hazeTo) &&
-    isNumber(sky.far)
+    isNumber(sky.far) &&
+    (sky.light === undefined || isNumber(sky.light)) &&
+    (sky.ripple === undefined ||
+      (Array.isArray(sky.ripple) && sky.ripple.length === 3 && sky.ripple.every(isNumber)))
   );
 }
 
@@ -93,7 +100,9 @@ export async function loadScenery(
     .mul(sin(positionWorld.z.mul(0.08).sub(time.mul(0.4))))
     .mul(0.5)
     .add(0.5);
-  water.colorNode = mix(vertexColor(), color(0x9cc9e6), ripple.mul(0.22));
+  const [r, g, b] = file.sky.ripple ?? [0.61, 0.79, 0.9];
+  const catches = new Color().setRGB(r, g, b, 'srgb');
+  water.colorNode = mix(vertexColor(), color(catches), ripple.mul(0.22));
 
   gltf.scene.traverse((object) => {
     const mesh = object as Mesh;
@@ -109,8 +118,10 @@ export async function loadScenery(
   });
   scene.add(gltf.scene);
   // The scenery carries its own light; these light the rider, who is not baked.
-  scene.add(new HemisphereLight(0xe6f2ff, 0x5a7340, 1.6));
-  const sun = new DirectionalLight(0xfff4dc, 1.7);
+  // A scenery at dusk or at night says how much dimmer than daylight.
+  const bright = Math.min(1, Math.max(0, file.sky.light ?? 1));
+  scene.add(new HemisphereLight(0xe6f2ff, 0x5a7340, 1.6 * bright));
+  const sun = new DirectionalLight(0xfff4dc, 1.7 * bright);
   sun.position.set(-45, 82, 35);
   scene.add(sun);
 

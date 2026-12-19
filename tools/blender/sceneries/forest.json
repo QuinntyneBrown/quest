@@ -1,0 +1,17 @@
+{
+  "id": "forest",
+  "name": "Forest Trail",
+  "theme": "forest",
+  "seed": 20261222,
+  "light": { "sun": [-0.3, -0.3, 0.9], "tint": [0.95, 1.0, 0.96], "shade": 0.26, "ambient": 0.70 },
+  "path": {
+    "centre": [140, 0], "radius": [105, 185], "squareness": 2.4, "points": 240, "width": 3.2,
+    "wander": [8, 4], "smooth": 5, "edge": [0.34, 0.27, 0.20], "middle": [0.45, 0.36, 0.26]
+  },
+  "land": { "west": -70, "east": 350, "south": -300, "north": 300, "cell": 6, "level": 5, "rim": 0 },
+  "sky": { "color": [0.80, 0.86, 0.84], "hazeFrom": 18, "hazeTo": 230, "far": 320, "light": 0.8 },
+  "trees": 260,
+  "ferns": 300,
+  "boulders": 60,
+  "logs": [14, 47, 88, 121, 163, 204]
+}

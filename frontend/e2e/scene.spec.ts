@@ -133,6 +133,9 @@ test('a ride in Lakeside Park draws its scenery from the app’s own files', asy
 for (const scenery of [
   { id: 'alpine', name: 'Alpine Pass' },
   { id: 'coast', name: 'Coastal Cliffs' },
+  { id: 'canyon', name: 'Desert Canyon' },
+  { id: 'forest', name: 'Forest Trail' },
+  { id: 'city', name: 'River City at Night' },
 ]) {
   test(`a ride in ${scenery.name} draws its scenery from the app’s own files`, async ({
     page,
@@ -173,6 +176,15 @@ test('a scenery with no 3D files yet is ridden through the stand-in scenery', as
   device,
   bluetooth,
 }) => {
+  // Every scenery shipped has its files now, so this one is listed without them, as a scenery
+  // is while it is being built.
+  await page.route('**/scenery/index.json', async (handler) => {
+    const index = (await (await handler.fetch()).json()) as {
+      sceneries: { id: string; assets?: string }[];
+    };
+    for (const scenery of index.sceneries) if (scenery.id === 'canyon') delete scenery.assets;
+    await handler.fulfill({ json: index });
+  });
   await device.riders([{ name: 'Quinn', sceneryId: 'canyon' }], 'Quinn');
   const setup = new RideSetupPage(page);
   await setup.openFor('pyramid-30');

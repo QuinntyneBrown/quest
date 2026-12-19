@@ -30,7 +30,11 @@ To make the app use a built scenery, give its entry in
 | `sceneries/alpine.json` | `alpine` | A high meadow ringed by granite and snow: firs, boulders, marker posts and two huts. Climbs and falls, 4.9% at its steepest. |
 | `sceneries/coast.json` | `coast` | A cliff-top above the sea at golden hour: gorse, a fence, sea stacks, a lighthouse and its cottage. 6.1% at its steepest. |
 
-Each is about 35,000 triangles and under 700 kB. A scenery file names its `theme`, the class in
+| `sceneries/canyon.json` | `canyon` | A road along the floor of a red-rock canyon at dusk: stepped walls, cacti, sage and boulders. |
+| `sceneries/forest.json` | `forest` | A trail through old pines in morning mist: tall firs close by, ferns, logs and mossy rock. |
+| `sceneries/city.json` | `city` | A riverside road at night: lit towers, street lamps and a railing along the quay, a skyline over the water. |
+
+Each is between 27,000 and 41,000 triangles and between 520 and 860 kB. A scenery file names its `theme`, the class in
 the script that lays its land and what stands on it; what the themes share is `Scenery`. A new
 scenery of an existing theme is a new file; a new kind of place is a new theme.
 
@@ -48,8 +52,10 @@ screen. The path takes the land's own height, smoothed, and the land eases to th
   a beach coming up out of the water.
 - **What stands on it** is made by small builders (`willow`, `round_tree`, `rock`, `box`) placed
   from the scenery file's `seed`, so a build is the same every time.
-- **Groups.** Every part hands its faces to one of four groups (`Land`, `Trees`, `Props`, `Water`),
-  each joined into one mesh, so the app draws the whole scenery in four draw calls.
+- **Groups.** Every part hands its faces to one of five groups (`Land`, `Trees`, `Props`, `Glow`,
+  `Water`), each joined into one mesh, so the app draws the whole scenery in at most five draw
+  calls. `Glow` is what gives light of its own, a lamp or a lit window: it keeps its colour
+  whatever the hour, where the others take the scenery's light.
 - **Baked light.** Each group's colours are multiplied by how far each vertex faces the sun, over
   an even sky light, and by the colour of the hour (`light` in the scenery file: Coastal Cliffs
   has a low, warm sun). The app draws the scenery unlit, which is the cheapest thing a low-power
@@ -65,7 +71,7 @@ Not done here, and worth doing as sceneries grow:
 
 - **No textures, so no KTX2.** There is nothing to compress yet. A scenery that needs a texture
   brings KTX2 and its transcoder with it.
-- **No quantisation or meshopt.** Lakeside is 694 kB as written (36,513 triangles). Telo Ride 1's
+- **No quantisation or meshopt.** The six sceneries are 4.2 MB as written. Telo Ride 1's
   `pack_glb.py` and `meshopt_glb.mjs` cut a file like it to about a third.
 - **No chunks.** The whole scenery is drawn every frame. A larger one should be cut into pieces
   the app draws only near the camera.

@@ -29,21 +29,24 @@
       "name": "Desert Canyon",
       "place": "Red rock walls glowing at dusk",
       "picture": "A road between red rock walls at dusk.",
-      "thumbnail": "scenery/canyon.jpg"
+      "thumbnail": "scenery/canyon.jpg",
+      "assets": "scenery/canyon"
     },
     {
       "id": "forest",
       "name": "Forest Trail",
       "place": "Old pines, ferns and morning mist",
       "picture": "A trail through old pines in morning mist.",
-      "thumbnail": "scenery/forest.jpg"
+      "thumbnail": "scenery/forest.jpg",
+      "assets": "scenery/forest"
     },
     {
       "id": "city",
       "name": "River City at Night",
       "place": "Towers and street lamps along the water",
       "picture": "A riverside road at night, under towers and street lamps.",
-      "thumbnail": "scenery/city.jpg"
+      "thumbnail": "scenery/city.jpg",
+      "assets": "scenery/city"
     }
   ]
 }
