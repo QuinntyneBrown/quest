@@ -38,7 +38,7 @@ test('leaving the ride flow stops the keepalive and removes every listener', asy
   expect(await bluetooth.held()).toEqual({ listeners: 2, subscribed: true, connected: true });
   // When the rider leaves the ride flow
   await new AppHeader(page).link('Routes').click();
-  await expect(new HomePage(page).heading).toHaveText('Routes');
+  await expect(new HomePage(page).heading).toContainText('What are we riding');
   await expect.poll(() => bluetooth.held()).toEqual(RELEASED);
   await setup.holdTime();
   // Then no further keepalive is written and no notification listener remains
@@ -63,7 +63,7 @@ test('closing Quest stops the keepalive and removes every listener', async ({
 test('coming back to ride setup after leaving asks for the bike again', async ({ page }) => {
   const setup = new RideSetupPage(page);
   await new AppHeader(page).link('Routes').click();
-  await expect(new HomePage(page).heading).toHaveText('Routes');
+  await expect(new HomePage(page).heading).toContainText('What are we riding');
   await page.goBack();
   await expect(setup.notConnected).toBeVisible();
   await expect(setup.connect).toBeVisible();

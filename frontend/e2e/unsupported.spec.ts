@@ -23,7 +23,7 @@ test.describe('a browser without Web Bluetooth', () => {
       'You can still look at routes, your ride history and your playlist here.',
     );
     // And the rest of Quest is still there
-    await expect(home.heading).toHaveText('Routes');
+    await expect(home.heading).toContainText('What are we riding');
     // And offers no Connect, on any screen
     for (const path of [
       '/',

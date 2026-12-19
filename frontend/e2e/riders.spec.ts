@@ -50,7 +50,7 @@ test('choosing a rider makes them current, and they stay current after a reload'
   await riders.rider('Quinn').click();
   // Then the home page shows Quinn as riding
   const header = new AppHeader(page);
-  await expect(new HomePage(page).heading).toHaveText('Routes');
+  await expect(new HomePage(page).heading).toContainText('What are we riding');
   expect(riders.url).toBe(baseURL + '/');
   await expect(header.riderSwitch('Quinn')).toBeVisible();
   // And after a reload Quinn is still current

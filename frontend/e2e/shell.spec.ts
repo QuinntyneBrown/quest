@@ -18,7 +18,7 @@ test('@critical an unknown address says so and offers a way back to the routes',
   await expect(notFound.heading).toBeVisible();
   await expect(notFound.explanation).toBeVisible();
   await notFound.goToRoutes.click();
-  await expect(new HomePage(page).heading).toHaveText('Routes');
+  await expect(new HomePage(page).heading).toContainText('What are we riding');
   expect(new HomePage(page).url).toBe(baseURL + '/');
 });
 

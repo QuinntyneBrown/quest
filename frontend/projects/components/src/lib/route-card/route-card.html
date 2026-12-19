@@ -1,0 +1,12 @@
+<span class="route-card__name">{{ name() }}</span>
+<span class="route-card__meta"
+  >{{ minutes() }} min · {{ laps() }} {{ laps() === 1 ? 'lap' : 'laps' }}</span
+>
+@if (feature() && description()) {
+  <p class="route-card__description">{{ description() }}</p>
+}
+<qs-route-profile class="route-card__profile" [bars]="bars()" [label]="profileLabel()" />
+<span class="route-card__foot">
+  <span class="route-card__record"><ng-content /></span>
+  <qs-icon class="route-card__go" name="arrow-right" />
+</span>

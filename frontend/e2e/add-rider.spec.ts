@@ -17,7 +17,7 @@ test('@critical adding a rider makes them current, now and the next time Quest o
   await dialog.add('Quinn');
   // Then Quinn is the current rider
   const header = new AppHeader(page);
-  await expect(new HomePage(page).heading).toHaveText('Routes');
+  await expect(new HomePage(page).heading).toContainText('What are we riding');
   await expect(header.riderSwitch('Quinn')).toBeVisible();
   // And is offered the next time Quest opens
   await page.reload();
