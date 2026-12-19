@@ -1,7 +1,10 @@
+import { provideEnvironmentInitializer } from '@angular/core';
 import type { Routes } from '@angular/router';
 import { RIDE_STORE, ROUTE_CATALOG } from '@quest/api';
 import { IndexedDbRideStore } from '@quest/domain/rides';
 import { HttpRouteCatalog } from '@quest/domain/routes';
+import { recoverRides } from './ride/recover-rides';
+import { RecoveredRideNotice } from './ride/recovered-ride-notice';
 import { riderGuard } from './rider.guard';
 
 const TITLE = ' · Quest';
@@ -21,9 +24,13 @@ export const riderRoutes: Routes = [
   {
     path: '',
     canActivate: [riderGuard],
+    loadComponent: () => import('./pages/rider-shell/rider-shell').then((m) => m.RiderShell),
     providers: [
       { provide: ROUTE_CATALOG, useClass: HttpRouteCatalog },
       { provide: RIDE_STORE, useClass: IndexedDbRideStore },
+      RecoveredRideNotice,
+      // Once, as the rider's pages first load: keep the rides that were cut short.
+      provideEnvironmentInitializer(() => void recoverRides()),
     ],
     children: [
       {

@@ -15,6 +15,9 @@
 .ride-note__icon {
   color: var(--color-cockpit-accent);
 }
+:host([data-tone='warning']) .ride-note__icon {
+  color: var(--color-cockpit-behind);
+}
 .ride-note__dismiss {
   display: grid;
   place-items: center;

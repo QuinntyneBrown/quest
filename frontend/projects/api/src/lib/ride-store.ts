@@ -76,6 +76,12 @@ export interface RideStore {
   append(rideId: string, sample: RideSample): Promise<void>;
   /** Ends a ride's record with what it came to. */
   close(rideId: string, summary: RideSummary): Promise<RideRecord>;
+  /**
+   * Closes every ride that was cut short before it could be closed, from the samples kept, as
+   * ended early. `isLive` says whether a ride is still being ridden, here or in another tab;
+   * such a ride is left alone. It resolves with the rides it closed.
+   */
+  recoverOpen(isLive?: (rideId: string) => Promise<boolean>): Promise<RideRecord[]>;
   /** One ride, or `null` when the device has none with that ID. */
   get(id: string): Promise<RideRecord | null>;
   /** The seconds of a ride, in order. */

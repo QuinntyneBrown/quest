@@ -57,8 +57,22 @@ personal-best, ahead-or-behind and leaderboard read.
   injects it once so that it records from the ride's first second. The engine gains `route`, the
   route being ridden, which the record's route comes from.
 - **Open rides** — `open()` writes the ride with `status: 'open'`. `close()` writes the summary
-  and `status: 'closed'`. On start-up `recoverOpen()` closes every open ride from its stored
-  samples with `endedEarly: true`, so a reload or a close keeps the ride as ended early.
+  and `status: 'closed'`. `recoverOpen(isLive)` closes every open ride from its stored samples
+  with `summariseSamples`, as `endedEarly: true`, so a reload or a close keeps the ride as ended
+  early. The intensity log was in memory and is not recovered; the targets it led to are in the
+  samples.
+- **`RideLock`** (`domain/rides/`) — a ride being ridden is open too, and must not be taken for
+  one cut short when Quest opens in a second tab. The recorder holds a Web Lock named for the
+  ride from its start until its record is closed; the browser releases it when the page reloads
+  or closes, which is exactly when the ride is cut short. `recoverOpen` skips a ride whose lock
+  is held.
+- **Recovery at start-up** — `recoverRides()` (app, `ride/`) runs once from an environment
+  initializer on the lazy parent route of the rider's pages, so its code stays out of the
+  initial bundle. If a recovered ride belongs to the current rider it sets
+  `RecoveredRideNotice`, and `RiderShell`, the lazy component the rider's pages now stand in,
+  shows a warning `qs-ride-note`: "Your last ride was cut short. It was kept as ended early."
+  The rider dismisses it. A device that cannot be read recovers nothing; the rides stay open
+  for the next start.
 - **No network** — the recorder and the store use IndexedDB only. The app's content security
   policy (app-shell) allows no origin for `connect-src` but its own and YouTube's metadata, so no
   ride data can be sent.

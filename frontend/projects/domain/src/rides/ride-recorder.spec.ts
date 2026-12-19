@@ -60,6 +60,9 @@ class MemoryRideStore implements RideStore {
     const start = this.opened.find((ride) => ride.id === id) as RideStart;
     return { ...start, status: 'closed', summary };
   }
+  async recoverOpen() {
+    return [];
+  }
   async get() {
     return null;
   }
@@ -314,6 +317,32 @@ describe('RideRecorder', () => {
     expect(store.opened[1].id).not.toBe(store.opened[0].id);
     expect(store.closed[1].summary.duration).toBe(2);
     expect(again.window()).toHaveLength(2);
+  });
+
+  it('marks the ride as being ridden from its start until it is saved', async () => {
+    const held: string[] = [];
+    const next = new RideEngine(clock, { ble: signal<BleState>('connected') });
+    const watched = new RideRecorder(
+      next,
+      new PowerMeter(next, { cadence, resistance }, { watts: estimatePower }),
+      new IntensityState(next),
+      { range },
+      { riderId, sceneryId: signal<string | null>(null) },
+      store,
+      clock,
+      {
+        hold: (id: string) => {
+          held.push(id);
+          return () => held.splice(held.indexOf(id), 1);
+        },
+      },
+    );
+    next.start(twoLaps);
+    expect(held).toEqual([store.opened.at(-1)?.id ?? held[0]]);
+    expect(held).toHaveLength(1);
+    next.end();
+    for (let turn = 0; turn < 5; turn++) await watched.settled();
+    expect(held).toEqual([]);
   });
 
   it('records nothing more once it is disposed', async () => {

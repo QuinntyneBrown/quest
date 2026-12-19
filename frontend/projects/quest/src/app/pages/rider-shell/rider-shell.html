@@ -1,0 +1,8 @@
+@if (recovered.shown()) {
+  <div class="rider-shell__notices">
+    <qs-ride-note tone="warning" (dismiss)="recovered.dismiss()"
+      >Your last ride was cut short. It was kept as ended early.</qs-ride-note
+    >
+  </div>
+}
+<router-outlet />

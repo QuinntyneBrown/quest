@@ -37,3 +37,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #44 | Intensity control | Scale work segments with a thermometer from 1 to 10 and log each change | 3 | Change the intensity | L2-024, L2-025 | 100% |
 | #45 | Power model | Estimate power from cadence and resistance and show the live stats | 1 | Record rides on the device | L2-012 | 100% |
 | #46 | Record a ride | Write one sample a second to the device and close the record with its summary | 3 | Record rides on the device | L2-013 | 100% |
+| #47 | Keep rides | Keep a ride cut short by a reload as ended early, and save with no network | 2 | Record rides on the device | L2-014, L2-029 | 100% |

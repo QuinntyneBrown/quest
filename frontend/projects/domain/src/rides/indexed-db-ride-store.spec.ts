@@ -102,4 +102,60 @@ describe('IndexedDbRideStore', () => {
     expect(await code(store.close('r1', { ...summary, duration: 99 }))).toBe('closed');
     expect((await store.get('r1'))?.summary?.duration).toBe(3);
   });
+
+  describe('recoverOpen', () => {
+    it('closes a ride that was cut short from its samples, as ended early', async () => {
+      const store = open();
+      await store.open(start('r1'));
+      await store.append('r1', sample(1));
+      await store.append('r1', sample(2));
+      const recovered = await store.recoverOpen();
+      expect(recovered).toHaveLength(1);
+      expect(recovered[0]).toMatchObject({ id: 'r1', status: 'closed' });
+      expect(recovered[0].summary).toMatchObject({
+        duration: 2,
+        averagePower: 183.4,
+        maxCadence: 86,
+        endedEarly: true,
+        intensity: [],
+      });
+      expect(recovered[0].summary?.outputKj).toBeCloseTo(0.3668, 9);
+      expect(await store.get('r1')).toEqual(recovered[0]);
+      expect(await store.samples('r1')).toHaveLength(2);
+    });
+
+    it('closes every open ride, and one with no samples as a ride of no length', async () => {
+      const store = open();
+      await store.open(start('r1'));
+      await store.open(start('r2'));
+      await store.append('r2', sample(1));
+      const recovered = await store.recoverOpen();
+      expect(recovered.map((ride) => ride.id).sort()).toEqual(['r1', 'r2']);
+      expect((await store.get('r1'))?.summary).toMatchObject({ duration: 0, endedEarly: true });
+    });
+
+    it('leaves a closed ride as it is', async () => {
+      const store = open();
+      await store.open(start('r1'));
+      await store.close('r1', summary);
+      expect(await store.recoverOpen()).toEqual([]);
+      expect((await store.get('r1'))?.summary).toEqual(summary);
+    });
+
+    it('leaves alone a ride that is still being ridden', async () => {
+      const store = open();
+      await store.open(start('r1'));
+      await store.open(start('r2'));
+      const recovered = await store.recoverOpen(async (id) => id === 'r1');
+      expect(recovered.map((ride) => ride.id)).toEqual(['r2']);
+      expect((await store.get('r1'))?.status).toBe('open');
+    });
+
+    it('finds nothing to recover the second time', async () => {
+      const store = open();
+      await store.open(start('r1'));
+      await store.recoverOpen();
+      expect(await store.recoverOpen()).toEqual([]);
+    });
+  });
 });
