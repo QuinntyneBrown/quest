@@ -11,7 +11,11 @@ import type { IconName } from '../icon/icon-paths';
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'dialog', '(click)': 'onBackdrop($event)' },
+  host: {
+    class: 'dialog',
+    '[class.dialog--cockpit]': "tone() === 'cockpit'",
+    '(click)': 'onBackdrop($event)',
+  },
   imports: [Btn, Icon],
   selector: 'qs-dialog',
   styleUrl: './dialog.scss',
@@ -24,7 +28,9 @@ export class Dialog {
   readonly descriptionId = input.required<string>();
   /** An icon beside the heading, and its tone. */
   readonly icon = input<IconName | null>(null);
-  readonly iconTone = input<'info' | 'success'>('info');
+  readonly iconTone = input<'info' | 'success' | 'danger'>('info');
+  /** `cockpit` for a dialog over the ride screen, which is dark in both themes. */
+  readonly tone = input<'default' | 'cockpit'>('default');
   /** Whether the dialog has a Close button; one that ends on a single button has none. */
   readonly closable = input(true);
   /** While the dialog's work is under way it cannot be dismissed. */

@@ -15,10 +15,20 @@ export class RideSetupPage extends BasePage {
     await this.linkState.filter({ hasText: 'Connected' }).waitFor();
     await this.page.getByRole('dialog').waitFor({ state: 'hidden' });
   }
-  /** Connects the bike and starts the ride. */
+  /**
+   * Connects the bike and starts the ride with time held, so the ride stands at exactly 0:00
+   * and moves only when a spec says so. Time is held before Start ride is pressed: held after,
+   * a second of the ride could already have gone by.
+   */
   async startRideOnBike() {
     await this.connectBike();
+    await this.holdTime();
     await this.startRide.click();
+    // The ride screen is drawn on timers, which stand still with the clock: nudge them along.
+    const clock = this.page.locator('.ride-clock__elapsed');
+    for (let nudge = 0; nudge < 30 && !(await clock.isVisible()); nudge++)
+      await this.page.clock.runFor(20);
+    await clock.waitFor();
   }
   /**
    * Stops the page's clock, so that time passes only when `pass` says so. Hold time only to

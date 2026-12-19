@@ -1,15 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Injector, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BIKE_LINK, RIDE_ENGINE } from '@quest/api';
 import { Ble } from '@quest/components/ble';
 import { Btn } from '@quest/components/btn';
+import { BtnRound } from '@quest/components/btn-round';
 import { Icon } from '@quest/components/icon';
 import { Resistance } from '@quest/components/resistance';
 import { RideClock } from '@quest/components/ride-clock';
 import { RideLap } from '@quest/components/ride-lap';
+import { RideSheet } from '@quest/components/ride-sheet';
 import { RouteStrip } from '@quest/components/route-strip';
 import { SegmentPanel } from '@quest/components/segment-panel';
 import { clampToRange, formatClock, rideReadout } from '@quest/domain/engine';
+import { openDialog } from '../../dialogs/open-dialog';
+import type { PauseResult } from '../../dialogs/pause/pause';
 import { NextRide } from '../../ride/next-ride';
 
 /** The range taken for a bike that has not reported one. */
@@ -22,12 +26,26 @@ const ASSUMED_RANGE = { min: 1, max: 32 };
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Ble, Btn, Icon, Resistance, RideClock, RideLap, RouteStrip, RouterLink, SegmentPanel],
+  host: { '(document:keydown.space)': 'onSpace($event)' },
+  imports: [
+    Ble,
+    Btn,
+    BtnRound,
+    Icon,
+    Resistance,
+    RideClock,
+    RideLap,
+    RideSheet,
+    RouteStrip,
+    RouterLink,
+    SegmentPanel,
+  ],
   selector: 'qs-ride-page',
   styleUrl: './ride.scss',
   templateUrl: './ride.html',
 })
 export class RidePage {
+  private readonly injector = inject(Injector);
   protected readonly engine = inject(RIDE_ENGINE);
   protected readonly link = inject(BIKE_LINK);
   protected readonly route = inject(NextRide).route;
@@ -61,5 +79,49 @@ export class RidePage {
         relativeTo: inject(ActivatedRoute),
         replaceUrl: true,
       });
+  }
+
+  /**
+   * Pauses the ride and opens the pause sheet. The ride stops at once, before the sheet has
+   * loaded. Leaving the sheet resumes the ride, unless the rider chose to end it.
+   */
+  protected async pause(): Promise<void> {
+    if (this.engine.state() !== 'running') return;
+    this.engine.pause();
+    const sheet = await openDialog<PauseResult>(
+      this.injector,
+      () => import('../../dialogs/pause/pause').then((m) => m.PauseDialog),
+      { labelledBy: 'pause-title', describedBy: 'pause-description', autoFocus: '#pause-resume' },
+    );
+    sheet.closed.subscribe((result) => {
+      if (result === 'end') void this.confirmEnd();
+      else this.engine.resume();
+    });
+  }
+
+  /** Space pauses the ride, wherever focus is, unless it is on a control that Space works. */
+  protected onSpace(event: Event): void {
+    const target = event.target as Element | null;
+    if (target?.closest('button, a, input, select, textarea, [role="slider"], [role="dialog"]'))
+      return;
+    event.preventDefault();
+    void this.pause();
+  }
+
+  /** Asks before ending the ride early; Keep riding takes the rider back to the ride. */
+  private async confirmEnd(): Promise<void> {
+    const question = await openDialog<boolean>(
+      this.injector,
+      () => import('../../dialogs/end-ride/end-ride').then((m) => m.EndRideDialog),
+      {
+        labelledBy: 'end-ride-title',
+        describedBy: 'end-ride-description',
+        autoFocus: '#end-ride-keep',
+      },
+    );
+    question.closed.subscribe((confirmed) => {
+      if (confirmed) this.engine.end();
+      else this.engine.resume();
+    });
   }
 }

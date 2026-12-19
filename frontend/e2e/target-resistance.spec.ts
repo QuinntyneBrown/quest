@@ -22,8 +22,7 @@ test('@critical each segment start sets the bike to that segment’s target resi
   await expect(page).toHaveURL(baseURL + '/routes/pyramid-30/ride/riding');
   await expect(ride.clock).toHaveText('0:00');
   expect(await bluetooth.targets()).toEqual([10]);
-  await ride.holdTime();
-  await ride.pass(299);
+  await ride.passTo(299);
   expect(await bluetooth.targets()).toEqual([10]);
   // When the second segment starts
   await ride.pass(1);
@@ -46,9 +45,8 @@ test('a target above the range the bike reports is written as the top of that ra
   await setup.startRideOnBike();
   const ride = new RidePage(page);
   await expect(ride.clock).toHaveText('0:00');
-  await ride.holdTime();
   // When the segment starts
-  await ride.pass(300);
+  await ride.passTo(300);
   // Then 16 is written
   expect(await bluetooth.targets()).toEqual([10, 16]);
 });
@@ -63,9 +61,8 @@ test('when the ride ends the bike is set to its lowest level, and nothing more i
   await setup.startRideOnBike();
   const ride = new RidePage(page);
   await expect(ride.clock).toHaveText('0:00');
-  await ride.holdTime();
   // Given the last segment finishes
-  await ride.pass(1799);
+  await ride.passTo(1799);
   const before = await bluetooth.targets();
   expect(before).toHaveLength(20);
   expect(before.at(-1)).toBe(8);

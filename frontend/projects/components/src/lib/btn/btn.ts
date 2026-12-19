@@ -10,6 +10,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     class: 'btn',
     '[class.btn--primary]': "variant() === 'primary'",
     '[class.btn--ghost]': "variant() === 'ghost'",
+    '[class.btn--danger]': "variant() === 'danger'",
+    '[class.btn--on-dark]': "variant() === 'on-dark'",
     '[class.btn--icon]': 'iconOnly()',
     '[class.btn--lg]': "size() === 'lg'",
     '[class.btn--xl]': "size() === 'xl'",
@@ -20,7 +22,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   templateUrl: './btn.html',
 })
 export class Btn {
-  readonly variant = input<'default' | 'primary' | 'ghost'>('default');
+  /** `on-dark` is the plain button of the cockpit; `danger` ends or removes something. */
+  readonly variant = input<'default' | 'primary' | 'ghost' | 'danger' | 'on-dark'>('default');
   readonly size = input<'md' | 'lg' | 'xl'>('md');
   /** As wide as what holds it. */
   readonly block = input(false);
