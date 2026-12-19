@@ -62,6 +62,59 @@ export class RidePage {
   get scene() {
     return this.page.locator('.ride__scene');
   }
+  /** The picture-in-picture map: a button, whose drawing is hidden from assistive technology. */
+  get map() {
+    return this.page.getByRole('button', { name: 'Open the map' });
+  }
+  /** The map once it has its scenery's loop to draw. */
+  get mapDrawn() {
+    return this.page.locator('qs-mini-map[data-ready="true"]');
+  }
+  /** The map's drawing, which a screen reader does not reach. */
+  get mapDrawing() {
+    return this.page.locator('qs-mini-map canvas');
+  }
+  /** How many times the scenery's loop has been ridden round. */
+  async mapLap() {
+    return Number(await this.page.locator('qs-mini-map').getAttribute('data-lap'));
+  }
+  /** How much of the loop has been ridden this lap, as a whole percentage. */
+  async mapRidden() {
+    return Number(await this.page.locator('qs-mini-map').getAttribute('data-ridden'));
+  }
+  /** Whether the map's drawing has anything painted on it: the loop, the land or the marker. */
+  mapIsPainted() {
+    return this.mapDrawing.evaluate((canvas) => {
+      const { width, height } = canvas as HTMLCanvasElement;
+      const pixels = (canvas as HTMLCanvasElement)
+        .getContext('2d')!
+        .getImageData(0, 0, width, height).data;
+      const colours = new Set<number>();
+      for (let index = 0; index < pixels.length; index += 4 * 97)
+        colours.add((pixels[index] << 16) | (pixels[index + 1] << 8) | pixels[index + 2]);
+      // Land, loop, ridden part and marker are different colours.
+      return colours.size >= 3;
+    });
+  }
+  /** The size of the map as a target, in CSS pixels. */
+  async mapSize() {
+    const box = await this.map.boundingBox();
+    return { width: box?.width ?? 0, height: box?.height ?? 0 };
+  }
+  /** Whether the map lies over a panel of the cockpit, which it must never do. */
+  mapCovers(panel: string) {
+    return this.page.evaluate((panel) => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const map = box('.mini-map');
+      const other = box(panel);
+      return !(
+        map.right <= other.left ||
+        map.left >= other.right ||
+        map.bottom <= other.top ||
+        map.top >= other.bottom
+      );
+    }, panel);
+  }
   /** How far the rider has moved through the scenery, in whole metres. */
   async distance() {
     return Number(await this.scene.getAttribute('data-distance'));

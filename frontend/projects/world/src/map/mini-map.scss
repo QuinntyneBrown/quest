@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  flex: none;
+  /* The map's colours, by role; the drawing reads them once. */
+  --mini-map-land: color-mix(in oklab, var(--palette-ink-800) 92%, var(--palette-white));
+  --mini-map-water: color-mix(in oklab, var(--palette-sky-500) 38%, var(--palette-ink-900));
+  --mini-map-street: var(--color-cockpit-line);
+  --mini-map-loop: var(--color-cockpit-ahead);
+  --mini-map-ridden: var(--palette-white);
+  --mini-map-edge: var(--palette-ink-900);
+}
+.mini-map {
+  position: relative;
+  display: block;
+  width: clamp(6rem, 12vw, 10rem);
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  color: var(--color-cockpit-fg);
+  background: var(--color-cockpit-panel);
+  backdrop-filter: blur(var(--blur-cockpit));
+  border: var(--border-width-hairline) solid var(--color-cockpit-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cockpit);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out-quint),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+.mini-map:hover {
+  transform: scale(1.03);
+  border-color: var(--color-cockpit-ahead);
+}
+.mini-map:focus-visible {
+  outline-color: var(--color-cockpit-focus);
+}
+.mini-map__drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mini-map__open {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-cockpit-panel-strong);
+}
+.mini-map__icon {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* On a phone the bottom row is full, so the map is a small tile; it keeps a 64 px target. */
+@media (max-width: 47.99rem) {
+  .mini-map {
+    width: 4rem;
+    border-radius: var(--radius-md);
+  }
+  .mini-map__open {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-map {
+    transition: none;
+  }
+  .mini-map:hover {
+    transform: none;
+  }
+}

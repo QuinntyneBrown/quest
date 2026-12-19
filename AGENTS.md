@@ -128,8 +128,9 @@ better than one that keeps growing. A further application needs its own ADR.
 - **Dependency direction.** `quest` → `components`, `api`, `domain`, `world`; `domain` → `api`;
   `components` → `api` for types only; `world` → `api`, `domain`; `api` → nothing. `world` is
   the 3D scene and the only place that imports `three`; it is fetched by a dynamic import from
-  the ride page, and `@quest/world/support` is its one extra entry point, with no 3D code
-  (ADR 0005). No library imports an app. `quest`'s
+  the ride page. It has two more entry points with no 3D code in them: `@quest/world/support`,
+  the check that decides whether to fetch it, and `@quest/world/map`, the ride map, which is
+  drawn on a 2D canvas and shown whether or not the scene can be (ADR 0005). No library imports an app. `quest`'s
   `app.config.ts` is the composition root and binds every token, except those the first screen
   brings, which the lazy parent route binds so their code stays out of the initial bundle.
   ESLint enforces it. A new library takes its place in this direction, and the same change adds

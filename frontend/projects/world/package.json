@@ -10,6 +10,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",
+    "./map": "./src/map/index.ts",
     "./support": "./src/support/index.ts"
   }
 }

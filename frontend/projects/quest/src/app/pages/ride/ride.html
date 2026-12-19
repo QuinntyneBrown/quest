@@ -129,6 +129,11 @@
           [change]="view.change"
           [bike]="link.resistance()"
         />
+        @if (engine.state() !== 'finished' && engine.state() !== 'ended-early') {
+          @if (scenery()?.assets; as assets) {
+            <qs-mini-map class="cockpit__map" [assets]="assets" [distance]="distanceNow" />
+          }
+        }
       </div>
     </div>
   }

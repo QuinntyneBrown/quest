@@ -8,6 +8,7 @@
       "@quest/components/*": ["./projects/components/src/lib/*/index.ts"],
       "@quest/domain/*": ["./projects/domain/src/*/index.ts"],
       "@quest/world": ["./projects/world/src/public-api.ts"],
+      "@quest/world/map": ["./projects/world/src/map/index.ts"],
       "@quest/world/support": ["./projects/world/src/support/index.ts"]
     },
     "noImplicitOverride": true,

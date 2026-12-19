@@ -1,0 +1,13 @@
+<button
+  class="mini-map cockpit-panel"
+  type="button"
+  aria-label="Open the map"
+  (click)="open.emit()"
+>
+  <canvas #canvas class="mini-map__drawing" aria-hidden="true"></canvas>
+  <span class="mini-map__open" aria-hidden="true">
+    <svg class="mini-map__icon" viewBox="0 0 24 24">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </svg>
+  </span>
+</button>
