@@ -39,3 +39,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #46 | Record a ride | Write one sample a second to the device and close the record with its summary | 3 | Record rides on the device | L2-013 | 100% |
 | #47 | Keep rides | Keep a ride cut short by a reload as ended early, and save with no network | 2 | Record rides on the device | L2-014, L2-029 | 100% |
 | #48 | Ride history page | List the current rider's rides, newest first, with a filter by route | 2 | Browse ride history | L2-014, L2-030 | 100% |
+| #49 | Work energy and the personal best | Pick the rider's own best finished ride on a route and show it | 3 | Race your best and the household | L2-015 | 100% |

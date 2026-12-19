@@ -1,6 +1,9 @@
 <div>
   <p class="history-row__route">
-    {{ route() }}
+    <span class="history-row__name">{{ route() }}</span>
+    @if (best()) {
+      <qs-tag variant="pb"><abbr class="history-row__abbr" title="Personal best">PB</abbr></qs-tag>
+    }
     @if (endedEarly()) {
       <qs-tag variant="early">Ended early</qs-tag>
     }

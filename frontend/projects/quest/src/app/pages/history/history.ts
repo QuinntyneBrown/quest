@@ -8,7 +8,7 @@ import { HistoryRow } from '@quest/components/history-row';
 import { HistoryRowSkeleton } from '@quest/components/history-row-skeleton';
 import { Icon } from '@quest/components/icon';
 import { formatClock } from '@quest/domain/engine';
-import { formatRideDate } from '@quest/domain/rides';
+import { bestByRoute, formatRideDate } from '@quest/domain/rides';
 
 /** A ride as its row shows it. */
 interface RideView {
@@ -20,6 +20,8 @@ interface RideView {
   readonly outputKj: number;
   readonly workEnergyKj: number;
   readonly endedEarly: boolean;
+  /** Whether it is the rider's personal best on its route. */
+  readonly best: boolean;
 }
 
 /**
@@ -78,6 +80,7 @@ export class HistoryPage {
       ]);
       const names = new Map(routes.map((route) => [route.id, route.name]));
       const now = this.clock.now();
+      const bests = bestByRoute(rides);
       this.routes.set(routes);
       this.all.set(
         rides.map((ride) => ({
@@ -90,6 +93,7 @@ export class HistoryPage {
           outputKj: ride.summary.outputKj,
           workEnergyKj: ride.summary.workEnergyKj,
           endedEarly: ride.summary.endedEarly,
+          best: bests.get(ride.routeId)?.id === ride.id,
         })),
       );
     } catch {

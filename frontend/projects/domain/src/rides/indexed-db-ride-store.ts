@@ -61,9 +61,18 @@ export class IndexedDbRideStore implements RideStore {
     return recovered;
   }
 
-  async list(riderId: string): Promise<ClosedRide[]> {
+  list(riderId: string): Promise<ClosedRide[]> {
+    return this.closed('byRider', riderId);
+  }
+
+  listOnRoute(riderId: string, routeId: string): Promise<ClosedRide[]> {
+    return this.closed('byRiderRoute', [riderId, routeId]);
+  }
+
+  /** The ended rides an index holds under a key, newest first. */
+  private async closed(index: string, key: IDBValidKey): Promise<ClosedRide[]> {
     const rides = await this.db.run<RideRecord[]>('rides', 'readonly', (tx) =>
-      tx.objectStore('rides').index('byRider').getAll(riderId),
+      tx.objectStore('rides').index(index).getAll(key),
     );
     return (rides ?? [])
       .filter((ride): ride is ClosedRide => ride.status === 'closed')

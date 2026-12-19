@@ -45,3 +45,4 @@ export {
   type RideStoreErrorCode,
   type RideSummary,
 } from './lib/ride-store';
+export { BESTS, type Bests } from './lib/bests';

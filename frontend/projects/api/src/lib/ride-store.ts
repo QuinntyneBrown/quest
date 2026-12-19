@@ -87,6 +87,8 @@ export interface RideStore {
   recoverOpen(isLive?: (rideId: string) => Promise<boolean>): Promise<RideRecord[]>;
   /** A rider's ended rides, newest first. No other rider's ride is among them. */
   list(riderId: string): Promise<ClosedRide[]>;
+  /** A rider's ended rides on one route, newest first. */
+  listOnRoute(riderId: string, routeId: string): Promise<ClosedRide[]>;
   /** One ride, or `null` when the device has none with that ID. */
   get(id: string): Promise<RideRecord | null>;
   /** The seconds of a ride, in order. */

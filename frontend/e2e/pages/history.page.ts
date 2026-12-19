@@ -22,9 +22,10 @@ export class HistoryPage extends BasePage {
     const row = this.rows.nth(index);
     return {
       link: row,
-      route: row.locator('.history-row__route'),
+      route: row.locator('.history-row__name'),
       when: row.locator('.history-row__when'),
       endedEarly: row.locator('.tag').filter({ hasText: 'Ended early' }),
+      pb: row.locator('.tag').filter({ hasText: 'PB' }),
       number: (label: 'Duration' | 'Output' | 'Work energy') =>
         row.locator('.history-row__numbers div').filter({ hasText: label }).locator('dd'),
     };

@@ -13,6 +13,7 @@ import type { Subscription } from 'rxjs';
 import type { IntensityState } from '../engine/intensity';
 import type { PowerMeter, PowerSecond } from '../engine/power-model';
 import { sentTarget } from '../engine/resistance-controller';
+import { WorkEnergyMeter } from '../engine/work-energy-meter';
 import { RideLock } from './ride-lock';
 import { RingBuffer } from './ring-buffer';
 
@@ -32,7 +33,6 @@ interface Totals {
   maxWatts: number;
   cadence: number;
   maxCadence: number;
-  workWatts: number;
 }
 
 const noTotals = (): Totals => ({
@@ -41,7 +41,6 @@ const noTotals = (): Totals => ({
   maxWatts: 0,
   cadence: 0,
   maxCadence: 0,
-  workWatts: 0,
 });
 
 /**
@@ -58,6 +57,7 @@ export class RideRecorder {
   private readonly failing = signal(false);
   private readonly listening: Subscription[];
   private totals = noTotals();
+  private readonly work = new WorkEnergyMeter();
   /** The ride being recorded; `null` when there is none, or it has no rider. */
   private rideId: string | null = null;
   /** The writes still to be made, in order: the record is opened before its first sample. */
@@ -109,6 +109,7 @@ export class RideRecorder {
 
   private start(): void {
     this.totals = noTotals();
+    this.work.reset();
     this.latest.clear();
     this.shown.set([]);
     this.saved.set(null);
@@ -149,7 +150,7 @@ export class RideRecorder {
     totals.maxWatts = Math.max(totals.maxWatts, sample.watts);
     totals.cadence += sample.cadence;
     totals.maxCadence = Math.max(totals.maxCadence, sample.cadence);
-    if (sample.kind === 'work') totals.workWatts += sample.watts;
+    this.work.add(sample.kind, sample.watts);
     this.latest.push(sample);
     this.shown.set(this.latest.toArray());
     this.write(() => this.store.append(rideId, sample));
@@ -159,7 +160,7 @@ export class RideRecorder {
     const rideId = this.rideId;
     if (!rideId) return;
     this.rideId = null;
-    const { seconds, watts, maxWatts, cadence, maxCadence, workWatts } = this.totals;
+    const { seconds, watts, maxWatts, cadence, maxCadence } = this.totals;
     const summary: RideSummary = {
       duration: this.engine.elapsed(),
       lapsFinished: lapsFinished(this.engine.entries(), this.engine.elapsed()),
@@ -169,7 +170,7 @@ export class RideRecorder {
       maxCadence,
       // A watt for a second is a joule.
       outputKj: watts / 1000,
-      workEnergyKj: workWatts / 1000,
+      workEnergyKj: this.work.kj,
       endedEarly,
       intensity: this.intensity.log(),
     };

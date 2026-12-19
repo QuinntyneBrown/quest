@@ -28,6 +28,26 @@ export class RouteDetailsPage {
   get rulerParts() {
     return this.page.locator('.profile-axis__part');
   }
+  private get yourBest() {
+    return this.page.getByRole('region', { name: 'Your best' });
+  }
+  /** The rider's best work energy on the route, or a dash when there is none. */
+  get bestValue() {
+    return this.yourBest.locator('.best__value');
+  }
+  /** What the best is measured in. */
+  get bestUnit() {
+    return this.yourBest.locator('.best__unit');
+  }
+  /** The day the best was set. */
+  get bestSet() {
+    return this.yourBest.locator('.best__set');
+  }
+  get notRiddenYet() {
+    return this.yourBest.getByText(
+      'Not ridden yet. Finish this route once and it becomes your best.',
+    );
+  }
   get rideThisRoute() {
     return this.page.getByRole('link', { name: 'Ride this route' });
   }

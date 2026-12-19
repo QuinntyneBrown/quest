@@ -23,6 +23,34 @@
 .route-details__profile {
   margin-top: var(--space-8);
 }
+.route-columns {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.best {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.best__value {
+  font: var(--text-metric-lg);
+  font-size: var(--font-size-5xl);
+  font-variant-numeric: tabular-nums;
+}
+.best__unit {
+  font: var(--text-label);
+  color: var(--color-fg-muted);
+}
+.best__set {
+  font: var(--text-caption);
+  color: var(--color-fg-muted);
+}
+.best__none {
+  color: var(--color-fg-muted);
+}
 .route-details__loading {
   min-height: 20rem;
 }

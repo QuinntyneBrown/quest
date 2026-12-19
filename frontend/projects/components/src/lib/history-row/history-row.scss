@@ -22,6 +22,9 @@
   font: var(--text-label);
   font-size: var(--font-size-md);
 }
+.history-row__abbr {
+  text-decoration: none;
+}
 .history-row__when {
   font: var(--text-body-sm);
   color: var(--color-fg-muted);
