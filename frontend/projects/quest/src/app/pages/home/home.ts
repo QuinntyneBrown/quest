@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RIDER_STORE, ROUTE_CATALOG, type Route } from '@quest/api';
+import { RIDER_STORE, ROUTE_CATALOG, type Route, type TimelineEntry } from '@quest/api';
 import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
 import { Icon } from '@quest/components/icon';
 import { RouteCard } from '@quest/components/route-card';
 import { RouteCardSkeleton } from '@quest/components/route-card-skeleton';
 import { SegmentLegend } from '@quest/components/segment-legend';
-import { RouteTimeline, type TimelineEntry, routeSummary } from '@quest/domain/engine';
+import { RouteTimeline, routeSummary } from '@quest/domain/engine';
 
 /** A route as its card shows it. */
 interface RouteView {

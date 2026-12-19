@@ -19,18 +19,27 @@ the race tracker (ahead-or-behind) and the ride screen (ride-screen) all follow 
 
 ## Description
 
-- **`RideEngine`** (`domain/engine/`, token `RIDE_ENGINE`) — provided on the lazy ride route, so
-  its state goes when the rider leaves. It holds the `RouteTimeline`, the state and the elapsed
-  second as signals, and ticks once a second on the `Clock`.
-- **`start(route, scenery, rider)`** — requires `ble` to be `connected`. It sets the clock to 0,
-  opens the record (record-a-ride) and emits `segmentStarted` for the first entry.
-- **`tick()`** — while `running` it advances the elapsed second, emits `second` with the current
-  entry, and emits `segmentStarted` when the second crosses an entry's start. After the last
-  entry it finishes the ride.
+- **`RideEngineContract`** (`@quest/api`, token `RIDE_ENGINE`) and **`RideEngine`**
+  (`domain/engine/`) — provided by the `RideFlow` component through `provideRideEngine()`, so its
+  state goes, and its timer is released, when the rider leaves the flow. It holds the state, the
+  elapsed second, the current `TimelineEntry`, the timeline's entries and the ride's length as
+  signals, and ticks once a second on the `Clock`. `segmentStarted` and `second` are
+  observables. `TimelineEntry` lives in `@quest/api`, since the contract speaks of it.
+- **`start(route)`** — requires `ble` to be `connected` and the engine to be `ready`; otherwise
+  it refuses with a `RideEngineError` whose `code` is `not-connected` or `already-started`. It
+  sets the clock to 0 and emits `segmentStarted` for the first entry. Opening the record
+  (record-a-ride) and the scenery join it with their slices.
+- **Each tick** — while `running` it completes one second: it advances the elapsed second and
+  emits `second` with that count and the entry the second was ridden in, then, when the second
+  crosses an entry's start, emits `segmentStarted` for the new entry. So a ride of N seconds
+  emits N seconds, and the last second of a segment is reported before the next segment starts.
+  After the last entry it sets the state to `finished` and stops its timer.
 - **`pause()`** and **`resume()`** — stop and restart the ticks; the elapsed second and the
-  position in the current segment are kept, so both continue from where they stopped.
-- **`end({ early })`** — stops the ticks, releases the bike (send-target-resistance), closes the
-  record with `endedEarly` and routes to the summary.
+  position in the current segment are kept, so both continue from where they stopped. The timer
+  is held only while the ride is running.
+- **`end()`** — ends the ride early: it stops the ticks and sets the state to `ended-early`.
+  Releasing the bike (send-target-resistance), closing the record with `endedEarly` and routing
+  to the summary join it with their slices.
 - **`RidePage`** (`quest`, route `/ride`) — the cockpit. Its pause button (`.btn-round`) and the
   Space key call `pause()` and open **`PauseDialog`** (Resume, End ride). End ride opens
   **`EndRideDialog`**, which confirms before `end({ early: true })`.

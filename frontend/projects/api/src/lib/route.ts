@@ -24,6 +24,19 @@ export interface Route {
   readonly segments: readonly Segment[];
 }
 
+/** One stretch of a ride, in the order it is ridden: a segment of the route, on its lap. */
+export interface TimelineEntry {
+  /** Its place in the ride, from 0. */
+  readonly index: number;
+  /** The second of the ride it starts at. */
+  readonly start: number;
+  readonly seconds: number;
+  readonly kind: SegmentKind;
+  readonly targetResistance: number;
+  /** The lap it belongs to, from 1; 0 for the warm-up and the cool-down. */
+  readonly lap: number;
+}
+
 /**
  * Why a route was refused. `unavailable`: its file could not be read. The others say what is
  * wrong with it: a field that is `missing`, `no-segments`, an `unknown-kind`, a `duration`

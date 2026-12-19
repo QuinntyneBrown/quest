@@ -1,17 +1,4 @@
-import type { Route, Segment, SegmentKind } from '@quest/api';
-
-/** One stretch of a ride, in the order it is ridden. */
-export interface TimelineEntry {
-  /** Its place in the ride, from 0. */
-  readonly index: number;
-  /** The second of the ride it starts at. */
-  readonly start: number;
-  readonly seconds: number;
-  readonly kind: SegmentKind;
-  readonly targetResistance: number;
-  /** The lap it belongs to, from 1; 0 for the warm-up and the cool-down. */
-  readonly lap: number;
-}
+import type { Route, Segment, TimelineEntry } from '@quest/api';
 
 /** A stretch of the ride for the lap ruler: the warm-up, one lap, or the cool-down. */
 export interface TimelinePart {
