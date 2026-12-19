@@ -8,7 +8,16 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { CLOCK, LEADERBOARD, RIDER_STORE, RIDE_STORE, ROUTE_CATALOG, type Route } from '@quest/api';
+import {
+  CLOCK,
+  LEADERBOARD,
+  LOOK_CATALOG,
+  type Look,
+  RIDER_STORE,
+  RIDE_STORE,
+  ROUTE_CATALOG,
+  type Route,
+} from '@quest/api';
 import { BackLink } from '@quest/components/back-link';
 import { Btn } from '@quest/components/btn';
 import { Empty } from '@quest/components/empty';
@@ -21,6 +30,7 @@ import { SegmentLegend } from '@quest/components/segment-legend';
 import { Tag } from '@quest/components/tag';
 import { WorkTrend } from '@quest/components/work-trend';
 import { RouteTimeline, formatClock, routeSummary } from '@quest/domain/engine';
+import { resolveLook } from '@quest/domain/looks';
 import {
   type TrendRide,
   bestOf,
@@ -60,6 +70,7 @@ export class RouteDetailsPage {
   private readonly rides = inject(RIDE_STORE);
   private readonly clock = inject(CLOCK);
   private readonly board = inject(LEADERBOARD);
+  private readonly lookCatalog = inject(LOOK_CATALOG);
   private readonly rider = inject(RIDER_STORE).current;
 
   /** The route's ID, from the address. */
@@ -109,11 +120,13 @@ export class RouteDetailsPage {
     this.leaders.set([]);
     try {
       const rider = this.rider();
-      const [route, onRoute, leaders] = await Promise.all([
+      const [route, onRoute, leaders, looks] = await Promise.all([
         this.catalog.get(id),
         // A device whose rides cannot be read still shows the route, with no best.
         rider ? this.rides.listOnRoute(rider.id, id).catch(() => []) : [],
         this.board.forRoute(id).catch(() => []),
+        // Portraits without their looks' colours are still portraits.
+        this.lookCatalog.list().catch((): Look[] => []),
       ]);
       // The rider may have moved on to another route while this one was read.
       if (id !== this.id()) return;
@@ -125,6 +138,8 @@ export class RouteDetailsPage {
           day: formatRideShortDay(entry.best.startedAt, now),
           kj: entry.best.summary.workEnergyKj.toFixed(1),
           you: entry.rider.id === rider?.id,
+          helmet: resolveLook(entry.rider, looks)?.helmet,
+          kit: resolveLook(entry.rider, looks)?.kit,
         })),
       );
       const best = bestOf(onRoute);

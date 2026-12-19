@@ -1,5 +1,14 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { RIDER_STORE, ROUTE_CATALOG, SCENERY_CATALOG, type Route, type Scenery } from '@quest/api';
+import {
+  LOOK_CATALOG,
+  type Look,
+  RIDER_STORE,
+  ROUTE_CATALOG,
+  SCENERY_CATALOG,
+  type Route,
+  type Scenery,
+} from '@quest/api';
+import { resolveLook } from '@quest/domain/looks';
 import { resolveScenery } from '@quest/domain/scenery';
 
 /**
@@ -14,6 +23,8 @@ export class NextRide {
   private readonly riders = inject(RIDER_STORE);
   private readonly chosen = signal<Route | null>(null);
   private readonly offered = signal<readonly Scenery[]>([]);
+  private readonly lookCatalog = inject(LOOK_CATALOG);
+  private readonly looks = signal<readonly Look[]>([]);
 
   /** The route of the next ride; `null` until it has been read. */
   readonly route = this.chosen.asReadonly();
@@ -24,6 +35,9 @@ export class NextRide {
    */
   readonly scenery = computed(() => resolveScenery(this.riders.current(), this.offered()));
 
+  /** The look the rider is drawn with: their choice, or the first. `null` until read. */
+  readonly look = computed(() => resolveLook(this.riders.current(), this.looks()));
+
   /** Makes the route with this ID the next ride's. Resolves `null` if no such route is shipped. */
   async choose(id: string): Promise<Route | null> {
     this.chosen.set(null);
@@ -33,6 +47,10 @@ export class NextRide {
       .list()
       .then((sceneries) => this.offered.set(sceneries))
       .catch(() => this.offered.set([]));
+    void this.lookCatalog
+      .list()
+      .then((looks) => this.looks.set(looks))
+      .catch(() => this.looks.set([]));
     const route = await this.catalog.get(id);
     this.chosen.set(route);
     return route;

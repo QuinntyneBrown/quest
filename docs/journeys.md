@@ -8,7 +8,7 @@
 | Connect the bike | Pair the bike through the browser picker and see it connected | 6 | 100% |
 | Choose a route | Browse routes with their profiles and open a route's details | 9 | 100% |
 | Choose a scenery | Pick the scenery to ride through on the next ride | 2 | 100% |
-| Choose a look | Pick how the on-screen rider looks | 3 | 0% |
+| Choose a look | Pick how the on-screen rider looks | 3 | 67% |
 | Ride a route | Ride a route with the bike's resistance set for each segment | 11 | 100% |
 | Pause, resume or end a ride | Pause, resume or end a ride early and keep it | 2 | 100% |
 | Recover a dropped bike | Reconnect on its own when the bike drops mid-ride | 3 | 100% |

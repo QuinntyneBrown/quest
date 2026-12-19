@@ -18,6 +18,11 @@ export const rideRoutes: Routes = [
         loadComponent: () => import('../pages/scenery/scenery').then((m) => m.SceneryPage),
       },
       {
+        path: 'look',
+        title: 'Choose your look · Quest',
+        loadComponent: () => import('../pages/look/look').then((m) => m.LookPage),
+      },
+      {
         path: 'riding',
         title: 'Riding · Quest',
         loadComponent: () => import('../pages/ride/ride').then((m) => m.RidePage),

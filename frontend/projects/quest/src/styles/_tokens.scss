@@ -210,6 +210,12 @@
   --color-segment-work: var(--palette-red-500);
   --color-segment-recovery: var(--palette-sky-500);
   --color-segment-cool-down: var(--palette-violet-500);
+  /* The rider figure. The gear's colours come from the look; these are the rest of it. */
+  --color-figure-skin: #c48664;
+  --color-figure-skin-shade: #a8705a;
+  --color-figure-shorts: #151b1e;
+  --color-figure-bike: var(--color-fg-default);
+  --color-figure-shadow: rgb(0 0 0 / 0.16);
   --color-fg-on-segment: var(--palette-ink-900);
   --segment-hatch: repeating-linear-gradient(
     135deg,

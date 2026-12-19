@@ -13,6 +13,7 @@ import { Btn } from '@quest/components/btn';
 import { Icon } from '@quest/components/icon';
 import { LinkAction } from '@quest/components/link-action';
 import { Panel } from '@quest/components/panel';
+import { RiderFigure } from '@quest/components/rider-figure';
 import { RouteProfile } from '@quest/components/route-profile';
 import { isSimulated } from '@quest/domain/bluetooth';
 import { RouteTimeline, routeSummary } from '@quest/domain/engine';
@@ -22,7 +23,7 @@ import { NextRide } from '../../ride/next-ride';
 /** Ride setup: what the next ride will be, and what it needs before it starts. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BikeStatus, Btn, Icon, LinkAction, Panel, RouteProfile, RouterLink],
+  imports: [BikeStatus, Btn, Icon, LinkAction, Panel, RiderFigure, RouteProfile, RouterLink],
   selector: 'qs-ride-setup-page',
   styleUrl: './ride-setup.scss',
   templateUrl: './ride-setup.html',
@@ -49,6 +50,9 @@ export class RideSetupPage {
 
   /** The scenery of the next ride; `null` until it is known, or if the list cannot be read. */
   protected readonly scenery = this.nextRide.scenery;
+
+  /** The look the rider is drawn with; `null` until it is known. */
+  protected readonly look = this.nextRide.look;
 
   /** Why the ride cannot start yet; `null` once it can. */
   protected readonly waitingFor = computed(() => {

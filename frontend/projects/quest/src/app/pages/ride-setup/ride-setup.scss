@@ -19,6 +19,23 @@
   gap: var(--space-4);
   align-content: start;
 }
+.setup__pair {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 40rem) {
+  .setup__pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.setup__figure {
+  max-width: 11rem;
+  margin-inline: auto;
+}
+.setup__look-name {
+  margin-top: var(--space-2);
+  color: var(--color-fg-muted);
+}
 .scenery-hero {
   position: relative;
   aspect-ratio: 16 / 9;

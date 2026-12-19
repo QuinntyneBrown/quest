@@ -12,16 +12,30 @@ energy rules are the same whichever look is chosen.
 
 ## Description
 
-- **`Look`** (`@quest/api`) — `id`, `name` (the text name), `build`, `height` and `gear` colours.
-  The eight looks ship as `public/looks.json`.
-- **`LookPage`** (`quest`, route `/ride/look`) — the looks as option cards with a portrait
-  (`.rider-avatar`) and the text name. Choosing one calls `RIDER_STORE.setLook(id)` and returns
-  to setup.
-- **`RiderAvatar`** (`@quest/components`) — the 2D portrait of a look, as SVG with `aria-hidden`;
-  the card's text name is its accessible name.
-- **`RiderFigure`** (`@quest/world`, ride-scene) — builds the 3D figure from the same `Look`.
-- **Isolation** — `RideEngine`, `PowerModel` and `WorkEnergyMeter` take no look. The look goes to
-  `RideScene` only.
+- **`Look`** (`@quest/api`) — `id`, `name` (the look in words, which is its text name),
+  `height` (`tall` or `short`), `build` (`muscular` or `slim`) and the `helmet` and `kit`
+  colours. The eight looks ship as `public/looks.json`; the first is the one a new rider has.
+- **`LookCatalog`** (`@quest/api`, token `LOOK_CATALOG`) and **`HttpLookCatalog`**
+  (`domain/looks/`) — read the file from the same origin, once for the session. A file that
+  cannot be read, is empty, repeats an ID or holds anything that is not a look is refused whole
+  with `LookError('unavailable')`; a colour must be a six-digit hex colour, since it is put into
+  a drawing. **`resolveLook(rider, looks)`** gives the rider's look, or the first.
+- **`LookPage`** (`quest`, route `/routes/:id/ride/look`, inside the ride flow) — the looks as
+  option cards in a `fieldset`, each a `RiderFigure` with the look's name under it and as the
+  radio button's `aria-label`. Choosing one calls `RIDER_STORE.setLook(id)` at once and says
+  "<name>. Saved for <rider>."; if it cannot be kept, an alert says so with Try again and the
+  status reads "Not saved yet." Done and the back link return to ride setup.
+- **`RiderFigure`** (`@quest/components`, mock block `.rider-figure`) — the rider on their bike
+  as SVG with `aria-hidden`, drawn from a look: two sets of coordinates for the height, two
+  sets of stroke widths for the build, the helmet and frame in one colour and the kit in the
+  other.
+- **`RiderAvatar`** (`@quest/components`) — the 2D portrait, which now takes the look's `helmet`
+  and `kit` colours. The riders page and the leaderboard pass them; ride setup shows the figure
+  and the look's name in a Look panel beside the route.
+- **`RiderFigure` in 3D** (`@quest/world`, ride-scene) — builds the 3D figure from the same
+  `Look`; it joins with that slice.
+- **Isolation** — `RideEngine`, `PowerModel` and `WorkEnergyMeter` take no look. An acceptance
+  test rides one route with two looks and compares the targets sent and the work energy.
 
 ### Mocks
 

@@ -1,0 +1,39 @@
+<svg class="rider-figure" viewBox="0 0 220 170" aria-hidden="true">
+  <ellipse class="rider-figure__shadow" cx="110" cy="160" rx="86" ry="5" />
+  <circle class="rider-figure__wheel" cx="60" cy="126" [attr.r]="shape().wheel" />
+  <circle class="rider-figure__wheel" cx="166" cy="126" [attr.r]="shape().wheel" />
+  <path class="rider-figure__frame" [attr.d]="shape().frame" [attr.stroke]="helmet()" />
+  <path class="rider-figure__bars" [attr.d]="shape().bars" />
+  <path class="rider-figure__saddle" [attr.d]="shape().saddle" />
+  <path
+    class="rider-figure__limb rider-figure__limb--far"
+    [attr.d]="shape().farLeg"
+    [attr.stroke-width]="width().farLeg"
+  />
+  <path
+    class="rider-figure__torso"
+    [attr.d]="shape().torso"
+    [attr.stroke]="kit()"
+    [attr.stroke-width]="width().torso"
+  />
+  <path class="rider-figure__seam" [attr.d]="shape().torso" />
+  <path
+    class="rider-figure__limb"
+    [attr.d]="shape().nearLeg"
+    [attr.stroke-width]="width().nearLeg"
+  />
+  <path
+    class="rider-figure__shorts"
+    [attr.d]="shape().shorts"
+    [attr.stroke-width]="width().shorts"
+  />
+  <path class="rider-figure__limb" [attr.d]="shape().arm" [attr.stroke-width]="width().arm" />
+  <path
+    class="rider-figure__torso"
+    [attr.d]="shape().sleeve"
+    [attr.stroke]="kit()"
+    [attr.stroke-width]="width().sleeve"
+  />
+  <circle class="rider-figure__head" r="10" [attr.cx]="shape().head.x" [attr.cy]="shape().head.y" />
+  <path class="rider-figure__helmet" [attr.d]="shape().helmet" [attr.fill]="helmet()" />
+</svg>
