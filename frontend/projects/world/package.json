@@ -1,0 +1,15 @@
+{
+  "name": "@quest/world",
+  "version": "0.0.1",
+  "type": "module",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "three": "0.187.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./support": "./src/support/index.ts"
+  }
+}

@@ -1,0 +1,21 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  /* The scene comes in over the scenery's picture once it has a frame to show. */
+  opacity: 0;
+  transition: opacity var(--duration-deliberate) var(--ease-standard);
+}
+:host([data-ready='true']) {
+  opacity: 1;
+}
+.ride-scene__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}

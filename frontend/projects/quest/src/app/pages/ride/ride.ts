@@ -2,16 +2,20 @@ import type { DialogRef } from '@angular/cdk/dialog';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { RaceTracker, RideRecorder } from '@quest/domain/rides';
+import { drawBackend } from '@quest/world/support';
 import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   Injector,
+  ViewContainerRef,
+  afterNextRender,
   computed,
   effect,
   inject,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BIKE_LINK, CLOCK, RIDE_ENGINE } from '@quest/api';
@@ -34,6 +38,7 @@ import {
   IntensityScale,
   IntensityState,
   PowerMeter,
+  RiderMotion,
   SegmentCueTimer,
   formatClock,
   rideReadout,
@@ -90,6 +95,14 @@ export class RidePage {
   private readonly clock = inject(CLOCK);
   protected readonly intensity = inject(IntensityState);
   protected readonly power = inject(PowerMeter);
+  /** How far the rider has moved through the scenery. */
+  protected readonly motion = inject(RiderMotion);
+  /** The distance at this instant, for the 3D scene to ask as it draws each frame. */
+  protected readonly distanceNow = () => this.motion.now();
+  /** Where the 3D scene is put, behind the cockpit. */
+  private readonly sceneHost = viewChild.required('sceneHost', { read: ViewContainerRef });
+  /** That distance in whole metres, as the scene carries it. */
+  protected readonly metres = computed(() => Math.round(this.motion.metres()));
   /** The race with the rider's personal best; `null` until the best has been looked for. */
   protected readonly race = inject(RaceTracker).state;
   /** What a screen reader is told when the rider goes ahead of the best or falls behind. */
@@ -142,6 +155,12 @@ export class RidePage {
     return { kind: entry.kind, target, words: SegmentCue.announcement(entry.kind, target) };
   });
 
+  /** The device could not start the 3D scene: the ride goes on over the scenery's picture. */
+  private sceneFailed(): void {
+    this.sceneHost().clear();
+    this.notice.set('This device couldn’t open the 3D view. The ride goes on without it.');
+  }
+
   /** The ride's record once it has ended and been saved; the summary opens on it. */
   protected readonly saved = inject(RideRecorder).record;
 
@@ -151,6 +170,29 @@ export class RidePage {
   private reconnect: Promise<DialogRef<void>> | null = null;
 
   constructor() {
+    // The 3D library and the scene are fetched here, when this screen opens and only if the
+    // browser can draw them: a dynamic import, which costs the first load nothing (ADR 0005).
+    {
+      const destroyRef = inject(DestroyRef);
+      let left = false;
+      destroyRef.onDestroy(() => (left = true));
+      afterNextRender(async () => {
+        const backend = await drawBackend();
+        // A device that cannot draw the scene rides over the scenery's picture, and is not
+        // told so: nothing has gone wrong.
+        if (!backend || left) return;
+        try {
+          const { RideScene } = await import('@quest/world');
+          if (left) return;
+          const scene = this.sceneHost().createComponent(RideScene);
+          scene.setInput('use', backend);
+          scene.setInput('distance', this.distanceNow);
+          scene.instance.failed.subscribe(() => this.sceneFailed());
+        } catch {
+          if (!left) this.sceneFailed();
+        }
+      });
+    }
     // Once the ride is over and saved, the sheet stands for about 2 seconds while the bike
     // drops to its lowest resistance, then the summary opens. A ride that could not be saved
     // has no summary: the sheet stays, with the way back to the routes.

@@ -57,6 +57,19 @@ export class RideSetupPage extends BasePage {
   closeQuest() {
     return this.page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide')));
   }
+  /**
+   * Ships one more route with Quest for this spec: it is listed after the real ones and served
+   * from the app's own origin, as a route file would be.
+   */
+  async shipRoute(route: { id: string; [field: string]: unknown }) {
+    await this.page.route('**/routes/index.json', async (handler) => {
+      const index = (await (await handler.fetch()).json()) as { routes: string[] };
+      await handler.fulfill({ json: { routes: [...index.routes, route.id] } });
+    });
+    await this.page.route(`**/routes/${route.id}.json`, (handler) =>
+      handler.fulfill({ json: route }),
+    );
+  }
   /** Opens ride setup for a route by its ID. */
   openFor(id: string, search = '') {
     return this.page.goto(`/routes/${id}/ride${search}`);

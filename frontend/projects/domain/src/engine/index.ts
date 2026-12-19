@@ -18,3 +18,5 @@ export { RIDER_NAME_MAX, type RiderNameRefusal, validateRiderName } from './vali
 export { SegmentCueTimer } from './segment-cue-timer';
 export { type RouteRefusal, validateRoute } from './validate-route';
 export { WorkEnergyMeter } from './work-energy-meter';
+export { RiderMotion } from './rider-motion';
+export { METRES_PER_REVOLUTION, speedFromCadence } from './speed-from-cadence';

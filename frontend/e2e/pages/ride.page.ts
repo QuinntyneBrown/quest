@@ -62,6 +62,18 @@ export class RidePage {
   get scene() {
     return this.page.locator('.ride__scene');
   }
+  /** How far the rider has moved through the scenery, in whole metres. */
+  async distance() {
+    return Number(await this.scene.getAttribute('data-distance'));
+  }
+  /** The 3D scene's canvas, once the scene is drawing. */
+  get sceneCanvas() {
+    return this.scene.locator('qs-ride-scene[data-ready="true"] canvas');
+  }
+  /** How many frames the 3D scene has drawn. */
+  async framesDrawn() {
+    return Number(await this.scene.locator('qs-ride-scene').getAttribute('data-frames'));
+  }
   /** The app's header, which the ride screen does not have. */
   get appHeader() {
     return this.page.getByRole('banner');

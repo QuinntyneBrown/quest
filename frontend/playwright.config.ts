@@ -4,6 +4,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     browserName: 'chromium',
+    // Specs run without 3D drawing, so a ride of an hour passes in seconds on the page's
+    // clock: the ride falls back to the scenery's picture. `scene.spec.ts` turns 3D back on.
+    launchOptions: { args: ['--disable-3d-apis'] },
     trace: 'off',
     serviceWorkers: 'block',
   },

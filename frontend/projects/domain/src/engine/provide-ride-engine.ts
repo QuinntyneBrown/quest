@@ -4,6 +4,7 @@ import { IntensityState } from './intensity';
 import { PowerMeter, estimatePower } from './power-model';
 import { ResistanceController } from './resistance-controller';
 import { RideEngine } from './ride-engine';
+import { RiderMotion } from './rider-motion';
 import { SegmentCueTimer } from './segment-cue-timer';
 
 /**
@@ -57,6 +58,14 @@ export function provideRideEngine(): Provider[] {
         const meter = new PowerMeter(inject(RIDE_ENGINE), inject(BIKE_LINK), inject(POWER_MODEL));
         inject(DestroyRef).onDestroy(() => meter.dispose());
         return meter;
+      },
+    },
+    {
+      provide: RiderMotion,
+      useFactory: () => {
+        const motion = new RiderMotion(inject(RIDE_ENGINE), inject(BIKE_LINK), inject(CLOCK));
+        inject(DestroyRef).onDestroy(() => motion.dispose());
+        return motion;
       },
     },
     {
