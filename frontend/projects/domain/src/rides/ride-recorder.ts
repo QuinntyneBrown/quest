@@ -13,6 +13,7 @@ import type { Subscription } from 'rxjs';
 import type { IntensityState } from '../engine/intensity';
 import type { PowerMeter, PowerSecond } from '../engine/power-model';
 import { sentTarget } from '../engine/resistance-controller';
+import { RideLock } from './ride-lock';
 import { RingBuffer } from './ring-buffer';
 
 /** How many of the latest samples are kept in memory, for the screen. */
@@ -61,6 +62,8 @@ export class RideRecorder {
   private rideId: string | null = null;
   /** The writes still to be made, in order: the record is opened before its first sample. */
   private queue: Promise<void> = Promise.resolve();
+  /** Lets go of the lock that marks the ride as being ridden. */
+  private release: () => void = () => undefined;
 
   /** The last 60 samples, oldest first. */
   readonly window = this.shown.asReadonly();
@@ -80,6 +83,7 @@ export class RideRecorder {
     private readonly context: RideContext,
     private readonly store: RideStore,
     private readonly clock: Clock,
+    private readonly lock: Pick<RideLock, 'hold'> = new RideLock(),
   ) {
     this.listening = [
       // A ride's first segment starts at 0:00.
@@ -100,6 +104,7 @@ export class RideRecorder {
   dispose(): void {
     this.listening.forEach((subscription) => subscription.unsubscribe());
     this.listening.length = 0;
+    this.release();
   }
 
   private start(): void {
@@ -119,6 +124,9 @@ export class RideRecorder {
       sceneryId: this.context.sceneryId(),
       startedAt: this.clock.now(),
     };
+    // While the ride is ridden it holds a lock, so that no tab takes it for a ride cut short.
+    this.release();
+    this.release = this.lock.hold(this.rideId);
     this.write(() => this.store.open(start));
   }
 
@@ -166,6 +174,7 @@ export class RideRecorder {
       intensity: this.intensity.log(),
     };
     this.write(async () => this.saved.set(await this.store.close(rideId, summary)));
+    this.write(async () => this.release());
   }
 
   /** Queues a write behind those already waiting. One that fails does not stop the next. */

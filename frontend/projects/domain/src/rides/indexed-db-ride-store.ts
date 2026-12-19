@@ -9,6 +9,7 @@ import {
   type RideSummary,
 } from '@quest/api';
 import { QuestDb } from '../storage/quest-db';
+import { summariseSamples } from './summarise-samples';
 
 /**
  * The rides on the device: each ride in the `rides` store, its seconds in `samples`, keyed by
@@ -40,6 +41,23 @@ export class IndexedDbRideStore implements RideStore {
     });
     if (!closed) throw new RideStoreError('not-found');
     return closed;
+  }
+
+  async recoverOpen(isLive?: (rideId: string) => Promise<boolean>): Promise<RideRecord[]> {
+    const rides = await this.db.run<RideRecord[]>('rides', 'readonly', (tx) =>
+      tx.objectStore('rides').getAll(),
+    );
+    const recovered: RideRecord[] = [];
+    for (const ride of rides ?? []) {
+      if (ride.status !== 'open' || (await isLive?.(ride.id))) continue;
+      try {
+        recovered.push(await this.close(ride.id, summariseSamples(await this.samples(ride.id))));
+      } catch (error) {
+        // Another tab closed it between the reading and the writing: it needs no recovery.
+        if (!(error instanceof RideStoreError)) throw error;
+      }
+    }
+    return recovered;
   }
 
   async get(id: string): Promise<RideRecord | null> {

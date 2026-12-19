@@ -25,6 +25,14 @@ export class AppHeader {
       .or(this.page.getByRole('link', { name: /connect/i }));
   }
 
+  /** The notice that a ride was cut short and has been kept. */
+  get recoveredRideNotice() {
+    return this.page.getByRole('status').filter({ hasText: 'cut short' });
+  }
+  get dismissNotice() {
+    return this.recoveredRideNotice.getByRole('button', { name: 'Dismiss' });
+  }
+
   riderSwitch(name: string) {
     return this.page.getByRole('link', { name: `Riding as ${name}. Switch rider` });
   }
