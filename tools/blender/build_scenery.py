@@ -118,6 +118,7 @@ class Scenery:
         self.config = config
         self.random = random.Random(config["seed"])
         light = config["light"]
+        self.road = Group("Road", light)
         self.land = Group("Land", light)
         # Leaves are lit from both sides in the app and shaded here by height, so less by the sun.
         self.trees = Group("Trees", light, shade=light["shade"] * 0.65, ambient=light["ambient"] + 0.08)
@@ -250,7 +251,31 @@ class Scenery:
             for strip in range(3):
                 # Wound to face up: the offsets run from the rider's right to their left.
                 faces.append((a + strip + 1, a + strip, b + strip, b + strip + 1))
-        self.land.add(verts, faces, colors)
+        self.road.add(verts, faces, colors)
+
+    def verge(self):
+        """Short fans catch the light where the grass meets the path."""
+        theme = self.config["theme"]
+        if theme in ("city", "canyon"):
+            return
+        rng = random.Random(self.config["seed"] + 36)
+        base, tip = srgb(.16, .22, .08), srgb(.66, .73, .29)
+        if theme == "coast":
+            tip = srgb(.92, .76, .46)
+        _, left = self.path_frames()
+        for index, point in enumerate(self.path):
+            after = (index + 1) % len(self.path)
+            for side in (-1, 1):
+                for _ in range(9):
+                    t = rng.random()
+                    offset = self.config["path"]["width"] / 2 + rng.uniform(.04, 1.8)
+                    x, y = point * (1-t) + self.path[after] * t + left[index] * offset * side
+                    z = self.path_z[index] * (1-t) + self.path_z[after] * t - .04
+                    for blade in (-1, 0, 1):
+                        h = rng.uniform(.15, .39)
+                        self.trees.add([(x-.047, y-.028, z), (x+.047, y+.028, z),
+                                        (x+blade*h*.66, y+rng.uniform(-.14,.14), z+h)],
+                                       [(0, 1, 2)], [base, base, tip])
 
     def build_water(self):
         cfg = self.config.get("water")
@@ -323,7 +348,27 @@ class Scenery:
             )
             for point in rings[2]
         ]
-        self.tube(self.trees, [hem, rings[2]], [low, mid])
+        # Break the outline with layered sprays and trailing leaflets.
+        rng = random.Random(int(x * 173 + y * 83))
+        for branch in range(12):
+            angle = turn + branch * math.pi / 6
+            dx, dy = math.cos(angle), math.sin(angle)
+            bx, by = x + reach*.68*dx, y + reach*.68*dy
+            z = ground + rng.uniform(4.5, 6.2)*scale
+            self.tube(self.trees, [self.ring((x, y), .22*scale, ground + 2*scale, 5),
+                                   self.ring((bx, by), .09*scale, z, 5)], [bark_dark, bark])
+            self.bush(bx, by, z-scale, 2.4*scale, low, top)
+        for i in range(180):
+            angle = i * 2.4
+            dx, dy = math.cos(angle), math.sin(angle)
+            length = reach * rng.uniform(.67, 1.13)
+            bx, by = x + dx*length, y + dy*length
+            z = ground + scale*rng.uniform(4.8, 6.3)
+            drop = rng.uniform(1.1, 4.2)*scale
+            w = rng.uniform(.12, .48)*scale
+            self.trees.add([(bx-dx-dy*w, by-dy+dx*w, z), (bx-dx+dy*w, by-dy-dx*w, z),
+                            (bx+dy*w, by-dx*w, z-drop*.4), (bx-dy*w, by+dx*w, z-drop*.4),
+                            (bx, by, z-drop)], [(0,1,2,3),(3,2,4)], [top, mid, mid, low, low])
 
     def round_tree(self, x, y, ground, scale):
         rnd = self.random
@@ -425,8 +470,9 @@ class Scenery:
         self.build_path()
         self.build_water()
         self.build_scenery()
+        self.verge()
         collection = bpy.context.scene.collection
-        groups = (self.land, self.trees, self.props, self.glow, self.water)
+        groups = (self.land, self.road, self.trees, self.props, self.glow, self.water)
         built = [group.build(collection) for group in groups]
         return [obj for obj in built if obj is not None]
 
@@ -516,11 +562,15 @@ class Lakeside(Shore, Scenery):
             for side in (1, -1):
                 if rnd.random() < (0.55 if side == self.WATER else 0.25):
                     continue
-                out = rnd.uniform(8.5, 12.0)
+                out = rnd.uniform(7.6, 10.0)
                 x, y = self.path[index] + left[index] * side * out + ahead[index] * rnd.uniform(-3, 3)
                 if x - float(self.shore(y)) < 3.0 or not self.free(x, y, 3.2):
                     continue
                 self.willow(float(x), float(y), self.ground_at(x, y), rnd.uniform(0.8, 1.15))
+
+        for index in (0, 1, count - 1):
+            x, y = self.path[index] + left[index] * (8.4 if index != 1 else -8.4)
+            self.willow(float(x), float(y), self.ground_at(x, y), 1.04)
 
         # Rocks along the water's edge.
         for y in np.arange(self.config["land"]["south"] + 20, self.config["land"]["north"] - 20, 9.0):

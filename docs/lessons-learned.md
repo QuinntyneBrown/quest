@@ -276,3 +276,6 @@ do not replace screen reader review or a long ride on the intended device.
 ## Road cyclist
 
 The small silhouette hid disconnected joints. Following Ibiza, sample the fitted body and shoes from the same crank phase. The still-camera check at tablet size made the fit easy to see. Both the fitted and missing-file ride passed in Chromium.
+## Scenery detail
+
+The cue obscured the first capture. Waiting for the cue to leave showed the whole cyclist. Sampling the same clear areas before and after confirmed that the sky and road gained detail. As in Ibiza, one mipmapped tile supplies several scales of variation. All six scenes rendered in headed Chromium.

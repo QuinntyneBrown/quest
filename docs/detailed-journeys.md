@@ -69,4 +69,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #76 | Offline startup | See [issue](https://github.com/QuinntyneBrown/quest/issues/76) | 3 | Deploy Quest | L2-035 | 100% |
 | #77 | Release checklist | See [issue](https://github.com/QuinntyneBrown/quest/issues/77) | 1 | Deploy Quest | Enabling work | 100% |
 | Rider | Road cyclist | Fit the local animated body and bike | 2 | Ride through 3D scenery | L2-018, L2-019 | 100% |
-| Light | Scenery detail | Light the road, sky, water and surroundings | 3 | Ride through 3D scenery | L2-019, L2-021 | 0% |
+| Light | Scenery detail | Light the road, sky, water and surroundings | 3 | Ride through 3D scenery | L2-019, L2-021 | 100% |

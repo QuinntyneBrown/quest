@@ -1,5 +1,5 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { color, mix, positionWorld, sin, time, vertexColor } from 'three/tsl';
+import { landscape } from './scenery-light';
 import {
   type BufferGeometry,
   Color,
@@ -88,22 +88,22 @@ export async function loadScenery(
   scene.background = sky;
   scene.fog = new Fog(sky, file.sky.hazeFrom, file.sky.hazeTo);
 
-  // The colours carry the light, so nothing here is lit: one cheap material for the land and
-  // what stands on it, one seen from both sides for the leaves, and one for the water.
-  const solid = disposables.add(new MeshBasicNodeMaterial({ vertexColors: true }));
-  const leaves = disposables.add(
-    new MeshBasicNodeMaterial({ vertexColors: true, side: DoubleSide }),
-  );
-  const water = disposables.add(new MeshBasicNodeMaterial());
-  // Slow, broad ripples: the lake's colour drifts a little lighter and back.
-  const ripple = sin(positionWorld.x.mul(0.05).add(time.mul(0.6)))
-    .mul(sin(positionWorld.z.mul(0.08).sub(time.mul(0.4))))
-    .mul(0.5)
-    .add(0.5);
   const [r, g, b] = file.sky.ripple ?? [0.61, 0.79, 0.9];
-  const catches = new Color().setRGB(r, g, b, 'srgb');
-  water.colorNode = mix(vertexColor(), color(catches), ripple.mul(0.22));
-
+  const { road, land, foliage, water } = landscape(
+    scene,
+    id,
+    sky,
+    new Color().setRGB(r, g, b, 'srgb'),
+    disposables,
+  );
+  foliage.side = DoubleSide;
+  const solid = disposables.add(new MeshBasicNodeMaterial({ vertexColors: true }));
+  const surfaces = new Map([
+    ['Road', road],
+    ['Land', land],
+    ['Trees', foliage],
+    ['Water', water],
+  ]);
   gltf.scene.traverse((object) => {
     const mesh = object as Mesh;
     if (!mesh.isMesh) return;
@@ -111,7 +111,7 @@ export async function loadScenery(
     // The file names no materials; the loader gave each mesh a default to be replaced.
     const given = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     given.forEach((material) => material.dispose());
-    mesh.material = mesh.name === 'Water' ? water : mesh.name === 'Trees' ? leaves : solid;
+    mesh.material = surfaces.get(mesh.name) ?? solid;
     // The scenery stands still: its places are worked out once.
     mesh.matrixAutoUpdate = false;
     mesh.updateMatrix();
