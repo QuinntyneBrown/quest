@@ -10,5 +10,8 @@ Numbered `NNNN-kebab-title.md`, with the sections Context, Decision and Conseque
 | [0003](0003-initial-bundle-budget.md) | Initial bundle budget | Accepted |
 | [0004](0004-power-model.md) | Power model | Accepted |
 | [0005](0005-world-library-threejs-webgpu.md) | The 3D scene: a `world` library on Three.js, WebGPU and TSL | Accepted |
+| [0006](0006-video.md) | Isolate YouTube embeds | Accepted |
+| [0007](0007-static-host.md) | Serve Quest on Azure Static Web Apps | Accepted |
+| [0008](0008-offline-install.md) | Cache Quest for offline startup | Accepted |
 
 Telo Ride 1's ADRs do not bind Quest. A decision Quest takes over from it gets its own ADR here.

@@ -249,3 +249,9 @@ The #56 note was reproducible. Cancelling navigation with computed history resto
 keeps the previous entry available after Keep riding. That restoration emits another
 popstate and closed the already-loaded CDK dialog on the second Back. The end question
 now stays open through that event. Both choices passed in one ride.
+
+## #77
+
+The release checklist separates the checks a person runs on the candidate from the
+automated behaviour suite. It includes the offline restart, live playlist and bike
+checks that a fake origin or fake Bluetooth connection cannot establish.

@@ -2,7 +2,7 @@
 
 | Journey | Description | Effort (days) | % complete |
 | --- | --- | --- | --- |
-| Foundation | Workspace, test harness, design system and shared services (#10) | 22 | 91% |
+| Foundation | Workspace, test harness, design system and shared services (#10) | 22 | 100% |
 | Choose who's riding | Add a rider or pick one from the household before riding | 7 | 100% |
 | Open in an unsupported browser | Learn that Quest needs Chrome or Edge to ride | 1 | 100% |
 | Connect the bike | Pair the bike through the browser picker and see it connected | 6 | 100% |
@@ -23,4 +23,4 @@
 | Manage the playlist | Add, remove and reorder YouTube videos for your rides | 6 | 100% |
 | Watch videos while riding | Play the playlist in a picture-in-picture player during the ride | 7 | 100% |
 | Platform quality | Privacy, form factors, accessibility and memory | 10 | 60% |
-| Deploy Quest | Static host, workflow, offline launch and release | 10 | 78% |
+| Deploy Quest | Static host, workflow, offline launch and release | 10 | 88% |

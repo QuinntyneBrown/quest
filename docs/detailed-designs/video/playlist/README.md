@@ -26,9 +26,7 @@ YouTube, so adding needs a network; the list itself does not.
   needs no key and answers a browser on another origin. The request carries no cookies and no
   referrer and gives up after 8 s. 404 and 400 refuse the video as `not-found`, 401 and 403 as
   `private`; any other failure means YouTube could not be reached. A playlist's videos come
-  from `<TO SUPPLY>`: YouTube offers no keyless listing, so the source for expanding a playlist
-  address is an open question for the slice that adds a whole playlist (#66). Until then a
-  playlist's address is refused with `playlist`.
+  from the videoseries player through @quest/video (ADR 0006). An unreadable list refuses with `playlist`.
 - **`PlaylistStore`** (`@quest/api`, token `PLAYLIST_STORE`) and **`IndexedDbPlaylistStore`**
   (`@quest/domain/playlist`) — one ordered list per rider, one record in the `playlists` store:
   `list(riderId)`, `add(riderId, videos, at?)`, `remove(riderId, id)`, `move(riderId, id, to)`
@@ -48,8 +46,7 @@ YouTube, so adding needs a network; the list itself does not.
   could not be saved, in a polite live region. A passing toast leaves after 8 s; a pointer over
   it or focus inside it holds it.
 - **Text only** — titles and channel names are bound with interpolation, never `innerHTML`.
-- **Not in the mock's words yet** — the field says "Paste a YouTube video link" until #66 adds
-  playlists, and a row shows no length: oEmbed gives none.
+- The address field accepts video and playlist links. Rows omit duration because oEmbed supplies none.
 
 ### Mocks
 

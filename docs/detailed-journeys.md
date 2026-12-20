@@ -67,4 +67,4 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #74 | Host setup | See [issue](https://github.com/QuinntyneBrown/quest/issues/74) | 2 | Deploy Quest | Enabling work | 50% |
 | #75 | Deployment workflow | See [issue](https://github.com/QuinntyneBrown/quest/issues/75) | 2 | Deploy Quest | Enabling work | 90% |
 | #76 | Offline startup | See [issue](https://github.com/QuinntyneBrown/quest/issues/76) | 3 | Deploy Quest | L2-035 | 100% |
-| #77 | Release checklist | See [issue](https://github.com/QuinntyneBrown/quest/issues/77) | 1 | Deploy Quest | Enabling work | 0% |
+| #77 | Release checklist | See [issue](https://github.com/QuinntyneBrown/quest/issues/77) | 1 | Deploy Quest | Enabling work | 100% |
