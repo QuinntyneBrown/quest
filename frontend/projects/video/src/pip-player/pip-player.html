@@ -1,0 +1,11 @@
+<section class="pip" aria-label="Video player">
+  <div class="pip__video" #video>
+    @if (ended()) {
+      <div class="pip__end">
+        End of playlist<button type="button" (click)="select(0)">Play again</button>
+      </div>
+    }
+  </div>
+  <progress class="pip__progress" aria-label="Video progress" [value]="progress()"></progress>
+  <p class="pip__title" aria-live="polite">{{ current().title ?? current().id }}</p>
+</section>

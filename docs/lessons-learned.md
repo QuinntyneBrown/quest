@@ -202,3 +202,8 @@ A press during a view transition lands on the document, not on what is under the
 The editor rejected a parsed list before lookup. The failing browser test showed zero rows.
 A local embed fixture kept the same origin guard as #65 and the existing store could commit
 the ordered batch in one write. Live YouTube still needs checking.
+
+## #67
+
+The ride setup fixture freezes time. Resume it for postMessage and wait for playVideo before
+sending the end event. The #56 dynamic import kept the player out of the initial load.

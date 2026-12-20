@@ -31,7 +31,7 @@ export class FakeYouTube {
           send('onReady');
         }
         if(m.event==='command'){
-          document.title=m.func;
+          document.documentElement.dataset.command=m.func;
           if(m.func==='playVideo'||m.func==='pauseVideo')send('onStateChange',m.func==='playVideo'?1:2);
         }
       }

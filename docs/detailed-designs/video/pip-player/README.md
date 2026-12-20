@@ -20,7 +20,7 @@ policy allows YouTube at all; app-shell sets the policy.
 ## Description
 
 - **`PipPlayer`** (`@quest/video`, selector `qs-pip-player`, mock block `.pip`) — loaded with
-  `@defer (on idle)` by `RidePage` only when the playlist is not empty and `navigator.onLine` is
+  a dynamic import after render (ADR 0006) by `RidePage` only when the playlist is not empty and `navigator.onLine` is
   true. It renders the iframe, a progress bar, the title as text and the controls: previous,
   play or pause, next, mute, larger or smaller, and hide. Each is a 44 × 44 px button.
 - **`YouTubeEmbedBridge`** (`@quest/video`) — builds the embed URL on

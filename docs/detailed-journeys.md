@@ -57,5 +57,5 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #64 | Full map dialog | Open the whole loop over the ride, with the part ridden, the rider, the lap and the place | 2 | Follow the ride map | L2-034 | 100% |
 | #65 | Playlist page | Add a YouTube video by its address, refuse anything else, remove and reorder, kept on the device for each rider | 4 | Manage the playlist | L2-022 | 100% |
 | #66 | Import a YouTube playlist | Append the videos in order | 2 | Manage the playlist | L2-022 | 100% |
-| #67 | Play the playlist | Load and release the player with the ride | 4 | Watch videos while riding | L2-023 | 0% |
+| #67 | Play the playlist | Load and release the player with the ride | 4 | Watch videos while riding | L2-023 | 100% |
 | #68 | Player controls | Move, hide and control playback and handle offline rides | 3 | Watch videos while riding | L2-023 | 0% |

@@ -130,6 +130,7 @@
           [bike]="link.resistance()"
         />
         @if (engine.state() !== 'finished' && engine.state() !== 'ended-early') {
+          <ng-container #playerHost />
           @if (scenery()?.assets; as assets) {
             <qs-mini-map
               class="cockpit__map"

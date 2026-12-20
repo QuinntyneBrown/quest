@@ -1,3 +1,5 @@
+import { PLAYLIST_STORE, RIDER_STORE } from '@quest/api';
+import { IndexedDbPlaylistStore } from '@quest/domain/playlist';
 import type { DialogRef } from '@angular/cdk/dialog';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -84,6 +86,7 @@ const SUMMARY_AFTER_MS = 2000;
     SegmentCue,
     SegmentPanel,
   ],
+  providers: [{ provide: PLAYLIST_STORE, useClass: IndexedDbPlaylistStore }],
   selector: 'qs-ride-page',
   styleUrl: './ride.scss',
   templateUrl: './ride.html',
@@ -181,7 +184,23 @@ export class RidePage {
   /** The sheet shown while the ride waits for its bike, or the promise of it while it loads. */
   private reconnect: Promise<DialogRef<void>> | null = null;
 
+  private readonly playerHost = viewChild('playerHost', { read: ViewContainerRef });
   constructor() {
+    const store = inject(PLAYLIST_STORE);
+    const rider = inject(RIDER_STORE).current();
+    const life = inject(DestroyRef);
+    afterNextRender(async () => {
+      if (!rider) return;
+      try {
+        const videos = await store.list(rider.id);
+        if (life.destroyed || !videos.length || !navigator.onLine) return;
+        const { PipPlayer } = await import('@quest/video');
+        if (!life.destroyed)
+          this.playerHost()?.createComponent(PipPlayer).setInput('videos', videos);
+      } catch {
+        if (!life.destroyed) this.notice.set('Videos could not load. Your ride goes on.');
+      }
+    });
     // The 3D library and the scene are fetched here, when this screen opens and only if the
     // browser can draw them: a dynamic import, which costs the first load nothing (ADR 0005).
     {

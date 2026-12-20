@@ -1,0 +1,89 @@
+.pip__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--palette-ink-950);
+}
+.pip__progress {
+  height: 3px;
+  background: var(--color-cockpit-control);
+}
+.pip__progress i {
+  display: block;
+  height: 100%;
+  width: var(--at);
+  background: var(--palette-white);
+}
+.pip__title {
+  padding: var(--space-2) var(--space-3) 0;
+  font: var(--text-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pip__controls {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-1);
+}
+.pip__controls button {
+  display: grid;
+  place-items: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-cockpit-fg);
+  cursor: pointer;
+}
+.pip__controls button:hover {
+  background: var(--color-cockpit-control-hover);
+}
+.pip__controls button[aria-pressed='true'] {
+  background: var(--color-cockpit-control);
+}
+.pip__grip {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  translate: -50% 0;
+  width: 2.5rem;
+  height: 0.3rem;
+  border-radius: var(--radius-full);
+  background: var(--color-cockpit-grip);
+}
+.pip__end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  background: var(--color-cockpit-panel-strong);
+  text-align: center;
+  font: var(--text-label);
+}
+:host {
+  display: block;
+  width: min(20rem, 100%);
+  margin-left: auto;
+}
+.pip {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-cockpit-panel);
+  color: var(--color-cockpit-fg);
+}
+.pip__title {
+  margin: 0;
+  min-width: 0;
+}
+.pip__progress {
+  width: 100%;
+  border: 0;
+  accent-color: var(--color-cockpit-fg);
+}
+.pip__end button {
+  min-height: 44px;
+}
