@@ -1,0 +1,82 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from '../fixtures/test';
+import { Screen } from '../pages/screen';
+import { RidePage } from '../pages/ride.page';
+import { RideSetupPage } from '../pages/ride-setup.page';
+import { FullMapDialog } from '../pages/full-map.dialog';
+import { PauseDialog } from '../pages/pause.dialog';
+import { EndRideDialog } from '../pages/end-ride.dialog';
+import { SummaryPage } from '../pages/summary.page';
+
+// L2-026 and L2-027. Explicit opt-in only.
+for (const [width, height] of [
+  [1194, 834],
+  [1280, 800],
+  [1024, 768],
+  [390, 844],
+  [834, 1194],
+]) {
+  test(
+    'screens and keyboard ride at ' + width + 'x' + height,
+    async ({ device, page, bluetooth }) => {
+      test.setTimeout(180000);
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await device.quinn();
+      const screen = new Screen(page);
+      async function check(state: string) {
+        await test.step(state, async () => {
+          expect.soft(await screen.layout(), state).toEqual([]);
+          const report = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+            .analyze();
+          expect
+            .soft(
+              report.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+              state,
+            )
+            .toEqual([]);
+        });
+      }
+      const setup = new RideSetupPage(page);
+      const route = '/routes/pyramid-30';
+      for (const path of [
+        '/riders',
+        '/',
+        route,
+        '/history',
+        '/playlist',
+        '/missing',
+        route + '/ride/scenery',
+        route + '/ride/look',
+        route + '/ride',
+      ]) {
+        await screen.open(path);
+        await check(path);
+      }
+      await bluetooth.offer();
+      await setup.connectBike();
+      await check('connected');
+      await setup.startRide.press('Enter');
+      const ride = new RidePage(page);
+      await expect(ride.mapDrawn).toBeVisible();
+      await check('ride');
+      await ride.map.press('Enter');
+      const map = new FullMapDialog(page);
+      await expect(map.close).toBeVisible();
+      await check('map');
+      await map.close.press('Enter');
+      await ride.pause.press('Enter');
+      const pause = new PauseDialog(page);
+      await expect(pause.resume).toBeFocused();
+      await check('pause');
+      await pause.endRide.press('Enter');
+      const end = new EndRideDialog(page);
+      await expect(end.keepRiding).toBeFocused();
+      await check('end');
+      await end.endRide.press('Enter');
+      await new SummaryPage(page).arrived();
+      await check('summary');
+    },
+  );
+}

@@ -219,3 +219,9 @@ saved list first so an empty list needs no warning.
 The build inlined a script for critical CSS. Turning off that optimisation permits only local
 scripts, while Angular still injects component styles. The guard accepts only the deliberate
 data URL policy violation in the probe. The player and playlist fixtures passed under CSP.
+
+## #70–72
+
+The behaviour harness disables 3D by default. Like the #61 frame test the heap walk
+overrides that flag and measures one document across repeated rides. The browser sweeps
+have been type checked only. Their results and any fixes remain open.

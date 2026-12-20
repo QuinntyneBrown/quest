@@ -3,7 +3,10 @@ export default defineConfig({
   testDir: './e2e',
   // The performance spec measures frame times for minutes at a time: it runs only when a
   // person asks, with QUEST_PERF=1 (AGENTS.md, Low-power rendering).
-  testIgnore: process.env['QUEST_PERF'] ? [] : ['**/perf/**'],
+  testIgnore: [
+    ...(!process.env['QUEST_PERF'] ? ['**/perf/**'] : []),
+    ...(!process.env['QUEST_SWEEPS'] ? ['**/sweeps/**'] : []),
+  ],
   use: {
     baseURL: 'http://localhost:4173',
     browserName: 'chromium',
