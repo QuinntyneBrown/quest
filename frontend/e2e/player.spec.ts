@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures/test';
 import { RidePage } from './pages/ride.page';
 import { RideSetupPage } from './pages/ride-setup.page';
+import { EndRideDialog } from './pages/end-ride.dialog';
 import { Player } from './pages/player';
 const videos = ['aaaaaaaaaaa', 'bbbbbbbbbbb'].map((id, i) => ({
   id,
@@ -33,6 +34,12 @@ test('@critical the ride plays videos in order and releases the player on leavin
   await player.button('Play again').click();
   await expect(player.title).toHaveText('Track 1');
   await page.goBack();
+  const end = new EndRideDialog(page);
+  await expect(end.keepRiding).toBeVisible();
+  await end.keepRiding.click();
+  await expect(new RidePage(page).pause).toBeVisible();
+  await page.goBack();
+  await end.endRide.click();
   await expect(player.frame).toHaveCount(0);
 });
 test('the rider can operate the player while the clock continues', async ({ page, bluetooth }) => {

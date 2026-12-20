@@ -1,3 +1,4 @@
+import type { RidePage } from '../pages/ride/ride';
 import type { Routes } from '@angular/router';
 import { RideFlow } from './ride-flow';
 
@@ -24,6 +25,7 @@ export const rideRoutes: Routes = [
       },
       {
         path: 'riding',
+        canDeactivate: [(ride: RidePage) => ride.canLeave()],
         title: 'Riding · Quest',
         loadComponent: () => import('../pages/ride/ride').then((m) => m.RidePage),
       },

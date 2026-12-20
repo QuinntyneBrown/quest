@@ -10,6 +10,7 @@ export interface OpenDialog<D> {
   /** A selector for the element that takes focus when the dialog opens. */
   readonly autoFocus: string;
   readonly data?: D;
+  readonly closeOnNavigation?: boolean;
 }
 
 /**
@@ -27,6 +28,7 @@ export async function openDialog<R, D = unknown>(
   return injector.get(Dialog).open<R, D>(component, {
     injector,
     ariaModal: true,
+    closeOnNavigation: options.closeOnNavigation ?? true,
     ariaLabelledBy: options.labelledBy,
     ariaDescribedBy: options.describedBy,
     autoFocus: options.autoFocus,

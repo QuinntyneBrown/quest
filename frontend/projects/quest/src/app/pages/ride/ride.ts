@@ -304,12 +304,28 @@ export class RidePage {
     void this.pause();
   }
 
+  /** Never leave a running engine behind setup when the browser goes Back. */
+  canLeave(): boolean {
+    switch (this.engine.state()) {
+      case 'running':
+        this.engine.pause();
+        void this.confirmEnd();
+        return false;
+      case 'paused':
+      case 'reconnecting':
+        return false;
+      default:
+        return true;
+    }
+  }
   /** Asks before ending the ride early; Keep riding takes the rider back to the ride. */
   private async confirmEnd(): Promise<void> {
     const question = await openDialog<boolean>(
       this.injector,
       () => import('../../dialogs/end-ride/end-ride').then((m) => m.EndRideDialog),
       {
+        // A cancelled Back restores the history position with a second popstate.
+        closeOnNavigation: false,
         labelledBy: 'end-ride-title',
         describedBy: 'end-ride-description',
         autoFocus: '#end-ride-keep',

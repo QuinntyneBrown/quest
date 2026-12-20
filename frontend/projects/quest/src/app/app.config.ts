@@ -3,7 +3,12 @@ import {
   provideZonelessChangeDetection,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
+import {
+  provideRouter,
+  withRouterConfig,
+  withComponentInputBinding,
+  withViewTransitions,
+} from '@angular/router';
 import { BLUETOOTH_SUPPORT, CLOCK, RIDER_STORE } from '@quest/api';
 import { NavigatorBluetoothSupport } from '@quest/domain/bluetooth/support';
 import { SystemClock } from '@quest/domain/clock';
@@ -16,6 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
+      withRouterConfig({ canceledNavigationResolution: 'computed' }),
       withComponentInputBinding(),
       // A cross-fade between pages; skipped outright when the rider asks for reduced motion.
       withViewTransitions({

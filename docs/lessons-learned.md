@@ -242,3 +242,10 @@ and build. No host was provisioned and the job has not run against Azure.
 Offline setup reached the route but the browser guard caught a 504 for looks.json.
 The first cache now includes it. The spec waits for cached scenery before disconnecting
 and proves navigation came from the worker and an early ride reached its summary.
+
+## Browser Back during a ride (L2-011)
+
+The #56 note was reproducible. Cancelling navigation with computed history restoration
+keeps the previous entry available after Keep riding. That restoration emits another
+popstate and closed the already-loaded CDK dialog on the second Back. The end question
+now stays open through that event. Both choices passed in one ride.

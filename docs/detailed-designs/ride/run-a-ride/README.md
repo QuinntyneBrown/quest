@@ -102,3 +102,10 @@ The engine is a state machine over `RideState`, ticking on the `Clock`, so unit 
 The clock starts at 0:00 with the first segment, stops and continues on pause and resume, and an early end is kept and marked (L2-011).
 
 ![Sequence diagram: start, pause, resume and end a ride](diagrams/sequence-life-cycle.png)
+
+## Leaving a running ride (L2-011 AC4)
+
+The riding route rejects navigation away during an active ride. Back while running
+pauses the clock and opens the existing End ride dialog. Keep riding resumes it.
+Confirmation follows the same resistance release, save and summary path as Pause.
+A paused or reconnecting ride already has a dialog and needs no second one.
