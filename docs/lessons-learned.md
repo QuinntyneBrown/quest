@@ -213,3 +213,9 @@ sending the end event. The #56 dynamic import kept the player out of the initial
 The clock held for ride setup also held screen updates. Releasing it as in #67 let the
 test observe both the player controls and elapsed ride time. The offline path reads the
 saved list first so an empty list needs no warning.
+
+## #69
+
+The build inlined a script for critical CSS. Turning off that optimisation permits only local
+scripts, while Angular still injects component styles. The guard accepts only the deliberate
+data URL policy violation in the probe. The player and playlist fixtures passed under CSP.

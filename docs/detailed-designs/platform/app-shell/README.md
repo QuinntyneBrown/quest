@@ -46,8 +46,8 @@ connect to
   Dialog focus trapping and live regions for notices. WCAG 2.2 AA is checked by the axe sweep in
   `e2e/`, which runs when a person asks (L2-027).
 - **CSP** — a `<meta http-equiv="Content-Security-Policy">` in `index.html`: `default-src 'self'`;
-  `script-src 'self'`; `style-src 'self'`; `img-src 'self' https://i.ytimg.com`;
-  `frame-src https://www.youtube-nocookie.com`; `connect-src 'self' https://www.youtube.com`
+  `script-src 'self'`; `style-src 'self' 'unsafe-inline'` for Angular component styles; `img-src 'self' https://i.ytimg.com`;
+  `frame-src https://www.youtube-nocookie.com`; `connect-src 'self' https://www.youtube.com/oembed`
   (oEmbed titles); `object-src 'none'`; `base-uri 'self'`. No other origin is allowed, so no ride
   data can leave (L2-029).
 - **Not-found page** — the wildcard route, with a way back to the routes: `NotFoundPage` in

@@ -37,6 +37,11 @@ export const test = base.extend<{
         // The browser logs a request that failed; one to YouTube fails when a spec means it to.
         const from = msg.location().url;
         const youtube = /^https:\/\/(www\.youtube\.com|i\.ytimg\.com)\//.test(from);
+        if (
+          msg.text().includes('data:text/plain,blocked') &&
+          msg.text().includes('Content Security Policy')
+        )
+          return;
         if (msg.type() === 'error' && !youtube) violations.push(msg.text());
       });
       await context.route('**/*', async (route) => {

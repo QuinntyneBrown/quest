@@ -59,3 +59,12 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #66 | Import a YouTube playlist | Append the videos in order | 2 | Manage the playlist | L2-022 | 100% |
 | #67 | Play the playlist | Load and release the player with the ride | 4 | Watch videos while riding | L2-023 | 100% |
 | #68 | Player controls | Move, hide and control playback and handle offline rides | 3 | Watch videos while riding | L2-023 | 100% |
+| #69 | Content security policy | See [issue](https://github.com/QuinntyneBrown/quest/issues/69) | 2 | Platform quality | L2-029 | 100% |
+| #70 | Form factors | See [issue](https://github.com/QuinntyneBrown/quest/issues/70) | 3 | Platform quality | L2-026 | 0% |
+| #71 | Accessibility | See [issue](https://github.com/QuinntyneBrown/quest/issues/71) | 3 | Platform quality | L2-027 | 0% |
+| #72 | Heap and budgets | See [issue](https://github.com/QuinntyneBrown/quest/issues/72) | 2 | Platform quality | L2-028 | 0% |
+| #73 | Static host configuration | See [issue](https://github.com/QuinntyneBrown/quest/issues/73) | 2 | Deploy Quest | L2-029 | 100% |
+| #74 | Host setup | See [issue](https://github.com/QuinntyneBrown/quest/issues/74) | 2 | Deploy Quest | Enabling work | 0% |
+| #75 | Deployment workflow | See [issue](https://github.com/QuinntyneBrown/quest/issues/75) | 2 | Deploy Quest | Enabling work | 0% |
+| #76 | Offline startup | See [issue](https://github.com/QuinntyneBrown/quest/issues/76) | 3 | Deploy Quest | L2-035 | 0% |
+| #77 | Release checklist | See [issue](https://github.com/QuinntyneBrown/quest/issues/77) | 1 | Deploy Quest | Enabling work | 0% |
