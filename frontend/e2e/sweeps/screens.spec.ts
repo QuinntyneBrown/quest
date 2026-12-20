@@ -93,9 +93,13 @@ for (const [width, height] of [
       await expect(setup.linkState).toContainText('Connected');
       await expect(connect.dialog).toBeHidden();
       await check('connected');
-      await setup.startRide.press('Enter');
+      await expect(setup.startRide).toBeEnabled();
+      await setup.startRide.focus();
+      await expect(setup.startRide).toBeFocused();
+      await page.keyboard.press('Enter');
       const ride = new RidePage(page);
       await expect(ride.mapDrawn).toBeVisible();
+      expect(await ride.labelsAboveReadings()).toBe(true);
       const player = new Player(page);
       await expect(player.frame).toBeVisible();
       await check('ride');

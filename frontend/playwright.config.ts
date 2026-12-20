@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
+  // Bound concurrent Chromium profiles while software 3D and IndexedDB share the machine.
+  workers: process.env['CI'] ? undefined : 3,
   // The performance spec measures frame times for minutes at a time: it runs only when a
   // person asks, with QUEST_PERF=1 (AGENTS.md, Low-power rendering).
   testIgnore: [

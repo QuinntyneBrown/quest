@@ -663,10 +663,16 @@ h2 { letter-spacing: var(--letter-spacing-tightest); }
 .ride-lap strong { font: var(--text-label); font-size: var(--font-size-lg); }
 .ride-lap small { font: var(--text-caption); color: var(--color-cockpit-muted); }
 .live-stats { display: flex; margin: 0; padding: var(--space-2) var(--space-2); }
-.live-stats div { display: flex; flex-direction: column-reverse; padding-inline: var(--space-3); border-left: 1px solid var(--color-cockpit-line); }
+.live-stats div { display: flex; flex-direction: column; padding-inline: var(--space-3); border-left: 1px solid var(--color-cockpit-line); }
 .live-stats div:first-child { border-left: 0; }
-.live-stats dt { font: var(--text-caption); color: var(--color-cockpit-muted); }
+.live-stats dt { font: var(--text-caption); font-weight: var(--font-weight-bold); color: var(--color-cockpit-muted); }
 .live-stats dd { margin: 0; font: var(--text-metric-sm); }
+@media (min-width: 64rem) and (min-height: 48rem) {
+  .live-stats { padding: var(--space-3); }
+  .live-stats div { padding-inline: var(--space-4); }
+  .live-stats dd { font-size: var(--font-size-3xl); }
+  .ride-clock__elapsed { font-size: var(--font-size-metric-md); }
+}
 .live-stats dd small { font: var(--text-caption); color: var(--color-cockpit-muted); margin-left: var(--space-0-5); }
 @media (max-width: 47.99rem) { .live-stats { order: 5; width: 100%; justify-content: space-between; } .ride-lap small { display: none; } }
 .ble { display: inline-flex; align-items: center; gap: var(--space-2); align-self: center; min-height: var(--target-min); padding: 0 var(--space-3); border-radius: var(--radius-full); font: var(--text-label); }

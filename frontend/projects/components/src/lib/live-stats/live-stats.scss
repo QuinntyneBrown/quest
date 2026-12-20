@@ -14,7 +14,7 @@
 }
 .live-stats__list div {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   padding-inline: var(--space-3);
   border-left: var(--border-width-hairline) solid var(--color-cockpit-line);
 }
@@ -23,6 +23,7 @@
 }
 dt {
   font: var(--text-caption);
+  font-weight: var(--font-weight-bold);
   color: var(--color-cockpit-muted);
 }
 dd {
@@ -39,5 +40,16 @@ small {
 @media (max-width: 47.99rem) {
   .live-stats__list {
     justify-content: space-between;
+  }
+}
+@media (min-width: 64rem) and (min-height: 48rem) {
+  :host {
+    padding: var(--space-3);
+  }
+  .live-stats__list div {
+    padding-inline: var(--space-4);
+  }
+  dd {
+    font-size: var(--font-size-3xl);
   }
 }

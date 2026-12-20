@@ -90,3 +90,6 @@ The four coefficients are named constants, so a later calibration changes one cl
 Each second the recorder estimates power once from the bike's cadence and resistance; the screen, the record and the work energy read that same value (L2-012 AC3).
 
 ![Sequence diagram: estimate power once and use it everywhere](diagrams/sequence-estimate.png)
+## Reading the cockpit
+
+Follow the [Magic Patterns ride](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=nTpEemryVJMtAYYe5fTEje). Power, Cadence and Output each read from label down to value and unit. On landscape tablets and desktops give the elapsed time and the three values larger type. Keep the phone row compact.

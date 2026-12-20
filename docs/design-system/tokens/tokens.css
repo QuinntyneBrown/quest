@@ -215,7 +215,7 @@
   --color-behind: var(--palette-amber-700);
 
   /* The cockpit: the ride screen is dark in both themes, over a bright 3D scene. */
-  --color-cockpit-panel: rgb(13 20 23 / 0.84);
+  --color-cockpit-panel: rgb(7 10 12 / 0.84);
   --color-cockpit-panel-strong: rgb(11 16 18 / 0.92);
   --color-cockpit-fg: var(--palette-white);
   --color-cockpit-muted: var(--palette-ink-100);

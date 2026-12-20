@@ -186,3 +186,6 @@ flowchart LR
   LocalAssets --> Road
   LocalAssets --> Water
 ```
+### Frame timing
+
+Measure consecutive animation frame timestamps. At the spec’s tenth of a millisecond precision, 16.7 ms is on time. Keep the 12.5 ms recovery threshold. Timing after rendering would include variable submission time.

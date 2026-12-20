@@ -279,3 +279,29 @@ The small silhouette hid disconnected joints. Following Ibiza, sample the fitted
 ## Scenery detail
 
 The cue obscured the first capture. Waiting for the cue to leave showed the whole cyclist. Sampling the same clear areas before and after confirmed that the sky and road gained detail. As in Ibiza, one mipmapped tile supplies several scales of variation. All six scenes rendered in headed Chromium.
+
+## Reading the ride display
+
+Power, Cadence and Output were ordered correctly for screen readers but their labels
+appeared below the values visually. Matching the visual and spoken order to Magic Patterns
+passed the five keyboard, layout and axe walks. Explicitly focus Start ride and check that
+it is enabled before sending Enter. Keep headed runs serial so they do not compete for focus.
+
+## Frame timing
+
+All six original frame walks met the timing target but ended at tier 3. A controlled
+60 Hz ride reproduced the loss of detail. Using repaint timestamps at the precision
+of L2-021 retained tier 0. Unit tests still show slower frames stepping down and sustained
+headroom restoring detail. The six-ride check with the new cyclist retained 11,592,496
+bytes after ride two and 12,953,616 after ride six, a 1.30 MiB increase.
+
+On 2026-12-20 all six five-minute Chromium WebGPU rides at 1194 × 834 with 4× CPU
+throttling finished at tier 0. Every median was 16.7 ms. The share within 33 ms was
+99.9% in Lakeside, Coast, Canyon, Forest and City and 100.0% in Alpine, rounded to one
+decimal. The earlier run finished at tier 3 in every scenery. Check both frame times
+and the final quality setting. Physical tablet endurance is still a person-run release check.
+
+The larger offline install exposed a race between service worker activation and cache
+population. Wait for the actual ride files before disconnecting. Three local workers
+limit competition for IndexedDB and software rendering. Allow time for both starts when
+testing the scene twice in one browser.

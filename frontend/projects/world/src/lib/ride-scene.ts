@@ -171,7 +171,7 @@ export class RideScene {
     fit();
     this.observer = new ResizeObserver(fit);
     this.observer.observe(canvas);
-    renderer.start(() => this.frame(scene, camera, path, rider));
+    renderer.start((time) => this.frame(scene, camera, path, rider, time));
   }
 
   private frame(
@@ -179,6 +179,7 @@ export class RideScene {
     camera: PerspectiveCamera,
     path: ScenePath,
     rider: RiderFigure | Awaited<ReturnType<typeof roadCyclist>> | null,
+    time: number,
   ): void {
     const distance = this.distance()();
     if (rider) {
@@ -213,14 +214,13 @@ export class RideScene {
     );
     camera.lookAt(ahead.x, ahead.y + LOOK_HEIGHT, ahead.z);
     this.renderer?.draw(scene, camera);
-    this.govern(scene, camera);
+    this.govern(scene, camera, time);
     if (this.drawn++ === 0) this.ready.set(true);
     if (this.drawn % PUBLISH_EVERY === 0) this.frames.set(this.drawn);
   }
 
   /** Tells the governor how long the frame took, and draws less if it says so. */
-  private govern(scene: Scene, camera: PerspectiveCamera): void {
-    const now = performance.now();
+  private govern(scene: Scene, camera: PerspectiveCamera, now: number): void {
     const tier = this.governor.frame(this.lastFrameAt ? now - this.lastFrameAt : 0);
     this.lastFrameAt = now;
     if (tier === this.quality()) return;

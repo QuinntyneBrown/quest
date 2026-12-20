@@ -18,3 +18,8 @@
   font: var(--text-caption);
   color: var(--color-cockpit-muted);
 }
+@media (min-width: 64rem) and (min-height: 48rem) {
+  .ride-clock__elapsed {
+    font-size: var(--font-size-metric-md);
+  }
+}

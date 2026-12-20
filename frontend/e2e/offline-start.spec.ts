@@ -13,23 +13,32 @@ test('@critical reopen Quest offline and save a ride on an unvisited route', asy
   bluetooth,
 }) => {
   await device.quinn();
-  await expect
-    .poll(() =>
-      page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())?.active),
-    )
-    .toBe(true);
+  // Activation precedes the first prefetch. Wait for every ride asset before disconnecting.
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
   await expect
-    .poll(() =>
-      page.evaluate(
-        async () =>
-          !!(await caches.match('/scenery/lakeside/path.json')) &&
-          !!(await caches.match('/looks.json')),
-      ),
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const required = [
+            '/looks.json',
+            '/riders/rider.glb',
+            ...['lakeside', 'alpine', 'forest', 'coast', 'canyon', 'city'].flatMap((id) =>
+              ['path.json', 'map.json', id + '.glb'].map((file) => '/scenery/' + id + '/' + file),
+            ),
+          ];
+          const stored = new Set<string>();
+          for (const name of await caches.keys()) {
+            for (const request of await (await caches.open(name)).keys()) {
+              stored.add(new URL(request.url).pathname);
+            }
+          }
+          return required.filter((path) => !stored.has(path));
+        }),
+      { timeout: 20000, message: 'Ride files still missing from the offline cache' },
     )
-    .toBe(true);
+    .toEqual([]);
   await context.setOffline(true);
   const setup = new RideSetupPage(page);
   const response = await setup.openFor('pyramid-30');

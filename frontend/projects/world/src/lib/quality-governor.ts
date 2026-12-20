@@ -44,7 +44,8 @@ export class QualityGovernor {
     const watched = this.windowMs;
     this.window = [];
     this.windowMs = 0;
-    if (median > FRAME_BUDGET_MS) {
+    // Chromium quantises frame timestamps. At 60 Hz two frames in three can read 16.7.
+    if (Math.round(median * 10) > Math.round(FRAME_BUDGET_MS * 10)) {
       this.steadyMs = 0;
       if (this.level < LOWEST_TIER) this.level++;
     } else if (median <= FRAME_BUDGET_MS * HEADROOM) {

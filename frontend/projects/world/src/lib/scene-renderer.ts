@@ -56,7 +56,7 @@ export class SceneRenderer {
   }
 
   /** Calls `frame` before each repaint, until `stop()`. */
-  start(frame: () => void): void {
+  start(frame: (timestamp: number) => void): void {
     void this.renderer.setAnimationLoop(frame);
   }
 

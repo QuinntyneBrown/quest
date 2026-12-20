@@ -17,7 +17,7 @@ device, date and evidence for each check. Leave failed or unrun items open.
       Run `npx playwright test perf --headed --workers=1`. For each five-minute
       ride check median frame time at most 16.7 ms and 99% at most 33 ms.
       Unset both variables. Also ride for an hour on the intended device.
-- [ ] Confirm the map design in [Quest](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=nTpEemryVJMtAYYe5fTEje).
+- [ ] Confirm the map design in [Quest](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=wiXmwBFdZpgZqBiqpP19Lx).
       Verify the [host settings](deployment.md) and commit deployed.
 
 ## Human-only smoke test on a tablet and an Echelon bike

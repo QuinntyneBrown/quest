@@ -80,3 +80,8 @@ describe('QUALITY_TIERS', () => {
     }
   });
 });
+it('keeps all detail on a 60 Hz display reporting tenths of a millisecond', () => {
+  const governor = new QualityGovernor();
+  for (let i = 0; i < 600; i++) governor.frame(i % 3 === 0 ? 16.6 : 16.7);
+  expect(governor.tier).toBe(0);
+});

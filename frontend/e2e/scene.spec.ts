@@ -83,6 +83,10 @@ test('leaving the ride takes the scene away, and it comes back for the next ride
   const setup = new RideSetupPage(page);
   await setup.openFor('pyramid-30');
   const ride = new RidePage(page);
+  // Two independent scene starts (up to 20 s each) and both full teardown journeys.
+  // Keep the software renderer at phone resolution for this lifecycle check.
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
   for (let visit = 0; visit < 2; visit++) {
     await startRide(bluetooth, setup);
     await expect(ride.sceneCanvas).toBeVisible({ timeout: 20_000 });

@@ -51,7 +51,9 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #58 | Rider figure | Draw the chosen look as a 3D rider whose cranks turn at the bike's cadence | 3 | Ride through 3D scenery | L2-019, L2-018 | 100% |
 | #59 | Sceneries: Alpine Pass and Coastal Cliffs | Build two more sceneries through the pipeline, with paths that climb and fall | 4 | Ride through 3D scenery | L2-008, L2-019 | 100% |
 | #60 | Sceneries: Canyon, Forest and City | Build the last three sceneries through the pipeline | 4 | Ride through 3D scenery | L2-008, L2-019 | 100% |
-| #61 | Quality governor and reduced motion | Step quality down before frames drop and back up with room; no camera sway under reduced motion | 3 | Ride through 3D scenery | L2-021, L2-020 | 90% |
+| #61 | Quality governor and reduced motion | Step quality down before frames drop and back up with room; no camera sway under reduced motion | 3 | Ride through 3D scenery | L2-021, L2-020 | 100% |
+| Rider | Road cyclist | Fit the local animated body and bike | 2 | Ride through 3D scenery | L2-018, L2-019 | 100% |
+| Light | Scenery detail | Light the road, sky, water and surroundings | 3 | Ride through 3D scenery | L2-019, L2-021 | 100% |
 | #62 | Draw the ride map in the mocks | Draw the picture-in-picture map and the full map dialog in every form factor | 2 | Follow the ride map | L2-033, L2-034 | 80% |
 | #63 | Picture-in-picture map | Show a small map with the loop, the part ridden this lap and the rider, drawn from a cached layer | 3 | Follow the ride map | L2-033 | 100% |
 | #64 | Full map dialog | Open the whole loop over the ride, with the part ridden, the rider, the lap and the place | 2 | Follow the ride map | L2-034 | 100% |
@@ -68,5 +70,3 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #75 | Deployment workflow | See [issue](https://github.com/QuinntyneBrown/quest/issues/75) | 2 | Deploy Quest | Enabling work | 90% |
 | #76 | Offline startup | See [issue](https://github.com/QuinntyneBrown/quest/issues/76) | 3 | Deploy Quest | L2-035 | 100% |
 | #77 | Release checklist | See [issue](https://github.com/QuinntyneBrown/quest/issues/77) | 1 | Deploy Quest | Enabling work | 100% |
-| Rider | Road cyclist | Fit the local animated body and bike | 2 | Ride through 3D scenery | L2-018, L2-019 | 100% |
-| Light | Scenery detail | Light the road, sky, water and surroundings | 3 | Ride through 3D scenery | L2-019, L2-021 | 100% |

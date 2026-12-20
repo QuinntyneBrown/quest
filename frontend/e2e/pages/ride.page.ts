@@ -178,6 +178,19 @@ export class RidePage {
       .filter({ has: this.page.getByText(name, { exact: true }) })
       .locator('dd');
   }
+  async labelsAboveReadings() {
+    return this.page
+      .locator('.live-stats div')
+      .evaluateAll(
+        (stats) =>
+          stats.length === 3 &&
+          stats.every(
+            (stat) =>
+              stat.querySelector('dt')!.getBoundingClientRect().bottom <=
+              stat.querySelector('dd')!.getBoundingClientRect().top,
+          ),
+      );
+  }
   private get intensityPanel() {
     return this.page.getByRole('region', { name: 'Intensity' });
   }
