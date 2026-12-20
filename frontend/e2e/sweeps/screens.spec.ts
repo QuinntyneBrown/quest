@@ -1,5 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '../fixtures/test';
+import { RidersPage } from '../pages/riders.page';
+import { AddRiderDialog } from '../pages/add-rider.dialog';
+import { ConnectBikeDialog } from '../pages/connect-bike.dialog';
+import { ReconnectDialog } from '../pages/reconnect.dialog';
+import { PlaylistPage } from '../pages/playlist.page';
+import { Player } from '../pages/player';
 import { Screen } from '../pages/screen';
 import { RidePage } from '../pages/ride.page';
 import { RideSetupPage } from '../pages/ride-setup.page';
@@ -18,11 +24,22 @@ for (const [width, height] of [
 ]) {
   test(
     'screens and keyboard ride at ' + width + 'x' + height,
-    async ({ device, page, bluetooth }) => {
+    async ({ device, page, bluetooth, youtube }) => {
       test.setTimeout(180000);
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await device.quinn();
+      await device.addRides(
+        [1, 2].map((day) => ({
+          rider: 1,
+          routeId: 'pyramid-30',
+          startedAt: new Date(2026, 1, day).getTime(),
+          duration: 1800,
+          outputKj: 100 + day,
+          workEnergyKj: 80 + day,
+        })),
+      );
+      youtube.has('aaaaaaaaaaa', 'First video', 'Quest');
       const screen = new Screen(page);
       async function check(state: string) {
         await test.step(state, async () => {
@@ -53,14 +70,45 @@ for (const [width, height] of [
       ]) {
         await screen.open(path);
         await check(path);
+        if (path === '/riders') {
+          await new RidersPage(page).addRider.click();
+          const dialog = new AddRiderDialog(page);
+          await expect(dialog.name).toBeFocused();
+          await check('add rider');
+          await dialog.cancel.click();
+        }
+        if (path === '/playlist') {
+          const playlist = new PlaylistPage(page);
+          await playlist.addAddress('https://youtu.be/aaaaaaaaaaa');
+          await expect(playlist.titles).toHaveText(['First video']);
+          await check('playlist with video');
+        }
       }
       await bluetooth.offer();
-      await setup.connectBike();
+      await setup.connect.click();
+      const connect = new ConnectBikeDialog(page);
+      await expect(connect.connect).toBeVisible();
+      await check('pair');
+      await connect.connect.press('Enter');
+      await expect(setup.linkState).toContainText('Connected');
+      await expect(connect.dialog).toBeHidden();
       await check('connected');
       await setup.startRide.press('Enter');
       const ride = new RidePage(page);
       await expect(ride.mapDrawn).toBeVisible();
+      const player = new Player(page);
+      await expect(player.frame).toBeVisible();
       await check('ride');
+      await player.button('Move player').press('Enter');
+      await check('player moved');
+      await player.button('Hide player').press('Enter');
+      await check('player hidden');
+      await bluetooth.disconnect();
+      const reconnect = new ReconnectDialog(page);
+      await expect(reconnect.dialog).toBeVisible();
+      await check('reconnect');
+      await bluetooth.reconnect();
+      await expect(reconnect.dialog).toBeHidden({ timeout: 15000 });
       await ride.map.press('Enter');
       const map = new FullMapDialog(page);
       await expect(map.close).toBeVisible();

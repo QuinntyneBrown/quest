@@ -96,3 +96,6 @@ The engine receives the scenery but hands it to the renderer only, which is why 
 The rider picks a scenery; the choice is kept for that rider and used by the next ride (L2-007 AC1, AC3). The engine never reads it (L2-007 AC2).
 
 ![Sequence diagram: choose a scenery for the next ride](diagrams/sequence-choose.png)
+
+The choice status and Done follow the cards in document flow. A pinned bar covered
+the centre of the last row at tablet sizes, preventing a direct tap (L2-026).

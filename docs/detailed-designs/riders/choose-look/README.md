@@ -85,3 +85,6 @@ A rider references a look by ID; nothing in the ride's rules references either.
 Each look has a text name; the choice is kept for the rider and shown on the next ride, and no ride rule reads it (L2-018).
 
 ![Sequence diagram: choose a look](diagrams/sequence-choose.png)
+
+The choice status and Done follow the cards in document flow. A pinned bar covered
+the centre of the last row at tablet sizes, preventing a direct tap (L2-026).

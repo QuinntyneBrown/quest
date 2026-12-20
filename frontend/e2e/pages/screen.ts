@@ -9,7 +9,16 @@ export class Screen {
     });
   }
   async layout() {
-    return this.page.evaluate(() => {
+    return this.page.evaluate(async () => {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      await Promise.allSettled(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+          .map((a) => a.finished),
+      );
       const errors: string[] = [];
       if (document.documentElement.scrollWidth > innerWidth) errors.push('sideways scroll');
       const scope = document.querySelector('[role=dialog]') ?? document;
@@ -26,7 +35,9 @@ export class Screen {
         if (box.left < 0 || box.right > innerWidth) errors.push(name + ' clipped');
         const x = box.left + box.width / 2,
           y = box.top + box.height / 2;
-        if (y >= 0 && y < innerHeight && !control.contains(document.elementFromPoint(x, y)))
+        const hit = document.elementFromPoint(x, y);
+        const label = hit?.closest('label');
+        if (y >= 0 && y < innerHeight && !control.contains(hit) && label?.control !== control)
           errors.push(name + ' covered');
       }
       return errors;

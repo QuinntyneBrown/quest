@@ -262,3 +262,14 @@ The grip test caught a viewport change caused by focusing controls in the larger
 Document coordinates test where the player lands even when the page scrolls. Pointer
 capture keeps release over a cross-origin frame attached to the grip. Both drag and
 keyboard activation passed.
+
+## #70–72 verification
+
+The approved sweep found an undersized Edit link and intensity slider, and a sticky
+bar covering radio cards on tablets. Both hit areas now use the 44 px target token
+and Done flows after the cards. Wait for finite animations before measuring, and
+include the clickable label of a radio. The screen walk passed axe, keyboard and
+layout checks at 390 × 844, 834 × 1194, 1024 × 768, 1194 × 834 and 1280 × 800.
+Headed Chromium retained 10,956,728 bytes after ride two and 12,146,136 after ride
+six. The 1.13 MiB increase passed the local 5 MiB limit. These automated checks
+do not replace screen reader review or a long ride on the intended device.

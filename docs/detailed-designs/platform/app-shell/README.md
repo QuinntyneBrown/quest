@@ -145,3 +145,6 @@ sequenceDiagram
   Cache-->>Quest: Start ride
   Quest->>IndexedDB: Save summary
 ```
+
+The link-action target uses the 44 px minimum in both dimensions. Short actions
+such as Edit keep the same centered label within the larger hit area (L2-026).

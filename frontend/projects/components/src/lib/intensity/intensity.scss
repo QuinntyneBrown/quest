@@ -149,7 +149,7 @@
     font-size: var(--font-size-metric-sm);
   }
   .thermo__tube {
-    width: 2.5rem;
+    width: var(--target-min);
     min-height: 7rem;
   }
 }

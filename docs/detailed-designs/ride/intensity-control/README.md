@@ -93,3 +93,6 @@ The factor is a static pure function; the state owns the change log that the rec
 Raising the control from 5 to 7 on a work target of 20 sends 24 within 1 second and logs the change; recovery keeps the route's value, and level 10 does not move further (L2-024, L2-025 AC2).
 
 ![Sequence diagram: raise the intensity during a work segment](diagrams/sequence-raise.png)
+
+The portrait slider is at least 44 CSS pixels wide, matching its two step buttons
+and the shared target minimum (L2-026). The whole tube accepts a drag.

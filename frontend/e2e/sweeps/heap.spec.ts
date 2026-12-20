@@ -39,6 +39,7 @@ test('leaving six rides releases the scene and player', async ({
       await session.send('HeapProfiler.collectGarbage');
       heap.push((await session.send('Runtime.getHeapUsage')).usedSize);
     }
+    console.log('Retained bytes after each ride', heap);
     expect(heap[5] - heap[1], JSON.stringify(heap)).toBeLessThan(5 * 1024 * 1024);
   } finally {
     await session.detach();
