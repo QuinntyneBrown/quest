@@ -236,3 +236,9 @@ would have broken direct links to ride setup because that folder also contains r
 
 The deployment job uses the existing build artifact, saving another clean install
 and build. No host was provisioned and the job has not run against Azure.
+
+## #76
+
+Offline setup reached the route but the browser guard caught a 504 for looks.json.
+The first cache now includes it. The spec waits for cached scenery before disconnecting
+and proves navigation came from the worker and an early ride reached its summary.

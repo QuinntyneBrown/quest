@@ -125,3 +125,23 @@ A navigation to a client route returns index.html with security headers.
 A missing asset returns 404. The build contains staticwebapp.config.json.
 The deploy job depends on all three checks and stays disabled until the
 host variables are present. See [deployment](../../../deployment.md).
+
+## Offline startup (L2-035)
+
+The production build emits the Angular service worker, its hashed resource manifest
+and the standalone app manifest. After bootstrap the browser registers the worker.
+Initialization prefetches the complete riding set including all six local sceneries.
+Scripts are cached as bytes and evaluated only on demand. No third-party response
+or IndexedDB data enters the cache. Registration failure leaves the online app usable.
+Eviction requires another online visit.
+
+```mermaid
+sequenceDiagram
+  Rider->>Quest: Open online
+  Quest->>Worker: Register and initialize
+  Worker->>Cache: Store versioned local assets
+  Rider->>Worker: Open setup offline
+  Worker->>Cache: Read shell and lazy dependencies
+  Cache-->>Quest: Start ride
+  Quest->>IndexedDB: Save summary
+```

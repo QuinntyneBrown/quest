@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "Quest",
+  "short_name": "Quest",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0b1012",
+  "background_color": "#0b1012",
+  "icons": [{ "src": "/icons/quest.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

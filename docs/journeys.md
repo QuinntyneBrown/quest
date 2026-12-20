@@ -23,4 +23,4 @@
 | Manage the playlist | Add, remove and reorder YouTube videos for your rides | 6 | 100% |
 | Watch videos while riding | Play the playlist in a picture-in-picture player during the ride | 7 | 100% |
 | Platform quality | Privacy, form factors, accessibility and memory | 10 | 60% |
-| Deploy Quest | Static host, workflow, offline launch and release | 10 | 48% |
+| Deploy Quest | Static host, workflow, offline launch and release | 10 | 78% |
