@@ -97,6 +97,14 @@ jobs:
         run: npm run build
         working-directory: frontend
 
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.QUEST_STATIC_WEB_APP != ''
+        with:
+          name: quest-browser
+          path: frontend/dist/quest/browser/
+          if-no-files-found: error
+          retention-days: 1
+
   acceptance:
     name: Critical acceptance paths
     needs: workspace
@@ -139,3 +147,46 @@ jobs:
           name: playwright-traces
           path: frontend/test-results/
           retention-days: 7
+
+  deploy:
+    needs: [lint, build, acceptance]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      vars.QUEST_STATIC_WEB_APP != '' && vars.QUEST_RESOURCE_GROUP != '' &&
+      vars.AZURE_CLIENT_ID != '' && vars.AZURE_TENANT_ID != '' && vars.AZURE_SUBSCRIPTION_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: quest-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: quest-browser
+          path: frontend/dist/quest/browser
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - id: token
+        name: Read the deployment token
+        env:
+          STATIC_WEB_APP: ${{ vars.QUEST_STATIC_WEB_APP }}
+          RESOURCE_GROUP: ${{ vars.QUEST_RESOURCE_GROUP }}
+        run: |
+          token=$(az staticwebapp secrets list --name "$STATIC_WEB_APP" --resource-group "$RESOURCE_GROUP" --query properties.apiKey -o tsv)
+          echo "::add-mask::$token"
+          echo "value=$token" >> "$GITHUB_OUTPUT"
+      - name: Upload the build to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.token.outputs.value }}
+          action: upload
+          app_location: frontend/dist/quest/browser
+          output_location: ''
+          skip_app_build: true
+          skip_api_build: true

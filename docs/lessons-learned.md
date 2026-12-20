@@ -231,3 +231,8 @@ have been type checked only. Their results and any fixes remain open.
 The previous proxy returned HTML for a missing JSON file and had no security headers.
 The test server now reads the build's headers, routes and fallback. Excluding /routes/*
 would have broken direct links to ride setup because that folder also contains route data.
+
+## #74–75
+
+The deployment job uses the existing build artifact, saving another clean install
+and build. No host was provisioned and the job has not run against Azure.
