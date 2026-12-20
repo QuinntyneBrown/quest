@@ -180,3 +180,12 @@
     transition: none;
   }
 }
+@media (min-width: 64rem) {
+  .cockpit__bottom {
+    position: static;
+    flex-wrap: nowrap;
+  }
+  .cockpit__resistance {
+    min-width: 16rem;
+  }
+}

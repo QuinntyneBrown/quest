@@ -193,7 +193,11 @@ export class RidePage {
       if (!rider) return;
       try {
         const videos = await store.list(rider.id);
-        if (life.destroyed || !videos.length || !navigator.onLine) return;
+        if (life.destroyed || !videos.length) return;
+        if (!navigator.onLine) {
+          this.notice.set('Videos need a network. Your ride goes on.');
+          return;
+        }
         const { PipPlayer } = await import('@quest/video');
         if (!life.destroyed)
           this.playerHost()?.createComponent(PipPlayer).setInput('videos', videos);

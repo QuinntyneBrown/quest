@@ -6,6 +6,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { PLAYLIST_STORE, RIDER_STORE } from '@quest/api';
+import { IndexedDbPlaylistStore } from '@quest/domain/playlist';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BIKE_LINK, BLUETOOTH_SUPPORT, RIDE_ENGINE } from '@quest/api';
 import { BikeStatus } from '@quest/components/bike-status';
@@ -24,11 +26,32 @@ import { NextRide } from '../../ride/next-ride';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [BikeStatus, Btn, Icon, LinkAction, Panel, RiderFigure, RouteProfile, RouterLink],
+  providers: [{ provide: PLAYLIST_STORE, useClass: IndexedDbPlaylistStore }],
   selector: 'qs-ride-setup-page',
   styleUrl: './ride-setup.scss',
   templateUrl: './ride-setup.html',
 })
 export class RideSetupPage {
+  protected readonly playlistNote = signal('');
+  constructor() {
+    const rider = inject(RIDER_STORE).current();
+    const store = inject(PLAYLIST_STORE);
+    if (rider)
+      void store.list(rider.id).then(
+        (videos) =>
+          this.playlistNote.set(
+            !videos.length
+              ? 'No videos. Add some to watch while you ride.'
+              : !navigator.onLine
+                ? 'Videos need a network. Your ride goes on.'
+                : videos.length +
+                  (videos.length === 1 ? ' video' : ' videos') +
+                  ' · ' +
+                  (videos[0].title ?? videos[0].id),
+          ),
+        () => this.playlistNote.set('Your playlist couldn’t be loaded.'),
+      );
+  }
   private readonly injector = inject(Injector);
   private readonly nextRide = inject(NextRide);
   private readonly engine = inject(RIDE_ENGINE);

@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures/test';
+import { RidePage } from './pages/ride.page';
 import { RideSetupPage } from './pages/ride-setup.page';
 import { Player } from './pages/player';
 const videos = ['aaaaaaaaaaa', 'bbbbbbbbbbb'].map((id, i) => ({
@@ -33,4 +34,45 @@ test('@critical the ride plays videos in order and releases the player on leavin
   await expect(player.title).toHaveText('Track 1');
   await page.goBack();
   await expect(player.frame).toHaveCount(0);
+});
+test('the rider can operate the player while the clock continues', async ({ page, bluetooth }) => {
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await bluetooth.offer();
+  await setup.startRideOnBike();
+  await page.clock.resume();
+  const player = new Player(page),
+    ride = new RidePage(page);
+  const before = await ride.clock.innerText();
+  await player.button('Pause video').press('Enter');
+  await player.button('Play video').click();
+  await player.button('Next video').click();
+  await expect(player.title).toHaveText('Track 2');
+  await player.button('Previous video').click();
+  await player.button('Mute video').click();
+  await player.button('Unmute video').click();
+  await player.button('Larger player').click();
+  await player.button('Smaller player').click();
+  const bottom = await player.frame.boundingBox();
+  await player.button('Move player').click();
+  await expect.poll(async () => (await player.frame.boundingBox())?.y).toBeLessThan(bottom!.y);
+  await player.button('Hide player').click();
+  await expect(player.frame).toBeHidden();
+  await player.button('Video').press('Enter');
+  await expect(player.frame).toBeVisible();
+  await expect(ride.clock).not.toHaveText(before);
+});
+test('offline rides explain the missing player without requesting an embed', async ({
+  page,
+  bluetooth,
+  youtube,
+}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'onLine', { value: false }));
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await bluetooth.offer();
+  await setup.startRideOnBike();
+  await page.clock.resume();
+  await expect(new Player(page).offline).toBeVisible();
+  expect(youtube.embeds).toEqual([]);
 });

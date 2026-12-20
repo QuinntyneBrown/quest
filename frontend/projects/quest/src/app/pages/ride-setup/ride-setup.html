@@ -89,6 +89,12 @@
         </button>
       }
     </qs-panel>
+    <qs-panel label="Playlist" labelId="setup-playlist">
+      <a slot="action" qs-link-action routerLink="/playlist"
+        >Edit<span class="visually-hidden"> playlist</span></a
+      >
+      <p class="setup__text">{{ playlistNote() }}</p>
+    </qs-panel>
     <div class="start">
       <button
         qs-btn

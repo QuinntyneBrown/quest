@@ -7,6 +7,9 @@ import {
   signal,
   computed,
   effect,
+  afterNextRender,
+  Injector,
+  inject,
 } from '@angular/core';
 import type { PlaylistVideo } from '@quest/api';
 import { embed } from '../embed';
@@ -14,6 +17,11 @@ import { embed } from '../embed';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'qs-pip-player',
+  host: {
+    '[class.pip-corner-top]': 'moved()',
+    '[class.pip--large]': 'large()',
+    '[class.pip--hidden]': 'hidden()',
+  },
   styleUrl: './pip-player.scss',
   templateUrl: './pip-player.html',
 })
@@ -27,6 +35,22 @@ export class PipPlayer {
   protected readonly progress = signal(0);
   private player?: ReturnType<typeof embed>;
 
+  protected readonly moved = signal(false);
+  protected readonly large = signal(false);
+  protected readonly hidden = signal(false);
+  protected readonly muted = signal(false);
+  protected toggle() {
+    this.player?.command(this.playing() ? 'pauseVideo' : 'playVideo');
+  }
+  protected mute() {
+    this.muted.update((value) => !value);
+    this.player?.command(this.muted() ? 'mute' : 'unMute');
+  }
+  private readonly injector = inject(Injector);
+  protected reveal(hidden: boolean, focus: HTMLButtonElement) {
+    this.hidden.set(hidden);
+    afterNextRender(() => focus.focus(), { injector: this.injector });
+  }
   constructor() {
     effect((cleanup) => {
       const video = this.current();
@@ -40,6 +64,7 @@ export class PipPlayer {
         (event, info) => {
           if (event === 'onReady') {
             player.command('addEventListener', 'onStateChange');
+            if (this.muted()) player.command('mute');
             player.command('playVideo');
           }
           if (event === 'onStateChange') {

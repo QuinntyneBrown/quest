@@ -207,3 +207,9 @@ the ordered batch in one write. Live YouTube still needs checking.
 
 The ride setup fixture freezes time. Resume it for postMessage and wait for playVideo before
 sending the end event. The #56 dynamic import kept the player out of the initial load.
+
+## #68
+
+The clock held for ride setup also held screen updates. Releasing it as in #67 let the
+test observe both the player controls and elapsed ride time. The offline path reads the
+saved list first so an empty list needs no warning.

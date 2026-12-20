@@ -87,3 +87,68 @@
 .pip__end button {
   min-height: 44px;
 }
+
+[hidden] {
+  display: none !important;
+}
+.pip {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pip__controls {
+  flex-wrap: wrap;
+}
+.pip__controls svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pip__controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pip-chip {
+  color: var(--color-cockpit-fg);
+  background: var(--color-cockpit-panel);
+  border: 0;
+  min-height: 44px;
+  min-width: 5rem;
+  border-radius: var(--radius-full);
+  font: var(--text-label);
+}
+:host {
+  order: 2;
+}
+:host(.pip--large) {
+  width: min(28rem, 100%);
+}
+:host(.pip--hidden) {
+  width: auto;
+}
+:host(.pip-corner-top) {
+  order: -1;
+  margin-left: auto;
+  margin-right: 0;
+}
+@media (min-width: 64rem) {
+  :host {
+    flex-shrink: 1;
+  }
+  :host(.pip-corner-top) {
+    position: absolute;
+    right: 8rem;
+    top: 7.5rem;
+    max-width: calc(100% - 35rem);
+  }
+  :host(.pip--large) {
+    max-width: calc(100% - 32rem);
+  }
+}
+@media (max-width: 63.99rem) {
+  :host(.pip-corner-top) {
+    margin-right: 100%;
+  }
+}
