@@ -18,8 +18,7 @@ export default defineConfig({
   },
   webServer: {
     command:
-      (process.env['QUEST_PREBUILT'] ? '' : 'npm run build && ') +
-      'http-server dist/quest/browser -a localhost -p 4173 -c-1 -P http://localhost:4173?',
+      (process.env['QUEST_PREBUILT'] ? '' : 'npm run build && ') + 'node tools/verify/serve.mjs',
     url: 'http://localhost:4173',
     timeout: 120000,
   },

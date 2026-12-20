@@ -225,3 +225,9 @@ data URL policy violation in the probe. The player and playlist fixtures passed 
 The behaviour harness disables 3D by default. Like the #61 frame test the heap walk
 overrides that flag and measures one document across repeated rides. The browser sweeps
 have been type checked only. Their results and any fixes remain open.
+
+## #73
+
+The previous proxy returned HTML for a missing JSON file and had no security headers.
+The test server now reads the build's headers, routes and fallback. Excluding /routes/*
+would have broken direct links to ride setup because that folder also contains route data.

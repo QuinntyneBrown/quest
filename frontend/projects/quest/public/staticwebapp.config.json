@@ -1,0 +1,29 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/fonts/*",
+      "/scenery/*",
+      "/icons/*",
+      "/*.{js,css,json,webmanifest,svg,png,jpg,webp,ico,woff2,glb,wasm,map,txt}"
+    ]
+  },
+  "routes": [
+    { "route": "/ngsw-worker.js", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/safety-worker.js", "headers": { "Cache-Control": "no-cache" } },
+    { "route": "/worker-basic.min.js", "headers": { "Cache-Control": "no-cache" } },
+    {
+      "route": "/*.{js,css}",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" }
+    }
+  ],
+  "globalHeaders": {
+    "Cache-Control": "no-cache",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://www.youtube.com/oembed; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY"
+  },
+  "mimeTypes": { ".glb": "model/gltf-binary", ".webmanifest": "application/manifest+json" }
+}

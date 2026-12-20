@@ -118,3 +118,10 @@ The ride flow is one lazy route with its own providers, so leaving it releases t
 The first screen loads within the budget; each later screen loads on navigation, the 3D and video libraries only on the ride page, under a CSP that allows YouTube alone (L2-028, L2-029 AC2, L2-020).
 
 ![Sequence diagram: open quest and reach the ride](diagrams/sequence-open.png)
+
+## Static hosting (ADR 0007)
+
+A navigation to a client route returns index.html with security headers.
+A missing asset returns 404. The build contains staticwebapp.config.json.
+The deploy job depends on all three checks and stays disabled until the
+host variables are present. See [deployment](../../../deployment.md).
