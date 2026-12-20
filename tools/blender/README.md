@@ -75,3 +75,6 @@ Not done here, and worth doing as sceneries grow:
   `pack_glb.py` and `meshopt_glb.mjs` cut a file like it to about a third.
 - **No chunks.** The whole scenery is drawn every frame. A larger one should be cut into pieces
   the app draws only near the camera.
+## Road rider
+
+The bundled riders/rider.glb comes from QuinntyneBrown/ride-one at 5831b83fb0eaafa9694fdb7f58c409cb49da20dc (frontend/projects/ride/public/riders, tools/blender/rider.py). Keep its rig, clip timing, vertex markers and kit UVs together.

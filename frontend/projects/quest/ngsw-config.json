@@ -9,6 +9,7 @@
         "files": [
           "/index.html",
           "/looks.json",
+          "/riders/rider.glb",
           "/manifest.webmanifest",
           "/icons/**",
           "/*.css",

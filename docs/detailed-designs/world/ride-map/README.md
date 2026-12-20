@@ -125,3 +125,6 @@ The street map is cached once; each frame crops and turns it around the rider an
 Activating the inset opens the full map over the ride, which goes on underneath; Escape, a backdrop tap or Close returns focus to the inset (L2-034).
 
 ![Sequence diagram: open and close the full map](diagrams/sequence-full-map.png)
+
+The [unpublished Magic Patterns design](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=wiXmwBFdZpgZqBiqpP19Lx)
+uses the actual Lakeside loop and shoreline. Activate the small map to review the full map.

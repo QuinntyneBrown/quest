@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { type Fog, PerspectiveCamera, type Scene } from 'three/webgpu';
 import type { DrawBackend } from '../support/draw-backend';
+import { roadCyclist } from './road-cyclist';
 import { cameraSway } from './camera-sway';
 import { Disposables } from './disposables';
 import { QUALITY_TIERS, QualityGovernor } from './quality-governor';
@@ -22,10 +23,10 @@ import { loadScenery } from './scenery-loader';
 import { buildTestScenery } from './test-scenery';
 
 /** The camera rides this far behind the rider's place and this high, looking this far ahead. */
-const CAMERA_BEHIND = 5.2;
-const CAMERA_HEIGHT = 2.1;
+const CAMERA_BEHIND = 4.5;
+const CAMERA_HEIGHT = 1.8;
 const LOOK_AHEAD = 14;
-const LOOK_HEIGHT = 1.1;
+const LOOK_HEIGHT = 0.35;
 /** The count of frames drawn is published once in this many, not on every frame. */
 const PUBLISH_EVERY = 30;
 
@@ -44,6 +45,7 @@ const PUBLISH_EVERY = 30;
     '[attr.data-frames]': 'frames()',
     '[attr.data-scenery]': 'showing()',
     '[attr.data-rider]': 'riding()',
+    '[attr.data-figure]': 'figure()',
     '[attr.data-sway]': "still() ? 'off' : 'on'",
     '[attr.data-quality]': 'quality()',
   },
@@ -89,6 +91,7 @@ export class RideScene {
   /** What is being drawn: a scenery's ID, or `test` for the stand-in; `null` until it is. */
   protected readonly showing = signal<string | null>(null);
   /** The look the rider is drawn with, by its ID; `null` while no rider is drawn. */
+  protected readonly figure = signal<'simple' | 'fitted' | null>(null);
   protected readonly riding = signal<string | null>(null);
   /** Whether the camera is held still, for a rider who asked for less motion. */
   protected readonly still = signal(this.lessMotion?.matches ?? false);
@@ -139,7 +142,20 @@ export class RideScene {
     this.showing.set(chosen?.assets ? chosen.id : 'test');
     const { scene, path } = scenery;
     const look = this.look();
-    const rider = look ? new RiderFigure(look, this.disposables) : null;
+    let rider: RiderFigure | Awaited<ReturnType<typeof roadCyclist>> | null = null;
+    if (look) {
+      try {
+        rider = await roadCyclist(look, this.disposables);
+        this.figure.set('fitted');
+      } catch {
+        rider = new RiderFigure(look, this.disposables);
+        this.figure.set('simple');
+      }
+      if (this.destroyed) {
+        this.disposables.disposeAll();
+        return;
+      }
+    }
     if (rider) scene.add(rider.group);
     this.riding.set(look?.id ?? null);
     const camera = new PerspectiveCamera(58, 1, 0.5, scenery.far);
@@ -162,14 +178,28 @@ export class RideScene {
     scene: Scene,
     camera: PerspectiveCamera,
     path: ScenePath,
-    rider: RiderFigure | null,
+    rider: RiderFigure | Awaited<ReturnType<typeof roadCyclist>> | null,
   ): void {
     const distance = this.distance()();
     if (rider) {
       const at = path.pose(distance);
       rider.group.position.set(at.x, at.y, at.z);
-      rider.group.rotation.y = at.heading;
-      rider.turn(this.crank()());
+      const before = path.pose(distance - 0.5),
+        after = path.pose(distance + 0.5);
+      const heading = Math.atan2(after.x - before.x, after.z - before.z);
+      const grade = Math.atan2(
+        after.y - before.y,
+        Math.hypot(after.x - before.x, after.z - before.z),
+      );
+      const bend = Math.sin(path.pose(distance + 3).heading - heading);
+      const fitted = this.figure() === 'fitted';
+      rider.group.rotation.set(
+        fitted ? grade : -grade,
+        heading + (fitted ? Math.PI : 0),
+        this.still() ? 0 : Math.max(-0.14, Math.min(0.14, bend)) * (fitted ? 1 : -1),
+        'YXZ',
+      );
+      rider.turn(this.crank()(), this.still());
     }
     const eye = path.pose(distance - CAMERA_BEHIND);
     const ahead = path.pose(distance + LOOK_AHEAD);

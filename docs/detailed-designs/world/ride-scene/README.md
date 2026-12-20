@@ -162,3 +162,27 @@ The ride page defers the scene; each frame advances the rider along the looping 
 Leaving the ride screen cancels the loop and the load and disposes every GPU resource, which keeps the heap stable across repeated visits (L2-019 AC3).
 
 ![Sequence diagram: leave the ride and release the scene](diagrams/sequence-dispose.png)
+
+## Road cyclist and lighting (ADR 0009, L2-019 AC4–5)
+
+Use the existing ride mocks and the [Magic Patterns map review](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=wiXmwBFdZpgZqBiqpP19Lx).
+The chase camera frames the rider between the left readouts and right intensity
+panel. The road bike is fitted to the Blender contact points. The lead crank
+runs opposite the bake and drives the arms, shoulders, legs and shoes in phase.
+A short path sample supplies grade and banking. Reduced motion removes the extra rock.
+A failed body load keeps the articulated fallback, without interrupting the clock.
+
+Use a world-space detail tile for the road, sky and water. Keep small detail near
+the rider and lower contrast in the distance to prevent shimmer. Use the same sun
+bearing for the highlight and sky. Use the local clock only for ambient motion.
+
+```mermaid
+flowchart LR
+  Distance --> Pose --> Camera
+  Pose --> Bike
+  Crank --> Mixer --> Skin
+  Crank --> Shoes
+  LocalAssets --> Sky
+  LocalAssets --> Road
+  LocalAssets --> Water
+```

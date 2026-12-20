@@ -273,3 +273,6 @@ layout checks at 390 × 844, 834 × 1194, 1024 × 768, 1194 × 834 and 1280 × 8
 Headed Chromium retained 10,956,728 bytes after ride two and 12,146,136 after ride
 six. The 1.13 MiB increase passed the local 5 MiB limit. These automated checks
 do not replace screen reader review or a long ride on the intended device.
+## Road cyclist
+
+The small silhouette hid disconnected joints. Following Ibiza, sample the fitted body and shoes from the same crank phase. The still-camera check at tablet size made the fit easy to see. Both the fitted and missing-file ride passed in Chromium.

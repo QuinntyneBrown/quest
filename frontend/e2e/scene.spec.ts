@@ -240,3 +240,24 @@ test('the camera sways with the pedalling, and not for a rider who asked for les
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(ride.scene3d).toHaveAttribute('data-sway', 'on');
 });
+
+// L2-019 AC4. Both the normal and missing-model cases must still produce a rider.
+for (const missing of [false, true]) {
+  test(
+    'the cyclist pedals with ' + (missing ? 'a missing body file' : 'the fitted body'),
+    async ({ page, bluetooth }) => {
+      if (missing)
+        await page.route('**/riders/rider.glb', (r) =>
+          r.fulfill({ contentType: 'application/octet-stream', body: 'broken' }),
+        );
+      const setup = new RideSetupPage(page);
+      await setup.openFor('pyramid-30');
+      await startRide(bluetooth, setup);
+      const ride = new RidePage(page);
+      await expect(ride.sceneCanvas).toBeVisible({ timeout: 20000 });
+      await expect(ride.sceneRider).toHaveAttribute('data-figure', missing ? 'simple' : 'fitted');
+      await bluetooth.d1(90);
+      await expect.poll(() => ride.crankTurns()).toBeGreaterThan(1);
+    },
+  );
+}
