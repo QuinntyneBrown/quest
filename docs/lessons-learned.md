@@ -255,3 +255,10 @@ now stays open through that event. Both choices passed in one ride.
 The release checklist separates the checks a person runs on the candidate from the
 automated behaviour suite. It includes the offline restart, live playlist and bike
 checks that a fake origin or fake Bluetooth connection cannot establish.
+
+## Player grip and release checks
+
+The grip test caught a viewport change caused by focusing controls in the larger player.
+Document coordinates test where the player lands even when the page scrolls. Pointer
+capture keeps release over a cross-origin frame attached to the grip. Both drag and
+keyboard activation passed.

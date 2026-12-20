@@ -30,7 +30,7 @@ policy allows YouTube at all; app-shell sets the policy.
 - **`PlayerQueue`** (`@quest/video`) — the current index into the rider's playlist; on the
   `ended` event it moves to the next video and, after the last, shows the `playlist-end` state.
 - **Placement** — the player sits in the cockpit's bottom row or, moved, in the top-right corner
-  (mock `.pip-corner-top`). Hidden, it leaves a Video chip. Larger widens it to 28 rem. None of
+  (mock `.pip-corner-top`). The grip accepts a vertical drag or a button press to switch corners. Hidden, it leaves a Video chip. Larger widens it to 28 rem. None of
   the positions overlaps the resistance, segment or race panels.
 - **Isolation** — the player has no reference to `RideEngine` or `BikeLink`; its outputs go to its
   own state only.

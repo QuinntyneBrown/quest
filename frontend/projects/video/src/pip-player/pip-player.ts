@@ -39,6 +39,12 @@ export class PipPlayer {
   protected readonly large = signal(false);
   protected readonly hidden = signal(false);
   protected readonly muted = signal(false);
+  // Capture keeps the release on the grip, even over the cross-origin frame.
+  // A drag, a tap and keyboard activation all snap to the other free position.
+  protected capture(event: PointerEvent) {
+    if (event.isPrimary && event.button === 0)
+      (event.currentTarget as HTMLButtonElement).setPointerCapture(event.pointerId);
+  }
   protected toggle() {
     this.player?.command(this.playing() ? 'pauseVideo' : 'playVideo');
   }

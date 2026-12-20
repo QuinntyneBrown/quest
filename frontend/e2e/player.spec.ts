@@ -60,9 +60,12 @@ test('the rider can operate the player while the clock continues', async ({ page
   await player.button('Unmute video').click();
   await player.button('Larger player').click();
   await player.button('Smaller player').click();
-  const bottom = await player.frame.boundingBox();
+  const bottom = await player.documentTop();
   await player.button('Move player').click();
-  await expect.poll(async () => (await player.frame.boundingBox())?.y).toBeLessThan(bottom!.y);
+  await expect.poll(async () => player.documentTop()).toBeLessThan(bottom);
+  await player.dragDown();
+  await expect(player.button('Move player')).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(async () => player.documentTop()).toBeCloseTo(bottom, 0);
   await player.button('Hide player').click();
   await expect(player.frame).toBeHidden();
   await player.button('Video').press('Enter');

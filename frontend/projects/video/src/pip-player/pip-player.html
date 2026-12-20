@@ -3,6 +3,16 @@
 </button>
 <section [hidden]="hidden()" class="pip" aria-label="Video player">
   <div class="pip__video" #video>
+    @if (!ended()) {
+      <button
+        class="pip__grip"
+        type="button"
+        aria-label="Move player"
+        [attr.aria-pressed]="moved()"
+        (pointerdown)="capture($event)"
+        (click)="moved.set(!moved())"
+      ></button>
+    }
     @if (ended()) {
       <div class="pip__end">
         End of playlist<button type="button" (click)="select(0)">Play again</button>
@@ -71,16 +81,7 @@
         }
       </svg>
     </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="moved()"
-      aria-label="Move player"
-      (click)="moved.set(!moved())"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" />
-      </svg>
-    </button>
+
     <button type="button" #hide [attr.aria-label]="'Hide player'" (click)="reveal(true, chip)">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
         <path
