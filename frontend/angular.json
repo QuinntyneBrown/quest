@@ -184,6 +184,34 @@
           }
         }
       }
+    },
+    "video": {
+      "projectType": "library",
+      "root": "projects/video",
+      "sourceRoot": "projects/video",
+      "prefix": "qs",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/video/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/video/tsconfig.spec.json"
+          }
+        }
+      }
     }
   }
 }

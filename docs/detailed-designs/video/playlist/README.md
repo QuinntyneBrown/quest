@@ -99,3 +99,10 @@ Refusals carry a code; the video ID is validated before it is stored.
 The address is parsed first; a bad one is refused and nothing is added. A good one is titled, appended in order and kept on the device (L2-022).
 
 ![Sequence diagram: add a video to the playlist](diagrams/sequence-add.png)
+
+## Import (ADR 0006)
+
+The page supplies a lazy list lookup to the editor. The editor preserves first
+occurrences in order, skips existing IDs and checks capacity before requesting
+titles. It writes the entire batch once for the original rider. A failed
+lookup leaves the list unchanged.

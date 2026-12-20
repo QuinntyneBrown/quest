@@ -11,7 +11,7 @@ export class PlaylistPage extends BasePage {
     return this.page.locator('.page__lede');
   }
   get address() {
-    return this.page.getByLabel('Paste a YouTube video link');
+    return this.page.getByLabel(/Paste a YouTube video/);
   }
   get add() {
     return this.page.getByRole('button', { name: 'Add', exact: true });

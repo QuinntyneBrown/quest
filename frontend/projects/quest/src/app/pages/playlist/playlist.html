@@ -8,10 +8,10 @@
   }
   <form class="add-video" novalidate (submit)="add($event)">
     <qs-text-field
-      label="Paste a YouTube video link"
+      label="Paste a YouTube video or playlist link"
       inputId="link"
       type="url"
-      help="The video goes to the end of your playlist."
+      help="A playlist link adds all its videos to the end, in order."
       [(value)]="address"
       [error]="refusal()"
       [readonly]="adding()"

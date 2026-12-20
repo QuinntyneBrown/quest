@@ -191,3 +191,17 @@ test('the notice of a change leaves after eight seconds, or when dismissed', asy
   await expect(playlist.toast.toast).toHaveCount(0);
   await expect(playlist.emptyNote).toBeVisible();
 });
+
+test('a playlist link appends its videos in order and keeps them on reload', async ({
+  page,
+  youtube,
+}) => {
+  const list = new PlaylistPage(page);
+  youtube.playlist = [TOUR.id, SPRINT.id, TOUR.id];
+  await page.goto('/playlist');
+  await list.addAddress('https://www.youtube.com/playlist?list=PLtest');
+  await expect(list.titles).toHaveText([TOUR.title, SPRINT.title]);
+  await page.reload();
+  await expect(list.titles).toHaveText([TOUR.title, SPRINT.title]);
+  expect(new URL(youtube.embeds[0]).searchParams.get('list')).toBe('PLtest');
+});

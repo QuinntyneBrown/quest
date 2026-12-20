@@ -78,7 +78,7 @@ export interface PlaylistEditorContract {
   /** Reads the playlist, then asks for the titles it does not have yet. */
   load(): Promise<void>;
   /** Adds the video at an address to the end. It refuses with a `PlaylistError`. */
-  add(address: string): Promise<PlaylistVideo>;
+  add(address: string, lookup?: (list: string) => Promise<string[]>): Promise<PlaylistVideo>;
   /** Removes a video, and says where it was so that it can be put back. */
   remove(id: string): Promise<{ readonly video: PlaylistVideo; readonly index: number }>;
   /** Puts a removed video back where it was. */

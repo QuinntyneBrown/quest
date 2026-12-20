@@ -4,7 +4,7 @@ import ts from 'typescript-eslint';
 import angular from 'angular-eslint';
 
 function boundaries(project, allowed) {
-  const others = ['api', 'components', 'domain', 'quest', 'world'].filter(
+  const others = ['api', 'components', 'domain', 'quest', 'world', 'video'].filter(
     (name) => name !== project,
   );
   const forbidden = others.filter((name) => !allowed.includes(name));
@@ -63,5 +63,6 @@ export default defineConfig(
   // `world` is the 3D scene: one lazy library, reached through `@quest/world`, with
   // `@quest/world/support` for the check that decides whether to load it at all (ADR 0005).
   boundaries('world', ['api', 'domain']),
-  boundaries('quest', ['api', 'components', 'domain', 'world']),
+  boundaries('video', ['api']),
+  boundaries('quest', ['api', 'components', 'domain', 'world', 'video']),
 );

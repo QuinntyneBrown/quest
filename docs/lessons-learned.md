@@ -196,3 +196,9 @@ A modal dialog hides the page behind it from assistive technology, and so from l
 ## #65
 
 A press during a view transition lands on the document, not on what is under the pointer: a test that drags or presses by coordinates waits until the element is the one at that point. A template reference on an element that hosts a component gives the component, not the element; ask for `ElementRef` with `read`. Angular moves a row's node when a list is reordered, and a moved node loses focus: put it back after the render, on the other button when the move disabled the one pressed. The browser logs every failed request as a console error, so a guard that fails on console errors has to let through the failures a spec means to cause. Everything exported from `@quest/api` is in the initial bundle, lazy page or not: this slice's contracts and four icons cost 2 kB of it (295.3 of 300 kB), so the next contracts should be weighed. Checking that YouTube's oEmbed answers a browser on another origin before designing on it took one request.
+
+## #66
+
+The editor rejected a parsed list before lookup. The failing browser test showed zero rows.
+A local embed fixture kept the same origin guard as #65 and the existing store could commit
+the ordered batch in one write. Live YouTube still needs checking.

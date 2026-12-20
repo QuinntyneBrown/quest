@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   Injector,
+  DestroyRef,
   afterNextRender,
   computed,
   inject,
@@ -32,7 +33,7 @@ const REFUSALS: Partial<Record<PlaylistErrorCode, string>> = {
   empty: 'Paste a YouTube link to add a video.',
   'not-youtube': 'That isn’t a YouTube link. Nothing was added.',
   'bad-id': 'We couldn’t find a video in that link. Nothing was added.',
-  playlist: 'That is a playlist’s link. Paste the link of one video.',
+  playlist: 'Couldn’t read that playlist. Check the link and your connection.',
   'not-found': 'We couldn’t find that video on YouTube. Nothing was added.',
   private: 'That video is private or can’t be played outside YouTube. Nothing was added.',
   duplicate: 'That video is already in your playlist.',
@@ -110,7 +111,9 @@ export class PlaylistPage {
   protected readonly addressOf = videoAddress;
   protected readonly thumbnailOf = videoThumbnail;
 
+  private readonly request = new AbortController();
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.request.abort());
     void this.editor.load();
   }
 
@@ -123,10 +126,18 @@ export class PlaylistPage {
     if (this.adding()) return;
     this.adding.set(true);
     try {
-      const video = await this.editor.add(this.address());
+      const before = this.videos()?.length ?? 0;
+      const video = await this.editor.add(this.address(), async (list) =>
+        (await import('@quest/video')).readPlaylist(list, this.request.signal),
+      );
+      const count = (this.videos()?.length ?? 0) - before;
       this.address.set('');
       this.refusal.set(null);
-      this.show({ tone: 'info', heading: `Added “${video.title ?? videoAddress(video.id)}”` });
+      this.show({
+        tone: 'info',
+        heading:
+          count > 1 ? count + ' videos added' : `Added “${video.title ?? videoAddress(video.id)}”`,
+      });
     } catch (error) {
       const message = error instanceof PlaylistError ? REFUSALS[error.code] : undefined;
       if (message) this.refusal.set(message);

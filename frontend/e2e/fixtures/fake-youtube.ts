@@ -15,7 +15,29 @@ export class FakeYouTube {
   /** The IDs of the videos whose titles were asked for, in order. */
   readonly asked: string[] = [];
   constructor(private readonly page: Page) {}
+  playlist: string[] = [];
+  readonly embeds: string[] = [];
   async install() {
+    await this.page.route('https://www.youtube-nocookie.com/embed/**', (route) => {
+      this.embeds.push(route.request().url());
+      return route.fulfill({
+        contentType: 'text/html',
+        body: `<script>
+      onmessage=e=>{
+        const m=JSON.parse(e.data);
+        const send=(event,info)=>parent.postMessage(JSON.stringify({event,info}),e.origin);
+        if(m.event==='listening'){
+          send('initialDelivery',{playlist:${JSON.stringify(this.playlist)}});
+          send('onReady');
+        }
+        if(m.event==='command'){
+          document.title=m.func;
+          if(m.func==='playVideo'||m.func==='pauseVideo')send('onStateChange',m.func==='playVideo'?1:2);
+        }
+      }
+      </script>`,
+      });
+    });
     await this.page.route('https://www.youtube.com/oembed**', async (route) => {
       if (!this.online) return route.abort('internetdisconnected');
       const about = new URL(route.request().url()).searchParams.get('url') ?? '';

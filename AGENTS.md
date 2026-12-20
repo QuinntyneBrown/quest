@@ -125,7 +125,7 @@ library (a `video` library for a player, a `world` library for 3D rendering, as 
 has, and so on), add it. A smaller, focused library that can be lazy-loaded on its own is
 better than one that keeps growing. A further application needs its own ADR.
 
-- **Dependency direction.** `quest` → `components`, `api`, `domain`, `world`; `domain` → `api`;
+- **Dependency direction.** `quest` → `components`, `api`, `domain`, `world`, `video`; `video` → `api` (lazy YouTube embeds, ADR 0006); `domain` → `api`;
   `components` → `api` for types only; `world` → `api`, `domain`; `api` → nothing. `world` is
   the 3D scene and the only place that imports `three`; it is fetched by a dynamic import from
   the ride page. It has two more entry points with no 3D code in them: `@quest/world/support`,

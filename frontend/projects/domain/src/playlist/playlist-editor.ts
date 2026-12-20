@@ -1,3 +1,4 @@
+import { MAX_VIDEOS } from './indexed-db-playlist-store';
 import { Injectable, inject, signal } from '@angular/core';
 import {
   PLAYLIST_STORE,
@@ -45,10 +46,33 @@ export class PlaylistEditor implements PlaylistEditorContract {
     return this.titling;
   }
 
-  async add(address: string): Promise<PlaylistVideo> {
+  async add(address: string, lookup?: (list: string) => Promise<string[]>): Promise<PlaylistVideo> {
     const riderId = this.riderId();
     const parsed = parseYouTubeAddress(address);
-    if (parsed.kind === 'playlist') throw new PlaylistError('playlist');
+    if (parsed.kind === 'playlist') {
+      if (!lookup) throw new PlaylistError('playlist');
+      const ids = await lookup(parsed.listId);
+      if (
+        !ids.length ||
+        ids.some((id) => typeof id !== 'string' || !/^[a-zA-Z0-9_-]{11}$/.test(id))
+      )
+        throw new PlaylistError('playlist');
+      const kept = new Set(this.list()?.map((v) => v.id));
+      const pending = [...new Set(ids)].filter((id) => !kept.has(id));
+      if (!pending.length) throw new PlaylistError('duplicate');
+      if (pending.length + kept.size > MAX_VIDEOS) throw new PlaylistError('full');
+      const batch: PlaylistVideo[] = [];
+      for (let i = 0; i < pending.length; i += 4) {
+        batch.push(
+          ...(await Promise.all(
+            pending.slice(i, i + 4).map(async (id) => ({ id, ...(await this.describe(id)) })),
+          )),
+        );
+      }
+      const result = await this.store.add(riderId, batch);
+      if (this.riders.current()?.id === riderId) this.list.set(result);
+      return batch[0];
+    }
     if (this.list()?.some((video) => video.id === parsed.id)) throw new PlaylistError('duplicate');
     const video: PlaylistVideo = { id: parsed.id, ...(await this.describe(parsed.id)) };
     this.list.set(await this.store.add(riderId, [video]));
