@@ -128,3 +128,5 @@ Activating the inset opens the full map over the ride, which goes on underneath;
 
 The [unpublished Magic Patterns design](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=wiXmwBFdZpgZqBiqpP19Lx)
 uses the actual Lakeside loop and shoreline. Activate the small map to review the full map.
+
+Refresh the inset and full map with `node docs/mocks/generate/lakeside.mjs` after changing Lakeside. Both use the shipped shoreline and loop with the marker a third of the way around. The inset rotates to keep the rider facing up. The full map keeps north up and fits the whole path.

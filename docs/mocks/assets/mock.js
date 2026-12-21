@@ -31,6 +31,27 @@
 
   if (params.get('chrome') === '0') root.dataset.chrome = 'off';
 
+  // Keep the phone and tablet inset distinct when returning from the full map.
+  var inset = document.querySelector('button.mini-map');
+  var closeMap = document.querySelector('.full-map__close');
+  if (inset) inset.addEventListener('click', function () {
+    var next = new URL('../../dialogs/full-map/default.html', location.href);
+    next.search = location.search;
+    next.searchParams.set('from', location.pathname.endsWith('/map-phone.html') ? 'map-phone' : 'map');
+    location.assign(next);
+  });
+  function returnToRide() {
+    var file = params.get('from') === 'map-phone' ? 'map-phone' : 'map';
+    params.delete('from');
+    location.assign('../../pages/ride/' + file + '.html?' + params + '#map-button');
+  }
+  if (closeMap) {
+    closeMap.addEventListener('click', returnToRide);
+    closeMap.closest('.ride-veil').addEventListener('click', function (event) {
+      if (event.target === event.currentTarget) returnToRide();
+    });
+  }
+
   document.addEventListener('click', function (event) {
     var toggle = event.target.closest('[data-theme-toggle]');
     if (toggle) { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); return; }
@@ -47,6 +68,7 @@
     if (event.target.matches('input, textarea, select, [contenteditable]')) return;
     if (event.key === 't' && !event.metaKey && !event.ctrlKey && !event.altKey) applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
     if (event.key === 'Escape') {
+      if (closeMap) return returnToRide();
       var open = document.querySelector('[data-dismiss-on-escape]');
       if (open) open.hidden = true;
     }
