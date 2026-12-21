@@ -141,3 +141,11 @@ The rider chooses Connect, picks the bike in the browser picker and Quest runs t
 `App` asks `BluetoothSupport` when Quest opens and, without Web Bluetooth, shows the banner on every page; nothing is redirected and no Connect is offered. The diagram below predates the mock's banner and still draws a redirect.
 
 ![Sequence diagram: open quest without web bluetooth](diagrams/sequence-unsupported.png)
+
+## Deliberate disconnect (006, L2-039, L2-011)
+
+Setup calls BikeLink.disconnect directly. The existing ble signal removes Start eligibility. While paused, use the lazy end dialog with disconnect data and focus Keep riding. Dismiss returns to the pause sheet without advancing time.
+
+![Disconnect during a ride](diagrams/sequence-disconnect.png)
+
+The existing save failure sheet remains available if storage refuses the record. A failed final write must still allow disconnection.

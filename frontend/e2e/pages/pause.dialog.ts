@@ -12,6 +12,9 @@ export class PauseDialog {
   get resume() {
     return this.dialog.getByRole('button', { name: 'Resume' });
   }
+  get disconnect() {
+    return this.dialog.getByRole('button', { name: 'Disconnect', exact: true });
+  }
   get endRide() {
     return this.dialog.getByRole('button', { name: 'End ride' });
   }

@@ -69,6 +69,15 @@
           [state]="link.ble() === 'connected' ? 'Connected' : 'Reconnecting…'"
           [resistance]="link.resistance()"
         />
+        <button
+          class="setup__disconnect"
+          qs-btn
+          variant="on-dark"
+          type="button"
+          (click)="disconnect()"
+        >
+          Disconnect
+        </button>
       } @else {
         <p class="setup__lead">Connect your bike to set the resistance as you ride.</p>
         <button

@@ -1,3 +1,4 @@
+import { keepScreenAwake } from './keep-screen-awake';
 import { PLAYLIST_STORE, RIDER_STORE } from '@quest/api';
 import { IndexedDbPlaylistStore } from '@quest/domain/playlist';
 import type { DialogRef } from '@angular/cdk/dialog';
@@ -10,6 +11,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  DOCUMENT,
   Injector,
   ViewContainerRef,
   afterNextRender,
@@ -66,7 +68,10 @@ const SUMMARY_AFTER_MS = 2000;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(document:keydown.space)': 'onSpace($event)' },
+  host: {
+    '(document:fullscreenchange)': 'syncFullscreen()',
+    '(document:keydown.space)': 'onSpace($event)',
+  },
   imports: [
     Ble,
     Btn,
@@ -186,11 +191,39 @@ export class RidePage {
   /** The sheet shown while the ride waits for its bike, or the promise of it while it loads. */
   private reconnect: Promise<DialogRef<void>> | null = null;
 
+  private readonly doc = inject(DOCUMENT);
+  protected readonly canFullscreen = this.doc.fullscreenEnabled;
+  protected readonly fullscreen = signal(this.doc.fullscreenElement === this.doc.documentElement);
+  private entered = false;
+
+  protected syncFullscreen(): void {
+    this.fullscreen.set(this.doc.fullscreenElement === this.doc.documentElement);
+    if (!this.fullscreen()) this.entered = false;
+  }
+
+  protected async toggleFullscreen(): Promise<void> {
+    try {
+      if (this.fullscreen()) await this.doc.exitFullscreen();
+      else {
+        await this.doc.documentElement.requestFullscreen();
+        this.entered = true;
+      }
+    } catch {
+      // The browser may refuse a request. The current display is still usable.
+    }
+    this.syncFullscreen();
+  }
+
   private readonly playerHost = viewChild('playerHost', { read: ViewContainerRef });
   constructor() {
     const store = inject(PLAYLIST_STORE);
     const rider = inject(RIDER_STORE).current();
     const life = inject(DestroyRef);
+    keepScreenAwake(this.doc, life);
+    life.onDestroy(() => {
+      if (this.entered && this.doc.fullscreenElement === this.doc.documentElement)
+        void this.doc.exitFullscreen().catch(() => undefined);
+    });
     afterNextRender(async () => {
       if (!rider) return;
       try {
@@ -271,13 +304,17 @@ export class RidePage {
   protected async pause(): Promise<void> {
     if (this.engine.state() !== 'running') return;
     this.engine.pause();
+    await this.showPause();
+  }
+
+  private async showPause(): Promise<void> {
     const sheet = await openDialog<PauseResult>(
       this.injector,
       () => import('../../dialogs/pause/pause').then((m) => m.PauseDialog),
       { labelledBy: 'pause-title', describedBy: 'pause-description', autoFocus: '#pause-resume' },
     );
     sheet.closed.subscribe((result) => {
-      if (result === 'end') void this.confirmEnd();
+      if (result) void this.confirmEnd(result === 'disconnect');
       else this.engine.resume();
     });
   }
@@ -322,20 +359,24 @@ export class RidePage {
     }
   }
   /** Asks before ending the ride early; Keep riding takes the rider back to the ride. */
-  private async confirmEnd(): Promise<void> {
+  private async confirmEnd(disconnect = false): Promise<void> {
     const question = await openDialog<boolean>(
       this.injector,
       () => import('../../dialogs/end-ride/end-ride').then((m) => m.EndRideDialog),
       {
         // A cancelled Back restores the history position with a second popstate.
         closeOnNavigation: false,
+        data: disconnect,
         labelledBy: 'end-ride-title',
         describedBy: 'end-ride-description',
         autoFocus: '#end-ride-keep',
       },
     );
     question.closed.subscribe((confirmed) => {
-      if (confirmed) this.engine.end();
+      if (confirmed) {
+        this.engine.end();
+        if (disconnect) void this.link.disconnect().catch(() => undefined);
+      } else if (disconnect) void this.showPause();
       else this.engine.resume();
     });
   }

@@ -96,6 +96,10 @@ export class RideSetupPage {
     await this.router.navigate(['riding'], { relativeTo: this.here });
   }
 
+  protected disconnect(): void {
+    void this.link.disconnect().catch(() => undefined);
+  }
+
   protected async connect(): Promise<void> {
     if (this.opening()) return;
     this.opening.set(true);

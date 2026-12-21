@@ -169,8 +169,12 @@ export class WebBluetoothBikeLink implements BikeLink {
   async disconnect(): Promise<void> {
     const notifier = this.notifier;
     const gatt = this.device?.gatt;
+    // Ending a ride queued the minimum resistance. Detach listeners now, but let
+    // the captured writer finish before stopping notifications on the same GATT link.
+    const writes = this.queue;
     this.release();
     try {
+      await writes;
       if (gatt?.connected) await notifier?.stopNotifications?.();
     } catch {
       // The bike may already be gone; there is nothing left to stop.

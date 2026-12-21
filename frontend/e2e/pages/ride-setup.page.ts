@@ -112,6 +112,9 @@ export class RideSetupPage extends BasePage {
   get changeRoute() {
     return this.route.getByRole('link', { name: 'Change route' });
   }
+  get disconnect() {
+    return this.page.getByRole('button', { name: 'Disconnect', exact: true });
+  }
   get startRide() {
     return this.page.getByRole('button', { name: 'Start ride' });
   }

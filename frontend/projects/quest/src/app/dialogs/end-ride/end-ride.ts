@@ -1,4 +1,4 @@
-import { DialogRef } from '@angular/cdk/dialog';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Btn } from '@quest/components/btn';
 import { Dialog } from '@quest/components/dialog';
@@ -12,6 +12,7 @@ import { Dialog } from '@quest/components/dialog';
   templateUrl: './end-ride.html',
 })
 export class EndRideDialog {
+  protected readonly disconnect = inject<boolean>(DIALOG_DATA) === true;
   private readonly ref = inject<DialogRef<boolean>>(DialogRef);
 
   protected keepRiding(): void {

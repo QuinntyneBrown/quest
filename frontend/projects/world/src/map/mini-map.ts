@@ -143,11 +143,12 @@ export class MiniMap {
       frameDistance === undefined
         ? Math.abs(distance - this.drawnAt) < metresToAPixel
         : distance === this.drawnAt;
-    if (stationary && canvas.width === backing) return;
-
+    // An interpolated frame may have advanced the percentage without being painted.
+    // Keep the final reading accurate even if the canvas needs no new pixels.
     const progress = rideProgress(distance, data.path.length);
     this.lap.set(progress.lap);
     this.ridden.set(Math.round(progress.share * 100));
+    if (stationary && canvas.width === backing) return;
 
     // Paint at most once for each frame the display shows. Where callbacks run faster than
     // the display, as when time is made up after a sleeping tab, a picture nobody would see

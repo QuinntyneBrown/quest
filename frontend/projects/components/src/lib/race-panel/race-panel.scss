@@ -95,3 +95,33 @@
     transition: none;
   }
 }
+
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 49rem) {
+  :host {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-1);
+  }
+  .race__head {
+    gap: var(--space-2);
+  }
+  .race__words {
+    font-size: 1rem;
+  }
+  .race__delta {
+    font-size: 1.375rem;
+  }
+  .race__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 31rem) {
+  :host {
+    padding-block: var(--space-1);
+  }
+  .race__lanes {
+    row-gap: 0;
+    line-height: 1.1;
+  }
+}

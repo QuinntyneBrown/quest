@@ -170,3 +170,22 @@ test('a bike advertising only its ECH name can connect and report its range', as
   await expect(dialog.heading).toHaveText('Connected to ECHEX-3-123456');
   await expect(dialog.dialog).toContainText('Resistance 1 to 24');
 });
+
+test('L2-039 Disconnect releases the setup bike and permits a new connection', async ({
+  page,
+  device,
+  bluetooth,
+}) => {
+  await device.quinn();
+  const setup = new RideSetupPage(page);
+  await setup.open();
+  await bluetooth.offer();
+  await setup.connectBike();
+  await expect(setup.disconnect).toBeVisible({ timeout: 2000 });
+  await setup.disconnect.click();
+  await expect(setup.startRide).toBeDisabled();
+  await expect.poll(async () => (await bluetooth.held()).connected).toBe(false);
+  await bluetooth.offer();
+  await setup.connectBike();
+  await expect(setup.linkState).toHaveText('Connected');
+});

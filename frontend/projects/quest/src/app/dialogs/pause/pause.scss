@@ -1,7 +1,8 @@
 /* The veil over the ride: the cockpit shows through, dimmed, behind the sheet. */
 :host {
   display: grid;
-  place-items: center;
+  place-items: safe center;
+  overflow-y: auto;
   height: 100%;
   padding: var(--space-4);
   background: var(--color-cockpit-veil);

@@ -17,3 +17,4 @@ Numbered `NNNN-kebab-title.md`, with the sections Context, Decision and Conseque
 | [0010](0010-echelon-discovery.md) | Find Echelon bikes by service or name | Accepted |
 
 Telo Ride 1's ADRs do not bind Quest. A decision Quest takes over from it gets its own ADR here.
+| [0011](0011-ride-controls.md) | Browser fullscreen and deliberate disconnect | Accepted |

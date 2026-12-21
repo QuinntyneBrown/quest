@@ -169,3 +169,19 @@
     margin-left: 0;
   }
 }
+
+/* Share the free space between the map and rail without sizing the resistance row. */
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 49rem) {
+  :host,
+  :host(.pip--large),
+  :host(.pip-corner-top) {
+    position: absolute;
+    right: 7rem;
+    bottom: var(--space-2);
+    max-width: calc(100% - clamp(17rem, 30vw, 21rem) - 15rem);
+  }
+  :host(.pip-corner-top) {
+    top: 7rem;
+    bottom: auto;
+  }
+}

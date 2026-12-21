@@ -1,0 +1,23 @@
+@startuml
+title Ride in fullscreen
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Rider
+participant RidePage
+participant Browser
+RidePage -> Browser : Request screen wake lock
+Rider -> RidePage : Fullscreen
+RidePage -> Browser : Request fullscreen on document root
+alt Granted
+ Browser -> RidePage : fullscreenchange
+ RidePage -> Rider : Show Exit fullscreen
+ Rider -> Browser : Exit via the button or browser
+ Browser -> RidePage : fullscreenchange
+else Refused
+ Browser -> RidePage : Keep the current display
+end
+RidePage -> Rider : Show Fullscreen
+Rider -> RidePage : Leave the ride
+RidePage -> Browser : Release wake lock and exit owned fullscreen
+@enduml

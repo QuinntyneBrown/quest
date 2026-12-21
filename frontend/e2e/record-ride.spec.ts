@@ -91,3 +91,30 @@ test('a ride still under way is on the device as open, second by second', async 
   expect(record.status).toBe('open');
   expect(record.summary).toBeNull();
 });
+
+test('L2-039 Disconnect from Paused asks first and keeps the early result', async ({
+  page,
+  device,
+  bluetooth,
+}) => {
+  await page.setViewportSize({ width: 960, height: 540 });
+  const ride = new RidePage(page);
+  const pause = new PauseDialog(page);
+  const end = new EndRideDialog(page);
+  await ride.pass(30);
+  await ride.pause.click();
+  await ride.freeTime();
+  await expect(pause.disconnect).toBeInViewport({ ratio: 1, timeout: 2000 });
+  await pause.disconnect.click();
+  await expect(end.disconnectDialog).toBeVisible();
+  await end.keepRiding.click();
+  await expect(pause.resume).toBeFocused();
+  expect((await bluetooth.held()).connected).toBe(true);
+  await pause.disconnect.click();
+  await end.disconnect.click();
+  await expect.poll(async () => (await bluetooth.held()).connected).toBe(false);
+  expect((await bluetooth.targets()).at(-1)).toBe(1);
+  await expect
+    .poll(async () => (await device.rides())[0]?.summary)
+    .toMatchObject({ duration: 30, endedEarly: true });
+});

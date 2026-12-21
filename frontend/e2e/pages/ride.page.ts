@@ -2,6 +2,15 @@ import type { Page } from '@playwright/test';
 /** The ride itself: the clock and what is being ridden. */
 export class RidePage {
   constructor(private readonly page: Page) {}
+  get fullscreen() {
+    return this.page.getByRole('button', { name: 'Fullscreen', exact: true });
+  }
+  get exitFullscreen() {
+    return this.page.getByRole('button', { name: 'Exit fullscreen' });
+  }
+  get panels() {
+    return [this.segment, this.race, this.resistance, this.map, this.intensityPanel, this.pause];
+  }
   get heading() {
     return this.page.getByRole('heading', { level: 1 });
   }

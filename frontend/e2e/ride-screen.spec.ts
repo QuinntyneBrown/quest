@@ -1,8 +1,23 @@
 import { test, expect } from './fixtures/test';
+import { SummaryPage } from './pages/summary.page';
 import { RidePage } from './pages/ride.page';
 import { RideSetupPage } from './pages/ride-setup.page';
 
 test.beforeEach(async ({ page, device, bluetooth }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'wakeLock', {
+      value: {
+        request: async () => {
+          document.documentElement.dataset['awake'] = 'yes';
+          return {
+            release: async () => {
+              delete document.documentElement.dataset['awake'];
+            },
+          };
+        },
+      },
+    });
+  });
   await page.clock.install();
   await device.quinn();
   const setup = new RideSetupPage(page);
@@ -88,6 +103,9 @@ test('when the route is ridden to its end the screen says the ride is complete',
   await ride.passTo(1800);
   await expect(ride.rideComplete).toBeVisible();
   await expect(ride.clock).toHaveText('30:00');
+  await ride.freeTime();
+  await new SummaryPage(page).arrived();
+  expect(await page.evaluate(() => document.documentElement.dataset['awake'])).toBeUndefined();
 });
 
 test.describe('on a phone in portrait', () => {
@@ -99,4 +117,50 @@ test.describe('on a phone in portrait', () => {
     await expect(ride.lap).toBeVisible();
     expect(await ride.scrollsSideways()).toBe(false);
   });
+});
+
+test('L2-026 mounted tablet keeps all ride controls in reach', async ({ page }) => {
+  const ride = new RidePage(page);
+  await page.setViewportSize({ width: 960, height: 540 });
+  await ride.redraw();
+  for (const panel of [...ride.panels, ride.raiseIntensity, ride.lowerIntensity]) {
+    await expect(panel).toBeInViewport({ ratio: 1, timeout: 2000 });
+  }
+  const boxes = await Promise.all(ride.panels.map((panel) => panel.boundingBox()));
+  for (const [i, a] of boxes.entries()) {
+    if (!a) throw Error('Missing ride panel');
+    for (const b of boxes.slice(i + 1)) {
+      if (!b) throw Error('Missing ride panel');
+      expect(
+        a.x + a.width <= b.x ||
+          b.x + b.width <= a.x ||
+          a.y + a.height <= b.y ||
+          b.y + b.height <= a.y,
+      ).toBeTruthy();
+    }
+  }
+});
+
+test('L2-038 fullscreen follows browser exit and keeps the screen awake', async ({ page }) => {
+  const ride = new RidePage(page);
+  await ride.freeTime();
+  await expect(ride.fullscreen).toBeVisible({ timeout: 2000 });
+  // A denied gesture must leave the same control available to try again.
+  await page.evaluate(() => {
+    Object.defineProperty(document.documentElement, 'requestFullscreen', {
+      configurable: true,
+      value: () => Promise.reject(new DOMException('Denied', 'NotAllowedError')),
+    });
+  });
+  await ride.fullscreen.click();
+  await expect(ride.fullscreen).toBeVisible();
+  await page.evaluate(() => Reflect.deleteProperty(document.documentElement, 'requestFullscreen'));
+  await ride.fullscreen.click();
+  await expect(ride.exitFullscreen).toBeVisible();
+  await page.evaluate(() => document.exitFullscreen());
+  await expect(ride.fullscreen).toBeVisible();
+  await ride.fullscreen.click();
+  await ride.exitFullscreen.click();
+  await expect(ride.fullscreen).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.dataset['awake'])).toBe('yes');
 });

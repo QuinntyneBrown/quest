@@ -327,3 +327,9 @@ The fake picker returned every offered device, hiding the difference between an 
 ## 005 — Home Wi-Fi
 
 Following 001, we kept the loopback listener and reused its release pointer. A separate task made it possible to test the tablet address without restarting the desktop host. A PowerShell variable collided with the read-only HOME variable. Checking the scheduled task alone missed the startup failure, so installation now verifies a route using the public CA and the active version. In the reconnect test, holding time before the countdown prevented real browser scheduling from adding an extra second.
+
+## 006 — Riding on a tablet
+
+The first short viewport still left more height than the photo suggested. Replaying Tabata Ladder 20 at 3:09 on a 920 × 440 viewport exposed the clipped top row. Measure both ends of the intensity rail and the map with a playlist active. The player must not size the resistance row.
+
+Holding the clock before Start, as in the earlier timing work, kept the confirmed early ride at exactly 30 seconds even through a cancelled confirmation. The fake bike from 004 let us check the last resistance write and the released connection separately. The map's pixel threshold from 003 still saves painting, but applying it to the progress reading left an interpolated percentage visible after stopping. Update the reading before deciding whether to paint. The scenery test also needed the rider-switch check from the header tests. Waiting for Maya’s name before navigating avoids interrupting the device write.

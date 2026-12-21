@@ -1,0 +1,25 @@
+@startuml
+title Disconnect during a ride
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor Rider
+participant Paused
+participant Confirmation
+participant RidePage
+participant Engine
+participant Recorder
+participant BikeLink
+Rider -> Paused : Disconnect
+Paused -> Confirmation : Ask before ending
+alt Keep riding or Escape
+ Confirmation -> Paused : Remain paused
+else End ride and disconnect
+ Confirmation -> RidePage : Confirm
+ RidePage -> Engine : end()
+ Engine -> Recorder : Save ended early
+ Engine -> BikeLink : Queue minimum resistance
+ RidePage -> BikeLink : Disconnect intentionally
+ BikeLink -> BikeLink : Remove listeners, finish write, close GATT
+end
+@enduml

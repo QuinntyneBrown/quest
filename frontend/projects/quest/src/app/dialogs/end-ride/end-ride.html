@@ -2,7 +2,7 @@
   tone="cockpit"
   icon="warning"
   iconTone="danger"
-  heading="End this ride?"
+  [heading]="disconnect ? 'Disconnect from bike?' : 'End this ride?'"
   headingId="end-ride-title"
   description="Your ride so far will be saved, but a ride ended early can't become your personal best."
   descriptionId="end-ride-description"
@@ -18,5 +18,7 @@
   >
     Keep riding
   </button>
-  <button slot="footer" qs-btn variant="danger" type="button" (click)="endRide()">End ride</button>
+  <button slot="footer" qs-btn variant="danger" type="button" (click)="endRide()">
+    {{ disconnect ? 'End ride and disconnect' : 'End ride' }}
+  </button>
 </qs-dialog>

@@ -32,7 +32,9 @@ the scenery, so it works without a network.
 - **`MiniMap`** (`@quest/world/map`, selector `qs-mini-map`, mock block `.mini-map`) — a
   `<button>` named "Open the map" holding an `aria-hidden` canvas. RideScene sends each frame's distance
   through the ride page to MiniMap. The first frame cancels the 20 Hz fallback timer.
-  Without 3D or after a scene failure, the timer samples motion with a one-pixel threshold.
+  Without 3D or after a scene failure, the timer samples motion with a one-pixel threshold for painting.
+  Update lap and percentage before the paint decision. Otherwise a stop can leave the
+  percentage from a skipped frame on screen when the distance settles near the last painted point.
   When the scene distance changes, even by a fraction of a pixel, the inset crops and turns the cached
   layer round the rider's pose, strokes the loop and the part ridden this lap, and draws the
   marker: one `drawImage` and two paths. It paints at most once for each frame the display

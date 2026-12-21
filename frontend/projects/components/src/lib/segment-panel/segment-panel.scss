@@ -122,3 +122,42 @@
     height: 2.5rem;
   }
 }
+
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 49rem) {
+  :host {
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-1);
+  }
+  .segment-panel__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  .segment-panel__name {
+    font-size: 1.625rem;
+  }
+  .segment-panel__left {
+    font-size: 2.75rem;
+  }
+  .segment-panel__next,
+  .segment-panel__next-kind,
+  .segment-panel__next .num {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 31rem) {
+  :host {
+    padding-block: var(--space-1);
+  }
+  .segment-panel__time {
+    align-items: center;
+  }
+  .segment-panel__left-label {
+    max-width: none;
+  }
+  .segment-panel__next,
+  .segment-panel__next-kind,
+  .segment-panel__next .num {
+    font-size: 0.875rem;
+  }
+}

@@ -122,8 +122,13 @@ for (const [width, height] of [
       const pause = new PauseDialog(page);
       await expect(pause.resume).toBeFocused();
       await check('pause');
-      await pause.endRide.press('Enter');
+      await pause.disconnect.press('Enter');
       const end = new EndRideDialog(page);
+      await expect(end.keepRiding).toBeFocused();
+      await check('disconnect');
+      await end.keepRiding.press('Enter');
+      await expect(pause.resume).toBeFocused();
+      await pause.endRide.press('Enter');
       await expect(end.keepRiding).toBeFocused();
       await check('end');
       await end.endRide.press('Enter');

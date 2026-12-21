@@ -1,6 +1,6 @@
 # 006 — Fit the ride screen to a tablet, with fullscreen and disconnect
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 3 days
+**Status:** Completed · **Type:** Slice · **Journey:** J07 · **Effort:** 3 days
 
 ## Goal
 
@@ -12,26 +12,35 @@ disconnect from the bike.
 
 - [L2-026](../specs/L2.md#l2-026-form-factors) — Form factors
 - [L2-011](../specs/L2.md#l2-011-start-pause-and-end-a-ride) — Start, pause and end a ride
-- To be added (L2-NNN) — Fullscreen
-- To be added (L2-NNN) — Disconnect from the bike
+- [L2-033](../specs/L2.md#l2-033-picture-in-picture-map) — Inset fit and progress
+- [L2-038](../specs/L2.md#l2-038-fullscreen) — Fullscreen
+- [L2-039](../specs/L2.md#l2-039-disconnect-from-the-bike) — Disconnect from the bike
 
 ## Design
 
-- [Ride screen](../detailed-designs/ride/ride-screen/README.md), to be updated
-- [Connect the bike](../detailed-designs/bike-link/connect-bike/README.md), to be updated for disconnect
+[Tablet ride and bike controls](https://www.magicpatterns.com/os/gJjMTvJ5Lv7VoxRN41wBc9?file=gNqwxeXESq62sj95JssE8W) in the Quest project. Mocks retain the existing scenery, route geometry, setup panel and dialog styles. The design selector is for review only.
+
+- [Ride screen](../detailed-designs/ride/ride-screen/README.md)
+- [Connect the bike](../detailed-designs/bike-link/connect-bike/README.md)
 
 ## Definition of done
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+
+## Implementation
+
+All eight steps apply. The Quest Magic Patterns project holds the ride designs linked by earlier issues. There is no parent epic. The three-day slice adds tablet fit, fullscreen and intentional release to Ride a route. See [ADR 0011](../adr/0011-ride-controls.md).
+
+The 920 × 440 Tabata Ladder case reproduces the photographed 3:09 segment time. At 960 × 540 the tests exercise the cockpit with and without a player and disconnecting from Paused. Other Chromium cases cover fullscreen exit through the page and browser, denied fullscreen, wake lock release and disconnecting from setup. Local verification passed formatting, lint, build, 623 unit tests and 168 Chromium tests. Hardware verification remains a rider check.
 
 ## Notes
 

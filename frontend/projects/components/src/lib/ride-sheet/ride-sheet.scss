@@ -26,3 +26,16 @@
   gap: var(--space-3);
   width: 100%;
 }
+
+@media (min-width: 48rem) and (max-height: 40rem) {
+  :host {
+    padding: var(--space-4);
+    gap: var(--space-2);
+  }
+  .ride-sheet__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+}

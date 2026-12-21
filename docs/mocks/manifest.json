@@ -97,7 +97,8 @@
         "L2-011",
         "L2-018",
         "L2-022",
-        "L2-023"
+        "L2-023",
+        "L2-039"
       ],
       "states": [
         "default",
@@ -189,7 +190,8 @@
         "L2-024",
         "L2-026",
         "L2-032",
-        "L2-033"
+        "L2-033",
+        "L2-038"
       ],
       "states": [
         "default",
@@ -217,7 +219,9 @@
         "final",
         "finishing",
         "map",
-        "map-phone"
+        "map-phone",
+        "fullscreen",
+        "no-fullscreen"
       ]
     },
     {
@@ -343,7 +347,8 @@
       "opens_from": "ride",
       "requirements": [
         "L2-010",
-        "L2-011"
+        "L2-011",
+        "L2-039"
       ],
       "states": [
         "default"
@@ -395,12 +400,14 @@
       "requirements": [
         "L2-011",
         "L2-014",
-        "L2-015"
+        "L2-015",
+        "L2-039"
       ],
       "states": [
         "default",
         "busy",
-        "failed"
+        "failed",
+        "disconnect"
       ],
       "not_applicable": {
         "invalid": "No inputs."

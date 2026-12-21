@@ -111,3 +111,11 @@ The page derives `next` and `secondsLeft` from the engine; the cue reads a `CueS
 A segment start shows the cue with its kind and target, announces it once, and settles it into the segment panel after 2 seconds (L2-032, L2-009 AC3).
 
 ![Sequence diagram: show the segment cue](diagrams/sequence-segment-cue.png)
+
+## Tablet ride (006, L2-026, L2-038)
+
+At landscape heights through 49 rem, reduce panel spacing and type together. Use a 30vw column bounded by 17 and 21 rem, a flexible scene and a dedicated rail. The bottom row keeps a square 6 rem map next to resistance. Place the optional player in the free column beside the rail so it cannot increase the height of the bottom row. At 31 rem high or less, use a 5 rem map and compress the card and rail spacing, keeping 44 px targets. Retain the dynamic viewport height and natural overflow for enlarged text.
+
+![Ride in fullscreen](diagrams/sequence-fullscreen.png)
+
+Ride listens on the document and requests its root on click. Hide the round action when unsupported. The browser owns the actual state. Exit owned fullscreen on departure. No engine, scene or screen lock restart. A separate visibility listener requests a screen wake lock while visible and releases it on departure, including a late grant. Missing or denied APIs leave riding available.

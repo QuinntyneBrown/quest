@@ -6,8 +6,8 @@ import { Icon } from '@quest/components/icon';
 import { RideSheet } from '@quest/components/ride-sheet';
 import { formatClock, rideReadout } from '@quest/domain/engine';
 
-/** How the pause sheet was left: `end` to end the ride; anything else resumes it. */
-export type PauseResult = 'end' | undefined;
+/** Dismissing the pause sheet resumes the ride. */
+export type PauseResult = 'end' | 'disconnect' | undefined;
 
 const KIND_WORDS = {
   'warm-up': 'Warm-up',
@@ -18,7 +18,7 @@ const KIND_WORDS = {
 
 /**
  * The sheet over a paused ride: where the ride stopped, Resume and End ride. The ride is
- * already paused when it opens. Closing it any way but End ride resumes the ride.
+ * already paused when it opens. End ride and Disconnect both ask for confirmation.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,6 +47,10 @@ export class PauseDialog {
 
   protected resume(): void {
     this.ref.close();
+  }
+
+  protected disconnect(): void {
+    this.ref.close('disconnect');
   }
 
   protected end(): void {

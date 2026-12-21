@@ -9,7 +9,7 @@
 | Choose a route | Browse routes with their profiles and open a route's details | 9 | 100% |
 | Choose a scenery | Pick the scenery to ride through on the next ride | 2 | 100% |
 | Choose a look | Pick how the on-screen rider looks | 2 | 100% |
-| Ride a route | Ride a route with the bike's resistance set for each segment | 11 | 100% |
+| Ride a route | Ride a route with the bike's resistance set for each segment, with tablet controls | 14 | 100% |
 | Pause, resume or end a ride | Pause, resume or end a ride early and keep it | 2 | 100% |
 | Recover a dropped bike | Reconnect on its own when the bike drops mid-ride | 3 | 100% |
 | Ride through 3D scenery | Watch the rider pedal through looping 3D scenery at your cadence | 27 | 100% |

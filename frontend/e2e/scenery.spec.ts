@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { FakeBluetooth } from './fixtures/fake-bluetooth';
 import { test, expect } from './fixtures/test';
+import { AppHeader } from './pages/app-header';
 import { RidePage } from './pages/ride.page';
 import { RideSetupPage } from './pages/ride-setup.page';
 import { RidersPage } from './pages/riders.page';
@@ -136,6 +137,8 @@ test('with no choice the first scenery is used; after a choice, that one, for th
   const riders = new RidersPage(page);
   await riders.open();
   await riders.rider('Maya').click();
+  // A hard navigation before the choice is persisted can keep the previous rider.
+  await expect(new AppHeader(page).riderSwitch('Maya')).toBeVisible();
   await setup.openFor('pyramid-30');
   await expect(setup.sceneryName).toHaveText('Lakeside Park');
   expect((await device.stored()).riders.map((rider) => rider.sceneryId)).toEqual(['coast', null]);

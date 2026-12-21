@@ -86,3 +86,23 @@ test('offline rides explain the missing player without requesting an embed', asy
   await expect(new Player(page).offline).toBeVisible();
   expect(youtube.embeds).toEqual([]);
 });
+
+test('L2-026 tablet video leaves the map and controls in reach', async ({ page, bluetooth }) => {
+  await page.setViewportSize({ width: 960, height: 540 });
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await bluetooth.offer();
+  await setup.startRideOnBike();
+  await page.clock.resume();
+  const player = new Player(page);
+  const ride = new RidePage(page);
+  await expect(player.frame).toBeVisible();
+  for (const control of [
+    ride.map,
+    ride.lowerIntensity,
+    player.button('Move player'),
+    ride.targetResistance,
+  ]) {
+    await expect(control).toBeInViewport({ ratio: 1, timeout: 2000 });
+  }
+});
