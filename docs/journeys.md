@@ -13,7 +13,7 @@
 | Pause, resume or end a ride | Pause, resume or end a ride early and keep it | 2 | 100% |
 | Recover a dropped bike | Reconnect on its own when the bike drops mid-ride | 3 | 100% |
 | Ride through 3D scenery | Watch the rider pedal through looping 3D scenery at your cadence | 27 | 100% |
-| Follow the ride map | Follow your place on the loop and open the full map | 8 | 95% |
+| Follow the ride map | Follow your place on the loop and open the full map | 9 | 96% |
 | Change the intensity | Raise or lower intensity to scale work-segment resistance | 3 | 100% |
 | Record rides on the device | Keep each ride on the device, second by second, with its power | 6 | 100% |
 | Race your best and the household | See live whether you are ahead of or behind your best | 6 | 100% |

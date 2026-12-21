@@ -30,9 +30,10 @@ the scenery, so it works without a network.
   metre and never more than 1400 px on a side, and keeps it for the ride. `release()` gives its
   memory back when the ride screen is left.
 - **`MiniMap`** (`@quest/world/map`, selector `qs-mini-map`, mock block `.mini-map`) — a
-  `<button>` named "Open the map" holding an `aria-hidden` canvas. Twenty times a second it
-  asks where the rider is; at a sprint that is under a pixel of the map, so the map is never a
-  pixel behind the scene. When the picture has moved a pixel it crops and turns the cached
+  `<button>` named "Open the map" holding an `aria-hidden` canvas. RideScene sends each frame's distance
+  through the ride page to MiniMap. The first frame cancels the 20 Hz fallback timer.
+  Without 3D or after a scene failure, the timer samples motion with a one-pixel threshold.
+  When the scene distance changes, even by a fraction of a pixel, the inset crops and turns the cached
   layer round the rider's pose, strokes the loop and the part ridden this lap, and draws the
   marker: one `drawImage` and two paths. It paints at most once for each frame the display
   shows, and reads its size from a resize observer, not from the page. It carries `data-lap`
@@ -104,7 +105,7 @@ The map is part of the lazy `@quest/world` library and reads the scenery's `map.
 
 ### Components
 
-The scene writes the distance once; the mini map and the full map read it, so the map moves in the same frame as the 3D scene.
+The inset draws from the scene’s frame distance. The full map samples the same motion source independently.
 
 ![C4 component view: map of the ride](diagrams/c4-component.png)
 

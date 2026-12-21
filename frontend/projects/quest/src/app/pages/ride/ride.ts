@@ -106,6 +106,7 @@ export class RidePage {
   protected readonly motion = inject(RiderMotion);
   /** The distance at this instant, for the 3D scene to ask as it draws each frame. */
   protected readonly distanceNow = () => this.motion.now();
+  private readonly inset = viewChild(MiniMap);
   /** Where the 3D scene is put, behind the cockpit. */
   private readonly sceneHost = viewChild.required('sceneHost', { read: ViewContainerRef });
   /** How far the cranks have turned at this instant, in radians, for the scene's rider. */
@@ -173,6 +174,7 @@ export class RidePage {
   /** The device could not start the 3D scene: the ride goes on over the scenery's picture. */
   private sceneFailed(): void {
     this.sceneHost().clear();
+    this.inset()?.followClock();
     this.notice.set('This device couldn’t open the 3D view. The ride goes on without it.');
   }
 
@@ -226,6 +228,7 @@ export class RidePage {
           scene.setInput('scenery', this.scenery());
           scene.setInput('look', this.look());
           scene.setInput('crank', this.crankNow);
+          scene.instance.frameDistance.subscribe((distance) => this.inset()?.followFrame(distance));
           scene.instance.failed.subscribe(() => this.sceneFailed());
         } catch {
           if (!left) this.sceneFailed();

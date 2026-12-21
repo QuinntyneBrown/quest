@@ -96,6 +96,9 @@ export class RidePage {
       return colours.size >= 3;
     });
   }
+  mapPicture() {
+    return this.mapDrawing.evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  }
   /** The size of the map as a target, in CSS pixels. */
   async mapSize() {
     const box = await this.map.boundingBox();

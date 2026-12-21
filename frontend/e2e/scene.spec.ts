@@ -268,3 +268,21 @@ for (const missing of [false, true]) {
     },
   );
 }
+
+// L2-033 AC2
+test('the inset moves with the scene before a full map pixel of travel', async ({
+  page,
+  bluetooth,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const setup = new RideSetupPage(page);
+  await setup.openFor('pyramid-30');
+  await startRide(bluetooth, setup);
+  const ride = new RidePage(page);
+  await expect(ride.sceneCanvas).toBeVisible({ timeout: 20_000 });
+  await expect(ride.mapDrawn).toBeVisible();
+  const initial = await ride.mapPicture();
+  // At 1 rpm the rider moves 0.1 m/s. A 64 px inset covers 130 m.
+  await bluetooth.d1(1);
+  await expect.poll(async () => (await ride.mapPicture()) !== initial).toBe(true);
+});

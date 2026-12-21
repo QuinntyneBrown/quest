@@ -67,6 +67,8 @@ export class RideScene {
   readonly look = input<(FigureLook & { readonly id: string }) | null>(null);
   /** Gives how far the cranks have turned, in radians, when a frame asks. */
   readonly crank = input<() => number>(() => 0);
+  /** Distance used for this frame, shared with the moving inset. */
+  readonly frameDistance = output<number>();
   /** The device could not start the scene. */
   readonly failed = output<void>();
 
@@ -214,6 +216,7 @@ export class RideScene {
     );
     camera.lookAt(ahead.x, ahead.y + LOOK_HEIGHT, ahead.z);
     this.renderer?.draw(scene, camera);
+    this.frameDistance.emit(distance);
     this.govern(scene, camera, time);
     if (this.drawn++ === 0) this.ready.set(true);
     if (this.drawn % PUBLISH_EVERY === 0) this.frames.set(this.drawn);

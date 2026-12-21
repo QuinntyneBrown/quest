@@ -33,11 +33,8 @@ const MAX_PIXEL_RATIO = 2;
  * it in a second colour, and a marker in the middle is the rider. It is a button named "Open
  * the map"; the drawing is hidden from assistive technology.
  *
- * It asks where the rider is twenty times a second, of the same source as the 3D scene, so the
- * two agree to within a pixel of the map. The still part
- * of the map is drawn once and cached; a frame crops and turns it and strokes two lines, and
- * only when the picture would move by a pixel. The cache and the timer go when the map is
- * destroyed.
+ * The scene supplies its frame distance. Without 3D, sample at 20 Hz and paint only
+ * whole-pixel changes. Both paths share the cached layer and release it on destruction.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -113,21 +110,40 @@ export class MiniMap {
     this.observer.observe(canvas);
     this.ready.set(true);
     this.draw();
-    this.ticking = setInterval(() => this.draw(), MAP_TICK_MS);
+    this.followClock();
   }
 
-  private draw(): void {
+  /** Keep the inset moving while the scene loads or if 3D becomes unavailable. */
+  followClock(): void {
+    if (this.ready() && !this.destroyed && this.ticking === undefined) {
+      this.ticking = setInterval(() => this.draw(), MAP_TICK_MS);
+    }
+  }
+
+  followFrame(distance: number): void {
+    if (this.ticking !== undefined) {
+      clearInterval(this.ticking);
+      this.ticking = undefined;
+    }
+    this.draw(distance);
+  }
+
+  private draw(frameDistance?: number): void {
     const { data, cache, colours } = this;
     if (!data || !cache || !colours) return;
     const canvas = this.canvas().nativeElement;
     // The map's size is kept by an observer: asking the page each frame would make it lay out.
     const size = this.size;
     if (!size) return;
-    const distance = this.distance()();
+    const distance = frameDistance ?? this.distance()();
     const metresToAPixel = SPAN_METRES / size;
-    // Nothing on the map has moved by a pixel: the last picture still stands.
+    // Only the fallback clock skips subpixel motion.
     const backing = Math.round(size * Math.min(globalThis.devicePixelRatio || 1, MAX_PIXEL_RATIO));
-    if (Math.abs(distance - this.drawnAt) < metresToAPixel && canvas.width === backing) return;
+    const stationary =
+      frameDistance === undefined
+        ? Math.abs(distance - this.drawnAt) < metresToAPixel
+        : distance === this.drawnAt;
+    if (stationary && canvas.width === backing) return;
 
     const progress = rideProgress(distance, data.path.length);
     this.lap.set(progress.lap);

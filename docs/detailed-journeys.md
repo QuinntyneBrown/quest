@@ -54,9 +54,10 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #61 | Quality governor and reduced motion | Step quality down before frames drop and back up with room; no camera sway under reduced motion | 3 | Ride through 3D scenery | L2-021, L2-020 | 100% |
 | Rider | Road cyclist | Fit the local animated body and bike | 2 | Ride through 3D scenery | L2-018, L2-019 | 100% |
 | Light | Scenery detail | Light the road, sky, water and surroundings | 3 | Ride through 3D scenery | L2-019, L2-021 | 100% |
-| #62 | Draw the ride map in the mocks | Draw the picture-in-picture map and the full map dialog in every form factor | 2 | Follow the ride map | L2-033, L2-034 | 80% |
+| #62 | Draw the ride map in the mocks | Inset and full map drawn for each form factor. Rider confirmation pending in the release checklist | 2 | Follow the ride map | L2-033, L2-034 | 80% |
 | 002 | Align map mocks | Use Lakeside geometry and open the full map from either inset | 1 | Follow the ride map | L2-033, L2-034 | 100% |
 | #63 | Picture-in-picture map | Show a small map with the loop, the part ridden this lap and the rider, drawn from a cached layer | 3 | Follow the ride map | L2-033 | 100% |
+| 003 | Synchronise inset motion | Draw at the same distance as each scene frame | 1 | Follow the ride map | L2-033 | 100% |
 | #64 | Full map dialog | Open the whole loop over the ride, with the part ridden, the rider, the lap and the place | 2 | Follow the ride map | L2-034 | 100% |
 | #65 | Playlist page | Add a YouTube video by its address, refuse anything else, remove and reorder, kept on the device for each rider | 4 | Manage the playlist | L2-022 | 100% |
 | #66 | Import a YouTube playlist | Append the videos in order | 2 | Manage the playlist | L2-022 | 100% |

@@ -23,13 +23,14 @@ end box
 box "Device — browser, storage and bike" #FFF4E5
   participant "Static assets" as assets
 end box
-scene -> assets : map.json with the scenery (no tiles) (L2-033 AC3)
-scene -> cache : build(mapData) once (L2-033 AC4)
+mini -> assets : map.json with the scenery (no tiles) (L2-033 AC3)
+mini -> cache : build(mapData) once (L2-033 AC4)
 loop each animation frame
-  scene -> progress : distance (wraps at the loop's length)
+  scene -> mini : frameDistance via ride page (cancels 20 Hz fallback)
   mini -> progress : pose(), ridden part this lap (L2-033 AC2)
   mini -> cache : drawImage crop, rotate by heading
   mini -> mini : stroke loop, ridden part, marker (L2-033 AC1)
 end
+note over mini : Without 3D, sample the ride clock at 20 Hz
 note over mini : button "Open the map"; canvas aria-hidden (L2-033 AC5)
 @enduml

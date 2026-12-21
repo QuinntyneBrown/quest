@@ -315,3 +315,7 @@ Git for Windows resolved a different tar than PowerShell. Extracting a relative 
 ## 002 — Lakeside map mocks
 
 The original SVG used a different shoreline from the review. Following the map layer lesson, one set of shipped coordinates now drives both sizes. Fitting the full view keeps the loop visible on short screens. The original human map confirmation remains on the release checklist.
+
+## 003 — Synchronise inset motion
+
+A full pixel on the phone inset spans about two metres. At 1 rpm the old threshold kept the inset frozen long after the rider moved. Checking the drawing at that cadence exposed the mismatch. Sharing the scene distance avoids adding another animation loop, and retaining the 20 Hz fallback keeps the earlier accelerated-clock tests inexpensive.
