@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve quest",
+    "issues": "node ../tools/issues-viewer/server.mjs",
     "prebuild": "node tools/validate-routes.mjs",
     "build": "ng build quest",
     "test": "node tools/verify/unit.mjs",

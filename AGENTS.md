@@ -102,6 +102,12 @@ Use the words the specs use in code, docs and UI; no synonyms. The bike's report
 ride's result is its "output" in kJ. The names of Quest's screens and of everything else it
 shows are fixed by the specs and the mocks when they are written, and are added here then.
 
+## Issue tracking
+
+Track work in [docs/issues/](docs/issues/README.md). Create each issue from
+[TEMPLATE.md](docs/issues/TEMPLATE.md) and browse the backlog with `npm run issues` from
+`frontend/`. Do not use GitHub Issues.
+
 ## Prefer best practice
 
 Choose the platform's established best practice (Angular, Playwright, WCAG) over the

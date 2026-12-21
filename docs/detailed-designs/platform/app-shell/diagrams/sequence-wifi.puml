@@ -1,0 +1,24 @@
+@startuml
+title Open the local release on a tablet
+box "Home Wi-Fi"
+actor Rider
+participant Tablet
+end box
+box Windows
+participant Installer
+participant "Quest Wi-Fi" as Host
+database Releases
+end box
+Rider -> Installer : Enable on current home profile
+Installer -> Installer : Issue IP certificate and discard CA key
+Installer -> Host : Register limited startup task and scoped firewall rule
+Installer --> Rider : Public CA and SHA-256 fingerprint
+Rider -> Tablet : Transfer verified CA and enable trust
+Tablet -> Host : HTTPS route on Wi-Fi IP
+alt Local peer and matching authority
+Host -> Releases : Read current build
+Host --> Tablet : Shell, security headers and version
+else Wrong authority
+Host --> Tablet : 421
+end
+@enduml

@@ -1,5 +1,9 @@
 # Quest issues
 
+From `frontend/`, run `npm run issues` and open [the viewer](http://127.0.0.1:4321).
+Stop it with Ctrl+C. To browse from disk, open [index.html](../../tools/issues-viewer/index.html)
+in Chrome or Edge and select the repository root.
+
 ## Create an issue
 
 Copy [TEMPLATE.md](TEMPLATE.md) to `NNN-short-slug.md`. Start at `001`, leave no gaps
@@ -26,3 +30,4 @@ Use the same number in the first heading. For example,
 - [002 — Draw the Lakeside loop in both map mocks](002-lakeside-map.md)
 - [003 — Synchronise the inset with the 3D rider](003-map-motion.md)
 - [004 — Find Echelon bikes by advertised name](004-echelon-discovery.md)
+- [005 — Open Quest over trusted home Wi-Fi](005-home-wifi.md)

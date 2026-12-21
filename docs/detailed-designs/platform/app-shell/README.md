@@ -170,3 +170,17 @@ sequenceDiagram
   Rider->>Host: Open Routes
   Host-->>Rider: Quest with version
 ```
+
+## Home Wi-Fi (L2-037, L1-015)
+
+The rider enables sharing on one Windows Wi-Fi profile. A limited task runs the same static host with a separate IP binding and watches the same release pointer. The supervisor checks the saved network identity and address before launching Node and periodically while it runs. Windows restricts inbound access to the selected subnet. Node checks the peer subnet and exact authority again.
+
+PowerShell generates a single-use CA in memory. Only the server key persists in the rider's local profile. The rider transfers the public root through a trusted channel and verifies its fingerprint. See [installation and removal](../../../deployment.md).
+
+### Acceptance criteria
+
+1. Given an enabled home Wi-Fi address and a tablet trusting the exported public certificate, when the rider opens a route by IP, then TLS verifies the IP and Quest serves the current release with L2-029 headers.
+2. Given a different host header or an off-subnet client, when it requests Quest, then it receives no release. The loopback address remains available independently.
+3. Given a fresh installation, when sharing has not been enabled, then only loopback serves Quest. Enabling sharing keeps all private keys outside the site and repository.
+
+![Open Quest on home Wi-Fi](diagrams/sequence-wifi.png)

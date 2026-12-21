@@ -105,10 +105,15 @@ test('Try again reaches the bike through the picker and the ride resumes', async
   await bluetooth.offer();
   await ride.freeTime();
   await reconnect.tryAgain.click();
+  // Hold time during the countdown so browser scheduling cannot add a ride second.
+  await ride.holdTime();
+  await ride.passUntil(() => reconnect.resumeIn.isVisible());
+  await ride.passUntil(async () => !(await reconnect.dialog.isVisible()), 6);
   await expect(reconnect.dialog).toBeHidden({ timeout: 15_000 });
   await expect(ride.ble).toHaveText('Bike connected');
-  await ride.holdTime();
-  await ride.passTo(110);
+  await expect(ride.clock).toHaveText('1:40');
+  await ride.pass(10);
+  await ride.redraw();
   await expect(ride.clock).toHaveText('1:50');
 });
 
