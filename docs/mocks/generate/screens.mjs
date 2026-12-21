@@ -127,6 +127,8 @@ function routeCard(route, riderId, { feature = false, noBests = false } = {}) {
   return `<a class="route-card" href="${page('route')}"><span class="route-card__name">${route.name}</span><span class="route-card__meta">${routeMeta(route)}</span>${profile(route)}<span class="route-card__foot">${pb}${placeHtml}<span class="route-card__go">${icon('arrow-right')}</span></span></a>`
 }
 
+const versionFooter = '<footer class="routes__version">Quest v1.0.0</footer>'
+
 function homeBody(riderId, { noBests = false, alertHtml = '', banner = '' } = {}) {
   const r = riderById(riderId)
   const last = ridesFor(riderId).at(-1)
@@ -138,13 +140,13 @@ function homeBody(riderId, { noBests = false, alertHtml = '', banner = '' } = {}
     `<div class="page-header"><div><h1>What are we riding, ${esc(r.name)}?</h1><p class="page__lede">Hand-built interval routes. Quest sets the resistance; you set the pace.</p></div>${legend()}</div>
   ${alertHtml}
   ${feature ? `<h2 class="section-label">Ride it again</h2>${routeCard(feature, riderId, { feature: true, noBests })}<h2 class="section-label">All routes</h2>` : '<h2 class="section-label">All routes</h2>'}
-  <div class="routes">${rest.map((x) => routeCard(x, riderId, { noBests })).join('')}</div>`,
+  <div class="routes">${rest.map((x) => routeCard(x, riderId, { noBests })).join('')}</div>${versionFooter}`,
     { banner },
   )
 }
 
 const home = {
-  id: 'home', kind: 'page', title: 'Routes', route: '/', requirements: ['L2-006', 'L2-015', 'L2-030', 'L2-031', 'L2-026'],
+  id: 'home', kind: 'page', title: 'Routes', route: '/', requirements: ['L2-006', 'L2-015', 'L2-030', 'L2-031', 'L2-026', 'L2-036'],
   not_applicable: { empty: 'Routes ship with the app and are validated at build (L2-004 AC3); the list is never empty.' },
   states: {
     default: () => ({
@@ -155,7 +157,7 @@ const home = {
     loading: () => ({
       desc: 'Route cards with skeletons for the bests while device storage is read.',
       body: shell('home', 'quinn', `<div class="page-header"><div><h1>What are we riding, Quinn?</h1><p class="page__lede">Hand-built interval routes. Quest sets the resistance; you set the pace.</p></div>${legend()}</div>
-  <h2 class="section-label">All routes</h2><div class="routes" aria-busy="true">${ROUTES.map((x) => `<div class="route-card"><span class="route-card__name">${x.name}</span><span class="route-card__meta">${routeMeta(x)}</span>${profile(x)}<span class="route-card__foot">${sk('skeleton--text', 'width:6rem')}${sk('skeleton--text', 'width:4rem')}</span></div>`).join('')}</div>`),
+  <h2 class="section-label">All routes</h2><div class="routes" aria-busy="true">${ROUTES.map((x) => `<div class="route-card"><span class="route-card__name">${x.name}</span><span class="route-card__meta">${routeMeta(x)}</span>${profile(x)}<span class="route-card__foot">${sk('skeleton--text', 'width:6rem')}${sk('skeleton--text', 'width:4rem')}</span></div>`).join('')}</div>${versionFooter}`),
       notes: [{ at: 'top: 9rem; right: 1rem;', text: 'Routes ship with the app, so names and profiles draw at once; only the bests and places wait for storage.' }],
     }),
     error: () => ({

@@ -10,6 +10,8 @@ import { RouteCardSkeleton } from '@quest/components/route-card-skeleton';
 import { SegmentLegend } from '@quest/components/segment-legend';
 import { RouteTimeline, routeSummary } from '@quest/domain/engine';
 
+import version from '../../../../../../../VERSION' with { loader: 'text' };
+
 /** A route as its card shows it. */
 interface RouteView {
   readonly route: Route;
@@ -39,6 +41,7 @@ interface RouteView {
   templateUrl: './home.html',
 })
 export class HomePage {
+  protected readonly version = version.trim();
   private readonly catalog = inject(ROUTE_CATALOG);
   private readonly bests = inject(BESTS);
   protected readonly rider = inject(RIDER_STORE).current;

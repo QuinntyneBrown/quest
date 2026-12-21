@@ -1,0 +1,25 @@
+# Quest issues
+
+## Create an issue
+
+Copy [TEMPLATE.md](TEMPLATE.md) to `NNN-short-slug.md`. Start at `001`, leave no gaps
+and never reuse a number. The viewer ignores this README and the template.
+Use the same number in the first heading. For example,
+
+```md
+# 001 — Show target resistance
+
+**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+```
+
+- Keep the field names and separate fields with `·`.
+- Use `Open` or `Completed`. The viewer also counts `Done` and `Closed` as complete.
+- Use `Slice` or `Epic`. Slice metrics exclude epics.
+- Use a code from [journeys](../journeys.md) or `n/a`. Estimate effort in days.
+- Follow the [definition of done](../definition-of-done.md). The viewer counts
+  `- [ ]` and `- [x]` checklist items for each issue.
+- Use relative links to Markdown files under `docs/` so they open in the viewer.
+
+## Issues
+
+- [001 — Deploy versioned Quest builds locally](001-local-release.md)

@@ -21,3 +21,7 @@ at publish time.
 ## Consequences
 
 Provisioning and hardware verification are human release steps.
+
+## Local target
+
+Issue 001 adds a Windows loopback target for the same browser output. Serve the same route and header rules over HTTPS with a dedicated certificate and a limited scheduled task. Local Git completion hooks publish here independently of the optional Azure job. The host serves only static assets and holds no rider data.

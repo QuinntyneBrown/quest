@@ -305,3 +305,9 @@ The larger offline install exposed a race between service worker activation and 
 population. Wait for the actual ride files before disconnecting. Three local workers
 limit competition for IndexedDB and software rendering. Allow time for both starts when
 testing the scene twice in one browser.
+
+## 001 — Versioned local releases
+
+Existing local hosts occupied the first loopback addresses. Checking the hosts file as well as live listeners kept the new binding separate. Reusing the static-host acceptance handler preserved deep links and the missing-asset rule. As in the earlier bundle work, importing VERSION in the lazy page keeps the release label out of startup. An isolated Git repository caught the missing version bump before the hooks were installed.
+
+Git for Windows resolved a different tar than PowerShell. Extracting a relative archive from the temporary directory avoids treating the drive letter as a server. The initial site stayed available during the failed publication.

@@ -873,3 +873,10 @@ h2 { letter-spacing: var(--letter-spacing-tightest); }
 .full-map__key--you { width: 0.75rem; height: 0.75rem; clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); background: var(--palette-white); }
 @media (max-width: 39.99rem) { .ride-veil:has(.full-map) { place-items: end stretch; padding: 0; } .full-map { width: 100%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; } }
 @media (prefers-reduced-motion: reduce) { .mini-map { transition: none; } .mini-map:hover { transform: none; } }
+
+.routes__version {
+  margin-block-start: var(--space-6);
+  text-align: end;
+  color: var(--color-fg-muted);
+  font: var(--text-body-sm);
+}

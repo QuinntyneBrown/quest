@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures/test';
 import { HomePage } from './pages/home.page';
 test('@critical opening the built app renders one heading without errors', async ({
@@ -69,4 +70,13 @@ test('the home page says so when the routes cannot be read, and tries again', as
   await home.restoreRoutes();
   await home.tryAgain.click();
   await expect(home.routeNames).toHaveCount(5);
+});
+
+// L2-036 AC1
+test('Routes identifies the installed version', async ({ page, device }) => {
+  await device.quinn();
+  const home = new HomePage(page);
+  await home.open();
+  await expect(home.version).toBeVisible();
+  await expect(home.version).toHaveText('Quest v' + readFileSync('../VERSION', 'utf8').trim());
 });

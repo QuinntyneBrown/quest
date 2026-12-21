@@ -6,7 +6,17 @@ Hashed scripts and CSS cache for one year. HTTPS, HSTS, frame denial, MIME check
 and the shell's YouTube allowlist apply. See [Azure configuration](https://learn.microsoft.com/en-us/azure/static-web-apps/configuration)
 and [ADR 0007](adr/0007-static-host.md).
 
-## One-time owner setup
+## Windows local installation
+
+[Quest](https://quest.local) uses 127.0.0.4 on port 443. The Windows task **Quest Local** runs at boot under the installing account with limited privileges, including on battery. No cloud settings are needed.
+
+1. Install the workspace dependencies with `npm ci` in frontend. From the repository root run `node tools/local/deploy.mjs` as the rider to prepare the current main build.
+2. From an elevated Windows PowerShell under that same account run `.\tools\local\install.ps1`. This adds a hosts entry, trusts a self-signed server certificate for quest.local on this machine and registers the task. Keep the checkout and Node at their installed paths. Keep %LOCALAPPDATA%\QuestLocal private. It contains the key, password and releases. Before the two-year certificate expires, remove its exact thumbprint from the machine Root and user My stores, remove quest.pfx, quest.cer and password from that directory and rerun the installer.
+3. In this checkout run `git config --local core.hooksPath tools/local/hooks` once. A normal main commit adding or changing a numbered issue to Completed stages the next patch in VERSION and publishes the committed snapshot synchronously. Keep dependencies current. The first release starts at 1.0.0. An open issue or an edit to completed notes leaves the release unchanged.
+4. Run `.\tools\local\check.ps1` after publishing. Compare active.json's commit to `git rev-parse HEAD` after a completion. The task notices the new release within a second. Reopen Quest after its offline cache updates. Check the version below the cards on Routes. A ride in progress keeps running.
+5. A post-commit failure cannot undo the commit. Correct the reported build error and run `node tools/local/deploy.mjs` again. For rollback revert the change and deploy that commit. Restart the task after host script changes. To uninstall, remove the task, certificate, hosts line, local release folder and this checkout's hooksPath setting.
+
+## Optional Azure owner setup
 
 1. Create a resource group and Azure Static Web App in the intended subscription.
    Choose Other for the source, leave the API empty and record the group, site name and HTTPS hostname.

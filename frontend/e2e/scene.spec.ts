@@ -58,6 +58,9 @@ test('the scene draws while the rider pedals, and stands still when they stop', 
   page,
   bluetooth,
 }) => {
+  // Like the lifecycle check, keep software rendering at phone resolution.
+  // The scene only publishes its frame counter every 30 draws.
+  await page.setViewportSize({ width: 390, height: 844 });
   const setup = new RideSetupPage(page);
   await setup.openFor('pyramid-30');
   await startRide(bluetooth, setup);

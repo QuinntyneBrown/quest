@@ -66,7 +66,8 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #71 | Accessibility | See [issue](https://github.com/QuinntyneBrown/quest/issues/71) | 3 | Platform quality | L2-027 | 100% |
 | #72 | Heap and budgets | See [issue](https://github.com/QuinntyneBrown/quest/issues/72) | 2 | Platform quality | L2-028 | 100% |
 | #73 | Static host configuration | See [issue](https://github.com/QuinntyneBrown/quest/issues/73) | 2 | Deploy Quest | L2-029 | 100% |
-| #74 | Host setup | See [issue](https://github.com/QuinntyneBrown/quest/issues/74) | 2 | Deploy Quest | Enabling work | 50% |
-| #75 | Deployment workflow | See [issue](https://github.com/QuinntyneBrown/quest/issues/75) | 2 | Deploy Quest | Enabling work | 90% |
+| #74 | Azure host setup | See [issue](https://github.com/QuinntyneBrown/quest/issues/74) | 2 | Deploy Quest | Enabling work | 50% |
+| #75 | Azure deployment workflow | See [issue](https://github.com/QuinntyneBrown/quest/issues/75) | 2 | Deploy Quest | Enabling work | 90% |
 | #76 | Offline startup | See [issue](https://github.com/QuinntyneBrown/quest/issues/76) | 3 | Deploy Quest | L2-035 | 100% |
 | #77 | Release checklist | See [issue](https://github.com/QuinntyneBrown/quest/issues/77) | 1 | Deploy Quest | Enabling work | 100% |
+| 001 | Versioned local releases | Start with Windows and deploy completed issues | 3 | Deploy Quest | L2-036 | 100% |

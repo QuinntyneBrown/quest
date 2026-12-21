@@ -148,3 +148,25 @@ sequenceDiagram
 
 The link-action target uses the 44 px minimum in both dimensions. Short actions
 such as Edit keep the same centered label within the larger hit area (L2-026).
+
+## Local releases (L2-036)
+
+Include VERSION as text in the lazy HomePage. Render its trimmed value at the end of every [Routes state](../../../mocks/pages/home/default.html).
+A Windows task starts a loopback HTTPS server. The private key stays outside the site and repository.
+Reuse the static host rules from ADR 0007 and offline updates from ADR 0008.
+A local Git hook checks staged issue transitions on main. Publish committed content with an atomic pointer switch after a successful build. Keep the preceding build for in-flight requests. See [installation](../../../deployment.md).
+
+```mermaid
+sequenceDiagram
+  Developer->>Git: Commit Completed issue
+  Git->>Git: Stage next VERSION
+  Git->>Publisher: Publish main
+  Publisher->>Angular: Build with VERSION
+  alt success
+    Publisher->>Host: Switch pointer
+  else failure
+    Publisher->>Developer: Report error and retain build
+  end
+  Rider->>Host: Open Routes
+  Host-->>Rider: Quest with version
+```
