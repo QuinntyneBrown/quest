@@ -42,6 +42,7 @@
     @if (rider(); as rider) {
       <a slot="rider" qs-rider-switch routerLink="/riders" [name]="rider.name"></a>
     }
+    <qs-fullscreen slot="display" />
   </qs-app-header>
   @if (unsupported) {
     <qs-banner icon="no-screen" heading="Quest needs Chrome or Edge to connect to your bike.">

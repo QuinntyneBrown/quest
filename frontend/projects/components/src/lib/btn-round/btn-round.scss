@@ -21,3 +21,14 @@
   outline-color: var(--color-cockpit-focus);
   outline-offset: var(--focus-ring-offset);
 }
+
+:host(.btn-round--compact) {
+  width: var(--target-min);
+  height: var(--target-min);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  box-shadow: none;
+}
+:host(.btn-round--compact:focus-visible) {
+  outline-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--palette-white);
+}

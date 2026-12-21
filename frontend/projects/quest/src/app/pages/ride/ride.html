@@ -37,16 +37,8 @@
         />
         <span class="cockpit__spacer"></span>
         <qs-ble [state]="link.ble()" />
+        <qs-fullscreen [compact]="false" />
         @if (engine.state() === 'running' || engine.state() === 'paused') {
-          @if (canFullscreen) {
-            <button
-              qs-btn-round
-              type="button"
-              [icon]="fullscreen() ? 'exitFullscreen' : 'fullscreen'"
-              [attr.aria-label]="fullscreen() ? 'Exit fullscreen' : 'Fullscreen'"
-              (click)="toggleFullscreen()"
-            ></button>
-          }
           <button
             qs-btn-round
             icon="pause"
@@ -151,5 +143,7 @@
         }
       </div>
     </div>
+  } @else {
+    <div class="ride__display"><qs-fullscreen /></div>
   }
 </div>

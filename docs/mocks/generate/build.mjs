@@ -4,6 +4,7 @@
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { withFullscreen } from './fullscreen.mjs'
 import { SCREENS } from './screens.mjs'
 import { esc, setFrom } from './ui.mjs'
 
@@ -65,7 +66,7 @@ for (const screen of SCREENS) {
 </head>
 <body${out.bodyClass ? ` class="${out.bodyClass}"` : ''}>
 <a class="skip-link" href="#main">Skip to content</a>
-${out.body}
+${withFullscreen(out.body, state)}
 ${(out.notes ?? []).map((n) => `<p class="mock-note" style="${n.at}">${n.text}</p>`).join('\n')}
 ${mockBar(screen, state)}
 <script src="../../assets/mock.js"></script>

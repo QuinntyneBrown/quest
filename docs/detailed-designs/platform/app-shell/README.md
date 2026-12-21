@@ -184,3 +184,15 @@ PowerShell generates a single-use CA in memory. Only the server key persists in 
 3. Given a fresh installation, when sharing has not been enabled, then only loopback serves Quest. Enabling sharing keeps all private keys outside the site and repository.
 
 ![Open Quest on home Wi-Fi](diagrams/sequence-wifi.png)
+
+## Fullscreen (L2-038, L1-008)
+
+App projects a Fullscreen control after the rider switch even with no rider. The immersive route puts it in the cockpit. A CDK dialog projects its own control inside the focus trap. Each instance reads the document on creation and on fullscreenchange through an Angular host listener. The browser owns the state. No saved preference, navigation handler or ride dependency is needed. The button uses the compact BtnRound variant outside the cockpit.
+
+1. Given a running ride with fullscreen available, when the rider selects Fullscreen then Exit fullscreen or uses browser exit, then the control follows the actual display without restarting the clock or releasing the screen lock.
+2. Given unavailable or refused fullscreen, on any screen, when the rider opens Quest or requests fullscreen, then the control is absent or remains ready to retry respectively and the ride continues.
+3. Given a visible ride, when screen wake lock is available, then Quest requests it, reacquires it on return to visibility and releases it on departure. Refusal leaves riding available.
+4. Given a supported phone, tablet or desktop, when the rider opens any page or dialog, then one reachable control offers Fullscreen or Exit fullscreen according to the browser.
+5. Given fullscreen, when the rider changes pages, starts or leaves a ride or closes a dialog, then Quest stays fullscreen until the rider or browser exits.
+
+![Fullscreen across pages](../../ride/ride-screen/diagrams/sequence-fullscreen.png)

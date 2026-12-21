@@ -1,3 +1,4 @@
+import { Fullscreen } from './fullscreen/fullscreen';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,6 +21,7 @@ import { Wordmark } from '@quest/components/wordmark';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    Fullscreen,
     AppHeader,
     Banner,
     NavLink,
@@ -50,7 +52,7 @@ export class App {
   );
 
   /**
-   * Who is riding, for the header. The riders page shows the wordmark alone, as it does while
+   * Who is riding, for the header. The riders page shows the wordmark and display control, as it does while
    * nobody is riding: the navigation and the rider switch belong to a chosen rider.
    */
   protected readonly rider = computed(() =>

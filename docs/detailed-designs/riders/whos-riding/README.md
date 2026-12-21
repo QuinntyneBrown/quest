@@ -45,7 +45,7 @@ the current rider's ID, which is how criterion 5 keeps riders apart.
   its content) with `RiderAvatar`; `RiderCardSkeleton` stands in while the device is read.
   Choosing a card makes that rider current and goes to the routes. The page holds its state in
   plain signals: `resource()` added 8 kB of the framework to the initial bundle. On this page the
-  header shows the wordmark alone, as the mock draws it.
+  header shows the wordmark and fullscreen control where available, as the mock draws it.
 - **`RiderSwitch`** (`@quest/components`, mock block `.rider-switch`) — in the header of every
   screen before a ride, showing the current rider and opening the riders page. The ride screen
   has no header, so the rider cannot be switched during a ride. `App` restores the current rider

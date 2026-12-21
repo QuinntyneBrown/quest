@@ -9,6 +9,7 @@
   [busy]="state() === 'busy'"
   (dismiss)="close()"
 >
+  <qs-fullscreen slot="display" />
   @switch (state()) {
     @case ('busy') {
       @if (link.bikeName(); as name) {

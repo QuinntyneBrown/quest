@@ -1,3 +1,4 @@
+import { Fullscreen } from '../../fullscreen/fullscreen';
 import { DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RIDE_ENGINE } from '@quest/api';
@@ -23,7 +24,7 @@ const KIND_WORDS = {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ride-veil' },
-  imports: [Btn, Icon, RideSheet],
+  imports: [Fullscreen, Btn, Icon, RideSheet],
   selector: 'qs-pause-dialog',
   styleUrl: './pause.scss',
   templateUrl: './pause.html',

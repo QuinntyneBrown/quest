@@ -2,6 +2,12 @@ import type { Page } from '@playwright/test';
 /** The header every page shares, and the view transitions between pages. */
 export class AppHeader {
   constructor(private readonly page: Page) {}
+  get fullscreen() {
+    return this.page.getByRole('banner').getByRole('button', { name: 'Fullscreen', exact: true });
+  }
+  get exitFullscreen() {
+    return this.page.getByRole('banner').getByRole('button', { name: 'Exit fullscreen' });
+  }
   private get nav() {
     return this.page.getByRole('navigation', { name: 'Primary' });
   }

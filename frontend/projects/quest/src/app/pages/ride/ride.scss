@@ -212,3 +212,9 @@
     gap: var(--space-1);
   }
 }
+
+.ride__display {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}

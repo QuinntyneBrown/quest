@@ -6,6 +6,7 @@
   [busy]="busy()"
   (dismiss)="cancel()"
 >
+  <qs-fullscreen slot="display" />
   <form id="add-rider-form" novalidate (submit)="add($event)">
     <qs-text-field
       label="Your name"

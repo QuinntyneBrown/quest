@@ -1,3 +1,4 @@
+import { AppHeader } from './pages/app-header';
 import { test, expect } from './fixtures/test';
 import { SummaryPage } from './pages/summary.page';
 import { RidePage } from './pages/ride.page';
@@ -163,4 +164,21 @@ test('L2-038 fullscreen follows browser exit and keeps the screen awake', async 
   await ride.exitFullscreen.click();
   await expect(ride.fullscreen).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.dataset['awake'])).toBe('yes');
+});
+
+// L2-038 AC5
+test('fullscreen survives ride completion and the move to summary', async ({ page }) => {
+  const ride = new RidePage(page);
+  await ride.fullscreen.click();
+  await ride.redrawUntil(() => ride.exitFullscreen.isVisible());
+  await expect(ride.exitFullscreen).toBeVisible();
+  await ride.passTo(1800);
+  await expect(ride.rideComplete).toBeVisible();
+  await expect(ride.exitFullscreen).toBeVisible();
+  await ride.freeTime();
+  await new SummaryPage(page).arrived();
+  await expect(new AppHeader(page).exitFullscreen).toBeVisible();
+  expect(await page.evaluate(() => document.fullscreenElement === document.documentElement)).toBe(
+    true,
+  );
 });

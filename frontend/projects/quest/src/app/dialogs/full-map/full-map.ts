@@ -1,3 +1,4 @@
+import { Fullscreen } from '../../fullscreen/fullscreen';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RIDE_ENGINE } from '@quest/api';
@@ -24,7 +25,7 @@ export interface FullMapData {
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ride-veil', '(click)': 'pressed($event)' },
-  imports: [FullMap, Icon],
+  imports: [Fullscreen, FullMap, Icon],
   selector: 'qs-full-map-dialog',
   styleUrl: './full-map.scss',
   templateUrl: './full-map.html',

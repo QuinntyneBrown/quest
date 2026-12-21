@@ -32,3 +32,4 @@ Use the same number in the first heading. For example,
 - [004 — Find Echelon bikes by advertised name](004-echelon-discovery.md)
 - [005 — Open Quest over trusted home Wi-Fi](005-home-wifi.md)
 - [006 — Fit the ride screen to a tablet, with fullscreen and disconnect](006-riding-on-tablet.md)
+- [007 — Offer fullscreen throughout Quest](007-app-fullscreen.md)

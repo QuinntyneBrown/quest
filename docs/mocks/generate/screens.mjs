@@ -146,7 +146,7 @@ function homeBody(riderId, { noBests = false, alertHtml = '', banner = '' } = {}
 }
 
 const home = {
-  id: 'home', kind: 'page', title: 'Routes', route: '/', requirements: ['L2-006', 'L2-015', 'L2-030', 'L2-031', 'L2-026', 'L2-036'],
+  id: 'home', kind: 'page', title: 'Routes', route: '/', requirements: ['L2-006', 'L2-015', 'L2-030', 'L2-031', 'L2-026', 'L2-036', 'L2-038'],
   not_applicable: { empty: 'Routes ship with the app and are validated at build (L2-004 AC3); the list is never empty.' },
   states: {
     default: () => ({
@@ -1011,5 +1011,8 @@ const rideNotice = {
     danger: () => ({ desc: 'The device refused to save ride data; Quest keeps it and retries.', body: rideWithNotice(notice('danger', 'database', "Couldn't save to this device. Your ride is kept in memory and Quest keeps trying.", false)) }),
   },
 }
+
+home.states.fullscreen = () => ({ desc: 'Exit fullscreen from Routes.', body: homeBody('quinn') })
+home.states['no-fullscreen'] = () => ({ desc: 'Fullscreen unavailable.', body: homeBody('quinn') })
 
 export const SCREENS = [riders, home, route, setup, scenery, look, playlist, ride, summary, history, unsupported, notFound, addRider, connectBike, pause, reconnect, endRide, appToast, rideNotice]

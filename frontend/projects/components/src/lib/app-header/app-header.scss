@@ -12,6 +12,7 @@
 .app-header__inner {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
   width: 100%;
   max-width: var(--layout-container-max);
@@ -25,4 +26,18 @@
 .app-header__nav {
   display: flex;
   gap: var(--space-1);
+}
+
+.app-header__nav:empty {
+  display: none;
+}
+@media (max-width: 39.99rem) {
+  .app-header__inner {
+    padding-block: var(--space-2);
+  }
+  .app-header__nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-around;
+  }
 }

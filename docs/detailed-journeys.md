@@ -18,6 +18,7 @@ a slice is merged into `main`; each slice sets its own row, and the totals, when
 | #26 | Bike link and simulated bike | Define the link and clock contracts and run them against a simulated bike | 3 | Foundation | L2-001, L2-002 | 100% |
 | #27 | Device database | Open the IndexedDB schema and test it against an in-memory fake | 2 | Foundation | L2-014 | 100% |
 | #28 | App shell | Lazy routes, the header, the not-found page and view transitions | 3 | Foundation | L2-020, L2-028 | 100% |
+| 007 | App fullscreen | Keep fullscreen available across pages and dialogs | 1 | Foundation | L2-038 | 100% |
 | #85 | Library entry points | Import the libraries by concern so lazy code stays lazy | 1 | Foundation | L2-028 | 100% |
 | #29 | Who's riding | Ask who is riding, list the riders, keep the chosen one | 3 | Choose who's riding | L2-030 | 100% |
 | #30 | Add a rider | Add a rider by name, refusing empty, long and duplicate names | 2 | Choose who's riding | L2-030 | 100% |

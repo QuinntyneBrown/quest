@@ -4,6 +4,12 @@ export class AddRiderDialog {
   get dialog() {
     return this.page.getByRole('dialog', { name: 'Add a rider' });
   }
+  get fullscreen() {
+    return this.dialog.getByRole('button', { name: 'Fullscreen', exact: true });
+  }
+  get exitFullscreen() {
+    return this.dialog.getByRole('button', { name: 'Exit fullscreen' });
+  }
   get name() {
     return this.dialog.getByRole('textbox', { name: 'Your name' });
   }

@@ -1,3 +1,4 @@
+import { Fullscreen } from '../../fullscreen/fullscreen';
 import { DialogRef } from '@angular/cdk/dialog';
 import {
   ChangeDetectionStrategy,
@@ -23,7 +24,7 @@ const SUCCESS_SHOWN_MS = 1500;
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Alert, Btn, Dialog, InlineStatus],
+  imports: [Fullscreen, Alert, Btn, Dialog, InlineStatus],
   selector: 'qs-connect-bike-dialog',
   styleUrl: './connect-bike.scss',
   templateUrl: './connect-bike.html',

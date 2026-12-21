@@ -118,3 +118,17 @@
   background: var(--palette-red-950);
   color: var(--color-cockpit-danger);
 }
+
+@media (max-width: 31.99rem) {
+  .dialog__header {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .dialog__heading {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .dialog__icon {
+    margin-right: auto;
+  }
+}

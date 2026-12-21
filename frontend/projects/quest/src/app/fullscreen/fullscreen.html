@@ -1,0 +1,11 @@
+@if (available) {
+  <button
+    qs-btn-round
+    type="button"
+    [compact]="compact()"
+    [icon]="active() ? 'exitFullscreen' : 'fullscreen'"
+    [attr.aria-label]="label()"
+    [title]="label()"
+    (click)="toggle()"
+  ></button>
+}

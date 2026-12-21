@@ -71,10 +71,10 @@ test('Escape, the close button and a tap outside close the map, and focus return
   await ride.map.focus();
   await page.keyboard.press('Enter');
   await open();
-  // Focus is in the map and stays there: its close button is the only stop
+  // L2-038: Focus starts on Close and cycles between the two controls inside the map.
   await expect(map.close).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(map.close).toBeFocused();
+  await expect(map.fullscreen).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(map.close).toBeFocused();
   // The close button is a target of at least 44 by 44 px

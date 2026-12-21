@@ -1,3 +1,5 @@
+import { RidersPage } from './pages/riders.page';
+import { AddRiderDialog } from './pages/add-rider.dialog';
 import { test, expect } from './fixtures/test';
 import { AppHeader } from './pages/app-header';
 import { HistoryPage } from './pages/history.page';
@@ -82,4 +84,45 @@ test('the skip link moves focus to the content without leaving the page', async 
   await page.keyboard.press('Enter');
   await expect(header.main).toBeFocused();
   await expect(new HistoryPage(page).heading).toBeVisible();
+});
+
+// L2-038 AC4–5
+test('fullscreen follows the rider from selection through navigation', async ({ page, device }) => {
+  await device.quinn();
+  const riders = new RidersPage(page);
+  const header = new AppHeader(page);
+  await riders.open();
+  await expect(header.fullscreen).toBeVisible();
+  await header.fullscreen.press('Enter');
+  await expect(header.exitFullscreen).toBeVisible();
+  await riders.rider('Quinn').click();
+  await header.link('Ride history').click();
+  await expect(new HistoryPage(page).heading).toBeVisible();
+  await header.exitFullscreen.click();
+  await expect(header.fullscreen).toBeVisible();
+});
+
+test('fullscreen can change inside a dialog before a rider exists', async ({ page }) => {
+  const riders = new RidersPage(page);
+  const dialog = new AddRiderDialog(page);
+  await riders.open();
+  await riders.addRider.click();
+  await expect(dialog.fullscreen).toBeVisible();
+  await dialog.fullscreen.click();
+  await expect(dialog.exitFullscreen).toBeVisible();
+  await dialog.cancel.click();
+  await expect(new AppHeader(page).exitFullscreen).toBeVisible();
+  await page.evaluate(() => document.exitFullscreen());
+  await expect(new AppHeader(page).fullscreen).toBeVisible();
+});
+
+// L2-038 AC2
+test('fullscreen is absent when the browser disables it', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(document, 'fullscreenEnabled', { value: false }),
+  );
+  await new RidersPage(page).open();
+  const header = new AppHeader(page);
+  await expect(header.wordmark).toBeVisible();
+  await expect(header.fullscreen).toHaveCount(0);
 });

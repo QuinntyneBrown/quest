@@ -936,3 +936,20 @@ h2 { letter-spacing: var(--letter-spacing-tightest); }
   .resistance { padding-block: var(--space-1); }
   .resistance__value { font-size: 2.25rem; }
 }
+
+/* Fullscreen lives with the available controls, including inside a modal. */
+.btn-round--compact { width: var(--target-min); height: var(--target-min); border: 1px solid var(--color-border-default); box-shadow: none; }
+.app-header__inner > .btn-round { margin-inline-start: auto; }
+.app-header__inner { flex-wrap: wrap; }
+.ride-sheet__title { display: flex; align-items: center; gap: var(--space-3); }
+.full-map__head > div { flex: 1; }
+.preparing__display { position: absolute; top: var(--space-4); right: var(--space-4); }
+@media (max-width: 39.99rem) {
+  .app-header__inner { padding-block: var(--space-2); }
+  .app-header__nav:not(:empty) { order: 1; width: 100%; justify-content: space-around; }
+}
+@media (max-width: 31.99rem) {
+  .dialog__header { flex-wrap: wrap; gap: var(--space-2); }
+  .dialog__header > div:has(.dialog__title) { order: 1; flex-basis: 100% !important; }
+  .dialog__header > .btn-round { margin-left: auto; }
+}

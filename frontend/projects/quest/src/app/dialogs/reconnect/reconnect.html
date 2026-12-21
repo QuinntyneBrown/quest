@@ -12,6 +12,7 @@
         ' by itself; pedal a few strokes to wake it.'
       "
     >
+      <qs-fullscreen slot="display" />
       <qs-countdown-ring
         slot="icon"
         [share]="leftShare()"
@@ -38,6 +39,7 @@
       textId="reconnect-description"
       [text]="'Connecting to ' + bike() + ' you picked. Your ride stays paused.'"
     >
+      <qs-fullscreen slot="display" />
       <button
         slot="actions"
         id="reconnect-action"
@@ -58,6 +60,7 @@
       textId="reconnect-description"
       text="Check that it's on and nearby. Try again to pick it in the list, or end the ride and keep it as recorded so far."
     >
+      <qs-fullscreen slot="display" />
       <qs-icon slot="icon" name="warning" size="lg" />
       <button
         slot="actions"
@@ -90,6 +93,7 @@
         ' seconds.'
       "
     >
+      <qs-fullscreen slot="display" />
       <span slot="icon" class="big-count num" aria-hidden="true">{{ engine.resumeIn() ?? 3 }}</span>
     </qs-ride-sheet>
   }

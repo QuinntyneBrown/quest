@@ -333,3 +333,7 @@ Following 001, we kept the loopback listener and reused its release pointer. A s
 The first short viewport still left more height than the photo suggested. Replaying Tabata Ladder 20 at 3:09 on a 920 × 440 viewport exposed the clipped top row. Measure both ends of the intensity rail and the map with a playlist active. The player must not size the resistance row.
 
 Holding the clock before Start, as in the earlier timing work, kept the confirmed early ride at exactly 30 seconds even through a cancelled confirmation. The fake bike from 004 let us check the last resistance write and the released connection separately. The map's pixel threshold from 003 still saves painting, but applying it to the progress reading left an interpolated percentage visible after stopping. Update the reading before deciding whether to paint. The scenery test also needed the rider-switch check from the header tests. Waiting for Maya’s name before navigating avoids interrupting the device write.
+
+## 007 — Fullscreen across Quest
+
+The held ride clock from 006 also holds Angular redraws. Waiting for the native fullscreen change with the existing redraw helper kept the ride at the start until the icon changed. Running the corrected test against 006 showed the missing control at completion. CDK keeps the header outside a modal’s focus trap, so each dialog needs its own control. The full map now has two keyboard stops. Check both directions while keeping initial focus on Close.

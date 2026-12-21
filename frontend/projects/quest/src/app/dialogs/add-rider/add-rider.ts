@@ -1,3 +1,4 @@
+import { Fullscreen } from '../../fullscreen/fullscreen';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import {
   ChangeDetectionStrategy,
@@ -26,7 +27,7 @@ export interface AddRiderResult {
 /** Adds a rider by name and makes them current, or says why the name was refused. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Btn, Dialog, TextField],
+  imports: [Fullscreen, Btn, Dialog, TextField],
   selector: 'qs-add-rider-dialog',
   styleUrl: './add-rider.scss',
   templateUrl: './add-rider.html',

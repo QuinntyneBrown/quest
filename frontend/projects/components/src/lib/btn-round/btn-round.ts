@@ -8,12 +8,13 @@ import type { IconName } from '../icon/icon-paths';
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'btn-round' },
+  host: { class: 'btn-round', '[class.btn-round--compact]': 'compact()' },
   imports: [Icon],
   selector: 'button[qs-btn-round]',
   styleUrl: './btn-round.scss',
   templateUrl: './btn-round.html',
 })
 export class BtnRound {
+  readonly compact = input(false);
   readonly icon = input.required<IconName>();
 }

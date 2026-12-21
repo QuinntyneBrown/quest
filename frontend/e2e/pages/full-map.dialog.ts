@@ -13,6 +13,9 @@ export class FullMapDialog {
   get lap() {
     return this.panel.locator('.full-map__lap');
   }
+  get fullscreen() {
+    return this.panel.getByRole('button', { name: 'Fullscreen', exact: true });
+  }
   get close() {
     return this.panel.getByRole('button', { name: 'Close the map' });
   }

@@ -1,3 +1,4 @@
+import { Fullscreen } from '../../fullscreen/fullscreen';
 import { DialogRef } from '@angular/cdk/dialog';
 import {
   ChangeDetectionStrategy,
@@ -26,7 +27,7 @@ import { openDialog } from '../open-dialog';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ride-veil' },
-  imports: [Btn, CountdownRing, Icon, RideSheet],
+  imports: [Fullscreen, Btn, CountdownRing, Icon, RideSheet],
   selector: 'qs-reconnect-dialog',
   styleUrl: './reconnect.scss',
   templateUrl: './reconnect.html',

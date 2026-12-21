@@ -118,4 +118,4 @@ At landscape heights through 49 rem, reduce panel spacing and type together. Use
 
 ![Ride in fullscreen](diagrams/sequence-fullscreen.png)
 
-Ride listens on the document and requests its root on click. Hide the round action when unsupported. The browser owns the actual state. Exit owned fullscreen on departure. No engine, scene or screen lock restart. A separate visibility listener requests a screen wake lock while visible and releases it on departure, including a late grant. Missing or denied APIs leave riding available.
+The shared Fullscreen control listens on the document and requests its root on click. Hide the round action when unsupported. The browser owns the actual state. Keep fullscreen on departure and let the header take over. No engine, scene or screen lock restart. A separate visibility listener requests a screen wake lock while visible and releases it on departure, including a late grant. Missing or denied APIs leave riding available.

@@ -35,6 +35,9 @@
   align-items: center;
   gap: var(--space-3);
 }
+.full-map__head > div {
+  flex: 1;
+}
 .full-map__place {
   color: inherit;
   font: var(--text-h3);
@@ -45,6 +48,7 @@
   color: var(--color-cockpit-muted);
 }
 .full-map__close {
+  flex: none;
   display: grid;
   place-items: center;
   width: var(--target-min);

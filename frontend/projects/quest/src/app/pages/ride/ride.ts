@@ -1,3 +1,4 @@
+import { Fullscreen } from '../../fullscreen/fullscreen';
 import { keepScreenAwake } from './keep-screen-awake';
 import { PLAYLIST_STORE, RIDER_STORE } from '@quest/api';
 import { IndexedDbPlaylistStore } from '@quest/domain/playlist';
@@ -69,10 +70,10 @@ const SUMMARY_AFTER_MS = 2000;
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(document:fullscreenchange)': 'syncFullscreen()',
     '(document:keydown.space)': 'onSpace($event)',
   },
   imports: [
+    Fullscreen,
     Ble,
     Btn,
     MiniMap,
@@ -191,39 +192,12 @@ export class RidePage {
   /** The sheet shown while the ride waits for its bike, or the promise of it while it loads. */
   private reconnect: Promise<DialogRef<void>> | null = null;
 
-  private readonly doc = inject(DOCUMENT);
-  protected readonly canFullscreen = this.doc.fullscreenEnabled;
-  protected readonly fullscreen = signal(this.doc.fullscreenElement === this.doc.documentElement);
-  private entered = false;
-
-  protected syncFullscreen(): void {
-    this.fullscreen.set(this.doc.fullscreenElement === this.doc.documentElement);
-    if (!this.fullscreen()) this.entered = false;
-  }
-
-  protected async toggleFullscreen(): Promise<void> {
-    try {
-      if (this.fullscreen()) await this.doc.exitFullscreen();
-      else {
-        await this.doc.documentElement.requestFullscreen();
-        this.entered = true;
-      }
-    } catch {
-      // The browser may refuse a request. The current display is still usable.
-    }
-    this.syncFullscreen();
-  }
-
   private readonly playerHost = viewChild('playerHost', { read: ViewContainerRef });
   constructor() {
     const store = inject(PLAYLIST_STORE);
     const rider = inject(RIDER_STORE).current();
     const life = inject(DestroyRef);
-    keepScreenAwake(this.doc, life);
-    life.onDestroy(() => {
-      if (this.entered && this.doc.fullscreenElement === this.doc.documentElement)
-        void this.doc.exitFullscreen().catch(() => undefined);
-    });
+    keepScreenAwake(inject(DOCUMENT), life);
     afterNextRender(async () => {
       if (!rider) return;
       try {

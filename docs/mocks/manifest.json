@@ -51,13 +51,16 @@
         "L2-030",
         "L2-031",
         "L2-026",
-        "L2-036"
+        "L2-036",
+        "L2-038"
       ],
       "states": [
         "default",
         "loading",
         "error",
-        "new-rider"
+        "new-rider",
+        "fullscreen",
+        "no-fullscreen"
       ],
       "not_applicable": {
         "empty": "Routes ship with the app and are validated at build (L2-004 AC3); the list is never empty."
