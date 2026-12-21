@@ -31,7 +31,7 @@ rider -> page : Choose Connect
 page -> dialog : Open
 dialog -> link : connect()
 link -> link : ble = connecting
-link -> nb : requestDevice({ filters: [Echelon service] })
+link -> nb : requestDevice(service or ECH name, request control service access)
 alt rider picks the bike
   nb --> link : BluetoothDevice
   link -> bike : gatt.connect(), startNotifications()

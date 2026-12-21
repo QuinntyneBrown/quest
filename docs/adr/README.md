@@ -14,5 +14,6 @@ Numbered `NNNN-kebab-title.md`, with the sections Context, Decision and Conseque
 | [0007](0007-static-host.md) | Serve Quest on Azure Static Web Apps | Accepted |
 | [0008](0008-offline-install.md) | Cache Quest for offline startup | Accepted |
 | [0009](0009-rider-and-scenery.md) | Fit the road cyclist and light the scenery | Accepted |
+| [0010](0010-echelon-discovery.md) | Find Echelon bikes by service or name | Accepted |
 
 Telo Ride 1's ADRs do not bind Quest. A decision Quest takes over from it gets its own ADR here.

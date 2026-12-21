@@ -319,3 +319,7 @@ The original SVG used a different shoreline from the review. Following the map l
 ## 003 — Synchronise inset motion
 
 A full pixel on the phone inset spans about two metres. At 1 rpm the old threshold kept the inset frozen long after the rider moved. Checking the drawing at that cadence exposed the mismatch. Sharing the scene distance avoids adding another animation loop, and retaining the 20 Hz fallback keeps the earlier accelerated-clock tests inexpensive.
+
+## 004 — Echelon discovery
+
+The fake picker returned every offered device, hiding the difference between an advertised service and a service available after selection. A discovery-only scan showed the EX-3 advertising the sibling UUID. Ride One's ECH match covers it. The fixture now models a name-only offer and checks access to the control service. No hardware connection was made.

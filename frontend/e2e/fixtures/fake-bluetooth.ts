@@ -25,6 +25,12 @@ export class FakeBluetooth {
       window.fakeBike.name = name;
     }, name);
   }
+  async offerByName(name: string) {
+    await this.offer(name);
+    await this.page.evaluate(() => {
+      window.fakeBike.advertisesControl = false;
+    });
+  }
   /** The resistance range the bike reports when asked; 1 to 32 unless a spec says otherwise. */
   reportsRange(min: number, max: number) {
     return this.page.evaluate(
@@ -189,11 +195,26 @@ function installBike() {
       },
       available: true,
       writes,
-      async requestDevice() {
+      advertisesControl: true,
+      async requestDevice(options?: {
+        filters: { namePrefix?: string; services?: string[] }[];
+        optionalServices?: string[];
+      }) {
         const choice = this.picker;
         this.picker = '';
         if (choice === 'cancel') throw new DOMException('Cancelled', 'NotFoundError');
         if (choice !== 'offer') return unexpected('navigator.bluetooth.requestDevice');
+        if (!this.advertisesControl) {
+          if (
+            !options?.filters.some(
+              (filter) =>
+                filter.namePrefix && this.name.startsWith(filter.namePrefix) && !filter.services,
+            )
+          )
+            throw new DOMException('No matching bikes', 'NotFoundError');
+          if (!options.optionalServices?.includes(service.uuid))
+            throw new DOMException('Service unavailable', 'SecurityError');
+        }
         return device;
       },
       held() {

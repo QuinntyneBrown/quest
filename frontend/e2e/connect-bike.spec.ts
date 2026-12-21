@@ -152,3 +152,21 @@ test.describe('a browser without Web Bluetooth', () => {
     await expect(setup.connect).toHaveCount(0);
   });
 });
+
+// Traces to: L2-001 AC5
+test('a bike advertising only its ECH name can connect and report its range', async ({
+  page,
+  device,
+  bluetooth,
+}) => {
+  await device.quinn();
+  const setup = new RideSetupPage(page);
+  await setup.open();
+  await setup.connect.click();
+  await bluetooth.offerByName('ECHEX-3-123456');
+  await bluetooth.reportsRange(1, 24);
+  const dialog = new ConnectBikeDialog(page);
+  await dialog.connect.click();
+  await expect(dialog.heading).toHaveText('Connected to ECHEX-3-123456');
+  await expect(dialog.dialog).toContainText('Resistance 1 to 24');
+});

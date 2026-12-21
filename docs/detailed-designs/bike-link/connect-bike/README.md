@@ -29,8 +29,11 @@ The shared Playwright fixture installs a fake before navigation. A spec explicit
   exposes `ble`, `bikeName`, `range`, `resistance` and `cadence` as read-only signals and
   refuses with a `BikeLinkError` whose `code` is `unsupported`, `cancelled`, `failed` or `lost`.
 - **`WebBluetoothBikeLink`** (`domain/bluetooth/`) — the real implementation. `connect()` calls
-  `navigator.bluetooth.requestDevice` filtered on the Echelon service
-  `0bf669f1-45f2-11e7-9598-0800200c9a66`, connects GATT, subscribes to the notify
+  `navigator.bluetooth.requestDevice` with alternative filters for the Echelon control service
+  `0bf669f1-45f2-11e7-9598-0800200c9a66` or the advertised name prefix `ECH`.
+  An EX-3 can advertise only the sibling service ending in f0 in the first group.
+  Following Ride One, request the control service in optionalServices for a name match.
+  Quest still requires the Echelon service after selection. It connects GATT, subscribes to the notify
   characteristic and runs the start-up exchange: `A1` device info, `A3` resistance range, then
   `B0` start data stream, at least 300 ms apart on the `Clock`. `ble` becomes `connected` once
   the `A3` reply sets `range`. The packet capture holds no `A3` reply, so a bike that has not

@@ -124,7 +124,9 @@ describe('WebBluetoothBikeLink', () => {
 
   it('asks the picker for Echelon bikes only', async () => {
     await run(link.connect());
-    expect(fake.bike.requests).toEqual([{ filters: [{ services: [SERVICE] }] }]);
+    expect(fake.bike.requests).toEqual([
+      { filters: [{ services: [SERVICE] }, { namePrefix: 'ECH' }], optionalServices: [SERVICE] },
+    ]);
   });
 
   it('connects: the start-up exchange in order, then connected with the range and the name', async () => {

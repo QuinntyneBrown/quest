@@ -46,7 +46,10 @@ interface Device extends EventTarget {
   readonly gatt?: Gatt;
 }
 interface Bluetooth {
-  requestDevice(options: { filters: { services: string[] }[] }): Promise<Device>;
+  requestDevice(options: {
+    filters: ({ services: string[] } | { namePrefix: string })[];
+    optionalServices: string[];
+  }): Promise<Device>;
 }
 
 const browserBluetooth = () =>
@@ -108,7 +111,12 @@ export class WebBluetoothBikeLink implements BikeLink {
     if (!bluetooth) throw new BikeLinkError('unsupported');
     this.state.set('connecting');
     try {
-      this.device = await bluetooth.requestDevice({ filters: [{ services: [SERVICE] }] });
+      // EX-3 bikes can advertise 0bf669f0 instead of the control service.
+      // A name match still needs permission for the control service after selection.
+      this.device = await bluetooth.requestDevice({
+        filters: [{ services: [SERVICE] }, { namePrefix: 'ECH' }],
+        optionalServices: [SERVICE],
+      });
     } catch (error) {
       this.release();
       // The browser reports a picker closed without a choice as NotFoundError.

@@ -25,3 +25,4 @@ Use the same number in the first heading. For example,
 - [001 — Deploy versioned Quest builds locally](001-local-release.md)
 - [002 — Draw the Lakeside loop in both map mocks](002-lakeside-map.md)
 - [003 — Synchronise the inset with the 3D rider](003-map-motion.md)
+- [004 — Find Echelon bikes by advertised name](004-echelon-discovery.md)
