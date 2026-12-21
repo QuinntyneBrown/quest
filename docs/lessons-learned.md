@@ -323,3 +323,7 @@ A full pixel on the phone inset spans about two metres. At 1 rpm the old thresho
 ## 004 — Echelon discovery
 
 The fake picker returned every offered device, hiding the difference between an advertised service and a service available after selection. A discovery-only scan showed the EX-3 advertising the sibling UUID. Ride One's ECH match covers it. The fixture now models a name-only offer and checks access to the control service. No hardware connection was made.
+
+## 005 — Home Wi-Fi
+
+Following 001, we kept the loopback listener and reused its release pointer. A separate task made it possible to test the tablet address without restarting the desktop host. A PowerShell variable collided with the read-only HOME variable. Checking the scheduled task alone missed the startup failure, so installation now verifies a route using the public CA and the active version. In the reconnect test, holding time before the countdown prevented real browser scheduling from adding an extra second.
