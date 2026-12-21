@@ -31,3 +31,4 @@ Use the same number in the first heading. For example,
 - [003 — Synchronise the inset with the 3D rider](003-map-motion.md)
 - [004 — Find Echelon bikes by advertised name](004-echelon-discovery.md)
 - [005 — Open Quest over trusted home Wi-Fi](005-home-wifi.md)
+- [006 — Fit the ride screen to a tablet, with fullscreen and disconnect](006-riding-on-tablet.md)
